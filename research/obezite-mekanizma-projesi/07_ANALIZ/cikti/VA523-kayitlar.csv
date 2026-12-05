@@ -1,0 +1,4 @@
+pmid,species,finding,attached
+39300502,MOUSE Trem2 deficiency with age-related myelin degeneration 2024 (Acta Neuropathologica Communications),TREM2 loss accelerated myelin degeneration and impaired OPC differentiation and myelin debris clearance with ER stress and lipid accumulation,yes - ANIMAL_MECHANISM + EVIDENCE + PARTIAL + microglia/inflammation bridges
+42224591,HUMAN oligodendrocyte GPIHBP1 with lipoprotein lipase single-nucleus RNA-seq 2026 (PNAS),GPIHBP1 was expressed by mature oligodendrocytes but not OPCs while OPCs synthesised interstitial LPL,yes - EVIDENCE + PARTIAL + MEASUREMENT_ABSENT + counter-direction
+42897854,MOUSE neuronal GSK3beta overexpression with age-related glial vascular and inflammatory remodelling 2026 (Glia),neuronal GSK3beta accelerated astrocyte loss microglia increase and oligodendroglial progenitor reduction non-cell autonomously,yes - ANIMAL_MECHANISM + EVIDENCE + PARTIAL + astrocyte/microglia/inflammation bridges

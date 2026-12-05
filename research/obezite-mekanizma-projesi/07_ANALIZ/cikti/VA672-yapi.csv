@@ -1,0 +1,30 @@
+metric,value
+rule,source concentration (application 506)
+target,mek:fMRI_food_cue
+distinct_sources_before,95
+distinct_sources_after,98
+genuinely_new_sources,PMID:35544121;PMID:36092648;PMID:43015395
+predicate_clearable,1
+verified_records,3
+counter_direction,35544121 central versus peripheral divergence; 36092648 control down with visual up
+null_result,43015395 neuronal and intake null; MEASUREMENT_ABSENT
+bridges,all -> appetite
+subagent_workflow,ses_dd4a41ff4ffe5l1jlShyKP5HPw re-verified in main session
+human_triad,human cohorts; no hypothalamic food-cue fMRI plus fructose plus leptin measurement
+components,1
+largest,1998
+edges_added,9
+edges,6499
+nodes,1998
+new_human_triads,0
+triad_cell,FILLED — PMID 25941364 + fulltext 27207544
+top_bet_1,mek:fruktoz=629860.327
+top_bet_2,mek:istah_davranis=507940.092
+top_bet_3,mek:hipotalamus=421532.896
+top_bet_4,mek:inflamasyon=172636.086
+top_bet_5,mek:CBF=151441.849
+top_bet_6,mek:DNL=147131.564
+top_bet_7,mek:FGF21=131006.406
+top_bet_8,mek:leptin=130978.116
+top_bet_9,mek:MRS_BRAIN_FRUCTOZ=114119.07
+top_bet_10,mek:NG2_glia=105954.481

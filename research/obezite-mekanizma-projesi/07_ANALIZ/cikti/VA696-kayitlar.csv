@@ -1,0 +1,4 @@
+pmid,species,finding,attached
+35247067,HUMAN type 2 diabetes with brain glucose MRS before and after intervention 2022 (Diabetologia),blunted brain glucose rise was reversible with improved glycaemia,yes - EVIDENCE + PARTIAL + MEASUREMENT_ABSENT + counter-direction
+39503302,RAT simultaneous deuterium and oxygen17 MRS with perfusion 2025 (NMR in Biomedicine),simultaneous CMRglc CMRO2 and CBF quantification at 16.4 T,yes - ANIMAL_MECHANISM + EVIDENCE + PARTIAL + CBF bridge
+40197092,HUMAN Alzheimer disease with deuterium metabolic imaging versus FDG PET 2025 (Radiology),no primary lactate or Glx group difference while DMI correlated with FDG,yes - EVIDENCE + PARTIAL + MEASUREMENT_ABSENT + counter-direction + PET bridge

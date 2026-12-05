@@ -1,0 +1,4 @@
+pmid,species,finding,attached
+28355557,MOUSE liver-specific AMPK gamma1 gain-of-function with high-fructose diet 2017 (Cell Reports),AMPK activation cut lipogenesis and fully protected against fructose-driven hepatic steatosis without changing fatty-acid oxidation,yes - ANIMAL_MECHANISM + EVIDENCE + PARTIAL + DNL bridge
+23152807,HUMAN hepatocytes with AMP deaminase and fructose-induced phosphate depletion 2012 (PLoS One),AMPD2 activation and uric acid suppressed AMPK while AMPD2 deficiency permitted fructose-evoked AMPK activation and fatty-acid oxidation,yes - EVIDENCE + counter-direction + MEASUREMENT_ABSENT
+11724780,RAT hepatocytes with fatty acid sparing and ChREBP 2002 (Journal of Biological Chemistry),AMPK phosphorylated ChREBP at Ser568 and blocked DNA binding with S568A losing fatty-acid sensitivity,yes - EVIDENCE + PARTIAL + ChREBP/DNL bridges

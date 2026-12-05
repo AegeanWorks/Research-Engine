@@ -1,0 +1,31 @@
+metric,value
+rule,source concentration (application 96)
+target,mek:KHK
+distinct_sources_before,22
+distinct_sources_after,25
+genuinely_new_sources,PMID:29604362;PMID:35590219;PMID:37230214
+predicate_clearable,1
+verified_records,3
+human_evidence,35590219 randomized phase 2a; 37230214 human hepatic Khk stage pattern
+null_result,35590219 75 mg dose no significant WLF effect; only 300 mg worked
+reverse_direction,29604362 KHK-A loss worsens renal injury while KHK-A/C loss protects
+bridges,29604362 -> polyol pathway (metabolites measured)
+already_in_graph,"42910225, 42844400, 43094694 present; not re-counted"
+human_triad,no human hypothalamic KHK + fructose + appetite/leptin measurement
+components,1
+largest,771
+edges_added,8
+edges,1450
+nodes,771
+new_human_triads,0
+triad_cell,FILLED — PMID 25941364 + fulltext 27207544
+top_bet_1,mek:fruktoz=128585.422
+top_bet_2,mek:istah_davranis=63392.39
+top_bet_3,mek:hipotalamus=54034.698
+top_bet_4,mek:leptin=35871.864
+top_bet_5,mek:POMC-AgRP=23620.692
+top_bet_6,mek:inflamasyon=20753.078
+top_bet_7,mek:CBF=18393.96
+top_bet_8,mek:KHK=16669.232
+top_bet_9,mek:DNL=16345.925
+top_bet_10,mek:FGF21=15499.635

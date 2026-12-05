@@ -1,0 +1,4 @@
+pmid,species,finding,attached
+40311678,"MOUSE hepatic ChREBP knockdown, high-fat/sucrose 2025 (JBC)","hepatic ChREBP depletion enhanced insulin sensitivity: ChREBP-driven PTEN fell, FGF21 release rose, and quercetin cytosolic sequestration mimicked the insulin-sensitising effect",yes - ANIMAL + PARTIAL (protective/counter-direction) + FGF21/DNL bridges
+41510823,MOUSE Chrebp-deficient Ins2Akita diabetic sarcopenia 2026 (J Endocrinol),"Chrebp deletion in insulin-deficient mice aggravated loss of body weight, grip strength, survival and muscle mass with suppressed Igf-1 and elevated Atrogin-1 despite similar hyperglycaemia",yes - ANIMAL + PARTIAL (protective direction)
+42020920,"MOUSE five long-lived mutant strains, liver vs BAT DNL 2026 (GeroScience)","slow-aging mice showed decreased ChREBP/FASN/ACC1 in liver but increased markers in brown adipose tissue, a tissue-specific divergence in de-novo lipogenesis",yes - EVIDENCE + PARTIAL (tissue divergence) + DNL bridge

@@ -1,0 +1,30 @@
+metric,value
+rule,source concentration (application 273)
+target,mek:bagirsak_beyin_ekseni
+distinct_sources_before,52
+distinct_sources_after,55
+genuinely_new_sources,PMID:34043943;PMID:34626852;PMID:39509517
+predicate_clearable,1
+verified_records,3
+counter_direction,34043943 GPR65 afferents dispensable for feeding and glycaemic effect intake-independent; 39509517 vagotomy reverses high-fat intake disruption
+null_result,34626852 propionate anorectic effect lost in knockout; 34043943 no feeding role for GPR65; MEASUREMENT_ABSENT
+bridges,all three -> appetite; 34626852 -> leptin partial
+subagent_workflow,ses_dd7e9c520ffebCbBvrl7zZ06bW; all 3 PMIDs re-verified via EPMC core EXT_ID
+human_triad,mouse gut-brain circuit studies; no human hypothalamic fructose plus leptin/appetite measurement
+components,1
+largest,1302
+edges_added,14
+edges,3559
+nodes,1302
+new_human_triads,0
+triad_cell,FILLED — PMID 25941364 + fulltext 27207544
+top_bet_1,mek:fruktoz=292612.979
+top_bet_2,mek:istah_davranis=216263.458
+top_bet_3,mek:hipotalamus=142673.67
+top_bet_4,mek:inflamasyon=71249.033
+top_bet_5,mek:leptin=65844.701
+top_bet_6,mek:DNL=57203.522
+top_bet_7,mek:CBF=55397.154
+top_bet_8,mek:PET_beyin_metabolizma=54395.722
+top_bet_9,mek:FGF21=49160.117
+top_bet_10,mek:poliyol_yolu=45132.307

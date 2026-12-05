@@ -1,0 +1,31 @@
+metric,value
+rule,source concentration (application 119)
+target,mek:hipotalamik_gliosis
+distinct_sources_before,25
+distinct_sources_after,28
+genuinely_new_sources,PMID:38336379;PMID:39590331;PMID:42425174
+predicate_clearable,1
+verified_records,3
+reversibility,38336379 NLRP3 inhibitors reverse established obesity and block hypothalamic GFAP; brain exposure required
+protective_direction,42425174 Alisol A and 39590331 empagliflozin reduce hypothalamic glial activation and inflammation
+bridges,"42425174 -> astrocyte, microglia and inflammation; 38336379 -> inflammation; 39590331 -> astrocyte and inflammation"
+already_in_graph,"40741982, 41242536, 40240914 present; C3aR preprint (no PMID) excluded"
+human_triad,mouse HFD; no fructose given; no human hypothalamic gliosis + fructose + appetite/leptin measurement
+tier_cleared,no 25-source mek nodes remain after VA286
+components,1
+largest,840
+edges_added,12
+edges,1667
+nodes,840
+new_human_triads,0
+triad_cell,FILLED — PMID 25941364 + fulltext 27207544
+top_bet_1,mek:fruktoz=145515.462
+top_bet_2,mek:istah_davranis=76396.974
+top_bet_3,mek:hipotalamus=62145.003
+top_bet_4,mek:leptin=39791.068
+top_bet_5,mek:inflamasyon=27018.876
+top_bet_6,mek:POMC-AgRP=25949.676
+top_bet_7,mek:CBF=22315.301
+top_bet_8,mek:DNL=19629.573
+top_bet_9,mek:FGF21=19085.877
+top_bet_10,mek:KHK=18946.675

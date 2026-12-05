@@ -1,0 +1,27 @@
+metric,value
+rule,source concentration (application 36)
+target,mek:KHK
+distinct_sources_before,13
+distinct_sources_after,16
+genuinely_new_sources,PMID:37892451;PMID:39418102;PMID:40358849
+predicate_clearable,1
+verified_records,3
+human_record,40358849 - first-in-human KHK inhibitor phase 1
+divergence,"39418102 - knockdown vs inhibitor use different mechanisms, stored as PARTIAL"
+components,1
+largest,591
+edges_added,4
+edges,1101
+nodes,591
+new_human_triads,0
+triad_cell,FILLED — PMID 25941364 + fulltext 27207544
+top_bet_1,mek:fruktoz=82219.468
+top_bet_2,mek:istah_davranis=36747.115
+top_bet_3,mek:hipotalamus=31283.762
+top_bet_4,mek:leptin=23768.174
+top_bet_5,mek:POMC-AgRP=16794.362
+top_bet_6,mek:inflamasyon=13925.812
+top_bet_7,iddia:2263=9764.472
+top_bet_8,mek:CBF=7987.907
+top_bet_9,mek:DNL=7894.21
+top_bet_10,mek:bagirsak_beyin_ekseni=7537.366

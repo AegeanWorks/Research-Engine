@@ -1,0 +1,6 @@
+pmid,species,finding,attached
+40973819,HUMAN CRC + MOUSE,SSB-like fructose+glucose raises NAD+/NADH via REVERSE sorbitol dehydrogenase reaction in polyol pathway; enhances metastasis,yes - fructose-linked polyol mechanism
+42548485,HUMAN U87MG,"LDHA shows sorbitol/fructose catalytic activity, contributes to polyol metabolism under hypoxia with low SDH",yes
+41897445,HUMAN neuroblastoma,hyperglycaemia activates AKR1B1/SORD and sorbitol accumulation; Sorbinil/rutin tested,yes
+41154825,REVIEW,aldose reductase (AKR1B1) in polyol pathway and EMT,yes
+SCOPE,NOTE,all four new records are cancer/cell models - indirect support for the neuro-metabolic polyol claim,scope limited

@@ -1,0 +1,32 @@
+metric,value
+rule,source concentration (application 241)
+target,mek:ürik_asit
+distinct_sources_before,46
+distinct_sources_after,49
+genuinely_new_sources,PMID:41298520;PMID:42798760;PMID:42934487
+predicate_clearable,1
+verified_records,3
+counter_direction,"42934487 high urinary urate excretion, not simple retention, tracked obesity and metabolic syndrome"
+null_result,41298520 no correlation between serum urate itself and paediatric NAFLD; MEASUREMENT_ABSENT
+bridges,41298520 -> inflammation via pro-inflammatory/pro-oxidative urate framing
+subagent_workflow,candidate discovery by explore subagent ses_dd8385dc7fferXbfRE4DVsBHqO; all 3 PMIDs re-verified via EPMC core EXT_ID in main session
+already_in_graph,"42639183 and 43032500 present; 41506326 lacked urate, 41770751 abstract truncated, reviews excluded"
+retries,EPMC fetch timed out; core abstracts retrieved via curl.exe against the same REST endpoints
+human_triad,human metabolic and pregnancy cohorts; no hypothalamic uric-acid + fructose + appetite/leptin measurement
+components,1
+largest,1206
+edges_added,9
+edges,3129
+nodes,1206
+new_human_triads,0
+triad_cell,FILLED — PMID 25941364 + fulltext 27207544
+top_bet_1,mek:fruktoz=258558.389
+top_bet_2,mek:istah_davranis=179531.246
+top_bet_3,mek:hipotalamus=121533.306
+top_bet_4,mek:inflamasyon=63673.719
+top_bet_5,mek:leptin=58101.514
+top_bet_6,mek:CBF=46224.41
+top_bet_7,mek:PET_beyin_metabolizma=45179.447
+top_bet_8,mek:DNL=44934.874
+top_bet_9,mek:FGF21=42457.637
+top_bet_10,mek:poliyol_yolu=39370.709

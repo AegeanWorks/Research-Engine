@@ -1,0 +1,7 @@
+pmid,species,finding,attached
+40055943,HUMAN POSTMORTEM,Prader-Willi syndrome SCN: selective changes in GFAP-expressing astrocytes and AVP neurons,yes - first human primary astrocyte record
+41082168,REVIEW,"hypothalamic astrocytes sense nutrient, hormonal and circadian signals; regulate energy balance",yes
+42332783,REVIEW,"astrocyte-neuron metabolic coupling in ageing brain; glucose, lipid, glutamate, lactate shuttle",yes
+42037991,REVIEW,"obesity adipose-brain axis; astrocyte reactivity across hypothalamus, hippocampus, reward circuits",yes
+42188030,REVIEW,PPP/PFK1 metabolism; neuronal vs astrocytic glycolysis compared (not astrocyte-centric),yes - REVIEW_LINK only
+42782771,MOUSE,T2D hypothalamus snRNA-seq; abstract does not mention astrocytes,NO - not attached (also refused in VA170)

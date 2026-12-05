@@ -1,0 +1,27 @@
+metric,value
+rule,source concentration (application 15)
+target,mek:AMPK
+correction,"VA181 claimed rule 7 exhausted at degree>=8 - FALSE, own audit showed AMPK at 6 sources/degree 9"
+distinct_sources_before,6
+distinct_sources_after,10
+genuinely_new_sources,PMID:41525196;PMID:41775972;PMID:42336065;PMID:42943554
+predicate_clearable,1
+verified_records,4
+human_data,42943554 - MASLD cohort n=627; 41775972 - human AC16 cardiomyocytes
+components,1
+largest,523
+edges_added,5
+edges,1014
+nodes,523
+new_human_triads,0
+triad_cell,FILLED — PMID 25941364 + fulltext 27207544
+top_bet_1,mek:fruktoz=65799.368
+top_bet_2,mek:istah_davranis=30102.963
+top_bet_3,mek:hipotalamus=22553.492
+top_bet_4,mek:leptin=20472.905
+top_bet_5,mek:POMC-AgRP=14794.959
+top_bet_6,mek:inflamasyon=11621.581
+top_bet_7,iddia:2263=8671.588
+top_bet_8,mek:bagirsak_beyin_ekseni=6564.212
+top_bet_9,mek:tanycit=6171.78
+top_bet_10,mek:PET_beyin_metabolizma=5788.976

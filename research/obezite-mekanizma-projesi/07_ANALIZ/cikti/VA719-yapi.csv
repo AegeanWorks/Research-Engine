@@ -1,0 +1,30 @@
+metric,value
+rule,source concentration (application 553)
+target,mek:ChREBP
+distinct_sources_before,104
+distinct_sources_after,107
+genuinely_new_sources,PMID:28628040;PMID:28661453;PMID:35141506
+predicate_clearable,1
+verified_records,3
+counter_direction,28628040 ChREBP loss worsens injury; 28661453 LXR gating not under fructose; 35141506 AMPK reverses
+null_result,28661453 no fructose-dependent lipogenic drop; MEASUREMENT_ABSENT
+bridges,28628040/28661453 -> fructose/DNL; 35141506 -> AMPK/DNL
+human_triad,mouse and zebrafish work; no human hypothalamic ChREBP plus fructose plus leptin measurement
+subagent_workflow,ses_dd38776fdfferA35t8Hm5dRslZ re-verified in main session
+components,1
+largest,2139
+edges_added,11
+edges,7024
+nodes,2139
+new_human_triads,0
+triad_cell,FILLED — PMID 25941364 + fulltext 27207544
+top_bet_1,mek:fruktoz=726343.23
+top_bet_2,mek:istah_davranis=581248.453
+top_bet_3,mek:hipotalamus=491201.55
+top_bet_4,mek:inflamasyon=201328.898
+top_bet_5,mek:CBF=175835.927
+top_bet_6,mek:DNL=168518.966
+top_bet_7,mek:FGF21=155395.033
+top_bet_8,mek:leptin=143337.378
+top_bet_9,mek:MRS_BRAIN_FRUCTOZ=130343.145
+top_bet_10,mek:CB1=121278.109

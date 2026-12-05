@@ -1,0 +1,20 @@
+metric,value
+fulltext_upgraded,40240914;42258747;42626467
+new_chain,hypothalamic inflammation -> gliosis -> leptin resistance -> impaired satiety
+components,1
+largest,337
+edges_added,9
+edges,634
+nodes,337
+new_human_triads,0
+triad_cell,FILLED — PMID 25941364 + fulltext 27207544
+top_bet_1,mek:fruktoz=28964.293
+top_bet_2,mek:hipotalamus=11680.913
+top_bet_3,mek:leptin=11211.552
+top_bet_4,mek:POMC-AgRP=8822.016
+top_bet_5,mek:istah_davranis=6871.042
+top_bet_6,iddia:2263=5963.729
+top_bet_7,mek:tanycit=4208.096
+top_bet_8,PMID:25941364=4028.602
+top_bet_9,mek:inflamasyon=3056.514
+top_bet_10,PMID:18971329=1998.109

@@ -1,0 +1,10 @@
+pmid,kind,claim,result,missing,ledger,edge,targets
+33352724,"HUMAN PRIMARY (Nutrients 2020, PMC7765993)","131 genc yetiskin, 2 hafta, 25% Ereq fruktoz/glukoz/HFCS/sukroz/aspartam SB; 24h leptin AUC (RIA) + ad libitum buffet + kilo","fruktoz: leptin AUC -13.6 ng/mL*24h (p=0.0006); adi libitum enerji +9%; ama d_leptin ~ d_yem (r2=0.010,p=0.25) ve ~ d_kilo",CNS OLCUMU YOK -> ucu degil,YOK (grep 0),EVIDENCE_LINK,mek:fruktoz;mek:leptin;iddia:2263
+33508421,REVIEW (BBA Mol Basis Dis 2021),Dietary fructose as a model to explore influence of peripheral metabolism on brain function and plasticity,derleme; birincil olcum yok,leptin birincil yok,?,REVIEW_LINK,mek:fruktoz
+32524664,REVIEW (J Neurosci Res 2020),Can fructose influence the development of obesity mediated through hypothalamic alterations?,derleme; hipotalamus+fruktoz iliskisi,insan birincil/lipid yok,?,REVIEW_LINK,mek:hipotalamus
+40526287,MOUSE PRIMARY (Metab Brain Dis 2025),"uzun sureli yuksek fruktoz, farelerde nuropsikiyatrik bozuklukların molekuler mekanizmaları",fare; tur yanlis,"insan, leptin",?,ANIMAL_MECHANISM,mek:hipotalamus
+36678346,RAT PRIMARY (Nutrients 2023),adolesan sıçan hipotalamusunda fruktoz diyeti proteomik,ledger'da iddia 2247 notunda zaten anılıyor,insan,VAR (2247 notu),,
+META,Europe PMC /MED/15181085/citations,hitCount=452 (ilk 100 okundu),,,,,
+META,Semantic Scholar /paper/DOI:10.1210/jc.2003-031855/citations,"100+ kayıt, başlık düzeyi",,,,,
+META,tam metin dogrulama,"PMID 33352724 (PMC7765993, reader proxy)",,,,,
+META,yeni insan uculusu,0 — 33352724'te CNS yok,,,,,

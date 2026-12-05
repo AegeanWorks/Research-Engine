@@ -1,0 +1,32 @@
+metric,value
+rule,source concentration (application 247)
+target,mek:fNIRS
+distinct_sources_before,47
+distinct_sources_after,50
+genuinely_new_sources,PMID:28043899;PMID:33590302;PMID:43075280
+predicate_clearable,1
+verified_records,3
+counter_direction,43075280 raised cortical oxygenation without cognitive change; 33590302 food handled more slowly despite faster recognition
+null_result,"43075280 no significant differences in Stroop, focus or well-being; MEASUREMENT_ABSENT"
+bridges,28043899 and 33590302 -> appetite; 33590302 -> food-cue fMRI; 43075280 -> CBF
+subagent_workflow,candidate discovery by explore subagent ses_dd82d29c6ffei57O8xOA9gVS95; all 3 PMIDs re-verified via EPMC core EXT_ID in main session
+already_in_graph,"42068457 review, 42435898 protocol, 34115731/33022538 addiction samples, 39848305/39453981 oral-sensory, 34602995/40526596 off-scope, preprint excluded"
+retries,EPMC fetch timed out; core abstracts retrieved via curl.exe against the same REST endpoints
+human_triad,human prefrontal fNIRS cohorts; no hypothalamic fNIRS + fructose + appetite/leptin measurement
+components,1
+largest,1224
+edges_added,11
+edges,3212
+nodes,1224
+new_human_triads,0
+triad_cell,FILLED — PMID 25941364 + fulltext 27207544
+top_bet_1,mek:fruktoz=266254.659
+top_bet_2,mek:istah_davranis=184623.978
+top_bet_3,mek:hipotalamus=125462.494
+top_bet_4,mek:inflamasyon=65051.931
+top_bet_5,mek:leptin=58706.973
+top_bet_6,mek:CBF=47851.943
+top_bet_7,mek:DNL=47793.099
+top_bet_8,mek:PET_beyin_metabolizma=45836.247
+top_bet_9,mek:FGF21=45110.163
+top_bet_10,mek:poliyol_yolu=39947.495

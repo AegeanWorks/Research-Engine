@@ -1,0 +1,27 @@
+metric,value
+rule,source concentration (application 50)
+target,mek:PET_beyin_metabolizma
+distinct_sources_before,15
+distinct_sources_after,18
+genuinely_new_sources,PMID:41938118;PMID:42103919;PMID:42269969
+predicate_clearable,1
+verified_records,3
+cross_node,42269969 writes to PET and DNL; 42103919 to PET and RS-fMRI
+shared_cohort,"42103919 and 41938118 likely same n=54 T2DM/MCI cohort - PMID distinct, sample not independent"
+components,1
+largest,633
+edges_added,5
+edges,1157
+nodes,633
+new_human_triads,0
+triad_cell,FILLED — PMID 25941364 + fulltext 27207544
+top_bet_1,mek:fruktoz=93708.965
+top_bet_2,mek:istah_davranis=42251.29
+top_bet_3,mek:hipotalamus=35841.928
+top_bet_4,mek:leptin=26210.72
+top_bet_5,mek:POMC-AgRP=18005.501
+top_bet_6,mek:inflamasyon=15287.043
+top_bet_7,mek:DNL=10611.096
+top_bet_8,iddia:2263=10463.317
+top_bet_9,mek:CBF=9007.069
+top_bet_10,mek:PET_beyin_metabolizma=8754.563

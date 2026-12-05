@@ -1,0 +1,4 @@
+pmid,species,finding,attached
+33491312,HUMAN 65 participants with glucose or water before food-cue fMRI 2021 (Obesity),glucose raised hippocampal cue BOLD in lean participants while obesity showed the opposite pattern and BMI interacted with added sugar,yes - EVIDENCE + PARTIAL + counter-direction + appetite bridge
+30559151,HUMAN 32 lean men with one night sleep deprivation and food reward valuation fMRI 2019 (Journal of Neuroscience),sleep loss raised snack valuation and amygdala-hypothalamic coupling without hunger change and results did not correlate with des-acyl ghrelin,yes - EVIDENCE + PARTIAL + MEASUREMENT_ABSENT + hypothalamus/appetite bridges
+22461323,HUMAN 26 normal-weight participants with food pictures after fast and OGTT 2013 (Human Brain Mapping),glucose reduced limbic cue activation and higher insulin responses predicted lower cue reactivity and appetite,yes - EVIDENCE + PARTIAL + counter-direction + appetite bridge

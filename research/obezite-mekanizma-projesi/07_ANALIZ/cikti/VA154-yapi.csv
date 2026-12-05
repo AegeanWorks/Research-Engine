@@ -1,0 +1,22 @@
+metric,value
+rule,weak-evidence hub (application 4)
+target,mek:ürik_asit
+verified_records,5
+human_cohorts,43032500(5643);42513352(370);42724211(1312)
+components,1
+largest,428
+edges_added,7
+edges,837
+nodes,428
+new_human_triads,0
+triad_cell,FILLED — PMID 25941364 + fulltext 27207544
+top_bet_1,mek:fruktoz=41556.937
+top_bet_2,mek:istah_davranis=18529.749
+top_bet_3,mek:hipotalamus=16774.043
+top_bet_4,mek:leptin=16765.708
+top_bet_5,mek:POMC-AgRP=11708.466
+top_bet_6,iddia:2263=7414.117
+top_bet_7,mek:inflamasyon=7359.087
+top_bet_8,mek:tanycit=5338.331
+top_bet_9,PMID:25941364=5119.401
+top_bet_10,mek:bagirsak_beyin_ekseni=3838.26

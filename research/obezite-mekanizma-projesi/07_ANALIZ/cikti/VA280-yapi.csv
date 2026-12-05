@@ -1,0 +1,31 @@
+metric,value
+rule,source concentration (application 113)
+target,mek:ürik_asit
+distinct_sources_before,24
+distinct_sources_after,27
+genuinely_new_sources,PMID:32556103;PMID:35533716;PMID:39706885
+predicate_clearable,1
+verified_records,3
+protective_direction,32556103 uric-acid lowering (benzbromarone/metformin) reversed adipose dysfunction; 42471809 XDH overexpression extended C. elegans lifespan (antioxidant)
+null_result,39706885 high fructose did not change NHE3 expression despite SGLT5/GLUT5/KHK up-regulation; MEASUREMENT_ABSENT
+bridges,32556103 -> leptin; 35533716 -> leptin and inflammation; 39706885 -> fructose
+rejected,"41914164, 39796487, 42190810 already in graph; narrative reviews/case reports excluded"
+human_triad,adipose/kidney compartments; no human hypothalamic uric acid + fructose + appetite/leptin measurement
+tier_cleared,no 24-source mek nodes remain after VA280
+components,1
+largest,822
+edges_added,10
+edges,1602
+nodes,822
+new_human_triads,0
+triad_cell,FILLED — PMID 25941364 + fulltext 27207544
+top_bet_1,mek:fruktoz=141259.202
+top_bet_2,mek:istah_davranis=74210.461
+top_bet_3,mek:hipotalamus=59519.603
+top_bet_4,mek:leptin=39206.558
+top_bet_5,mek:POMC-AgRP=25548.678
+top_bet_6,mek:inflamasyon=24564.086
+top_bet_7,mek:CBF=19766.288
+top_bet_8,mek:DNL=19209.094
+top_bet_9,mek:FGF21=18587.97
+top_bet_10,mek:KHK=18037.633

@@ -1,0 +1,4 @@
+pmid,species,finding,attached
+35590219,HUMAN n=53 phase 2a RCT 2021 (Med),"PF-06835919 300 mg reduced whole-liver fat by -18.73% vs placebo (p=0.04) while 75 mg did not; inflammatory markers improved; NAFLD liver only, no CNS outcomes","yes - EVIDENCE + PARTIAL (dose threshold, peripheral)"
+37230214,MOUSE strains + 241 human subjects 2023 (Metabolism),KHK-C caused unresolved ER stress independent of lipogenesis; liver-specific KHK knockdown improved NAFLD activity; across >100 mouse strains hepatic Khk correlated with adiposity/insulin resistance; in humans hepatic Khk upregulated in early but not late NAFLD,yes - ANIMAL + PARTIAL (ER-stress route) + TEMPORAL (stage-specific)
+29604362,MOUSE STZ diabetes 2018 (Metabolism),"KHK-A knockout exacerbated renal injury with higher intrarenal fructose, DHAP and TCA intermediates; KHK-A/C double knockout prevented injury; polyol-pathway and NAD metabolites measured",yes - ANIMAL + PARTIAL (isoform opposition) + polyol bridge

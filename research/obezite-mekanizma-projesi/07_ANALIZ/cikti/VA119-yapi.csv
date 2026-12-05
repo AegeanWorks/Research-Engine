@@ -1,0 +1,23 @@
+metric,value
+fulltext_verified_pmids,27207544;25139883
+single_session_4of4_presence,1
+single_session_pmid,27207544
+strict_12h_leptin_window_met,0
+separate_cohort_correction,25139883 has no fructose and no perfusion
+components,1
+largest,276
+edges_added,7
+edges,474
+nodes,276
+new_human_triads,0
+triad_cell,FILLED — PMID 25941364 + fulltext 27207544
+top_bet_1,mek:fruktoz=19199.335
+top_bet_2,mek:leptin=8324.853
+top_bet_3,mek:hipotalamus=8090.444
+top_bet_4,mek:POMC-AgRP=7040.227
+top_bet_5,iddia:2263=4879.105
+top_bet_6,mek:istah_davranis=4167.184
+top_bet_7,PMID:25941364=3306.491
+top_bet_8,PMID:18627777=2220.433
+top_bet_9,PMID:18971329=2068.614
+top_bet_10,mek:inflamasyon=1833.923

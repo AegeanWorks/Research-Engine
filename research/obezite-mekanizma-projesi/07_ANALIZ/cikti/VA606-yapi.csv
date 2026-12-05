@@ -1,0 +1,30 @@
+metric,value
+rule,source concentration (application 440)
+target,mek:tanycit
+distinct_sources_before,83
+distinct_sources_after,86
+genuinely_new_sources,PMID:29107294;PMID:30534054;PMID:34049878
+predicate_clearable,1
+verified_records,3
+counter_direction,30534054 loss of coupling reduces proliferation; 34049878 removing repressors increases neurogenesis
+null_result,29107294 no intake or weight endpoint; all lack fructose leptin and obesity; MEASUREMENT_ABSENT
+bridges,all -> hypothalamus; 30534054/34049878 -> astrocyte
+subagent_workflow,ses_dd66f4c0cffe3oi8wzco53TpLU re-verified in main session
+human_triad,mouse work; no human hypothalamic tanycyte plus fructose plus leptin measurement
+components,1
+largest,1800
+edges_added,17
+edges,5724
+nodes,1800
+new_human_triads,0
+triad_cell,FILLED — PMID 25941364 + fulltext 27207544
+top_bet_1,mek:fruktoz=517111.126
+top_bet_2,mek:istah_davranis=416245.194
+top_bet_3,mek:hipotalamus=328137.295
+top_bet_4,mek:inflamasyon=141891.096
+top_bet_5,mek:CBF=120363.51
+top_bet_6,mek:DNL=114497.719
+top_bet_7,mek:leptin=112561.602
+top_bet_8,mek:FGF21=107966.308
+top_bet_9,mek:PET_beyin_metabolizma=88282.259
+top_bet_10,mek:MRS_BRAIN_FRUCTOZ=86063.712

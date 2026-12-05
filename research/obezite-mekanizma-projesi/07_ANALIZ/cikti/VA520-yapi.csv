@@ -1,0 +1,30 @@
+metric,value
+rule,source concentration (application 353)
+target,mek:FGF21
+distinct_sources_before,68
+distinct_sources_after,71
+genuinely_new_sources,PMID:34337280;PMID:41926710;PMID:42425435
+predicate_clearable,1
+verified_records,3
+counter_direction,41926710 muscle beta-klotho failed to confer benefit
+null_result,41926710 muscle insulin uptake null; MEASUREMENT_ABSENT
+bridges,42425435 -> hypothalamus; 34337280 -> fructose
+subagent_workflow,ses_dd7277c0dffeJoRdSoE73iiGt6 re-verified in main session
+human_triad,human fructose challenge and rodent work; no hypothalamic fructose plus FGF21 plus leptin measurement
+components,1
+largest,1542
+edges_added,9
+edges,4682
+nodes,1542
+new_human_triads,0
+triad_cell,FILLED — PMID 25941364 + fulltext 27207544
+top_bet_1,mek:fruktoz=380668.733
+top_bet_2,mek:istah_davranis=305291.737
+top_bet_3,mek:hipotalamus=226795.396
+top_bet_4,mek:inflamasyon=100619.335
+top_bet_5,mek:DNL=89434.27
+top_bet_6,mek:leptin=87912.39
+top_bet_7,mek:CBF=81199.17
+top_bet_8,mek:FGF21=71549.039
+top_bet_9,mek:PET_beyin_metabolizma=69073.364
+top_bet_10,mek:NG2_glia=57548.533

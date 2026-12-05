@@ -1,0 +1,30 @@
+metric,value
+rule,source concentration (application 283)
+target,mek:GLUT5
+distinct_sources_before,54
+distinct_sources_after,57
+genuinely_new_sources,PMID:35257833;PMID:37238651;PMID:37304614
+predicate_clearable,1
+verified_records,3
+counter_direction,37304614 GLUT5 fell without hepatic fructose dissociation
+null_result,37304614 no significant between-treatment difference in hepatic fructose; MEASUREMENT_ABSENT
+bridges,all three -> fructose; 37238651/35257833 -> KHK
+subagent_workflow,ses_dd7d0b0b3ffe5aBdKZal0egUYr; all 3 PMIDs re-verified via EPMC core EXT_ID
+human_triad,"mouse, human tumour and rat models; no hypothalamic GLUT5 plus fructose plus leptin/appetite measurement"
+components,1
+largest,1332
+edges_added,14
+edges,3689
+nodes,1332
+new_human_triads,0
+triad_cell,FILLED — PMID 25941364 + fulltext 27207544
+top_bet_1,mek:fruktoz=303088.589
+top_bet_2,mek:istah_davranis=226164.737
+top_bet_3,mek:hipotalamus=151225.025
+top_bet_4,mek:inflamasyon=76548.181
+top_bet_5,mek:leptin=67374.531
+top_bet_6,mek:DNL=62032.812
+top_bet_7,mek:CBF=59297.632
+top_bet_8,mek:PET_beyin_metabolizma=55550.603
+top_bet_9,mek:FGF21=52209.229
+top_bet_10,mek:poliyol_yolu=46164.626

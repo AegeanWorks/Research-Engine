@@ -1,0 +1,32 @@
+metric,value
+rule,source concentration (application 228)
+target,mek:BBB
+distinct_sources_before,44
+distinct_sources_after,47
+genuinely_new_sources,PMID:30498224;PMID:30616618;PMID:36907120
+predicate_clearable,1
+verified_records,3
+counter_direction,30616618 topiramate restored tight junctions and reduced tracer leak; 36907120 obesity-driven BBB disruption aggravated EAE
+null_result,30498224 prolonged genetic hyperglycaemia produced no BBB permeability or pericyte changes; MEASUREMENT_ABSENT
+bridges,30616618 -> hypothalamus/hippocampus; 36907120 -> inflammation/microglia/hypothalamus
+subagent_workflow,candidate discovery by explore subagent ses_dd85fdd6dffeS2MkPYU0WbyuCf; all 3 PMIDs re-verified via EPMC core EXT_ID in main session
+already_in_graph,"29284375, 42642765, 40381494, 39043444, 40418654 present; reviews and no-tracer studies excluded"
+retries,EPMC fetch timed out; core abstracts retrieved via curl.exe against the same REST endpoints
+human_triad,mouse diet-diabetes and EAE models; no hypothalamic BBB + fructose + appetite/leptin measurement
+components,1
+largest,1167
+edges_added,14
+edges,2959
+nodes,1167
+new_human_triads,0
+triad_cell,FILLED — PMID 25941364 + fulltext 27207544
+top_bet_1,mek:fruktoz=246567.039
+top_bet_2,mek:istah_davranis=160641.096
+top_bet_3,mek:hipotalamus=115862.715
+top_bet_4,mek:inflamasyon=60470.076
+top_bet_5,mek:leptin=55635.274
+top_bet_6,mek:CBF=44668.972
+top_bet_7,mek:DNL=41761.665
+top_bet_8,mek:PET_beyin_metabolizma=39651.227
+top_bet_9,mek:FGF21=39148.621
+top_bet_10,mek:poliyol_yolu=36544.037

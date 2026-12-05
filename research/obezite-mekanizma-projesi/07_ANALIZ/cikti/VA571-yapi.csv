@@ -1,0 +1,30 @@
+metric,value
+rule,source concentration (application 405)
+target,mek:hipotalamik_gliosis
+distinct_sources_before,78
+distinct_sources_after,81
+genuinely_new_sources,PMID:37084897;PMID:37759441;PMID:40708775
+predicate_clearable,1
+verified_records,3
+counter_direction,37759441 female protection versus male susceptibility; 37084897 lactational exposure null
+null_result,37084897 no additional lactational gliosis; PARTIAL GFAP versus microglia dominance; MEASUREMENT_ABSENT
+bridges,all -> hypothalamus/astrocyte; 37084897/40708775 -> microglia/inflammation/leptin as supported
+subagent_workflow,ses_dd6b0ce65ffeMYNHr60l4jBUBC re-verified in main session
+human_triad,rodent work; no human hypothalamic gliosis plus fructose plus leptin measurement
+components,1
+largest,1695
+edges_added,21
+edges,5315
+nodes,1695
+new_human_triads,0
+triad_cell,FILLED — PMID 25941364 + fulltext 27207544
+top_bet_1,mek:fruktoz=456702.145
+top_bet_2,mek:istah_davranis=366236.281
+top_bet_3,mek:hipotalamus=289413.89
+top_bet_4,mek:inflamasyon=121267.035
+top_bet_5,mek:DNL=103829.64
+top_bet_6,mek:leptin=103381.006
+top_bet_7,mek:CBF=102677.868
+top_bet_8,mek:FGF21=88125.985
+top_bet_9,mek:PET_beyin_metabolizma=82945.873
+top_bet_10,mek:MRS_BRAIN_FRUCTOZ=76076.169

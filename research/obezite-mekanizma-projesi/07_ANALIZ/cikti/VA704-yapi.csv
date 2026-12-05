@@ -1,0 +1,30 @@
+metric,value
+rule,source concentration (application 538)
+target,mek:RS_fMRI
+distinct_sources_before,101
+distinct_sources_after,104
+genuinely_new_sources,PMID:33950216;PMID:41110647;PMID:42063965
+predicate_clearable,1
+verified_records,3
+counter_direction,33950216 normalization of excess connectivity; 41110647 higher HOMA-IR with lower EC; 42063965 focal rises amid global falls
+null_result,33950216/41110647/42063965 fructose and leptin unmeasured; MEASUREMENT_ABSENT
+bridges,33950216 -> appetite only
+subagent_workflow,ses_dd3d6f54bffepKEwit7vgHoqku re-verified in main session
+human_triad,human cohorts; no hypothalamic resting-state plus fructose plus leptin measurement
+components,1
+largest,2094
+edges_added,10
+edges,6863
+nodes,2094
+new_human_triads,0
+triad_cell,FILLED — PMID 25941364 + fulltext 27207544
+top_bet_1,mek:fruktoz=690843.708
+top_bet_2,mek:istah_davranis=556475.023
+top_bet_3,mek:hipotalamus=470901.898
+top_bet_4,mek:inflamasyon=191330.665
+top_bet_5,mek:CBF=165777.336
+top_bet_6,mek:DNL=161961.388
+top_bet_7,mek:FGF21=148345.884
+top_bet_8,mek:leptin=140408.604
+top_bet_9,mek:MRS_BRAIN_FRUCTOZ=127144.181
+top_bet_10,mek:NG2_glia=116430.258

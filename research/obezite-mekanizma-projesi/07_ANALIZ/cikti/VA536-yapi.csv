@@ -1,0 +1,30 @@
+metric,value
+rule,source concentration (application 369)
+target,mek:GLUT5
+distinct_sources_before,71
+distinct_sources_after,74
+genuinely_new_sources,PMID:38019251;PMID:39628646;PMID:40935617
+predicate_clearable,1
+verified_records,3
+counter_direction,38019251 higher GLUT5 with lower viability; 39628646 GLUT5 mediates iron not fructose
+null_result,39628646 DMT1 null; all lack hypothalamic readout; MEASUREMENT_ABSENT
+bridges,40935617/38019251 -> fructose
+subagent_workflow,ses_dd6efdf6bffe59UKYSZDyA1i3b re-verified in main session
+human_triad,"human cancer tissue, cells and pigs; no hypothalamic GLUT5 plus fructose plus leptin measurement"
+components,1
+largest,1590
+edges_added,10
+edges,4875
+nodes,1590
+new_human_triads,0
+triad_cell,FILLED — PMID 25941364 + fulltext 27207544
+top_bet_1,mek:fruktoz=407396.691
+top_bet_2,mek:istah_davranis=322233.28
+top_bet_3,mek:hipotalamus=242146.88
+top_bet_4,mek:inflamasyon=106065.981
+top_bet_5,mek:DNL=93140.468
+top_bet_6,mek:leptin=92936.626
+top_bet_7,mek:CBF=85981.979
+top_bet_8,mek:FGF21=77714.129
+top_bet_9,mek:PET_beyin_metabolizma=77080.723
+top_bet_10,mek:NG2_glia=61437.089

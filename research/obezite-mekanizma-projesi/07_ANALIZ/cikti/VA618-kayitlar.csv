@@ -1,0 +1,4 @@
+pmid,species,finding,attached
+40474966,HUMAN 7 women with alcohol challenge before and after metabolic surgery 2025 (Frontiers in Pharmacology),alcohol raised FGF21 profoundly but the response was not magnified after weight loss and insulin sensitivity improved,yes - EVIDENCE + PARTIAL + MEASUREMENT_ABSENT + counter-direction
+35534765,RAT fructose hypertension with Jin Qi Jiang Tang tablet and FGF21 FGFR1 2022 (Journal of Natural Medicines),the tablet lowered blood pressure insulin glucose and lipids with FGFR1 activation and effect persisted in FGF21 knockout mice,yes - ANIMAL_MECHANISM + EVIDENCE + PARTIAL + fructose bridge
+35513524,MOUSE ketone body with FGF21 and fasting oxidative stress response in heart 2022 (Scientific Reports),beta hydroxybutyrate with FGF21 induced PPARalpha PGC1alpha and LKB1 AMPK while Fgf21 knockout mice showed unexpectedly higher serum ketone,yes - ANIMAL_MECHANISM + EVIDENCE + PARTIAL + counter-direction + AMPK bridge

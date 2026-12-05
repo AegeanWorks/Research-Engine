@@ -1,0 +1,31 @@
+metric,value
+rule,source concentration (application 211)
+target,mek:FGF21
+distinct_sources_before,41
+distinct_sources_after,44
+genuinely_new_sources,PMID:42645205;PMID:42746104;PMID:43052271
+predicate_clearable,1
+verified_records,3
+counter_direction,42645205 empagliflozin benefit was abolished in FGF21 and BDH1 knockouts; 42746104 COX-2 inhibition only partially reproduced FGF21 protection
+null_result,43052271 part of the hepatic protein-restriction adaptation is FGF21-independent and ATP-synthesis enrichment is absent in knockout; MEASUREMENT_ABSENT
+bridges,43052271 and 42746104 -> DNL; 42746104 -> inflammation
+already_in_graph,"42664385, 42045447, 42903659 present; reviews and preprint Fc-FGF21 study excluded"
+retries,EPMC fetch timed out; core abstracts retrieved via curl.exe against the same REST endpoints
+human_triad,mouse knockout/AAV models with human MASLD samples and iPSC-cardiomyocytes; no hypothalamic FGF21 + fructose + appetite/leptin measurement
+components,1
+largest,1116
+edges_added,13
+edges,2745
+nodes,1116
+new_human_triads,0
+triad_cell,FILLED — PMID 25941364 + fulltext 27207544
+top_bet_1,mek:fruktoz=228773.52
+top_bet_2,mek:istah_davranis=148485.316
+top_bet_3,mek:hipotalamus=107664.335
+top_bet_4,mek:inflamasyon=55110.974
+top_bet_5,mek:leptin=53671.674
+top_bet_6,mek:CBF=39892.474
+top_bet_7,mek:FGF21=37231.44
+top_bet_8,mek:DNL=35666.021
+top_bet_9,mek:POMC-AgRP=34844.884
+top_bet_10,mek:PET_beyin_metabolizma=33424.382

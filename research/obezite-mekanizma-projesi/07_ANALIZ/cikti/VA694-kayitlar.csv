@@ -1,0 +1,4 @@
+pmid,species,finding,attached
+25830096,MOUSE SFO angiotensin 1a receptors with leptin weight loss and BAT 2015 (Molecular Metabolism),SFO Agtr1a deletion attenuated leptin weight loss and BAT thermogenesis with intake unchanged,yes - ANIMAL_MECHANISM + EVIDENCE + MEASUREMENT_ABSENT + counter-direction + leptin/hypothalamus/appetite bridges
+19020290,RAT subfornical organ as site for circulating leptin 2009 (American Journal of Physiology Regulatory Integrative and Comparative Physiology),SFO carried leptin receptor and STAT3 response with mixed neuronal excitability and no feeding endpoint,yes - EVIDENCE + PARTIAL + MEASUREMENT_ABSENT + leptin/BBB/hypothalamus bridges
+22103447,RAT SFO leptin cardiovascular action abolished by diet induced obesity 2012 (Journal of Neuroendocrinology),SFO leptin lowered pressure in lean rats while the effect was absent in obese rats,yes - EVIDENCE + MEASUREMENT_ABSENT + counter-direction + leptin bridge

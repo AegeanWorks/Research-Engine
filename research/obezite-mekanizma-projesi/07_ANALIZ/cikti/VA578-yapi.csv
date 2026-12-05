@@ -1,0 +1,30 @@
+metric,value
+rule,source concentration (application 412)
+target,mek:ürik_asit
+distinct_sources_before,77
+distinct_sources_after,80
+genuinely_new_sources,PMID:40941570;PMID:41012372;PMID:42451054
+predicate_clearable,1
+verified_records,3
+counter_direction,40941570 urate MASLD link present in males but absent in females
+null_result,40941570 female stratum null; no fructose DNL or KHK readout; MEASUREMENT_ABSENT
+bridges,41012372 -> fructose
+subagent_workflow,ses_dd6a4ca20ffeOXBu5PZ64N39rd re-verified in main session
+human_triad,hamster and human cohorts; no hypothalamic urate plus fructose plus leptin measurement
+components,1
+largest,1716
+edges_added,7
+edges,5393
+nodes,1716
+new_human_triads,0
+triad_cell,FILLED — PMID 25941364 + fulltext 27207544
+top_bet_1,mek:fruktoz=472037.735
+top_bet_2,mek:istah_davranis=376321.551
+top_bet_3,mek:hipotalamus=295068.486
+top_bet_4,mek:inflamasyon=124156.859
+top_bet_5,mek:CBF=106149.283
+top_bet_6,mek:DNL=105440.477
+top_bet_7,mek:leptin=105232.779
+top_bet_8,mek:FGF21=92182.814
+top_bet_9,mek:PET_beyin_metabolizma=83922.499
+top_bet_10,mek:MRS_BRAIN_FRUCTOZ=77071.313

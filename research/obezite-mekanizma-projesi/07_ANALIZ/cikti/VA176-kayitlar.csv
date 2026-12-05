@@ -1,0 +1,6 @@
+pmid,species,finding,attached
+41908279,HUMAN (822),ADNI FDG-PET: cortisol and cerebral glucose metabolism; sex-specific patterns but formal cortisol*sex interaction NOT significant (p=0.157),yes - PARTIAL for null interaction
+41927952,HUMAN,total-body FDG PET/CT: T2DM patients show 15.3% lower brain glucose uptake (p<0.001),yes
+42816435,HUMAN,dynamic FDG-PET + resting-state fMRI: functional-metabolic coupling across networks,yes (PET and RS nodes)
+43019186,HUMAN (223),FDG PET kinetic modelling: paradoxical increase in glucose phosphorylation in preclinical AD; spatiotemporal trajectory,yes - TEMPORAL_CONTEXT
+41882925,REVIEW,organ-specific insulin resistance including brain via FDG PET,yes

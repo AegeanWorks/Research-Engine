@@ -1,0 +1,28 @@
+metric,value
+rule,source concentration (application 20)
+target,mek:FGF21
+audit,re-run from scratch; no exhaustion verdict inherited from prior turns
+distinct_sources_before,9
+distinct_sources_after,13
+genuinely_new_sources,PMID:42401082;PMID:42435974;PMID:42769059;PMID:42903659
+predicate_clearable,1
+verified_records,4
+human_records,42401082;42769059
+partial_result,42903659 - FGF21 effect depends on sex and diet composition
+components,1
+largest,542
+edges_added,4
+edges,1038
+nodes,542
+new_human_triads,0
+triad_cell,FILLED — PMID 25941364 + fulltext 27207544
+top_bet_1,mek:fruktoz=69303.011
+top_bet_2,mek:istah_davranis=31671.302
+top_bet_3,mek:hipotalamus=26314.179
+top_bet_4,mek:leptin=21279.247
+top_bet_5,mek:POMC-AgRP=15336.371
+top_bet_6,mek:inflamasyon=12091.486
+top_bet_7,iddia:2263=8967.787
+top_bet_8,mek:bagirsak_beyin_ekseni=6859.008
+top_bet_9,mek:tanycit=6367.399
+top_bet_10,mek:PET_beyin_metabolizma=5989.493

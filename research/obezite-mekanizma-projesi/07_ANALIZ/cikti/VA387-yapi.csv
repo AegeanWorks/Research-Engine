@@ -1,0 +1,31 @@
+metric,value
+rule,source concentration (application 220)
+target,mek:astrosit
+distinct_sources_before,42
+distinct_sources_after,45
+genuinely_new_sources,PMID:41493797;PMID:42834036;PMID:42928981
+predicate_clearable,1
+verified_records,3
+counter_direction,41493797 LDH inhibition and LDHA ablation reduced astrocytic lipid droplets; 42834036 p110alpha deletion impaired plasticity with L-serine rescue
+null_result,42928981 astrocyte-related marker expression remained largely unchanged despite neuronal and melanocortin changes; MEASUREMENT_ABSENT
+bridges,42928981 -> POMC/hypothalamus; 41493797 -> lipid metabolism; 42834036 -> hippocampus
+already_in_graph,"43037139, 42811021, 42997298, 42441404, 41839685, 42936480 present; reviews/preprints excluded"
+retries,EPMC fetch timed out; core abstracts retrieved via curl.exe against the same REST endpoints
+human_triad,mouse models plus human transdifferentiated astrocytes; no hypothalamic astrocyte + fructose + appetite/leptin measurement
+components,1
+largest,1143
+edges_added,13
+edges,2847
+nodes,1143
+new_human_triads,0
+triad_cell,FILLED — PMID 25941364 + fulltext 27207544
+top_bet_1,mek:fruktoz=237165.495
+top_bet_2,mek:istah_davranis=155603.414
+top_bet_3,mek:hipotalamus=110720.696
+top_bet_4,mek:inflamasyon=57646.681
+top_bet_5,mek:leptin=54647.557
+top_bet_6,mek:CBF=43761.514
+top_bet_7,mek:PET_beyin_metabolizma=38922.068
+top_bet_8,mek:FGF21=38224.321
+top_bet_9,mek:DNL=37948.945
+top_bet_10,mek:poliyol_yolu=35829.846

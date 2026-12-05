@@ -1,0 +1,27 @@
+metric,value
+rule,source concentration (application 44)
+target,mek:CB1
+distinct_sources_before,14
+distinct_sources_after,17
+genuinely_new_sources,PMID:42243316;PMID:42559446;PMID:42589284
+predicate_clearable,1
+verified_records,3
+cross_node,42243316 - writes edges to CB1 and urate nodes
+partial,42589284 - endocannabinoid therapeutic paradox stored as PARTIAL
+components,1
+largest,615
+edges_added,4
+edges,1130
+nodes,615
+new_human_triads,0
+triad_cell,FILLED — PMID 25941364 + fulltext 27207544
+top_bet_1,mek:fruktoz=87740.057
+top_bet_2,mek:istah_davranis=39505.984
+top_bet_3,mek:hipotalamus=34496.754
+top_bet_4,mek:leptin=25567.67
+top_bet_5,mek:POMC-AgRP=17467.854
+top_bet_6,mek:inflamasyon=14847.368
+top_bet_7,iddia:2263=10142.175
+top_bet_8,mek:CBF=8472.679
+top_bet_9,mek:FGF21=8268.163
+top_bet_10,mek:DNL=8210.591

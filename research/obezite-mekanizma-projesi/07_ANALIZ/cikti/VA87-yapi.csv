@@ -1,0 +1,19 @@
+metric,value
+ss_records_screened,500
+leptin_abstract_hits,19
+human_triads_in_citation_universe,0
+new_mechanism_nodes,4
+edges_added,4
+canonical_edges,171
+map_nodes,156
+triad_cell,FILLED — PMID 25941364
+top_bet_1,iddia:2263=3158.75
+top_bet_2,mek:fruktoz=3107.783
+top_bet_3,mek:POMC-AgRP=2970.833
+top_bet_4,mek:leptin=2625.217
+top_bet_5,mek:hipotalamus=1831.233
+top_bet_6,iddia:152=1494.867
+top_bet_7,PMID:42269609=1296.0
+top_bet_8,PMID:25449399=676.433
+top_bet_9,iddia:2632=638.5
+top_bet_10,iddia:2719=610.0

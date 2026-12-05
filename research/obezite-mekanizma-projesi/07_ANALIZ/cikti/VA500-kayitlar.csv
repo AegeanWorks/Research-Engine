@@ -1,0 +1,4 @@
+pmid,species,finding,attached
+32051337,MOUSE and CELL lung cancer GLUT5 deletion and inhibitor with isotope tracing 2020 (JCI Insight),fructose via GLUT5 fed fatty-acid synthesis and mTORC1 and deletion impaired growth rescued by palmitoleate,yes - ANIMAL_MECHANISM + EVIDENCE + PARTIAL + fructose/DNL bridges
+36157482,HUMAN and CELL cholangiocarcinoma GLUT5 silencing 2022 (Genes and Diseases),high GLUT5 CCA cells proliferated more in fructose and silencing reduced proliferation ATP migration and xenograft growth with KHK ALDOB LDHA shifts,yes - EVIDENCE + PARTIAL + MEASUREMENT_ABSENT + fructose/KHK bridges
+34381987,RAT d-allose absorption with SGLT1 inhibitor and high-fructose diet 2021 (Metabolism Open),SGLT1 inhibition abolished d-allose absorption and high-fructose diet raising GLUT5 did not change it,yes - EVIDENCE + PARTIAL + MEASUREMENT_ABSENT + counter-direction + fructose bridge

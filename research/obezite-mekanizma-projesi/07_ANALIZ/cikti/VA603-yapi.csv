@@ -1,0 +1,30 @@
+metric,value
+rule,source concentration (application 437)
+target,mek:bagirsak_beyin_ekseni
+distinct_sources_before,83
+distinct_sources_after,86
+genuinely_new_sources,PMID:38801155;PMID:39988008;PMID:40335161
+predicate_clearable,1
+verified_records,3
+counter_direction,39988008 native probiotic null; 38801155 microbiota and SCFA null; 40335161 weight loss without equal cognitive gain
+null_result,no human vagal or enteroendocrine readout; MEASUREMENT_ABSENT
+bridges,38801155 -> fructose; all -> inflammation
+subagent_workflow,ses_dd67d3dbcffeVGFT9gYYANIguU re-verified in main session
+human_triad,"mouse, rat and human RCT; no hypothalamic gut-brain plus fructose plus leptin measurement"
+components,1
+largest,1791
+edges_added,16
+edges,5687
+nodes,1791
+new_human_triads,0
+triad_cell,FILLED — PMID 25941364 + fulltext 27207544
+top_bet_1,mek:fruktoz=514459.605
+top_bet_2,mek:istah_davranis=409295.821
+top_bet_3,mek:hipotalamus=322465.636
+top_bet_4,mek:inflamasyon=141313.222
+top_bet_5,mek:CBF=117332.613
+top_bet_6,mek:DNL=114065.02
+top_bet_7,mek:leptin=112090.909
+top_bet_8,mek:FGF21=107076.221
+top_bet_9,mek:PET_beyin_metabolizma=87937.847
+top_bet_10,mek:MRS_BRAIN_FRUCTOZ=85616.111

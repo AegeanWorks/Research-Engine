@@ -1,0 +1,30 @@
+metric,value
+rule,source concentration (application 328)
+target,mek:MRS_BRAIN_FRUCTOZ
+distinct_sources_before,63
+distinct_sources_after,66
+genuinely_new_sources,PMID:35075185;PMID:39995103;PMID:42270051
+predicate_clearable,1
+verified_records,3
+counter_direction,35075185 metabolites rose while brain volume fell; 42270051 probiotic reversed diabetic shift
+null_result,No fructose-specific brain MRS primary exists; all three lack fructose readout; MEASUREMENT_ABSENT
+bridges,no supported bridge to PET/CBF/fructose in these records
+subagent_workflow,ses_dd76272f4ffeJFeYMugtWXs3GI re-verified in main session
+human_triad,"mouse, human and rat spectroscopy; no hypothalamic fructose plus MRS plus leptin/appetite co-measurement"
+components,1
+largest,1467
+edges_added,11
+edges,4348
+nodes,1467
+new_human_triads,0
+triad_cell,FILLED — PMID 25941364 + fulltext 27207544
+top_bet_1,mek:fruktoz=348707.605
+top_bet_2,mek:istah_davranis=278480.402
+top_bet_3,mek:hipotalamus=199353.133
+top_bet_4,mek:inflamasyon=91291.841
+top_bet_5,mek:DNL=79114.749
+top_bet_6,mek:leptin=77346.246
+top_bet_7,mek:CBF=76087.295
+top_bet_8,mek:PET_beyin_metabolizma=65753.966
+top_bet_9,mek:FGF21=63348.327
+top_bet_10,mek:NG2_glia=53018.364

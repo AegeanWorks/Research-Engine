@@ -1,0 +1,30 @@
+metric,value
+rule,source concentration (application 381)
+target,mek:RS_fMRI
+distinct_sources_before,73
+distinct_sources_after,76
+genuinely_new_sources,PMID:35864386;PMID:37578129;PMID:40596051
+predicate_clearable,1
+verified_records,3
+counter_direction,35864386 connectivity decreased after weight loss; 37578129 interaction lost after correction
+null_result,40596051 central executive network and vesicle markers null; 37578129 no BMI association; MEASUREMENT_ABSENT
+bridges,35864386 -> appetite
+subagent_workflow,ses_dd6d69677ffexzHO91FDoxxe2N re-verified in main session
+human_triad,human cohorts; no hypothalamic fructose plus RS-fMRI plus leptin measurement
+components,1
+largest,1623
+edges_added,9
+edges,5023
+nodes,1623
+new_human_triads,0
+triad_cell,FILLED — PMID 25941364 + fulltext 27207544
+top_bet_1,mek:fruktoz=425884.93
+top_bet_2,mek:istah_davranis=335368.441
+top_bet_3,mek:hipotalamus=255625.098
+top_bet_4,mek:inflamasyon=111425.635
+top_bet_5,mek:DNL=96011.128
+top_bet_6,mek:leptin=94617.553
+top_bet_7,mek:CBF=89286.343
+top_bet_8,mek:FGF21=79487.714
+top_bet_9,mek:PET_beyin_metabolizma=79021.002
+top_bet_10,mek:MRS_BRAIN_FRUCTOZ=66013.481

@@ -1,0 +1,31 @@
+metric,value
+rule,source concentration (application 197)
+target,mek:poliyol_yolu
+distinct_sources_before,38
+distinct_sources_after,41
+genuinely_new_sources,PMID:41897339;PMID:42477477;PMID:42538062
+predicate_clearable,1
+verified_records,3
+null_result,42538062 phase III aldose-reductase inhibitor AT-001 produced no statistically significant change in peak VO2; MEASUREMENT_ABSENT
+counter_direction,"42477477 erythritol falls with weight loss and improved insulin sensitivity (association, opposite to a harmful-marker reading); 41897339 aldose-reductase targeting improves endothelial energetics"
+bridges,"none this turn: plasma erythritol, vascular endothelium and cardiomyopathy compartments; no hypothalamic measurement"
+already_in_graph,"42286318, 41089670, 42511318, 42940272, 43043510 present; reviews excluded"
+retries,EPMC fetch timed out; core abstracts retrieved via curl.exe against the same REST endpoints
+human_triad,human weight-loss cohort and phase III trial plus mouse vascular model; no hypothalamic polyol + fructose + appetite/leptin measurement
+components,1
+largest,1074
+edges_added,8
+edges,2559
+nodes,1074
+new_human_triads,0
+triad_cell,FILLED — PMID 25941364 + fulltext 27207544
+top_bet_1,mek:fruktoz=211701.462
+top_bet_2,mek:istah_davranis=136586.449
+top_bet_3,mek:hipotalamus=102023.332
+top_bet_4,mek:leptin=51923.639
+top_bet_5,mek:inflamasyon=51131.609
+top_bet_6,mek:CBF=38066.469
+top_bet_7,mek:FGF21=33541.426
+top_bet_8,mek:POMC-AgRP=33134.333
+top_bet_9,mek:DNL=32650.332
+top_bet_10,mek:poliyol_yolu=32141.628

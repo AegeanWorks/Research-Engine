@@ -1,0 +1,11 @@
+component,size,nodes,has_sharedPMID,has_crossera
+C1,8,PMID:22782848;PMID:7565970;iddia:1042;iddia:1043;iddia:1045;iddia:1347;iddia:1348;iddia:1665,no,no
+C2,6,PMID:30883194;iddia:1275;iddia:1399;iddia:1622;iddia:968;iddia:974,no,no
+C3,6,PMID:34766696;iddia:1002;iddia:1017;iddia:1509;iddia:1577;iddia:1710,no,no
+C4,6,PMID:42335027;iddia:1285;iddia:1545;iddia:1625;iddia:1806;iddia:979,no,no
+C5,5,PMID:21106594;iddia:432;iddia:791;iddia:798;iddia:800,no,yes
+C6,5,PMID:06366464;iddia:1294;iddia:1979;iddia:2012;iddia:2044,no,no
+C7,5,PMID:31968118;iddia:1244;iddia:1246;iddia:1614;iddia:1797,no,no
+C8,5,PMID:38644683;iddia:1121;iddia:1193;iddia:1556;iddia:1561,no,no
+C9,5,PMID:40532872;iddia:1303;iddia:1605;iddia:1606;iddia:1789,no,no
+C10,5,PMID:41739765;iddia:1038;iddia:1343;iddia:1662;iddia:1674,no,no

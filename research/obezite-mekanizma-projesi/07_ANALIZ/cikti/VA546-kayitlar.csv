@@ -1,0 +1,4 @@
+pmid,species,finding,attached
+39921857,RAT liver GalNAc-siRNA ChREBP suppression with metabolomics and transcriptomics 2025 (Cell Reports),knockdown lowered CoA acyl-CoA anaplerotic enzymes and DNL genes while pyruvate stayed maintained despite pyruvate kinase suppression,yes - ANIMAL_MECHANISM + EVIDENCE + PARTIAL + counter-direction + DNL/fructose bridges
+39022091,MOUSE female high-fructose diet with hepatic manganese and ChREBP 2024 (Heliyon),fructose lowered hepatic manganese and arginase MnSOD through ChREBP and Slc30a10 with no sex difference,yes - ANIMAL_MECHANISM + EVIDENCE + MEASUREMENT_ABSENT + null + fructose bridge
+40229288,HUMAN 147880 Taiwan Biobank genome-wide insulin-resistance study 2025 (Nature Communications),MLXIPL was one of four insulin-resistance loci with adipose TWAS signal and sex-specific genes,yes - EVIDENCE + PARTIAL + MEASUREMENT_ABSENT - association only

@@ -1,0 +1,31 @@
+metric,value
+rule,source concentration (application 188)
+target,mek:GLUT5
+distinct_sources_before,37
+distinct_sources_after,40
+genuinely_new_sources,PMID:39855562;PMID:40638391;PMID:42330303
+predicate_clearable,1
+verified_records,3
+counter_direction,39855562 GLP-2 receptor blockade prevented fructose-induced transporter upregulation and metabolic impairment; 42330303 3HB suppressed GLUT5 overexpression
+measurement_scope,40638391 measured GLUT8/slc2a8 rather than GLUT5; recorded as transporter-family context with PARTIAL_MEASUREMENT
+bridges,"39855562, 42330303 and 40638391 -> fructose; 39855562 and 40638391 -> DNL"
+already_in_graph,"41224716, 41408829, 42675041, 39106294, 41783576, 42360090, 41619507, 42509861 present; reviews excluded"
+retries,EPMC fetch timed out; core abstracts retrieved via curl.exe against the same REST endpoints
+human_triad,mouse gut/liver transporter models; no hypothalamic GLUT5 + fructose + appetite/leptin measurement
+components,1
+largest,1047
+edges_added,14
+edges,2461
+nodes,1047
+new_human_triads,0
+triad_cell,FILLED — PMID 25941364 + fulltext 27207544
+top_bet_1,mek:fruktoz=203298.752
+top_bet_2,mek:istah_davranis=128798.431
+top_bet_3,mek:hipotalamus=98444.858
+top_bet_4,mek:leptin=50696.709
+top_bet_5,mek:inflamasyon=47171.847
+top_bet_6,mek:CBF=34363.009
+top_bet_7,mek:POMC-AgRP=32438.169
+top_bet_8,mek:FGF21=31796.316
+top_bet_9,mek:DNL=31518.557
+top_bet_10,mek:poliyol_yolu=28273.567

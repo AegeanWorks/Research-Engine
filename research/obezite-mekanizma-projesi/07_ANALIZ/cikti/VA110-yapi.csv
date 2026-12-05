@@ -1,0 +1,19 @@
+metric,value
+criteria,fructose;cns;leptin_long;appetite
+studies_assessed,5
+cns_and_long_leptin_together,0
+all_four_criteria,0
+edges,288
+nodes,185
+new_human_triads,0
+triad_cell,FILLED — PMID 25941364
+top_bet_1,mek:fruktoz=7582.015
+top_bet_2,mek:leptin=4540.849
+top_bet_3,mek:POMC-AgRP=4506.096
+top_bet_4,mek:hipotalamus=4237.491
+top_bet_5,iddia:2263=3224.705
+top_bet_6,PMID:18627777=1356.356
+top_bet_7,PMID:18971329=1165.157
+top_bet_8,mek:inflamasyon=927.033
+top_bet_9,iddia:2632=911.7
+top_bet_10,iddia:2719=895.0

@@ -1,0 +1,4 @@
+pmid,species,finding,attached
+42335894,MOUSE methionine supplemented longevity diet with GH and FGF21 requirement 2026 (Cell Metabolism),low protein diet raised FGF21 and FGF21 was required for fat loss and insulin sensitivity while ketogenic diet worsened fat mass,yes - ANIMAL_MECHANISM + EVIDENCE + MEASUREMENT_ABSENT + counter
+41812727,MOUSE protein dilute diet with liver FGF21 and brown adipose thermogenesis 2026 (Journal of Sport and Health Science),liver-derived FGF21 promoted thermogenesis and reduced adiposity with improved movement economy,yes - ANIMAL_MECHANISM + EVIDENCE + MEASUREMENT_ABSENT
+41605998,MOUSE Moringa supplemented ketogenic meal replacement with hepatic Fgf21 expression 2026 (Nutrients),ketogenic Moringa meal lowered weight gain and upregulated Fgf21 ketogenesis genes while commercial replacement downregulated Fgf21,yes - ANIMAL_MECHANISM + EVIDENCE + PARTIAL + counter

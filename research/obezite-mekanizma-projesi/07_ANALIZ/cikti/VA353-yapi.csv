@@ -1,0 +1,31 @@
+metric,value
+rule,source concentration (application 186)
+target,mek:CVO
+distinct_sources_before,37
+distinct_sources_after,40
+genuinely_new_sources,PMID:41227339;PMID:41510371;PMID:42675707
+predicate_clearable,1
+verified_records,3
+null_results,41227339 no metabolic phenotype change after Cx43 knockdown; 41510371 diencephalic NPY/POMC mRNA unchanged; 42675707 modest amylin discrimination
+counter_direction,41510371 alpha-MSH suppressed deprivation-driven drinking while NPY stimulated ad-libitum drinking
+bridges,41227339 -> astrocyte; 41510371 -> appetite
+already_in_graph,"41638399, 42742987, 40904345, 40864749 present; reviews excluded"
+retries,EPMC fetch timed out; core abstracts retrieved via curl.exe against the same REST endpoints
+human_triad,"mouse DVC, chick ICV and human cohort; no hypothalamic CVO + fructose + appetite/leptin measurement"
+components,1
+largest,1041
+edges_added,13
+edges,2436
+nodes,1041
+new_human_triads,0
+triad_cell,FILLED — PMID 25941364 + fulltext 27207544
+top_bet_1,mek:fruktoz=198632.549
+top_bet_2,mek:istah_davranis=127942.758
+top_bet_3,mek:hipotalamus=98332.614
+top_bet_4,mek:leptin=50524.443
+top_bet_5,mek:inflamasyon=46916.071
+top_bet_6,mek:CBF=34180.013
+top_bet_7,mek:POMC-AgRP=32279.035
+top_bet_8,mek:FGF21=31361.527
+top_bet_9,mek:DNL=29582.5
+top_bet_10,mek:poliyol_yolu=28113.569

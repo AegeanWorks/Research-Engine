@@ -1,0 +1,31 @@
+metric,value
+rule,source concentration (application 263)
+target,mek:fNIRS
+distinct_sources_before,50
+distinct_sources_after,53
+genuinely_new_sources,PMID:40387835;PMID:41156548;PMID:41704175
+predicate_clearable,1
+verified_records,3
+counter_direction,40387835 metabolic syndrome reduced cortical oxygenation response; 41704175 comorbid group hypoactivated while single-disease groups did not differ
+null_result,41156548 no differential prefrontal oxy-Hb despite glucose change; 41704175 no single-disease difference; MEASUREMENT_ABSENT
+bridges,all three -> CBF (task-evoked cortical haemodynamics)
+subagent_workflow,candidate discovery by explore subagent ses_dd805209cffe5fZ77iFZi4SwXZ; all 3 PMIDs re-verified via EPMC core EXT_ID in main session
+already_in_graph,"VA414 PMIDs 28043899/43075280/33590302 excluded; protocol 42435898, review 42068457, TCD 38313913 excluded"
+human_triad,human prefrontal fNIRS cohorts; no hypothalamic fructose plus leptin/appetite measurement
+components,1
+largest,1272
+edges_added,10
+edges,3420
+nodes,1272
+new_human_triads,0
+triad_cell,FILLED — PMID 25941364 + fulltext 27207544
+top_bet_1,mek:fruktoz=285883.68
+top_bet_2,mek:istah_davranis=202891.932
+top_bet_3,mek:hipotalamus=134144.288
+top_bet_4,mek:inflamasyon=69311.051
+top_bet_5,mek:leptin=63639.663
+top_bet_6,mek:CBF=54535.572
+top_bet_7,mek:PET_beyin_metabolizma=52179.49
+top_bet_8,mek:DNL=51680.683
+top_bet_9,mek:FGF21=47490.134
+top_bet_10,mek:poliyol_yolu=43339.957

@@ -1,0 +1,30 @@
+metric,value
+rule,source concentration (application 347)
+target,mek:RS_fMRI
+distinct_sources_before,67
+distinct_sources_after,70
+genuinely_new_sources,PMID:39958650;PMID:41685355;PMID:43004566
+predicate_clearable,1
+verified_records,3
+counter_direction,43004566 RSFC fell with weight gain and correlated negatively with leptin
+null_result,39958650/41685355 no hypothalamic fructose or appetite readout; MEASUREMENT_ABSENT
+bridges,43004566 -> leptin only
+subagent_workflow,ses_dd7341515ffe8CDic02CApfPGe re-verified in main session
+human_triad,human resting-state cohorts; no hypothalamic fructose plus RS-fMRI plus leptin co-measurement
+components,1
+largest,1524
+edges_added,8
+edges,4606
+nodes,1524
+new_human_triads,0
+triad_cell,FILLED — PMID 25941364 + fulltext 27207544
+top_bet_1,mek:fruktoz=368552.136
+top_bet_2,mek:istah_davranis=298134.385
+top_bet_3,mek:hipotalamus=220878.403
+top_bet_4,mek:inflamasyon=98956.48
+top_bet_5,mek:DNL=88337.888
+top_bet_6,mek:leptin=86516.658
+top_bet_7,mek:CBF=80232.378
+top_bet_8,mek:FGF21=68370.46
+top_bet_9,mek:PET_beyin_metabolizma=68196.825
+top_bet_10,mek:NG2_glia=56914.15

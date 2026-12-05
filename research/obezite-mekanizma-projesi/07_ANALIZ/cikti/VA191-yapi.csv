@@ -1,0 +1,27 @@
+metric,value
+rule,source concentration (application 24)
+target,mek:hipotalamik_gliosis
+distinct_sources_before,10
+distinct_sources_after,13
+genuinely_new_sources,PMID:30460775;PMID:30967608;PMID:41242536
+predicate_clearable,1
+verified_records,3
+human_records,30460775 and 30967608 - MBH T2 gliosis MRI
+note,30460775 and 30967608 may share a twin cohort; source identity preserved
+components,1
+largest,555
+edges_added,3
+edges,1052
+nodes,555
+new_human_triads,0
+triad_cell,FILLED — PMID 25941364 + fulltext 27207544
+top_bet_1,mek:fruktoz=72651.679
+top_bet_2,mek:istah_davranis=33449.716
+top_bet_3,mek:hipotalamus=27032.591
+top_bet_4,mek:leptin=22074.385
+top_bet_5,mek:POMC-AgRP=15736.683
+top_bet_6,mek:inflamasyon=12631.539
+top_bet_7,iddia:2263=9185.489
+top_bet_8,mek:bagirsak_beyin_ekseni=6997.42
+top_bet_9,mek:tanycit=6552.069
+top_bet_10,mek:PET_beyin_metabolizma=6130.364

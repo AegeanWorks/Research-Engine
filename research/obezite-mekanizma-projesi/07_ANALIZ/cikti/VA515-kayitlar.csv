@@ -1,0 +1,4 @@
+pmid,species,finding,attached
+37116192,CELL fluorescent fructose isomers discriminating GLUT5 and GLUT2 in live cells 2023 (ACS Chemical Biology),fructofuranose probe entered mainly via GLUT5 and pyranose via GLUT2 while alpha-D-fructopyranose uptake was independent of both,yes - EVIDENCE + PARTIAL + MEASUREMENT_ABSENT + counter-direction + fructose bridge
+36268513,CELL and MOUSE CRISPR SLC2A5 inactivation in cancer models 2022 (Frontiers in Cell and Developmental Biology),SLC2A5 loss inhibited proliferation migration and metastasis in vivo with altered mitochondrial architecture,yes - ANIMAL_MECHANISM + EVIDENCE + fructose bridge
+35734423,MOUSE p53 miR-92a-1-5p regulation of BAT GLUT5 under fasting and cold 2022 (Frontiers in Genetics),fasting p53 induced a microRNA that reduced brown adipose GLUT5 while brown adipocytes took up and metabolised fructose,yes - ANIMAL_MECHANISM + EVIDENCE + PARTIAL + counter-direction + fructose bridge

@@ -1,0 +1,4 @@
+pmid,species,finding,attached
+37941317,HUMAN metabolic syndrome patients with CB1 inverse agonist INV202 phase 1b trial 2024 (Diabetes Obesity and Metabolism),28 day treatment reduced weight waist and BMI while oral glucose tolerance AUC was null,yes - EVIDENCE + PARTIAL + MEASUREMENT_ABSENT + counter-direction
+38430210,HUMAN and MOUSE docosahexaenoic acid with endocannabinoids and NAFLD 2024 (Molecular Nutrition and Food Research),NAFLD raised serum AEA and 2AG while DHA lowered ligands and adipocyte CB1 with reduced de novo fatty acid synthesis,yes - ANIMAL_MECHANISM + EVIDENCE + counter-direction + DNL bridge
+40284208,HUMAN 92 women with maternal obesity and endocannabinoids in breast milk 2025 (Nutrients),milk AEA and 2AG rose across breastfeeding and tracked BMI gestational gain and triglycerides while receptor was never measured,yes - EVIDENCE + PARTIAL + MEASUREMENT_ABSENT

@@ -1,0 +1,30 @@
+metric,value
+rule,source concentration (application 561)
+target,mek:FGF21
+distinct_sources_before,106
+distinct_sources_after,109
+genuinely_new_sources,PMID:41605998;PMID:41812727;PMID:42335894
+predicate_clearable,1
+verified_records,3
+counter_direction,42335894 ketogenic arm worsens while methionine diet improves; 41605998 KMR up versus CMR down Fgf21
+null_result,42335894/41812727 no hypothalamic fructose or leptin co-measurement; MEASUREMENT_ABSENT
+bridges,none supported
+human_triad,mouse work; no human hypothalamic FGF21 plus fructose plus leptin measurement
+subagent_workflow,ses_dd34e3849ffeDVWQZ1uQGwSM4f re-verified in main session
+components,1
+largest,2181
+edges_added,9
+edges,7192
+nodes,2181
+new_human_triads,0
+triad_cell,FILLED — PMID 25941364 + fulltext 27207544
+top_bet_1,mek:fruktoz=754170.627
+top_bet_2,mek:istah_davranis=604918.838
+top_bet_3,mek:hipotalamus=516251.117
+top_bet_4,mek:inflamasyon=208618.493
+top_bet_5,mek:CBF=185705.665
+top_bet_6,mek:DNL=172908.104
+top_bet_7,mek:FGF21=165178.76
+top_bet_8,mek:leptin=145398.394
+top_bet_9,mek:MRS_BRAIN_FRUCTOZ=133443.896
+top_bet_10,mek:CB1=127386.773

@@ -1,0 +1,4 @@
+pmid,species,finding,attached
+42630882,MOUSE wogonoside with AMPK xCT GPX4 in fructose MASH 2026 (Frontiers in Pharmacology),wogonoside raised AMPK phosphorylation and fat oxidation while lowering lipogenic enzymes steatosis obesity and ferroptosis,yes - ANIMAL_MECHANISM + EVIDENCE + PARTIAL + MEASUREMENT_ABSENT + fructose/DNL bridges
+42902859,RAT pentahydroxyflavone with metformin and AMPK SREBP1c SCD1 in diabetic irradiated rats 2026 (Chemistry and Biodiversity),the combination improved lipids insulin and inflammation while modulating AMPK SREBP1c SCD1 and reducing steatosis,yes - ANIMAL_MECHANISM + EVIDENCE + PARTIAL + MEASUREMENT_ABSENT + DNL bridge
+41961587,MOUSE coffee berry pulp with AMPK in high fat high fructose diet 2026 (Journal of Medicinal Food),extract reduced weight gain and triglycerides and suppressed SREBP1c while modulating the AMPK phospho ratio,yes - ANIMAL_MECHANISM + EVIDENCE + PARTIAL + MEASUREMENT_ABSENT + fructose/DNL bridges

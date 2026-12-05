@@ -1,0 +1,30 @@
+metric,value
+rule,source concentration (application 451)
+target,mek:KHK
+distinct_sources_before,85
+distinct_sources_after,88
+genuinely_new_sources,PMID:19158351;PMID:23813872;PMID:30898933
+predicate_clearable,1
+verified_records,3
+counter_direction,23813872 knockout protection; 30898933 tumour effect independent of obesity
+null_result,30898933 KHK inferred from F1P not directly measured; MEASUREMENT_ABSENT
+bridges,19158351/23813872/30898933 -> fructose; 30898933 -> DNL
+subagent_workflow,ses_dd65a7f17ffeo40TW6FZ83hyPt re-verified in main session
+human_triad,human cells and mice; no human hypothalamic KHK plus fructose plus leptin measurement
+components,1
+largest,1833
+edges_added,9
+edges,5845
+nodes,1833
+new_human_triads,0
+triad_cell,FILLED — PMID 25941364 + fulltext 27207544
+top_bet_1,mek:fruktoz=536996.463
+top_bet_2,mek:istah_davranis=428346.624
+top_bet_3,mek:hipotalamus=341478.827
+top_bet_4,mek:inflamasyon=145313.243
+top_bet_5,mek:CBF=122764.391
+top_bet_6,mek:DNL=122384.848
+top_bet_7,mek:leptin=115419.918
+top_bet_8,mek:FGF21=110005.642
+top_bet_9,mek:MRS_BRAIN_FRUCTOZ=91692.354
+top_bet_10,mek:PET_beyin_metabolizma=91576.781

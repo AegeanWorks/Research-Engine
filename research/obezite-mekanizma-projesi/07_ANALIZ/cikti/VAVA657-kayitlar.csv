@@ -1,0 +1,4 @@
+pmid,species,finding,attached
+30242838,RAT Prss56 expression in hypothalamic tanycytes inversely correlated with Pomc 2018 (Journal of Comparative Neurology),Prss56 varied across tanycyte subtypes and inversely tracked Pomc with no feeding endpoint,yes - EVIDENCE + PARTIAL + MEASUREMENT_ABSENT + counter-direction + hypothalamus bridge
+39453953,HAMSTER seasonal thyroid hormone system in hypothalamic tanycytes 2024 (PLoS One),short photoperiod lowered Dio2 and tanycyte processes while phenotypes showed no gene expression differences,yes - EVIDENCE + PARTIAL + MEASUREMENT_ABSENT + null + hypothalamus bridge
+36356785,MOUSE juvenile isolation with tanycyte vascular interface and stress response 2023 (Neurochemistry International),isolation increased tanycyte endfoot coverage with attenuated HPA response while PVN activity was null,yes - EVIDENCE + PARTIAL + MEASUREMENT_ABSENT + null + hypothalamus/BBB bridges

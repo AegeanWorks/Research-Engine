@@ -1,0 +1,4 @@
+pmid,species,finding,attached
+41122154,RAT fructose steatohepatitis with rifaximin 2025 (Hepatology Forum),rifaximin raised Nrf2 and lowered MDA in fructose-fed rats with steatohepatitis while urate was among assayed analytes without discrete result,yes - ANIMAL_MECHANISM + EVIDENCE + PARTIAL + fructose/inflammation bridges
+42194775,HUMAN 30 psoriasis patients with biologic therapy and serum urate 2026 (Journal of Clinical Medicine),inflammation markers fell markedly over 48 weeks while serum urate stayed unchanged,yes - EVIDENCE + PARTIAL + MEASUREMENT_ABSENT + counter-direction + inflammation-null bridge
+42975827,HUMAN 268 sleeve gastrectomy patients with 12-month urate follow-up 2026 (Obesity Surgery),urate fell with sex-specific mediators and weight loss and eGFR predicted the change in women,yes - EVIDENCE + PARTIAL

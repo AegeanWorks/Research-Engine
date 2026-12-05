@@ -1,0 +1,30 @@
+metric,value
+rule,source concentration (application 537)
+target,mek:NG2_glia
+distinct_sources_before,101
+distinct_sources_after,104
+genuinely_new_sources,PMID:41927490;PMID:42196494;PMID:42580340
+predicate_clearable,1
+verified_records,3
+counter_direction,42196494 NG2-APLNR negative in demyelination; 41927490 nonlinear OPC vs monotonic myelin decline; 42580340 human iPSC contrast
+null_result,42580340 NG2 protein not assayed; MEASUREMENT_ABSENT
+bridges,41927490/42580340 -> mikroglia; 42580340 -> inflammation
+subagent_workflow,ses_dd3d72ae4ffeMc8DbDQg2DGecI re-verified in main session
+human_triad,mouse/primate/iPSC work; no human hypothalamic NG2 plus fructose plus leptin measurement
+components,1
+largest,2091
+edges_added,10
+edges,6853
+nodes,2091
+new_human_triads,0
+triad_cell,FILLED — PMID 25941364 + fulltext 27207544
+top_bet_1,mek:fruktoz=689977.878
+top_bet_2,mek:istah_davranis=552716.85
+top_bet_3,mek:hipotalamus=469663.05
+top_bet_4,mek:inflamasyon=191153.85
+top_bet_5,mek:CBF=165553.683
+top_bet_6,mek:DNL=161785.446
+top_bet_7,mek:FGF21=148062.861
+top_bet_8,mek:leptin=140053.108
+top_bet_9,mek:MRS_BRAIN_FRUCTOZ=126978.125
+top_bet_10,mek:CB1=116270.652

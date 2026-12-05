@@ -1,0 +1,4 @@
+pmid,species,finding,attached
+33235219,HUMAN adults in flavanol randomised trial with fNIRS cortical haemoglobin 2020 (Scientific Reports),flavanols improved cortical oxygenation responses to hypercapnia and cognition only under high cognitive demand,yes - EVIDENCE + PARTIAL + CBF partial bridge
+28025637,HUMAN 9 amateur weight lifters after 48 hour fasting with frontal fNIRS 2016 (BioMed Research International),fasting lowered oxygenated haemoglobin while improving mental flexibility with hippocampal functions unchanged,yes - EVIDENCE + PARTIAL + MEASUREMENT_ABSENT + counter-direction + appetite partial bridge
+26867200,HUMAN older adults in six month DHA randomised trial with NIRS cerebral hemodynamics 2016 (Nutrients),DHA alone or with other nutrients changed neither NIRS oxygenation nor cognitive performance,yes - EVIDENCE + MEASUREMENT_ABSENT + null + CBF partial bridge

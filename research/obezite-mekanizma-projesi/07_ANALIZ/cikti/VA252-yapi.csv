@@ -1,0 +1,30 @@
+metric,value
+rule,source concentration (application 85)
+target,mek:CVO
+distinct_sources_before,20
+distinct_sources_after,23
+genuinely_new_sources,PMID:40877209;PMID:41173116;PMID:41247769
+predicate_clearable,1
+verified_records,3
+human_evidence,41247769 human rs-fMRI SFO-OVLT with sex-divergent response
+null_result,41173116 hCG did not affect food intake and AP/NTS lesions or c-Fos showed no engagement; MEASUREMENT_ABSENT
+partial,40877209 high-fat feeding blunted kidney GDF15 and AP feeding effect
+bridges,41247769 -> RS-fMRI; 40877209 -> appetite
+human_triad,no human CVO + fructose + appetite/leptin measurement
+components,1
+largest,738
+edges_added,8
+edges,1368
+nodes,738
+new_human_triads,0
+triad_cell,FILLED — PMID 25941364 + fulltext 27207544
+top_bet_1,mek:fruktoz=119999.442
+top_bet_2,mek:istah_davranis=58555.297
+top_bet_3,mek:hipotalamus=48000.398
+top_bet_4,mek:leptin=33382.708
+top_bet_5,mek:POMC-AgRP=21457.127
+top_bet_6,mek:inflamasyon=20017.408
+top_bet_7,mek:CBF=15174.988
+top_bet_8,mek:KHK=14149.262
+top_bet_9,mek:FGF21=13982.139
+top_bet_10,mek:DNL=13567.314

@@ -1,0 +1,30 @@
+metric,value
+rule,source concentration (application 566)
+target,mek:NG2_glia
+distinct_sources_before,107
+distinct_sources_after,110
+genuinely_new_sources,PMID:42331788;PMID:42725558;PMID:42746370
+predicate_clearable,1
+verified_records,3
+counter_direction,42331788 cuprizone abolishes rescue; 42746370 TLR2 null and mutant peptide null
+null_result,42331788 OPC proliferation and early differentiation null; MEASUREMENT_ABSENT
+bridges,42746370 -> inflammation only
+human_triad,mouse and human tissue work; no human hypothalamic NG2 plus fructose plus leptin measurement
+subagent_workflow,ses_dd33e548cffeWkbIMa4CpTbky1 re-verified in main session
+components,1
+largest,2196
+edges_added,9
+edges,7245
+nodes,2196
+new_human_triads,0
+triad_cell,FILLED — PMID 25941364 + fulltext 27207544
+top_bet_1,mek:fruktoz=757030.119
+top_bet_2,mek:istah_davranis=614976.538
+top_bet_3,mek:hipotalamus=528603.13
+top_bet_4,mek:inflamasyon=212852.717
+top_bet_5,mek:CBF=186877.953
+top_bet_6,mek:DNL=176915.558
+top_bet_7,mek:FGF21=165235.845
+top_bet_8,mek:leptin=145957.833
+top_bet_9,mek:MRS_BRAIN_FRUCTOZ=134316.304
+top_bet_10,mek:NG2_glia=132016.575

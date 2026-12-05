@@ -1,0 +1,30 @@
+metric,value
+rule,source concentration (application 530)
+target,mek:MRS_BRAIN_FRUCTOZ
+distinct_sources_before,99
+distinct_sources_after,102
+genuinely_new_sources,PMID:35247067;PMID:39503302;PMID:40197092
+predicate_clearable,1
+verified_records,3
+counter_direction,35247067 reversibility; 40197092 null primary
+null_result,no fructose measured by MRS in any; MEASUREMENT_ABSENT
+bridges,39503302 -> CBF; 40197092 -> PET
+subagent_workflow,ses_dd4021f21ffegNAQrrGkaGmOd3 re-verified in main session
+human_triad,human and rat MRS; no hypothalamic fructose plus MRS plus leptin measurement
+components,1
+largest,2070
+edges_added,11
+edges,6781
+nodes,2070
+new_human_triads,0
+triad_cell,FILLED — PMID 25941364 + fulltext 27207544
+top_bet_1,mek:fruktoz=679634.33
+top_bet_2,mek:istah_davranis=540668.031
+top_bet_3,mek:hipotalamus=457003.229
+top_bet_4,mek:inflamasyon=186325.708
+top_bet_5,mek:CBF=162144.915
+top_bet_6,mek:DNL=160096.498
+top_bet_7,mek:FGF21=142983.391
+top_bet_8,mek:leptin=138957.306
+top_bet_9,mek:MRS_BRAIN_FRUCTOZ=125700.43
+top_bet_10,mek:CB1=115100.07

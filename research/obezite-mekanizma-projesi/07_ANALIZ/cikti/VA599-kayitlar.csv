@@ -1,0 +1,4 @@
+pmid,species,finding,attached
+39954938,DROSOPHILA high fructose diet with cardiac KHK and hypoxic exercise 2025 (Journal of Molecular and Cellular Cardiology),fructose raised cardiac KHK with inflammation fat oxidative stress and arrhythmia while exercise and cardiac KHK knockdown reversed them,yes - ANIMAL_MECHANISM + EVIDENCE + PARTIAL + fructose bridge
+41070915,MOUSE ketohexokinase A crystal structure across isozymes 2025 (Acta Crystallographica Section F),unliganded murine KHK A adopted two beta clasp conformations matching human KHK with no in vivo metabolite or phenotype endpoint,yes - PARTIAL + MEASUREMENT_ABSENT + fructose context only
+42320803,RAT ketohexokinase inhibitor PF 06835919 with thyroid and ovarian cyclicity 2026 (Reproductive Toxicology),inhibitor caused persistent estrus and raised TSH while authors attributed effects to UGT induction rather than KHK inhibition,yes - EVIDENCE + PARTIAL + MEASUREMENT_ABSENT + counter-direction

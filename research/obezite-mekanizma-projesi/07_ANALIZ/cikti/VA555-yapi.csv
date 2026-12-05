@@ -1,0 +1,30 @@
+metric,value
+rule,source concentration (application 389)
+target,mek:fMRI_food_cue
+distinct_sources_before,74
+distinct_sources_after,77
+genuinely_new_sources,PMID:22647305;PMID:26613332;PMID:41344620
+predicate_clearable,1
+verified_records,3
+counter_direction,26613332 insulin resistance abolishes post-glucose suppression; 22647305 paradoxical post-meal rise; 41344620 effect on non-core foods
+null_result,41344620 all blood biomarkers null; leptin absent in the other two; MEASUREMENT_ABSENT
+bridges,26613332/22647305/41344620 -> appetite; 22647305 -> hypothalamus; 41344620 -> leptin partial
+subagent_workflow,ses_dd6ccf4abffex89wGbMLfK7R1a re-verified in main session
+human_triad,human cohorts; no hypothalamic fructose plus food-cue fMRI plus leptin co-measured with appetite
+components,1
+largest,1647
+edges_added,13
+edges,5112
+nodes,1647
+new_human_triads,0
+triad_cell,FILLED — PMID 25941364 + fulltext 27207544
+top_bet_1,mek:fruktoz=439624.565
+top_bet_2,mek:istah_davranis=346386.675
+top_bet_3,mek:hipotalamus=264314.218
+top_bet_4,mek:inflamasyon=114053.82
+top_bet_5,mek:DNL=98033.016
+top_bet_6,mek:leptin=96941.964
+top_bet_7,mek:CBF=94711.037
+top_bet_8,mek:FGF21=85194.202
+top_bet_9,mek:PET_beyin_metabolizma=80954.859
+top_bet_10,mek:MRS_BRAIN_FRUCTOZ=67013.399

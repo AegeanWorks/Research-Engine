@@ -1,0 +1,33 @@
+community,size,claims,label,attach_target,non_claim_nodes
+C52,5,4,kan-hipotalamus bariyeri/glukoz kapisi,mek:hipotalamus,PMID:23562080
+C53,5,4,BHB/SCD1-mTORC1,mek:fruktoz,PMID:42665093
+C54,5,3,bariatrik cerrahi,mek:leptin,PMID:28685029;PMID:31201362
+C55,5,4,tanisit laktat-HCAR1-POMC,mek:POMC-AgRP,PMID:41945430
+C56,5,4,telafi edici acilik tetikleyicileri,mek:POMC-AgRP,PMID:42562142
+C57,5,4,Korgan E_GABA preprint,mek:POMC-AgRP,PMID:1123462
+C58,5,4,POMC TSC1 hiperfaji,mek:POMC-AgRP,PMID:19356717
+C59,5,4,retinoid matris/agrekan,mek:POMC-AgRP,PMID:14675751
+C60,5,4,GLP-1 fruktoz-ozgulluk (insanda yok),mek:fruktoz,PMID:40874370
+C61,5,4,endokanabinoid enzimleri,mek:fruktoz,PMID:20085790
+C62,5,4,spexin/GALR2 + TH,mek:POMC-AgRP,PMID:41788558
+C63,5,3,GLO1/glikoksalaz,mek:fruktoz,PMID:42114333;PMID:42332783
+C64,5,4,PPARα fibrat + BOS leptini,mek:leptin,PMID:39984909
+C65,5,3,D2 agonist/somatostatin,mek:POMC-AgRP,PMID:20332352;PMID:2890350
+C66,4,3,FXR katmani,mek:fruktoz,katman:FXR
+C67,4,3,NR4A1/mAChR,mek:POMC-AgRP,PMID:42883940
+C68,4,3,yuksek-protein sibling,mek:leptin,PMID:23483175
+C69,4,3,rapamisin tek doz,mek:POMC-AgRP,PMID:24787262
+C70,4,3,S1P kanalı + kafeterya proteom,mek:hipotalamus,PMID:43026953
+C71,4,3,enkefalIN/PNOC,mek:POMC-AgRP,PMID:42512515
+C72,4,3,CMC/P80 mukus mikrobiyota,mek:inflamasyon,PMID:25731162
+C73,4,3,insan BOS/serum leptini orani (Rodrigues),mek:leptin,PMID:11932292
+C74,4,3,retratutid,mek:leptin,PMID:37366315
+C75,4,3,Hall K mekanigi,mek:fruktoz,PMID:38644683
+C76,4,3,SINTER preprint durumu,iddia:1943,PMID:42360635
+C77,3,2,NR4A1 katmani,mek:fruktoz,katman:NR4A1
+C78,3,2,glikojen/PPP/TKFC,mek:fruktoz,PMID:6142867
+C79,3,2,TRP kanallari + visfatin/NAMPT,mek:fruktoz,PMID:42797054
+C80,3,2,urokortin/UCN,mek:fruktoz,PMID:39595978
+C81,3,2,tiyoredoksin/peroksiredoksin,mek:fruktoz,PMID:24491314
+C82,3,2,LXR/DAG-PKC,mek:fruktoz,PMID:42883860
+C83,3,2,kalsinourin,mek:inflamasyon,PMID:41082168

@@ -1,0 +1,30 @@
+metric,value
+rule,source concentration (application 402)
+target,mek:CBF
+distinct_sources_before,77
+distinct_sources_after,80
+genuinely_new_sources,PMID:39584591;PMID:41355185;PMID:42890125
+predicate_clearable,1
+verified_records,3
+counter_direction,39584591 insulin changed compliance but not flow; 41355185 flow variability without glucose extraction coupling
+null_result,42890125 basal ganglia null; resting flow null in insulin study; glucose extraction null; MEASUREMENT_ABSENT
+bridges,42890125 -> hippocampus/RS-fMRI
+subagent_workflow,ses_dd6b84da3ffe6FFHumhf9HI3BT re-verified in main session
+human_triad,human perfusion studies; no hypothalamic fructose plus CBF plus leptin measurement
+components,1
+largest,1686
+edges_added,8
+edges,5265
+nodes,1686
+new_human_triads,0
+triad_cell,FILLED — PMID 25941364 + fulltext 27207544
+top_bet_1,mek:fruktoz=452977.223
+top_bet_2,mek:istah_davranis=362615.744
+top_bet_3,mek:hipotalamus=284397.739
+top_bet_4,mek:inflamasyon=120019.651
+top_bet_5,mek:DNL=103364.504
+top_bet_6,mek:leptin=102178.935
+top_bet_7,mek:CBF=102042.957
+top_bet_8,mek:FGF21=87712.519
+top_bet_9,mek:PET_beyin_metabolizma=82596.936
+top_bet_10,mek:MRS_BRAIN_FRUCTOZ=72250.201

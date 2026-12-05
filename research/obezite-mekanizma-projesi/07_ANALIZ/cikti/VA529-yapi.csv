@@ -1,0 +1,30 @@
+metric,value
+rule,source concentration (application 362)
+target,mek:hipotalamik_gliosis
+distinct_sources_before,69
+distinct_sources_after,72
+genuinely_new_sources,PMID:26530930;PMID:26765996;PMID:30979678
+predicate_clearable,1
+verified_records,3
+counter_direction,30979678 weight loss increased rather than reduced astrogliosis; 26765996 region-divergent GFAP
+null_result,30979678 no obesity gliosis; 26530930 cross-sectional with no fructose/leptin; MEASUREMENT_ABSENT
+bridges,30979678/26530930 -> hypothalamus/astrocyte; 30979678 -> microglia; 26765996 -> fructose/microglia/inflammation
+subagent_workflow,ses_dd70cbc96ffet0ZDZjXgeCTyFk re-verified in main session
+human_triad,human MRI and mouse models; no hypothalamic fructose plus gliosis plus leptin measurement
+components,1
+largest,1569
+edges_added,18
+edges,4794
+nodes,1569
+new_human_triads,0
+triad_cell,FILLED — PMID 25941364 + fulltext 27207544
+top_bet_1,mek:fruktoz=394985.942
+top_bet_2,mek:istah_davranis=312275.561
+top_bet_3,mek:hipotalamus=236397.248
+top_bet_4,mek:inflamasyon=104835.264
+top_bet_5,mek:DNL=91001.995
+top_bet_6,mek:leptin=90171.233
+top_bet_7,mek:CBF=84355.394
+top_bet_8,mek:PET_beyin_metabolizma=76049.487
+top_bet_9,mek:FGF21=72740.166
+top_bet_10,mek:NG2_glia=60688.503

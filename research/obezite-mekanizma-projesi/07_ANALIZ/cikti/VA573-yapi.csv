@@ -1,0 +1,30 @@
+metric,value
+rule,source concentration (application 407)
+target,mek:GLUT5
+distinct_sources_before,77
+distinct_sources_after,80
+genuinely_new_sources,PMID:26071406;PMID:26316589;PMID:8700847
+predicate_clearable,1
+verified_records,3
+counter_direction,26316589 KHK knockout prevented hyperglycaemia but raised fructose; 8700847 tumour expression absent in normal tissue
+null_result,26316589 blood fructose independent of diet KHK and GLUT5; 26071406 no compensatory transport; MEASUREMENT_ABSENT
+bridges,all -> fructose; 26316589/26071406 -> KHK
+subagent_workflow,ses_dd6b088eeffe4XdXXlC2p63Qv3 re-verified in main session
+human_triad,"rat, mouse and human tissue; no hypothalamic GLUT5 plus fructose plus leptin measurement"
+components,1
+largest,1701
+edges_added,12
+edges,5340
+nodes,1701
+new_human_triads,0
+triad_cell,FILLED — PMID 25941364 + fulltext 27207544
+top_bet_1,mek:fruktoz=462716.372
+top_bet_2,mek:istah_davranis=368020.199
+top_bet_3,mek:hipotalamus=290624.589
+top_bet_4,mek:inflamasyon=121697.534
+top_bet_5,mek:DNL=104231.687
+top_bet_6,mek:leptin=103984.928
+top_bet_7,mek:CBF=103067.156
+top_bet_8,mek:FGF21=91052.811
+top_bet_9,mek:PET_beyin_metabolizma=83275.352
+top_bet_10,mek:MRS_BRAIN_FRUCTOZ=76362.042

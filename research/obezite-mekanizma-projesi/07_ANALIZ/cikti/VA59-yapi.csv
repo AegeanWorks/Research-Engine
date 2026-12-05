@@ -1,0 +1,20 @@
+metric,value
+new_primary_search_queries,12
+triad_studies_found,0
+partial_measurements_attached,4
+partial,iddia:2257|CNS fruktozu (1H-MRS)|PMID28239653->iddia:2263
+partial,iddia:2258|BOS fruktoz + sorbitol (poliyol)|PMID26035307->iddia:2263
+partial,iddia:2254|istah VAS + GIP/laktat|PMID28216550->iddia:2263
+partial,iddia:2253|GLP-1 / insulin hormonu|PMID30938760->iddia:2263
+components,1
+largest,22
+top_bet_1,iddia:2263=141.0
+top_bet_2,mek:leptin=134.0
+top_bet_3,iddia:152=110.0
+top_bet_4,mek:POMC-AgRP=57.0
+top_bet_5,mek:hipotalamus=39.0
+top_bet_6,iddia:2719=38.0
+top_bet_7,katman:ACOT=20.0
+top_bet_8,mek:fruktoz=20.0
+top_bet_9,iddia:1046=0.0
+top_bet_10,iddia:2151=0.0

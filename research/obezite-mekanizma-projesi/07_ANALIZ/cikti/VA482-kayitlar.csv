@@ -1,0 +1,4 @@
+pmid,species,finding,attached
+42972670,HUMAN 68 bipolar youths and 57 controls with fasting hormones go/no-go and resting-state connectivity 2026 (BJPsych Open),limbic hyperconnectivity and elevated leptin and insulin were present but uncorrelated with task performance,yes - EVIDENCE + PARTIAL + MEASUREMENT_ABSENT + counter-direction + appetite bridge
+42096043,HUMAN diabetic kidney disease with resting-state ALFF and ASL CBF coupling 2026 (Brain Imaging and Behavior),coupling was reduced and HbA1c correlated negatively with BOLD-CBF coupling while hemoglobin correlated positively,yes - EVIDENCE + PARTIAL + counter-direction + CBF bridge
+42318034,HUMAN same-cohort resting-state fMRI and dynamic FDG PET 2026 (Imaging Neuroscience),long-range temporal correlations scaled with glucose metabolism and localised to intracellular phosphorylation,yes - EVIDENCE + PARTIAL + PET bridge

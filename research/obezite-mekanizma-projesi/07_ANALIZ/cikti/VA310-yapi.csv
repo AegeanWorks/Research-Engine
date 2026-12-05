@@ -1,0 +1,31 @@
+metric,value
+rule,source concentration (application 143)
+target,mek:poliyol_yolu
+distinct_sources_before,29
+distinct_sources_after,32
+genuinely_new_sources,PMID:42792145;PMID:43027891;PMID:43085071
+predicate_clearable,1
+verified_records,3
+null_result,43027891 lens opacity and sorbitol fell but calcium content did not change; MEASUREMENT_ABSENT
+bridges,43085071 -> fructose; 42792145 -> fructose and inflammation
+already_in_graph,"42926079, 42548485, 42940272, 41998215 present; reviews excluded"
+retries,"EPMC fetch timed out, one query returned HTTP 000 and another timed out; core abstracts retrieved via curl.exe EXT_ID against the same REST endpoint"
+human_triad,rat/rabbit ex-vivo and in-vivo; no human hypothalamic polyol + fructose + appetite/leptin measurement
+tier_cleared,no 29-source mek nodes remain after VA310
+components,1
+largest,912
+edges_added,10
+edges,1933
+nodes,912
+new_human_triads,0
+triad_cell,FILLED — PMID 25941364 + fulltext 27207544
+top_bet_1,mek:fruktoz=159706.661
+top_bet_2,mek:istah_davranis=95491.486
+top_bet_3,mek:hipotalamus=73970.029
+top_bet_4,mek:leptin=44411.827
+top_bet_5,mek:inflamasyon=33227.126
+top_bet_6,mek:POMC-AgRP=27805.576
+top_bet_7,mek:CBF=26889.894
+top_bet_8,mek:DNL=22716.676
+top_bet_9,mek:FGF21=22576.811
+top_bet_10,mek:poliyol_yolu=21530.779

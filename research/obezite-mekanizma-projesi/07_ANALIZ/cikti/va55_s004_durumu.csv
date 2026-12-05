@@ -1,0 +1,7 @@
+Metrik,Deger
+Hall_2011_Koruma_Acigi_kcal_gun,215
+Alim_Trendi_Erkek_kcal_gun_10yil,-16.988166594842184
+Alim_Trendi_Kadin_kcal_gun_10yil,-8.962224333176064
+S00.4_Durumu,"KISMEN CEVAPLANDI (popülasyon ortalama modellı evet, birey longitudinal yok)"
+Veri_Kaynaklari,NHANES DXA 1999-2023 (birlesik) + Speakman 2023 TEE trendi
+Not,Birey longitudinal DLW+DXA yok; popülasyon ortalama modellı hesaplanabilir (VA-55). S00.4-B: NHEFS/CHNS longitudinal kohortlarla birey içi trendi.

@@ -1,0 +1,31 @@
+metric,value
+rule,source concentration (application 260)
+target,mek:AMPK
+distinct_sources_before,50
+distinct_sources_after,53
+genuinely_new_sources,PMID:41220189;PMID:42332016;PMID:42913361
+predicate_clearable,1
+verified_records,3
+counter_direction,41220189 obesogenic state carried elevated rather than suppressed hypothalamic pAMPK; 42913361 AMPK activation accompanied muscle loss rather than benefit
+null_result,42913361 no obesity or dyslipidaemia in fructose-STZ model; no AMPK manipulation; PARTIAL_MEASUREMENT
+bridges,41220189 -> hypothalamus/appetite/leptin; 42332016 -> DNL/leptin; 42913361 -> fructose
+subagent_workflow,candidate discovery by explore subagent ses_dd8057489ffer71I5DL7pYdvZD; all 3 PMIDs re-verified via EPMC core EXT_ID in main session
+already_in_graph,"42886405 in-vitro runner-up not used; 42097399 tumour, 42548187 docking-only, reviews excluded"
+human_triad,"mouse, human liver correlative and rat muscle; no hypothalamic fructose plus leptin/appetite measurement"
+components,1
+largest,1263
+edges_added,14
+edges,3389
+nodes,1263
+new_human_triads,0
+triad_cell,FILLED — PMID 25941364 + fulltext 27207544
+top_bet_1,mek:fruktoz=281860.124
+top_bet_2,mek:istah_davranis=201171.214
+top_bet_3,mek:hipotalamus=132305.656
+top_bet_4,mek:inflamasyon=68842.493
+top_bet_5,mek:leptin=63314.715
+top_bet_6,mek:DNL=49932.648
+top_bet_7,mek:CBF=49920.041
+top_bet_8,mek:PET_beyin_metabolizma=49771.874
+top_bet_9,mek:FGF21=46545.335
+top_bet_10,mek:poliyol_yolu=43031.613

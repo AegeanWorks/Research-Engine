@@ -1,0 +1,31 @@
+metric,value
+rule,source concentration (application 194)
+target,mek:FGF21
+distinct_sources_before,38
+distinct_sources_after,41
+genuinely_new_sources,PMID:41093544;PMID:41533444;PMID:42045447
+predicate_clearable,1
+verified_records,3
+counter_direction,41533444 FGF21 circuit restrains rather than promotes intake; 42045447 FGF21 guides protein appetite after energy depletion rather than fasting metabolism
+null_result,"41093544 high-sucrose intake reduction persists in liver-specific Fgf21 knockout; 42045447 hepatocyte Fgf21 deletion leaves gluconeogenesis, lipolysis and ketone production intact; MEASUREMENT_ABSENT"
+bridges,41533444 -> hypothalamus/appetite; 41093544 and 42045447 -> appetite (nutrient selection)
+already_in_graph,"42461584, 42903659, 41920739, 41638650, 41090371, 42883860, 42570698 present; reviews excluded"
+retries,EPMC fetch timed out; core abstracts retrieved via curl.exe against the same REST endpoints
+human_triad,mouse PVH/KO studies only; no hypothalamic FGF21 + fructose + appetite/leptin measurement
+components,1
+largest,1065
+edges_added,14
+edges,2525
+nodes,1065
+new_human_triads,0
+triad_cell,FILLED — PMID 25941364 + fulltext 27207544
+top_bet_1,mek:fruktoz=209371.696
+top_bet_2,mek:istah_davranis=132466.472
+top_bet_3,mek:hipotalamus=103371.763
+top_bet_4,mek:leptin=51763.441
+top_bet_5,mek:inflamasyon=49334.108
+top_bet_6,mek:CBF=37362.384
+top_bet_7,mek:FGF21=33207.616
+top_bet_8,mek:POMC-AgRP=32929.713
+top_bet_9,mek:DNL=32446.51
+top_bet_10,mek:PET_beyin_metabolizma=31413.883

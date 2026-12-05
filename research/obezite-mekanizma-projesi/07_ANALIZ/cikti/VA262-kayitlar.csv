@@ -1,0 +1,4 @@
+pmid,species,finding,attached
+41205649,MOUSE microglia-specific Slc2a5 deletion 2026 (Metabolism),"conditional deletion in microglia alleviated ischemic brain injury, promoted stroke-associated neuroprotective microglial subpopulations via PKM2; stroke model, not obesity",yes - ANIMAL + PARTIAL (protective direction) + microglia bridge
+38192641,HUMAN Caco-2BBE + mouse 2024 (Anim Cells Syst),"ChREBP required for dexamethasone-induced GLUT5 mRNA; glucocorticoid translocated ChREBP to nucleus and increased GLUT5 promoter activity; 14-day-old pups, wild-type but not ChREBP-KO responded",yes - ANIMAL + TEMPORAL (developmental) + ChREBP bridge
+39953803,MOUSE Glut5 knockout 2025 (Endocrinology),"reduced intratesticular fructose and pyruvate, 30% smaller litters, reduced sperm motility/acrosome reaction, and unexpectedly 3-fold higher androgen production with unchanged LH",yes - ANIMAL + PARTIAL (reproductive counter-direction)

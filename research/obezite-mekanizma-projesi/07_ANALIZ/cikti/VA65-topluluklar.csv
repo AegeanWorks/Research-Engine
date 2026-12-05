@@ -1,0 +1,3 @@
+community,size,claims,label,attach_target,edge_type,non_claim_nodes
+C13,16,10,purinergik PANX1/ADORA1 (Cx43→adenozin hattı),iplik:A_purinergik_ATP_adenozin,COMMUNITY_LINK,PMID:40316705;PMID:40452923;PMID:41710159;iplik:A_purinergik_ATP_adenozin;katman:ADORA1;katman:PANX1
+C14,14,13,LEPTOB NCT03974139 — insan BOS/plazma leptin + AgRP/POMC + hipotalamik MRS + TFEQ,iddia:2263,REGISTERED_NO_RESULTS,PMID:03974139

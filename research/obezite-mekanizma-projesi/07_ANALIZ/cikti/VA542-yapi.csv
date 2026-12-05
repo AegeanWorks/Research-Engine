@@ -1,0 +1,30 @@
+metric,value
+rule,source concentration (application 375)
+target,mek:CVO
+distinct_sources_before,72
+distinct_sources_after,75
+genuinely_new_sources,PMID:23481267;PMID:31172876;PMID:36598900
+predicate_clearable,1
+verified_records,3
+counter_direction,31172876 insulin receptor loss worsened adiposity; 23481267 opposite electrophysiological responses; 36598900 lactation partially reversed damage
+null_result,31172876 food intake unchanged; 23481267 intake weight glucose and leptin unmeasured; MEASUREMENT_ABSENT
+bridges,all -> BBB/hypothalamus; 31172876/36598900 -> appetite; 36598900 -> tanycyte
+subagent_workflow,ses_dd6e1ebcfffeP6LI0s5hwp61yH re-verified in main session
+human_triad,rodent work only; no human hypothalamic CVO plus fructose plus leptin measurement
+components,1
+largest,1608
+edges_added,18
+edges,4964
+nodes,1608
+new_human_triads,0
+triad_cell,FILLED — PMID 25941364 + fulltext 27207544
+top_bet_1,mek:fruktoz=417051.307
+top_bet_2,mek:istah_davranis=330056.426
+top_bet_3,mek:hipotalamus=249359.317
+top_bet_4,mek:inflamasyon=109674.346
+top_bet_5,mek:DNL=94170.249
+top_bet_6,mek:leptin=93807.907
+top_bet_7,mek:CBF=88285.61
+top_bet_8,mek:FGF21=78702.232
+top_bet_9,mek:PET_beyin_metabolizma=77873.535
+top_bet_10,mek:ürik_asit=63456.961

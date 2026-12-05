@@ -1,0 +1,4 @@
+pmid,species,finding,attached
+9011324,HUMAN 1H-MRS of CSF in multiple sclerosis and dementia 1996 (Comptes Rendus de l Academie des Sciences Series III),multiple sclerosis CSF showed raised lactate and fructose while no specific abnormal resonance and no subtype discrimination emerged,yes - EVIDENCE + MEASUREMENT_ABSENT + fructose bridge + counter
+8733731,RAT in vivo 19F NMR of diabetic brain aldose reductase and sorbitol dehydrogenase 1996 (Neuroreport),forward polyol flux increased while reverse flux and fructose leakage k5 were negligible,yes - ANIMAL_MECHANISM + MEASUREMENT_ABSENT + fructose bridge + counter
+3110372,RAT in vivo 19F MRS of 3-fluoro-3-deoxy-D-glucose in brain 1987 (Journal of Neurochemistry),four resonances resolved including fluorinated sorbitol and fructose while sorbinil reduced aldose reductase flux,yes - ANIMAL_MECHANISM + EVIDENCE + PARTIAL + fructose bridge

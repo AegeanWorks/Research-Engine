@@ -1,0 +1,28 @@
+metric,value
+rule,source concentration (application 4)
+target,mek:GLUT5
+distinct_sources_before,7
+distinct_sources_after,13
+genuinely_new_sources,PMID:28740135;PMID:33008107;PMID:34884473;PMID:37674366;PMID:40500435;PMID:41408829
+predicate_clearable,1
+verified_records,9
+causal_record,40500435 - GLUT5 deletion fully reverses microglial phagocytosis defect
+contrary_result,"41408829 - BAT fructose uptake independent of GLUT5, recorded as PARTIAL_MEASUREMENT"
+not_attached,43030183;42664326;42658300 - no GLUT5 in full abstract
+components,1
+largest,474
+edges_added,8
+edges,946
+nodes,474
+new_human_triads,0
+triad_cell,FILLED — PMID 25941364 + fulltext 27207544
+top_bet_1,mek:fruktoz=51682.254
+top_bet_2,mek:istah_davranis=25633.397
+top_bet_3,mek:hipotalamus=19900.604
+top_bet_4,mek:leptin=18573.33
+top_bet_5,mek:POMC-AgRP=13397.859
+top_bet_6,mek:inflamasyon=10953.209
+top_bet_7,iddia:2263=7844.218
+top_bet_8,mek:bagirsak_beyin_ekseni=6060.713
+top_bet_9,mek:tanycit=5505.145
+top_bet_10,PMID:25941364=4986.937

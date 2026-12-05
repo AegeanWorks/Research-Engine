@@ -1,0 +1,30 @@
+metric,value
+rule,source concentration (application 152)
+target,mek:GLUT5
+distinct_sources_before,31
+distinct_sources_after,34
+genuinely_new_sources,PMID:41276507;PMID:41783576;PMID:42675041
+predicate_clearable,1
+verified_records,3
+counter_direction,42675041 fructose suppresses tumour proliferation instead of supporting survival; 41276507 homeostatic Th17 unaffected
+bridges,42675041 and 41783576 -> fructose; 41783576 -> AMPK; 41276507 -> inflammation
+already_in_graph,"42360090, 42519336, 41224716, 41408829, 41205649, 41843684, 40089786, 42178306 present; reviews excluded"
+retries,EPMC fetch timed out; core abstracts retrieved via curl.exe against the same REST endpoints
+human_triad,human tumour/organoid and rat/mouse models; no hypothalamic GLUT5 + fructose + appetite/leptin measurement
+components,1
+largest,939
+edges_added,10
+edges,2024
+nodes,939
+new_human_triads,0
+triad_cell,FILLED — PMID 25941364 + fulltext 27207544
+top_bet_1,mek:fruktoz=167851.804
+top_bet_2,mek:istah_davranis=100504.905
+top_bet_3,mek:hipotalamus=78133.671
+top_bet_4,mek:leptin=44890.551
+top_bet_5,mek:inflamasyon=36175.394
+top_bet_6,mek:POMC-AgRP=28520.57
+top_bet_7,mek:CBF=28492.793
+top_bet_8,mek:DNL=23553.666
+top_bet_9,mek:FGF21=23418.765
+top_bet_10,mek:KHK=22727.707

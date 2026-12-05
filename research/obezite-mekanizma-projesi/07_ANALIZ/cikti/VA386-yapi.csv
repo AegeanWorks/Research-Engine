@@ -1,0 +1,31 @@
+metric,value
+rule,source concentration (application 219)
+target,mek:RS_fMRI
+distinct_sources_before,42
+distinct_sources_after,45
+genuinely_new_sources,PMID:42718425;PMID:42781427;PMID:42952606
+predicate_clearable,1
+verified_records,3
+null_result,42952606 no association between altered connectivity and blood-glucose measures; MEASUREMENT_ABSENT
+counter_direction,42952606 limbic connectivity increased in diabetes while glucose relationships were absent; 42781427 convergent decline in diabetes and male sex
+bridges,42952606 -> hippocampus; 42718425 -> CBF
+already_in_graph,"42780438, 42755846, 42280314, 42058712, 42816435, 42763643 present; reviews/protocols excluded"
+retries,EPMC fetch timed out; core abstracts retrieved via curl.exe against the same REST endpoints
+human_triad,human resting-state cohorts; no hypothalamic RS-fMRI + fructose + appetite/leptin measurement
+components,1
+largest,1140
+edges_added,9
+edges,2834
+nodes,1140
+new_human_triads,0
+triad_cell,FILLED — PMID 25941364 + fulltext 27207544
+top_bet_1,mek:fruktoz=236592.392
+top_bet_2,mek:istah_davranis=155385.206
+top_bet_3,mek:hipotalamus=109803.254
+top_bet_4,mek:inflamasyon=57571.757
+top_bet_5,mek:leptin=54405.529
+top_bet_6,mek:CBF=43614.178
+top_bet_7,mek:PET_beyin_metabolizma=38828.375
+top_bet_8,mek:FGF21=38156.469
+top_bet_9,mek:DNL=37319.286
+top_bet_10,mek:poliyol_yolu=35746.779

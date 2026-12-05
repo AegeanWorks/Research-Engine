@@ -1,0 +1,31 @@
+metric,value
+rule,source concentration (application 130)
+target,mek:tanycit
+distinct_sources_before,27
+distinct_sources_after,30
+genuinely_new_sources,PMID:40032881;PMID:40906269;PMID:41787128
+predicate_clearable,1
+verified_records,3
+protective_direction,"41787128 tanycyte EV supplementation preserves metabolic rhythm; 40032881 MCT2 knockdown increases intake, so lactate transfer is protective"
+null_result,40906269 hindbrain lactate did not consistently alter alpha2-tanycyte AMPK-alpha1/alpha2 expression; MEASUREMENT_ABSENT
+bridges,41787128 -> hypothalamus/appetite; 40032881 -> hypothalamus/appetite/POMC-AgRP; 40906269 -> hypothalamus/AMPK
+already_in_graph,"42350670, 41807678, 39087621, 39047908, 42441404, 42323316, 41945430, 41613416, 40316705, 32173924, 36949050 present; preprints excluded"
+human_triad,mouse/rat; no fructose; no human hypothalamic tanycyte + fructose + appetite/leptin measurement
+tier_cleared,no 27-source mek nodes remain after VA297
+components,1
+largest,873
+edges_added,14
+edges,1787
+nodes,873
+new_human_triads,0
+triad_cell,FILLED — PMID 25941364 + fulltext 27207544
+top_bet_1,mek:fruktoz=149740.457
+top_bet_2,mek:istah_davranis=85255.392
+top_bet_3,mek:hipotalamus=69452.776
+top_bet_4,mek:leptin=42568.436
+top_bet_5,mek:inflamasyon=29574.032
+top_bet_6,mek:POMC-AgRP=26862.193
+top_bet_7,mek:CBF=23487.212
+top_bet_8,mek:DNL=20750.712
+top_bet_9,mek:KHK=20512.965
+top_bet_10,mek:FGF21=19793.866

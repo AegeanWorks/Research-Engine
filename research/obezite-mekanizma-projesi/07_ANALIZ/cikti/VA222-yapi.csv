@@ -1,0 +1,27 @@
+metric,value
+rule,source concentration (application 55)
+target,mek:astrosit
+distinct_sources_before,16
+distinct_sources_after,19
+genuinely_new_sources,PMID:40710585;PMID:41044791;PMID:43037139
+predicate_clearable,1
+verified_records,3
+reversible,40710585 - astrocyte maladaptation reverses after diet normalization
+partial,43037139 - amygdala astrocyte effect depends on diet and sex
+components,1
+largest,648
+edges_added,5
+edges,1180
+nodes,648
+new_human_triads,0
+triad_cell,FILLED — PMID 25941364 + fulltext 27207544
+top_bet_1,mek:fruktoz=98425.351
+top_bet_2,mek:istah_davranis=43169.487
+top_bet_3,mek:hipotalamus=37238.229
+top_bet_4,mek:leptin=27038.699
+top_bet_5,mek:POMC-AgRP=18473.267
+top_bet_6,mek:inflamasyon=16140.169
+top_bet_7,mek:CBF=11113.271
+top_bet_8,mek:DNL=10898.197
+top_bet_9,iddia:2263=10699.859
+top_bet_10,mek:PET_beyin_metabolizma=9250.105

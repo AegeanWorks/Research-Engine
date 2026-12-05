@@ -1,0 +1,4 @@
+pmid,species,finding,attached
+43085358,MOUSE and HUMAN 4-IAA targeting HRH3 on AgRP neurons 2026 (Cell Metabolism),circulating 4-IAA correlated with body weight and chronic dosing caused weight loss with AgRP-specific blockade abolishing anorexia,yes - ANIMAL_MECHANISM + EVIDENCE + PARTIAL + appetite/hypothalamus bridges
+42950984,MOUSE POMC-specific TRPV4 deletion under chow and high-fat diet 2026 (Translational Research),knockout had no chow phenotype but worsened obesity under high fat through calcium-dependent mitophagy,yes - ANIMAL_MECHANISM + EVIDENCE + PARTIAL + MEASUREMENT_ABSENT + counter-direction
+42589617,MOUSE Hafnia alvei probiotic in KK and KK-Ay mice 2026 (IJMS),treatment raised hypothalamic neuropeptide mRNA in KK but not KK-Ay while glucose improved in both,yes - EVIDENCE + PARTIAL + MEASUREMENT_ABSENT + counter-direction + gut-brain/leptin bridges

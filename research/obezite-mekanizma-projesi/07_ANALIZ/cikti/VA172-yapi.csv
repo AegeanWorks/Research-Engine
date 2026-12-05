@@ -1,0 +1,28 @@
+metric,value
+rule,source concentration (application 5)
+target,mek:KHK
+distinct_sources_before,7
+distinct_sources_after,13
+genuinely_new_sources,PMID:33621267;PMID:37907746;PMID:40116750;PMID:40260383;PMID:40789968;PMID:41019116
+predicate_clearable,1
+verified_records,7
+human_constraint,33621267 - KHK variants show few significant cardiometabolic differences (null)
+fulltext_reuse,"37907746 - already fulltext read; new KHK edge added, not a new paper"
+not_attached,42178306 - KHK only in passing
+components,1
+largest,479
+edges_added,7
+edges,953
+nodes,479
+new_human_triads,0
+triad_cell,FILLED — PMID 25941364 + fulltext 27207544
+top_bet_1,mek:fruktoz=52541.827
+top_bet_2,mek:istah_davranis=26246.545
+top_bet_3,mek:hipotalamus=20123.518
+top_bet_4,mek:leptin=18769.295
+top_bet_5,mek:POMC-AgRP=13518.714
+top_bet_6,mek:inflamasyon=10606.752
+top_bet_7,iddia:2263=7923.53
+top_bet_8,mek:bagirsak_beyin_ekseni=6082.094
+top_bet_9,mek:tanycit=5539.186
+top_bet_10,PMID:25941364=4986.867

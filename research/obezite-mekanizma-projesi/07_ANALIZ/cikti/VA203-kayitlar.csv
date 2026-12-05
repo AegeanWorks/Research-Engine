@@ -1,0 +1,4 @@
+pmid,species,finding,attached
+40358849,HUMAN (65),"first-in-human phase 1 KHK inhibitor LY3522348: safety, PK, PD","yes - mechanism, not therapy advice"
+39418102,MOUSE,"KHK knockdown vs inhibitor DIVERGE: siRNA decreases DNL, inhibitor increases fatty-acid oxidation",yes - ANIMAL + PARTIAL
+37892451,MOUSE,fructokinase deficiency benign/desirable; in HFI endogenous fructose from polyol pathway drives liver disease,yes

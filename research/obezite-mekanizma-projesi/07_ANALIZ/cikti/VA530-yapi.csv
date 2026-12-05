@@ -1,0 +1,30 @@
+metric,value
+rule,source concentration (application 363)
+target,mek:ChREBP
+distinct_sources_before,70
+distinct_sources_after,73
+genuinely_new_sources,PMID:38782732;PMID:39501326;PMID:40548862
+predicate_clearable,1
+verified_records,3
+counter_direction,40548862 protective ChREBPalpha independent of liver lipid
+null_result,40548862 no lipid change; 38782732 no hypothalamic endpoint; MEASUREMENT_ABSENT
+bridges,38782732/39501326 -> fructose; 39501326 -> DNL/AMPK
+subagent_workflow,ses_dd70c8b94ffef2IdAf5DklFMVd re-verified in main session
+human_triad,"mouse, rat and human liver tissue; no hypothalamic ChREBP plus fructose plus leptin measurement"
+components,1
+largest,1572
+edges_added,11
+edges,4805
+nodes,1572
+new_human_triads,0
+triad_cell,FILLED — PMID 25941364 + fulltext 27207544
+top_bet_1,mek:fruktoz=398292.865
+top_bet_2,mek:istah_davranis=312957.047
+top_bet_3,mek:hipotalamus=236561.217
+top_bet_4,mek:inflamasyon=105067.012
+top_bet_5,mek:DNL=92206.274
+top_bet_6,mek:leptin=90246.748
+top_bet_7,mek:CBF=84503.016
+top_bet_8,mek:PET_beyin_metabolizma=76267.909
+top_bet_9,mek:FGF21=72960.781
+top_bet_10,mek:NG2_glia=60765.614

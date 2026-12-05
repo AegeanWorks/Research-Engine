@@ -1,0 +1,27 @@
+metric,value
+rule,source concentration (application 47)
+target,mek:DNL
+distinct_sources_before,14
+distinct_sources_after,17
+genuinely_new_sources,PMID:42701407;PMID:42830664;PMID:42985147
+predicate_clearable,1
+verified_records,3
+temporal,42830664 - deuterium labelling kinetics in cartilage
+scope_note,"no fructose load - DNL measurement and cardiac/cartilage contexts, indirect core link"
+components,1
+largest,624
+edges_added,4
+edges,1142
+nodes,624
+new_human_triads,0
+triad_cell,FILLED — PMID 25941364 + fulltext 27207544
+top_bet_1,mek:fruktoz=90439.939
+top_bet_2,mek:istah_davranis=41411.514
+top_bet_3,mek:hipotalamus=35183.34
+top_bet_4,mek:leptin=25976.525
+top_bet_5,mek:POMC-AgRP=17762.031
+top_bet_6,mek:inflamasyon=15052.621
+top_bet_7,iddia:2263=10303.834
+top_bet_8,mek:DNL=10161.699
+top_bet_9,mek:CBF=8910.343
+top_bet_10,mek:FGF21=8407.577

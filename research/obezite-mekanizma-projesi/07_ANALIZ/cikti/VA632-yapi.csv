@@ -1,0 +1,30 @@
+metric,value
+rule,source concentration (application 466)
+target,mek:AMPK
+distinct_sources_before,88
+distinct_sources_after,91
+genuinely_new_sources,PMID:39924659;PMID:42617521;PMID:42756648
+predicate_clearable,1
+verified_records,3
+counter_direction,42756648 AMPK blockade erased rescue; 39924659 obesogenic state carried elevated pAMPK
+null_result,39924659 adiponectin unchanged; MEASUREMENT_ABSENT
+bridges,42756648/42617521 -> DNL; 39924659 -> hypothalamus
+subagent_workflow,ses_dd63f0d96ffexYBu2tZhpp456z re-verified in main session
+human_triad,"mouse, cell and rat work; no hypothalamic AMPK plus fructose plus leptin measurement"
+components,1
+largest,1878
+edges_added,11
+edges,6022
+nodes,1878
+new_human_triads,0
+triad_cell,FILLED — PMID 25941364 + fulltext 27207544
+top_bet_1,mek:fruktoz=559055.69
+top_bet_2,mek:istah_davranis=453263.614
+top_bet_3,mek:hipotalamus=363489.03
+top_bet_4,mek:inflamasyon=151301.353
+top_bet_5,mek:DNL=129619.655
+top_bet_6,mek:CBF=127668.129
+top_bet_7,mek:leptin=119974.248
+top_bet_8,mek:FGF21=116360.44
+top_bet_9,mek:MRS_BRAIN_FRUCTOZ=97999.814
+top_bet_10,mek:PET_beyin_metabolizma=93672.144

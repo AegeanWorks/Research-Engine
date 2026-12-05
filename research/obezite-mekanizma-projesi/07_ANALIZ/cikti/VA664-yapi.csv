@@ -1,0 +1,30 @@
+metric,value
+rule,source concentration (application 498)
+target,mek:fNIRS
+distinct_sources_before,93
+distinct_sources_after,96
+genuinely_new_sources,PMID:22487250;PMID:34153324;PMID:35275539
+predicate_clearable,1
+verified_records,3
+counter_direction,34153324 better performance with lower oxygenation; 35275539 obesity blunts reactivity
+null_result,34153324 lactate null; all lack appetite and fructose; MEASUREMENT_ABSENT
+bridges,34153324 -> CBF partial; 35275539 -> CBF
+subagent_workflow,ses_dd4f6363effeyCp52Qxki4gEOO re-verified in main session
+human_triad,human cohorts; no hypothalamic fNIRS plus fructose plus leptin measurement
+components,1
+largest,1974
+edges_added,11
+edges,6404
+nodes,1974
+new_human_triads,0
+triad_cell,FILLED — PMID 25941364 + fulltext 27207544
+top_bet_1,mek:fruktoz=621505.472
+top_bet_2,mek:istah_davranis=493971.702
+top_bet_3,mek:hipotalamus=408608.553
+top_bet_4,mek:inflamasyon=167236.79
+top_bet_5,mek:CBF=149325.964
+top_bet_6,mek:DNL=143107.715
+top_bet_7,mek:leptin=128901.349
+top_bet_8,mek:FGF21=127540.235
+top_bet_9,mek:MRS_BRAIN_FRUCTOZ=112760.293
+top_bet_10,mek:CB1=101078.555

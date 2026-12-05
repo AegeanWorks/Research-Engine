@@ -1,0 +1,30 @@
+metric,value
+rule,source concentration (application 478)
+target,mek:bagirsak_beyin_ekseni
+distinct_sources_before,90
+distinct_sources_after,93
+genuinely_new_sources,PMID:42997978;PMID:43090773;PMID:43092856
+predicate_clearable,1
+verified_records,3
+counter_direction,43090773 plasma up versus gastric nesfatin down; 43092856 insulin without cognition
+null_result,43090773 no central recording and no body weight difference after FMT; MEASUREMENT_ABSENT
+bridges,42997978 -> inflammation
+subagent_workflow,ses_dd545df0fffeMqGeRMT2fjz9op re-verified in main session
+human_triad,rat and mouse work; no human hypothalamic gut-brain plus fructose plus leptin measurement
+components,1
+largest,1914
+edges_added,10
+edges,6171
+nodes,1914
+new_human_triads,0
+triad_cell,FILLED — PMID 25941364 + fulltext 27207544
+top_bet_1,mek:fruktoz=584879.162
+top_bet_2,mek:istah_davranis=467309.369
+top_bet_3,mek:hipotalamus=379426.878
+top_bet_4,mek:inflamasyon=156967.93
+top_bet_5,mek:DNL=134615.854
+top_bet_6,mek:CBF=133567.265
+top_bet_7,mek:leptin=123140.692
+top_bet_8,mek:FGF21=120778.809
+top_bet_9,mek:MRS_BRAIN_FRUCTOZ=103683.108
+top_bet_10,mek:PET_beyin_metabolizma=97295.731

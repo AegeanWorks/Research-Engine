@@ -1,0 +1,21 @@
+metric,value
+verified,PMID 21205113 (core abstract)
+no_leptin_arm_added,1
+leptin_measurement_absent_edges_total,11
+hypothalamus_fulltext_edges,7
+hypothalamus_absent_edges,4
+new_human_triads,0
+edges_added,3
+canonical_edges,251
+map_nodes,184
+triad_cell,FILLED — PMID 25941364
+top_bet_1,mek:fruktoz=4753.008
+top_bet_2,mek:leptin=4060.614
+top_bet_3,mek:POMC-AgRP=3764.113
+top_bet_4,iddia:2263=2647.935
+top_bet_5,mek:hipotalamus=2611.05
+top_bet_6,PMID:18627777=1071.633
+top_bet_7,PMID:18971329=875.513
+top_bet_8,iddia:2632=766.7
+top_bet_9,iddia:2719=750.0
+top_bet_10,iddia:1943=610.0

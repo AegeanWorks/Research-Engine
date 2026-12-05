@@ -1,0 +1,27 @@
+metric,value
+rule,source concentration (application 57)
+target,mek:GLUT5
+distinct_sources_before,16
+distinct_sources_after,19
+genuinely_new_sources,PMID:39958687;PMID:41214559;PMID:41540233
+predicate_clearable,1
+verified_records,3
+temporal,39958687 - 24-hour circadian gut transporter series
+scope_note,all three are gut/cancer contexts - indirect link to central fructose-brain claim
+components,1
+largest,654
+edges_added,4
+edges,1188
+nodes,654
+new_human_triads,0
+triad_cell,FILLED — PMID 25941364 + fulltext 27207544
+top_bet_1,mek:fruktoz=100311.425
+top_bet_2,mek:istah_davranis=43849.011
+top_bet_3,mek:hipotalamus=37723.38
+top_bet_4,mek:leptin=27339.277
+top_bet_5,mek:POMC-AgRP=18640.074
+top_bet_6,mek:inflamasyon=16291.019
+top_bet_7,mek:CBF=11205.385
+top_bet_8,mek:DNL=11029.339
+top_bet_9,iddia:2263=10797.695
+top_bet_10,mek:poliyol_yolu=9782.72

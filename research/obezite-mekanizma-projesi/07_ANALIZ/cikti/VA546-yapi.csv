@@ -1,0 +1,30 @@
+metric,value
+rule,source concentration (application 379)
+target,mek:ChREBP
+distinct_sources_before,73
+distinct_sources_after,76
+genuinely_new_sources,PMID:39022091;PMID:39921857;PMID:40229288
+predicate_clearable,1
+verified_records,3
+counter_direction,39921857 maintained pyruvate despite pyruvate kinase suppression; 39022091 no sex difference
+null_result,39022091 no sex difference; 40229288 no ChREBP protein or activity measured; MEASUREMENT_ABSENT
+bridges,39921857 -> DNL/fructose; 39022091 -> fructose
+subagent_workflow,ses_dd6d6ab77ffeHZAN973D3XgM0Y re-verified in main session
+human_triad,"rat, mouse and human genetics; no hypothalamic ChREBP plus fructose plus leptin measurement"
+components,1
+largest,1620
+edges_added,12
+edges,5014
+nodes,1620
+new_human_triads,0
+triad_cell,FILLED — PMID 25941364 + fulltext 27207544
+top_bet_1,mek:fruktoz=425229.502
+top_bet_2,mek:istah_davranis=332442.344
+top_bet_3,mek:hipotalamus=254751.053
+top_bet_4,mek:inflamasyon=111293.205
+top_bet_5,mek:DNL=95876.412
+top_bet_6,mek:leptin=94297.706
+top_bet_7,mek:CBF=89130.814
+top_bet_8,mek:FGF21=79284.505
+top_bet_9,mek:PET_beyin_metabolizma=78767.777
+top_bet_10,mek:MRS_BRAIN_FRUCTOZ=65904.879

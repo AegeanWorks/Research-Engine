@@ -1,0 +1,30 @@
+metric,value
+rule,source concentration (application 462)
+target,mek:POMC-AgRP
+distinct_sources_before,87
+distinct_sources_after,90
+genuinely_new_sources,PMID:35902915;PMID:38224492;PMID:41671341
+predicate_clearable,1
+verified_records,3
+counter_direction,35902915 POMC null while AgRP positive; 38224492 blunted satiety signalling
+null_result,35902915 POMC no effect; 38224492 POMC not measured; MEASUREMENT_ABSENT
+bridges,35902915/41671341 -> hypothalamus/leptin; 41671341/38224492 -> appetite
+subagent_workflow,ses_dd64a86f9ffeQJDjiLe6pMwzUe re-verified in main session
+human_triad,"mouse, human genetics and mouse diet work; no human hypothalamic POMC plus fructose plus leptin measurement"
+components,1
+largest,1866
+edges_added,13
+edges,5976
+nodes,1866
+new_human_triads,0
+triad_cell,FILLED — PMID 25941364 + fulltext 27207544
+top_bet_1,mek:fruktoz=555486.5
+top_bet_2,mek:istah_davranis=447778.678
+top_bet_3,mek:hipotalamus=355381.867
+top_bet_4,mek:inflamasyon=148797.796
+top_bet_5,mek:CBF=126778.214
+top_bet_6,mek:DNL=126638.719
+top_bet_7,mek:leptin=118549.484
+top_bet_8,mek:FGF21=115710.132
+top_bet_9,mek:MRS_BRAIN_FRUCTOZ=97374.662
+top_bet_10,mek:PET_beyin_metabolizma=93155.087

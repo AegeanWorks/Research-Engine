@@ -1,0 +1,24 @@
+metric,value
+rule,contradiction pairs (application 7 — final)
+target,mek:fruktoz
+absence_edges_kept,24
+verdict,source-level false positive; no node-level fructose absence
+new_validity_condition,CIR/d13C biomarker lacks sugar specificity (42092443)
+verified_records,4
+components,1
+largest,411
+edges_added,8
+edges,809
+nodes,411
+new_human_triads,0
+triad_cell,FILLED — PMID 25941364 + fulltext 27207544
+top_bet_1,mek:fruktoz=38378.674
+top_bet_2,mek:istah_davranis=16678.899
+top_bet_3,mek:leptin=15893.606
+top_bet_4,mek:hipotalamus=15778.658
+top_bet_5,mek:POMC-AgRP=11239.366
+top_bet_6,iddia:2263=7087.169
+top_bet_7,mek:inflamasyon=5928.261
+top_bet_8,mek:tanycit=5148.805
+top_bet_9,PMID:25941364=4930.93
+top_bet_10,mek:MRS_BRAIN_FRUCTOZ=2505.115

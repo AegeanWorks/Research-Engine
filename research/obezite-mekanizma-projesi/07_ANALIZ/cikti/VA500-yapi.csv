@@ -1,0 +1,30 @@
+metric,value
+rule,source concentration (application 333)
+target,mek:GLUT5
+distinct_sources_before,64
+distinct_sources_after,67
+genuinely_new_sources,PMID:32051337;PMID:34381987;PMID:36157482
+predicate_clearable,1
+verified_records,3
+counter_direction,34381987 SGLT1 not GLUT5 mediates d-allose absorption despite high GLUT5
+null_result,34381987 no GLUT5-dependent change; MEASUREMENT_ABSENT
+bridges,32051337 -> fructose/DNL; 36157482 -> fructose/KHK; 34381987 -> fructose
+subagent_workflow,ses_dd74f9f11ffe1hYd7xnLBIT8aj re-verified in main session
+human_triad,human tumour tissue and animal models; no hypothalamic GLUT5 plus fructose plus leptin measurement
+components,1
+largest,1482
+edges_added,14
+edges,4417
+nodes,1482
+new_human_triads,0
+triad_cell,FILLED — PMID 25941364 + fulltext 27207544
+top_bet_1,mek:fruktoz=356053.001
+top_bet_2,mek:istah_davranis=283621.477
+top_bet_3,mek:hipotalamus=204396.62
+top_bet_4,mek:inflamasyon=92531.159
+top_bet_5,mek:DNL=83791.526
+top_bet_6,mek:leptin=78329.452
+top_bet_7,mek:CBF=76891.179
+top_bet_8,mek:PET_beyin_metabolizma=66513.066
+top_bet_9,mek:FGF21=64142.248
+top_bet_10,mek:NG2_glia=53563.972

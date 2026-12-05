@@ -1,0 +1,30 @@
+metric,value
+rule,source concentration (application 80)
+target,mek:poliyol_yolu
+distinct_sources_before,19
+distinct_sources_after,22
+genuinely_new_sources,PMID:35380232;PMID:38879006;PMID:42480131
+predicate_clearable,1
+verified_records,3
+cns_evidence,35380232 human CSF fructose and sorbitol rise with CSF glucose and T2D
+null_result,42480131 AR inhibitor reduced hepatic fructose p=0.002 but NOT intrahepatic lipid p=0.71; MEASUREMENT_ABSENT
+partial,"38879006 serum glucoselysine is a surrogate marker, not direct pathway flux measurement"
+already_in_graph,"28239653, 40973819, 42511318, 37014713 present; not re-counted"
+human_triad,human CNS and human metabolic data but no hypothalamic fructose + appetite/leptin together
+components,1
+largest,723
+edges_added,7
+edges,1330
+nodes,723
+new_human_triads,0
+triad_cell,FILLED — PMID 25941364 + fulltext 27207544
+top_bet_1,mek:fruktoz=117212.822
+top_bet_2,mek:istah_davranis=55170.076
+top_bet_3,mek:hipotalamus=45812.131
+top_bet_4,mek:leptin=32013.839
+top_bet_5,mek:POMC-AgRP=20980.384
+top_bet_6,mek:inflamasyon=19448.718
+top_bet_7,mek:CBF=14907.298
+top_bet_8,mek:KHK=13852.979
+top_bet_9,mek:FGF21=13706.432
+top_bet_10,mek:DNL=13273.235

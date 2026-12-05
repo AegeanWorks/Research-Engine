@@ -1,0 +1,3 @@
+pmid,level,kind,claim,result,missing,ledger
+33374894,TAM METIN (PMC7821920),REVIEWS RODENTS,"fruktozun beyin fonksiyonuna etkisi: yem alimi, noroenflamasyon, mitokondri, oksidatif stres, insulin, bilis","6 ay: hipotalamik LEPTIN DIRENCI, dolasimda leptin degismiyor (BBB tasimasi bozuk, TG); 9 hafta: NPY mRNA up + hipotalamik leptin direnci; merkezi fruktoz ATP↓->AMPK->yem",insan birincil yok; K12e aktarim yok,YOK
+32524664,core abstract,REVIEW (J Neurosci Res 2020),fruktoz -> hipotalamik tokluk mekanizmalari ve obezite; insan klinik + hayvan calismalari,derleme; hipotalamus/fruktoz/leptin iliskisi,birincil olcum yok,YOK

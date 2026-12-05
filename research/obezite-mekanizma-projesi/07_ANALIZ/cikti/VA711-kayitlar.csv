@@ -1,0 +1,4 @@
+pmid,species,finding,attached
+25187370,MOUSE KHK null with high fructose diet 2015 (Diabetes),"fructose caused visceral obesity, insulin resistance and low adiponectin in wild type while KHK-null mice were indistinguishable from controls",yes - ANIMAL_MECHANISM + MEASUREMENT_ABSENT + fructose bridge + counter
+37237888,RAT high-fat sugar diet with osthole and cardiac KHK 2023 (Antioxidants),"osthole reversed diet-induced cardiac fructose, urate, triglycerides and KHK activity with hypertrophy and oxidative stress",yes - PARTIAL + fructose/urate bridges + counter
+35884822,RAT high-fat high-fructose diet with bempedoic acid 2022 (Biomedicines),"bempedoic acid lowered weight and steatosis with reduced KHK, fructose intake and de novo lipogenesis",yes - PARTIAL + ANIMAL_MECHANISM + fructose/DNL bridges

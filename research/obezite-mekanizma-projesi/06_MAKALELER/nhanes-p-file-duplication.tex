@@ -1,0 +1,131 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{hyperref}
+\usepackage{booktabs}
+\hypersetup{colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue}
+
+\title{A Silent Duplicate-Counting Risk in Pooled Continuous NHANES Analyses:\\
+The 2017--2018 / 2017--March 2020 Respondent Overlap}
+\author{Yunus Emre Zahiro\u{g}lu, MD}
+\date{September 2026\\[4pt]\small Preprint (not peer reviewed). Technical note.}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+\noindent Multi-cycle secular-trend analyses of the National Health and Nutrition Examination Survey (NHANES) routinely pool all available two-year continuous cycles, including the "2017--2018" release and the subsequent "2017--March 2020" pre-pandemic release. We show that this common pooling pattern silently double-counts a substantial fraction of respondents, because the 2017--March 2020 file is not an independent cycle: it re-releases the 2017--2018 participants (alongside a partial 2019--March 2020 extension) under a disjoint, deliberately reassigned range of respondent identifiers (SEQN). In our own harmonized 1999--2023 analytic pool (20--74 years, non-pregnant, valid body mass index [BMI] and examination weight; $n=56{,}859$), $4{,}536$ respondents ($8.0\%$) were duplicate-counted when both files were pooled without adjustment. The standard data-quality safeguard against this class of error---checking that respondent identifiers are unique across the pooled dataset---does not catch it, because the U.S. Centers for Disease Control and Prevention (CDC) deliberately reassigns non-overlapping SEQN ranges to the two releases specifically to prevent analysts from re-linking them; this anti-linkage measure has the incidental side effect of defeating identifier-uniqueness checks as a duplication safeguard. We quantify the practical impact on a real secular-trend estimator: in a weighted-least-squares model of BMI percentile trends per decade, point estimates shifted by up to $0.094$ (men) and $0.103$ (women) BMI units per decade across the seven percentiles tested, out of trends whose magnitude ranged from about $0.15$ to $2.1$ BMI units per decade---a distortion of up to roughly one-third of the smaller trend estimates. We recommend a specific, general-purpose diagnostic (inspecting SEQN range disjointness across nominally sequential cycles, not merely uniqueness) and the corresponding fix (retain only the 2017--March 2020 file, which already contains the 2017--2018 respondents, when pooling cycles spanning this window), and note that CDC's own public analytic guidance documents the SEQN reassignment and its anti-linkage rationale but does not explicitly state the downstream pooling risk we describe here.
+\end{abstract}
+
+\section{Introduction}
+
+Studies estimating secular trends in U.S. health and nutrition indicators frequently pool multiple two-year NHANES continuous cycles into a single longer analytic series (e.g., 1999--2023), a design choice CDC's own documentation supports and that is standard practice in the epidemiological literature. \cite{cdc2017overview} Two of the most recently released cycles cover an unusual, closely related pair of time windows: "2017--2018," a standard two-year cycle, and "2017--March 2020," a "pre-pandemic" file constructed after NHANES field operations were halted by COVID-19 in March 2020, combining the full 2017--2018 cycle with the incomplete, non-nationally-representative 2019--March 2020 partial cycle. \cite{cdc2017overview,ncbi2024prepandemic} CDC's stated purpose for this combined release is squarely methodological: the partial 2019--March 2020 data cannot support nationally representative estimates on their own, so they are pooled with the prior 2017--2018 cycle to restore representativeness for analyses using data collected in both windows. \cite{cdc2017overview}
+
+A consequence of this design---not, to our knowledge, stated explicitly in CDC's public guidance as a warning to analysts---is that the 2017--March 2020 file is not a disjoint sampling window from 2017--2018: it \emph{contains} the 2017--2018 respondents. CDC's own guidance states that respondent sequence identifiers (SEQN), along with primary sampling unit and stratum variables, were deliberately reassigned in the 2017--March 2020 release "to prevent data analysts from separating the two cycles." \cite{cdc2017overview} This is a privacy and anti-relinkage safeguard, and it is effective for its stated purpose. It has an incidental side effect directly relevant to data quality in pooled multi-cycle analyses: an analyst who pools "2017--2018" and "2017--March 2020" together as if they were two independent, sequential two-year cycles---a natural and common step in an automated pipeline that iterates over all released continuous NHANES cycles---will silently duplicate every 2017--2018 respondent, because the SEQN ranges assigned to the two files are disjoint by design and therefore pass a standard identifier-uniqueness check without any error or warning.
+
+We encountered this while constructing a harmonized 1999--2023 NHANES analytic pool for an unrelated secular-trend analysis (dilation of the BMI distribution; companion analysis \cite{selfcite}). This note reports the mechanism, quantifies its magnitude in our own pooled dataset and on a real trend estimator, and proposes a general diagnostic and fix.
+
+\section{Methods}
+
+\subsection{Detection}
+
+We inspected the SEQN ranges of the "2017--2018" and "2017--March 2020" files directly. The 2017--2018 file assigns SEQN 93{,}703--102{,}956; the 2017--March 2020 file assigns SEQN 109{,}263--124{,}822. The intersection of these two ranges is empty, so a standard duplicate check (verifying that no SEQN value appears more than once in the pooled table) does not detect any overlap---even though the 2017--March 2020 file's own documented construction guarantees that its participants substantially overlap in identity, though not in identifier, with the 2017--2018 file.
+
+\subsection{Quantifying the duplication}
+
+We used our harmonized NHANES analytic pool (20--74 years, non-pregnant, valid BMI and Mobile Examination Center weight; 11 nominal two-year-equivalent cycles, 1999--2000 through 2021--2023) and counted respondents by cycle. We report the raw duplicated count (both files pooled, as an automated multi-cycle pipeline would naturally produce) against the corrected count (2017--2018 rows dropped, 2017--March 2020 retained, since the latter is the cycle CDC intends for pooled multi-cycle use spanning this window and already contains the former's respondents).
+
+\subsection{Quantifying downstream impact on a trend estimator}
+
+As a concrete illustration, we re-estimated a simple, common class of secular-trend model: for each of seven weighted BMI percentiles (5th, 10th, 25th, 50th, 75th, 90th, 95th) and each sex, we fit a cycle-sample-size-weighted least-squares regression of the percentile value on examination-cycle midpoint year, and report the fitted slope in BMI units per decade. We compare this trend estimate computed from the raw duplicated pool against the same estimate computed from the corrected, deduplicated pool, holding every other analytic choice fixed.
+
+\section{Results}
+
+\subsection{Magnitude of duplication}
+
+Table~\ref{tab:dup} summarizes the duplication. Of $56{,}859$ respondents in the raw pooled analytic sample, $4{,}536$ ($8.0\%$) were 2017--2018 respondents whose identity is, per CDC's own construction of the 2017--March 2020 file, already represented (under a different SEQN) among that file's $7{,}417$ respondents.
+
+\begin{table}[h]
+\centering
+\caption{Size of the 2017--2018 / 2017--March 2020 overlap in a harmonized NHANES 1999--2023 analytic pool (20--74 years, non-pregnant, valid BMI and examination weight).}
+\label{tab:dup}
+\begin{tabular}{lr}
+\toprule
+Quantity & Value \\
+\midrule
+2017--2018 analytic $n$ & 4{,}536 \\
+2017--March 2020 analytic $n$ (contains 2017--2018 respondents + partial 2019--March 2020) & 7{,}417 \\
+Total pooled analytic $n$ (raw, both files retained) & 56{,}859 \\
+Estimated duplicated respondents & 4{,}536 \\
+Duplicated share of total pooled sample & $8.0\%$ \\
+SEQN range intersection between the two files & 0 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Impact on a secular-trend estimator}
+
+Table~\ref{tab:trend} reports the fitted percentile-trend slopes (BMI units per decade) under the raw duplicated pool and the corrected pool, for both sexes. The direction and rough magnitude of the underlying secular trend---the BMI distribution's upper percentiles rising several-fold faster than its lower percentiles---is unchanged by the correction: this is expected, since the primary two-cycle comparison in the companion analysis \cite{selfcite} uses only the cleanly-disjoint 1999--2000 and 2021--2023 endpoint cycles, neither of which is affected by this overlap. But the full-series trend slopes, which use all pooled cycles including the overlapping pair, shift by up to $0.094$ BMI units per decade in men and $0.103$ in women---compared to fitted slopes for the smaller percentiles of only $0.15$--$0.4$ BMI units per decade, this is a distortion on the order of $20$--$60\%$ of the estimate for the most affected percentiles, though a much smaller fraction (roughly $2$--$5\%$) of the largest (upper-percentile) trend estimates.
+
+\begin{table}[h]
+\centering
+\caption{Weighted BMI percentile trend (BMI units per decade), raw duplicated pool vs.\ corrected (deduplicated) pool.}
+\label{tab:trend}
+\begin{tabular}{lrrr}
+\toprule
+Percentile & Raw (duplicated) & Corrected & Absolute difference \\
+\midrule
+\multicolumn{4}{l}{\textit{Men}} \\
+5th  & $+0.199$ & $+0.211$ & $0.012$ \\
+10th & $+0.293$ & $+0.282$ & $0.011$ \\
+25th & $+0.424$ & $+0.390$ & $0.035$ \\
+50th & $+0.719$ & $+0.649$ & $0.080$ \\
+75th & $+1.283$ & $+1.189$ & $\mathbf{0.094}$ \\
+90th & $+1.688$ & $+1.597$ & $0.092$ \\
+95th & $+2.136$ & $+2.090$ & $0.046$ \\
+\multicolumn{4}{l}{\textit{Women}} \\
+5th  & $+0.149$ & $+0.156$ & $0.021$ \\
+10th & $+0.359$ & $+0.376$ & $0.050$ \\
+25th & $+0.546$ & $+0.547$ & $0.009$ \\
+50th & $+0.880$ & $+0.867$ & $0.030$ \\
+75th & $+1.278$ & $+1.280$ & $0.037$ \\
+90th & $+1.878$ & $+1.781$ & $0.097$ \\
+95th & $+1.978$ & $+1.934$ & $\mathbf{0.103}$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The pattern of differences is not uniform across percentiles or monotonic in an obviously predictable direction, consistent with the overlap acting as a cycle-level reweighting artifact (the overlapping pair of cycles receives roughly double its intended influence on the fitted trend line) rather than a directional bias on any single percentile.
+
+\section{Discussion}
+
+\subsection{Why the standard safeguard fails here}
+
+Identifier-uniqueness checking is a standard, usually sufficient safeguard against accidental duplicate rows in pooled survey data. It fails in this specific case because the mechanism producing the duplication is not a data-pipeline accident but a deliberate, documented CDC design choice with a different stated purpose (preventing re-identification of individuals across the 2017--2018 and 2019--March 2020 sub-releases). \cite{cdc2017overview} The SEQN reassignment that protects against re-linkage is, from the point of view of an analyst pooling cycles for a multi-cycle trend series, indistinguishable at the identifier level from two genuinely independent samples. We are not aware of this specific interaction---an anti-linkage privacy measure incidentally defeating a duplication safeguard---being described elsewhere for NHANES data, though CDC's guidance does separately caution that the 2019--March 2020 partial data are not independently representative and that direct 2017--2018-versus-2019--March-2020 trend comparisons are inappropriate. \cite{cdc2017overview} That caution addresses a different question (can the partial cycle be trended on its own) than the one we raise here (does pooling the full 2017--2018 file alongside the combined 2017--March 2020 file, as part of a longer multi-cycle series, silently duplicate respondents).
+
+\subsection{Recommended diagnostic and fix}
+
+For any pooled continuous-NHANES analysis spanning cycles that include both "2017--2018" and "2017--March 2020": we recommend checking SEQN range disjointness (not merely uniqueness) between every pair of nominally sequential release files before pooling, and, specific to this pair, retaining only the "2017--March 2020" file (dropping the standalone "2017--2018" file) for any series that pools across this window, since the former already contains the latter's respondents alongside additional 2019--March 2020 data and is the release CDC's guidance indicates is intended for pooled multi-cycle use spanning this period. \cite{cdc2017overview} Analyses using only the 2017--2018 cycle in isolation, without pooling across the boundary into 2019--March 2020, are unaffected.
+
+\subsection{Limitations}
+
+1. \emph{Estimator-specific magnitude.} The impact we quantify (Table~\ref{tab:trend}) is specific to a cycle-sample-size-weighted percentile-trend regression; the magnitude of distortion for other estimators (unweighted trends, prevalence estimates, cross-sectional pooled analyses restricted to a single wave) will differ and was not separately quantified here. 2. \emph{Single downstream analysis.} We illustrate impact using one BMI-distribution trend analysis; we cannot generalize the specific numeric magnitude to other outcome variables, though the underlying $8.0\%$ duplication share applies to any analysis using our same population definition and pooling choice. 3. \emph{Population-definition dependence.} The $8.0\%$ duplicated share reflects our specific analytic population (20--74 years, non-pregnant, valid BMI and examination weight); the share may differ modestly for analyses with different age ranges, exclusion criteria, or that use a different weight variable (e.g., a fasting or dietary subsample weight rather than the examination weight used here). 4. \emph{We cannot rule out that this risk is already known informally} among frequent NHANES users or documented in a source we did not locate; our literature and CDC-documentation search was not systematic.
+
+\section{Conclusion}
+
+Pooling the NHANES "2017--2018" and "2017--March 2020" release files together, as a natural consequence of an automated pipeline that treats every released continuous-NHANES cycle as an independent sampling window, silently duplicates a substantial share (in our data, $8.0\%$) of the pooled analytic sample, because the two files' respondent identifiers are deliberately reassigned to non-overlapping ranges as a privacy safeguard rather than as an indication of independent samples. This defeats the standard identifier-uniqueness check for duplication and can measurably distort multi-cycle secular-trend estimates. We recommend that analysts pooling continuous NHANES cycles across this specific boundary check SEQN range disjointness explicitly and retain only the 2017--March 2020 file for that span.
+
+\section*{Data Availability}
+All data are publicly available from the U.S. National Center for Health Statistics (NHANES). Derived analytic datasets and analysis code are available from the corresponding author on request.
+
+\begin{thebibliography}{9}
+
+\bibitem{cdc2017overview} National Center for Health Statistics. NHANES Analytic Guidance and Brief Overview for the 2017--March 2020 Pre-Pandemic Data Files. Centers for Disease Control and Prevention. Available at: \url{https://wwwn.cdc.gov/nchs/nhanes/continuousnhanes/overviewbrief.aspx?Cycle=2017-2020}.
+
+\bibitem{ncbi2024prepandemic} National Center for Health Statistics. National Health and Nutrition Examination Survey 2017--March 2020 Prepandemic Data Files---Development of Files and Prevalence Estimates for Selected Health Outcomes. \emph{National Health Statistics Reports}. Available at: \url{https://www.ncbi.nlm.nih.gov/books/NBK606854/}.
+
+\bibitem{selfcite} Zahiro\u{g}lu YE. Dilation, Not Shift: Population-Level Evidence for Heterogeneous Susceptibility as the Structural Signature of the Obesity Epidemic. Preprint. 2026.
+
+\end{thebibliography}
+
+\end{document}

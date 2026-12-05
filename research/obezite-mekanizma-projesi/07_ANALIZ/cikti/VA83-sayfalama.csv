@@ -1,0 +1,6 @@
+param,result,verdict
+offSet=100 (capital S),request offSet:0 — ignored,API_QUIRK
+"page=101, pageSize=100","offSet=100 echoed, 0 records",CAP
+page=51 / pageSize=10,"offSet=50, 0 records",CAP
+"page=50, pageSize=5","offSet=49, 5 OLDER records returned",DEEP_SLICE_OK
+remaining ~350 works,not reachable,NON_ANSWER

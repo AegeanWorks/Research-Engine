@@ -1,0 +1,30 @@
+metric,value
+rule,source concentration (application 274)
+target,mek:hipotalamik_gliosis
+distinct_sources_before,52
+distinct_sources_after,55
+genuinely_new_sources,PMID:28377875;PMID:29742238;PMID:35125071
+predicate_clearable,1
+verified_records,3
+counter_direction,28377875 timing-dependent protection; 29742238 lower GFAP with unchanged adiposity; 35125071 saturated versus unsaturated divergence
+null_result,28377875 no pre-diet effect; 35125071 unsaturated fat produced adiposity without gliosis; MEASUREMENT_ABSENT
+bridges,28377875/29742238/35125071 -> astrocyte/hypothalamus; 29742238 -> microglia/inflammation; 35125071 -> leptin
+subagent_workflow,ses_dd7e9ac1bffeHXjUxntGMI36BO; all 3 PMIDs re-verified via EPMC core EXT_ID
+human_triad,mouse and rat hypothalamic gliosis; no human hypothalamic fructose plus leptin/appetite measurement
+components,1
+largest,1305
+edges_added,20
+edges,3579
+nodes,1305
+new_human_triads,0
+triad_cell,FILLED — PMID 25941364 + fulltext 27207544
+top_bet_1,mek:fruktoz=293099.678
+top_bet_2,mek:istah_davranis=216606.901
+top_bet_3,mek:hipotalamus=144524.67
+top_bet_4,mek:inflamasyon=71935.159
+top_bet_5,mek:leptin=66202.804
+top_bet_6,mek:DNL=57309.27
+top_bet_7,mek:CBF=55590.504
+top_bet_8,mek:PET_beyin_metabolizma=54483.699
+top_bet_9,mek:FGF21=49227.701
+top_bet_10,mek:poliyol_yolu=45226.768

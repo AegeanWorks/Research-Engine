@@ -1,0 +1,30 @@
+metric,value
+rule,source concentration (application 397)
+target,mek:ChREBP
+distinct_sources_before,76
+distinct_sources_after,79
+genuinely_new_sources,PMID:32083759;PMID:35453816;PMID:36402191
+predicate_clearable,1
+verified_records,3
+counter_direction,32083759 ChREBP activation limited NAFLD; 36402191 lean versus obese Kctd17 effects opposite
+null_result,32083759/36402191 no fructose CNS or leptin readout; MEASUREMENT_ABSENT
+bridges,32083759/36402191 -> DNL; 35453816 -> fructose/DNL
+subagent_workflow,ses_dd6b8e264ffeitVtYoKvaCsBh5 re-verified in main session
+human_triad,"mouse, human tissue and rat; no hypothalamic ChREBP plus fructose plus leptin measurement"
+components,1
+largest,1671
+edges_added,15
+edges,5213
+nodes,1671
+new_human_triads,0
+triad_cell,FILLED — PMID 25941364 + fulltext 27207544
+top_bet_1,mek:fruktoz=448609.498
+top_bet_2,mek:istah_davranis=355675.576
+top_bet_3,mek:hipotalamus=276321.048
+top_bet_4,mek:inflamasyon=117698.712
+top_bet_5,mek:DNL=101560.905
+top_bet_6,mek:leptin=101555.785
+top_bet_7,mek:CBF=97173.074
+top_bet_8,mek:FGF21=86568.373
+top_bet_9,mek:PET_beyin_metabolizma=82054.114
+top_bet_10,mek:MRS_BRAIN_FRUCTOZ=71631.325

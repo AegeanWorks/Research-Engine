@@ -1,0 +1,30 @@
+metric,value
+rule,source concentration (application 396)
+target,mek:tanycit
+distinct_sources_before,76
+distinct_sources_after,79
+genuinely_new_sources,PMID:21987367;PMID:23649873;PMID:34058263
+predicate_clearable,1
+verified_records,3
+counter_direction,34058263 leptin acted on astrocyte-like but not tanycyte-like cells
+null_result,34058263 no tanycyte proliferative response; glucose bridge omitted because mek:glukoz does not exist in graph; MEASUREMENT_ABSENT
+bridges,21987367 -> hypothalamus; 23649873 -> BBB/CVO/hypothalamus; 34058263 -> leptin/astrocyte/CVO
+subagent_workflow,ses_dd6c2818affeXX2Nr0sQsow5Ln re-verified in main session
+human_triad,cells and mouse work; no human hypothalamic tanycyte plus fructose plus leptin measurement
+components,1
+largest,1668
+edges_added,12
+edges,5198
+nodes,1668
+new_human_triads,0
+triad_cell,FILLED — PMID 25941364 + fulltext 27207544
+top_bet_1,mek:fruktoz=446094.126
+top_bet_2,mek:istah_davranis=354912.142
+top_bet_3,mek:hipotalamus=276013.562
+top_bet_4,mek:inflamasyon=117430.308
+top_bet_5,mek:leptin=101437.0
+top_bet_6,mek:DNL=99126.588
+top_bet_7,mek:CBF=97000.868
+top_bet_8,mek:FGF21=86220.86
+top_bet_9,mek:PET_beyin_metabolizma=81851.114
+top_bet_10,mek:MRS_BRAIN_FRUCTOZ=71525.193

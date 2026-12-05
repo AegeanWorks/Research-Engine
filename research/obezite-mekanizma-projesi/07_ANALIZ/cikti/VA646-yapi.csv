@@ -1,0 +1,30 @@
+metric,value
+rule,source concentration (application 480)
+target,mek:hipotalamik_gliosis
+distinct_sources_before,90
+distinct_sources_after,93
+genuinely_new_sources,PMID:34038733;PMID:36198294;PMID:42776316
+predicate_clearable,1
+verified_records,3
+counter_direction,34038733 receptor deletion abolishes protection; 36198294 bidirectional metabolic control
+null_result,42776316 volumetric null; MEASUREMENT_ABSENT
+bridges,all -> hypothalamus/astrocyte; 34038733/42776316 -> inflammation; 34038733 -> leptin
+subagent_workflow,ses_dd5458509ffeGcRpnQVI4r2nK3 re-verified in main session
+human_triad,mouse and rat work; no human hypothalamic gliosis plus fructose plus leptin measurement
+components,1
+largest,1920
+edges_added,16
+edges,6198
+nodes,1920
+new_human_triads,0
+triad_cell,FILLED — PMID 25941364 + fulltext 27207544
+top_bet_1,mek:fruktoz=586588.092
+top_bet_2,mek:istah_davranis=470493.368
+top_bet_3,mek:hipotalamus=383407.817
+top_bet_4,mek:inflamasyon=158164.93
+top_bet_5,mek:CBF=136610.88
+top_bet_6,mek:DNL=134910.119
+top_bet_7,mek:leptin=123744.565
+top_bet_8,mek:FGF21=121445.455
+top_bet_9,mek:MRS_BRAIN_FRUCTOZ=104026.92
+top_bet_10,mek:PET_beyin_metabolizma=97528.088

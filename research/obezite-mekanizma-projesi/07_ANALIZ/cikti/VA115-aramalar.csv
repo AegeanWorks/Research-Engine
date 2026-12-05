@@ -1,0 +1,5 @@
+term,total_reported_hits,studies_returned,ncts
+fructose AND leptin,25,25,
+fructose AND (fMRI OR 'functional MRI'),0,0,
+fructose AND 'cerebral blood flow',0,0,
+fructose AND leptin AND imaging,4,4,NCT07099456;NCT04674033;NCT04434027;NCT01808846

@@ -1,0 +1,30 @@
+metric,value
+rule,source concentration (application 516)
+target,mek:bagirsak_beyin_ekseni
+distinct_sources_before,96
+distinct_sources_after,99
+genuinely_new_sources,PMID:41517237;PMID:41837300;PMID:42627161
+predicate_clearable,1
+verified_records,3
+counter_direction,42627161 HPA suppression rather than activation
+null_result,41837300/41517237 no hypothalamic circuit readout; MEASUREMENT_ABSENT
+bridges,41837300/41517237 -> fructose/inflammation; 42627161 -> hypothalamus/inflammation
+subagent_workflow,ses_dd462324fffeWPLFIFCADkSorW re-verified in main session
+human_triad,mouse and rat work; no human hypothalamic gut-brain plus fructose plus leptin measurement
+components,1
+largest,2028
+edges_added,15
+edges,6617
+nodes,2028
+new_human_triads,0
+triad_cell,FILLED — PMID 25941364 + fulltext 27207544
+top_bet_1,mek:fruktoz=653497.297
+top_bet_2,mek:istah_davranis=516065.817
+top_bet_3,mek:hipotalamus=439012.319
+top_bet_4,mek:inflamasyon=178795.862
+top_bet_5,mek:CBF=155346.759
+top_bet_6,mek:DNL=149475.715
+top_bet_7,mek:FGF21=138579.225
+top_bet_8,mek:leptin=133923.659
+top_bet_9,mek:MRS_BRAIN_FRUCTOZ=119860.427
+top_bet_10,mek:CB1=109841.56

@@ -1,0 +1,30 @@
+metric,value
+rule,source concentration (application 394)
+target,mek:POMC-AgRP
+distinct_sources_before,75
+distinct_sources_after,78
+genuinely_new_sources,PMID:21363936;PMID:37201523;PMID:39478220
+predicate_clearable,1
+verified_records,3
+counter_direction,37201523 feeding driven by Agrp-negative cells; 39478220 BNC2 place preference opposite AGRP and minimal acute POMC effect; 21363936 AgRP removal did not rescue POMC loss
+null_result,21363936 AgRP alone had no effect and no refeeding difference; MEASUREMENT_ABSENT
+bridges,37201523/39478220 -> hypothalamus/leptin/appetite; 21363936 -> hypothalamus/appetite
+subagent_workflow,ses_dd6c2b7fdfferZ3FEwrlSMTYWH re-verified in main session
+human_triad,mouse circuit work; no human hypothalamic POMC plus fructose plus leptin measurement
+components,1
+largest,1662
+edges_added,17
+edges,5171
+nodes,1662
+new_human_triads,0
+triad_cell,FILLED — PMID 25941364 + fulltext 27207544
+top_bet_1,mek:fruktoz=444560.194
+top_bet_2,mek:istah_davranis=354196.508
+top_bet_3,mek:hipotalamus=271503.282
+top_bet_4,mek:inflamasyon=116482.098
+top_bet_5,mek:leptin=99897.586
+top_bet_6,mek:DNL=98830.428
+top_bet_7,mek:CBF=96477.398
+top_bet_8,mek:FGF21=86024.785
+top_bet_9,mek:PET_beyin_metabolizma=81642.323
+top_bet_10,mek:MRS_BRAIN_FRUCTOZ=71253.057

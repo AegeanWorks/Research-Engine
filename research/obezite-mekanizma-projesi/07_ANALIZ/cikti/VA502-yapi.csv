@@ -1,0 +1,30 @@
+metric,value
+rule,source concentration (application 335)
+target,mek:bagirsak_beyin_ekseni
+distinct_sources_before,64
+distinct_sources_after,67
+genuinely_new_sources,PMID:41015152;PMID:41369590;PMID:41385561
+predicate_clearable,1
+verified_records,3
+counter_direction,41015152 GLP-1/vagal independence; 41369590 metabolic null; 41385561 receptor down with firing up
+null_result,41369590 no body-weight or glucose change; 41385561 no intake/leptin readout; MEASUREMENT_ABSENT
+bridges,41015152 -> appetite only
+subagent_workflow,ses_dd74f1aa5ffezfP8Yt2ljXTVNS re-verified in main session
+human_triad,mouse work; no human hypothalamic gut-brain plus fructose plus leptin measurement
+components,1
+largest,1488
+edges_added,12
+edges,4446
+nodes,1488
+new_human_triads,0
+triad_cell,FILLED — PMID 25941364 + fulltext 27207544
+top_bet_1,mek:fruktoz=357520.634
+top_bet_2,mek:istah_davranis=287476.843
+top_bet_3,mek:hipotalamus=206923.678
+top_bet_4,mek:inflamasyon=92844.777
+top_bet_5,mek:DNL=84080.099
+top_bet_6,mek:leptin=78715.697
+top_bet_7,mek:CBF=77153.134
+top_bet_8,mek:PET_beyin_metabolizma=66733.862
+top_bet_9,mek:FGF21=64433.926
+top_bet_10,mek:NG2_glia=53822.755

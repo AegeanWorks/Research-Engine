@@ -1,0 +1,30 @@
+metric,value
+rule,source concentration (application 511)
+target,mek:CB1
+distinct_sources_before,96
+distinct_sources_after,99
+genuinely_new_sources,PMID:39968488;PMID:41258240;PMID:41624158
+predicate_clearable,1
+verified_records,3
+counter_direction,41258240 CB2 mediates while CB1 unchanged
+null_result,41258240 CB1 null; 39968488 appetite not measured; MEASUREMENT_ABSENT
+bridges,none supported
+subagent_workflow,ses_dd47df78bffe6A95JHSxMG9M5a re-verified in main session
+human_triad,human and cell and rat work; no hypothalamic CB1 plus fructose plus leptin measurement
+components,1
+largest,2013
+edges_added,7
+edges,6561
+nodes,2013
+new_human_triads,0
+triad_cell,FILLED — PMID 25941364 + fulltext 27207544
+top_bet_1,mek:fruktoz=639644.23
+top_bet_2,mek:istah_davranis=510875.567
+top_bet_3,mek:hipotalamus=431046.083
+top_bet_4,mek:inflamasyon=176602.457
+top_bet_5,mek:CBF=153822.656
+top_bet_6,mek:DNL=148474.291
+top_bet_7,mek:leptin=132513.897
+top_bet_8,mek:FGF21=131789.544
+top_bet_9,mek:MRS_BRAIN_FRUCTOZ=114976.452
+top_bet_10,mek:CB1=109008.746

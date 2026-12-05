@@ -1,0 +1,30 @@
+metric,value
+rule,source concentration (application 508)
+target,mek:ürik_asit
+distinct_sources_before,95
+distinct_sources_after,98
+genuinely_new_sources,PMID:23035112;PMID:23112875;PMID:28214020
+predicate_clearable,1
+verified_records,3
+counter_direction,28214020 independent rather than mediated association
+null_result,28214020 DNL not measured and no mediation; MEASUREMENT_ABSENT
+bridges,23112875 -> KHK/fructose; 23035112 -> DNL/fructose; 28214020 -> fructose
+subagent_workflow,ses_dd4a3b9a7ffeD4yucsGYfxBzbz re-verified in main session
+human_triad,"human cells, mice and children; no hypothalamic urate plus fructose plus leptin measurement"
+components,1
+largest,2004
+edges_added,12
+edges,6525
+nodes,2004
+new_human_triads,0
+triad_cell,FILLED — PMID 25941364 + fulltext 27207544
+top_bet_1,mek:fruktoz=634810.123
+top_bet_2,mek:istah_davranis=509352.455
+top_bet_3,mek:hipotalamus=425118.667
+top_bet_4,mek:inflamasyon=174698.543
+top_bet_5,mek:CBF=152011.959
+top_bet_6,mek:DNL=147784.07
+top_bet_7,mek:leptin=131762.317
+top_bet_8,mek:FGF21=131339.67
+top_bet_9,mek:MRS_BRAIN_FRUCTOZ=114500.789
+top_bet_10,mek:NG2_glia=106221.922

@@ -1,0 +1,31 @@
+metric,value
+rule,source concentration (application 252)
+target,mek:RS_fMRI
+distinct_sources_before,48
+distinct_sources_after,51
+genuinely_new_sources,PMID:32267660;PMID:41532333;PMID:42170361
+predicate_clearable,1
+verified_records,3
+counter_direction,32267660 BMI-connectivity sign reversed between rest and cue; 42170361 obese versus obesity-resistant phenotypes diverged
+null_result,No hypothalamic or CBF readout in these RS-fMRI records; 32267660 mixed rest plus task design
+bridges,41532333/42170361/32267660 -> appetite; 32267660 -> food-cue fMRI
+subagent_workflow,"candidate discovery by explore subagent ses_dd816167dffegoUlhuPzB5xvXB; all 3 PMIDs re-verified in main session, 42170361 after three HTTP 503 retries"
+already_in_graph,"preprints PPR1374921/PPR1364787, review 42834263, EEG 41807824 and task-PPI 36056618 excluded"
+human_triad,human and rat resting-state fMRI; no hypothalamic fructose plus appetite/leptin in one record
+components,1
+largest,1239
+edges_added,11
+edges,3279
+nodes,1239
+new_human_triads,0
+triad_cell,FILLED — PMID 25941364 + fulltext 27207544
+top_bet_1,mek:fruktoz=274447.348
+top_bet_2,mek:istah_davranis=190426.307
+top_bet_3,mek:hipotalamus=126386.032
+top_bet_4,mek:inflamasyon=66492.506
+top_bet_5,mek:leptin=59121.441
+top_bet_6,mek:CBF=49029.846
+top_bet_7,mek:PET_beyin_metabolizma=48982.066
+top_bet_8,mek:DNL=48573.904
+top_bet_9,mek:FGF21=45693.06
+top_bet_10,mek:poliyol_yolu=42203.481

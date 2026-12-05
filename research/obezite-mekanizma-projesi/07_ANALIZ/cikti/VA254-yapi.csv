@@ -1,0 +1,30 @@
+metric,value
+rule,source concentration (application 87)
+target,mek:MRS_BRAIN_FRUCTOZ
+distinct_sources_before,20
+distinct_sources_after,23
+genuinely_new_sources,PMID:38472611;PMID:38922704;PMID:40717267
+predicate_clearable,1
+verified_records,3
+method_limit,40717267 3T-vs-7T systematic biases and creatine referencing made differences worse
+bridges,40717267 -> hypothalamus; 38922704 -> BBB (blood-borne glyceraldehyde)
+partial,"38472611 deuterium glucose tracer, n=6 males, not fructose-specific"
+already_in_graph,"41185142, 42216701, 41873554 present; not re-counted"
+human_triad,human hypothalamic MRS but no fructose and no appetite/leptin outcome
+components,1
+largest,744
+edges_added,7
+edges,1381
+nodes,744
+new_human_triads,0
+triad_cell,FILLED — PMID 25941364 + fulltext 27207544
+top_bet_1,mek:fruktoz=122126.994
+top_bet_2,mek:istah_davranis=58904.346
+top_bet_3,mek:hipotalamus=49632.505
+top_bet_4,mek:leptin=33472.178
+top_bet_5,mek:POMC-AgRP=21626.039
+top_bet_6,mek:inflamasyon=20134.404
+top_bet_7,mek:DNL=15843.924
+top_bet_8,mek:CBF=15317.475
+top_bet_9,mek:KHK=14183.682
+top_bet_10,mek:FGF21=14062.915

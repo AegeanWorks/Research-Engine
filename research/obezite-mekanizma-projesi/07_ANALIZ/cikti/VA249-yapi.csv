@@ -1,0 +1,30 @@
+metric,value
+rule,source concentration (application 82)
+target,mek:AMPK
+distinct_sources_before,20
+distinct_sources_after,23
+genuinely_new_sources,PMID:32492936;PMID:39922455;PMID:43103266
+predicate_clearable,1
+verified_records,3
+null_result,32492936 chronic fructose did not change AMPK mRNA or subunit transcripts in human islets; MEASUREMENT_ABSENT at transcript level
+human_evidence,"32492936 human islets, but pancreatic not hypothalamic and no appetite/leptin outcome"
+partial,39922455 liver genetic model; 43103266 protective direction with HFD+fructose
+already_in_graph,"41525196, 43030109, 41775972, 39403317 present; not re-counted"
+human_triad,no human hypothalamic AMPK + fructose + appetite/leptin measurement
+components,1
+largest,729
+edges_added,6
+edges,1343
+nodes,729
+new_human_triads,0
+triad_cell,FILLED — PMID 25941364 + fulltext 27207544
+top_bet_1,mek:fruktoz=118312.012
+top_bet_2,mek:istah_davranis=56711.955
+top_bet_3,mek:hipotalamus=46354.133
+top_bet_4,mek:leptin=32677.346
+top_bet_5,mek:POMC-AgRP=21203.449
+top_bet_6,mek:inflamasyon=19826.461
+top_bet_7,mek:CBF=15011.386
+top_bet_8,mek:KHK=13979.741
+top_bet_9,mek:FGF21=13824.728
+top_bet_10,mek:DNL=13410.708

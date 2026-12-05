@@ -1,0 +1,4 @@
+pmid,species,finding,attached
+40334788,MOUSE HF/HFr 24 wk + fructose water 14 d 2025 (J Nutr),"fructose raised hepatic DNL together with mitochondrial oxygen consumption, ROS and TCA flux; steatosis similar between HF and HF/HFr groups",yes - EVIDENCE + MEASUREMENT_ABSENT (no steatosis difference) + PARTIAL
+28559436,RAT male/female/OVX HFFD 12 wk 2017 (Am J Physiol Endocrinol Metab),"females developed more steatosis with lipogenic proteins while males showed liver injury, inflammation and oxidative stress; hepatic FGF21 rose only in males; ovariectomy lowered FGF21 and worsened fat, estrogen restored it",yes - ANIMAL + PARTIAL (sex-specific) + FGF21/inflammation bridges
+42172899,MOUSE hepatocyte Bckdha KO 2026 (BBRC),"fructose suppressed hepatic BCAA catabolism; Bckdha deficiency aggravated fructose-induced lipid accumulation and induced DNL genes Srebf1, Acaca, Fasn, Scd1 and Elovl6",yes - ANIMAL + PARTIAL (BCAA-catabolism layer)

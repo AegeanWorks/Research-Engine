@@ -1,0 +1,4 @@
+pmid,species,finding,attached
+23524969,MOUSE D2 knockdown in pituitary and astrocytes with hypothalamic T3 2013 (Journal of Clinical Investigation),tanycytes rather than astrocytes mediated mediobasal hypothalamic T4 to T3 conversion and preserved negative feedback,yes - ANIMAL_MECHANISM + hypothalamus/astrocyte counter
+28883467,MOUSE tanycyte Galphaq/11 deletion with TRH axis output 2017 (Nature Communications),TRH raised tanycyte calcium and endfeet shielding while deletion enhanced the HPT response,yes - ANIMAL_MECHANISM + PARTIAL + hypothalamus bridge
+23804023,MOUSE GLAST lineage tracing of alpha tanycytes and FGF responsive progenitors 2013 (Nature Communications),alpha tanycytes self renewed into tanycytes astrocytes and sparse neurons while beta cells were not neurospherogenic,yes - ANIMAL_MECHANISM + PARTIAL + hypothalamus/astrocyte bridges

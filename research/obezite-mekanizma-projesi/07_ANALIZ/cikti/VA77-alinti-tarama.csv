@@ -1,0 +1,6 @@
+pmid,year,title,species,components,missing,verdict
+42269609,2026,Attenuated hypothalamic response to fructose via a dedicated gut-brain pathway,MOUSE,fructose + hypothalamic AgRP activity + PYY/Y2 vagal,leptin YOK; insan YOK,NEAR_MISS_WRONG_SPECIES
+37108533,2023,Hypothalamic Reactivity and Connectivity following Intravenous Glucose Administration,HUMAN,"31 ozne, IV glukoz/saline crossover, hipotalamik fMRI",fruktoz YOK; leptin YOK,NEAR_MISS_WRONG_SUGAR
+40653085,2025,Fructose-induced synaptic and neuronal adaptations at NPY/AgRP neurons,MOUSE,fruktoz + arcuate NPY/AgRP patch-clamp,leptin YOK; insan YOK,NEAR_MISS_WRONG_SPECIES
+26478187,2016,Post-exercise appetite was affected by fructose content but not glycemic index,HUMAN,fruktoz + istah,CNS olcumu YOK; leptin YOK,PARTIAL_MEASUREMENT
+SUMMARY,,Semantic Scholar DOI citations: 105 works inspected (100 abstract + 5 title),,insan fruktoz+CNS+leptin uculusu: 0,OpenAlex 136 / SS 105 / Europe PMC 74 — indeks kapsamalari farkli,NO_NEW_HUMAN_TRIAD

@@ -1,0 +1,30 @@
+metric,value
+rule,source concentration (application 456)
+target,mek:fNIRS
+distinct_sources_before,86
+distinct_sources_after,89
+genuinely_new_sources,PMID:34602995;PMID:36523435;PMID:36961779
+predicate_clearable,1
+verified_records,3
+counter_direction,34602995 lower oxygenation with better performance; 36961779 behavioural gain without fNIRS change
+null_result,34602995 glucose null; 36523435 masseter and heart rate null; MEASUREMENT_ABSENT
+bridges,34602995 -> CBF partial; 36523435 -> appetite partial
+subagent_workflow,ses_dd659b441ffeDbXJ5u72foYxZw re-verified in main session
+human_triad,human cohorts; no hypothalamic fNIRS plus fructose plus leptin measurement
+components,1
+largest,1848
+edges_added,9
+edges,5897
+nodes,1848
+new_human_triads,0
+triad_cell,FILLED — PMID 25941364 + fulltext 27207544
+top_bet_1,mek:fruktoz=547120.072
+top_bet_2,mek:istah_davranis=439551.41
+top_bet_3,mek:hipotalamus=344531.155
+top_bet_4,mek:inflamasyon=147502.087
+top_bet_5,mek:CBF=125372.133
+top_bet_6,mek:DNL=124463.997
+top_bet_7,mek:leptin=116091.322
+top_bet_8,mek:FGF21=114699.073
+top_bet_9,mek:MRS_BRAIN_FRUCTOZ=92416.671
+top_bet_10,mek:PET_beyin_metabolizma=92363.515

@@ -1,0 +1,30 @@
+metric,value
+rule,source concentration (application 559)
+target,mek:GLUT5
+distinct_sources_before,105
+distinct_sources_after,108
+genuinely_new_sources,PMID:21489572;PMID:21890532;PMID:33558456
+predicate_clearable,1
+verified_records,3
+counter_direction,21489572 effects independent of excess energy; 33558456 human correlation not causal; 21890532 polyol inhibition lowers product
+null_result,33558456 urate unmeasured; MEASUREMENT_ABSENT
+bridges,21489572 -> fructose/DNL/KHK/urate; 33558456 -> fructose/KHK/polyol/DNL; 21890532 -> fructose/endogenous route
+human_triad,rat and human tissue work; no human hypothalamic GLUT5 plus fructose plus leptin measurement
+subagent_workflow,ses_dd36c1e51ffeyUJkNV2hB3aMI5 re-verified in main session
+components,1
+largest,2157
+edges_added,19
+edges,7101
+nodes,2157
+new_human_triads,0
+triad_cell,FILLED — PMID 25941364 + fulltext 27207544
+top_bet_1,mek:fruktoz=735402.832
+top_bet_2,mek:istah_davranis=588246.713
+top_bet_3,mek:hipotalamus=506102.908
+top_bet_4,mek:inflamasyon=204191.319
+top_bet_5,mek:CBF=182055.702
+top_bet_6,mek:DNL=170554.01
+top_bet_7,mek:FGF21=157083.902
+top_bet_8,mek:leptin=144371.131
+top_bet_9,mek:MRS_BRAIN_FRUCTOZ=131528.02
+top_bet_10,mek:CB1=126049.397

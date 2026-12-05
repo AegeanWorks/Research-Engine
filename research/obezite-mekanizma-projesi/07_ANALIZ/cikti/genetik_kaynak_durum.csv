@@ -1,0 +1,10 @@
+kaynak,url,http,tip,ilk
+GWAS Cat · gen ilişkileri (FTO),https://www.ebi.ac.uk/gwas/rest/api/genes/FTO/associations?size=2,404,JSON,"{""timestamp"":1790310621316,""status"":404,""error"":""Not Found"",""message"":""No message available"",""path"":"
+GWAS Cat · efo trait arama (BMI),https://www.ebi.ac.uk/gwas/rest/api/efoTraits/search/findByTrait?trait=body%20mass%20index,404,metin,
+GWAS Cat · study arama,https://www.ebi.ac.uk/gwas/rest/api/studies/search/findByEfoTrait?efoTrait=EFO_0004340&size=2,200,JSON,"{   ""_embedded"" : {     ""studies"" : [ ]   },   ""_links"" : {     ""self"" : {       ""href"" : ""https://w"
+OpenTargets · GraphQL ping,https://api.platform.opentargets.org/api/v4/graphql,200,JSON,"{""data"":{""meta"":{""name"":""Open Targets GraphQL & REST API Beta"",""apiVersion"":{""x"":""26"",""y"":""9"",""z"":""0"
+Ensembl · gen ara (NNMT),https://rest.ensembl.org/lookup/symbol/homo_sapiens/NNMT?content-type=application/json,200,JSON,"{""seq_region_name"":""11"",""assembly_name"":""GRCh38"",""db_type"":""core"",""biotype"":""protein_coding"",""object"
+gnomAD · GraphQL ping,https://gnomad.broadinstitute.org/api,400,JSON,"{""errors"":[{""message"":""Cannot query field \""name\"" on type \""BrowserMetadata\""."",""locations"":[{""line"
+MyGene · toplu sorgu,https://mygene.info/v3/query?q=symbol:NNMT&species=human,200,JSON,"{""took"":1,""total"":1,""max_score"":19.192287,""hits"":[{""_id"":""4837"",""_score"":19.192287,""entrezgene"":""483"
+NCBI eutils · ClinVar,https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esearch.fcgi?db=clinvar&term=MC4R&retmode=json&retmax=2,200,JSON,"{""header"":{""type"":""esearch"",""version"":""0.3""},""esearchresult"":{""count"":""391"",""retmax"":""2"",""retstart"":"
+GIANT BMI özet ist. (dizin),https://portals.broadinstitute.org/collaboration/giant/index.php/GIANT_consortium_data_files,200,HTML (veri değil),"<!DOCTYPE html> <html class=""client-nojs"" lang=""en"" dir=""ltr""> <head> <meta charset=""UTF-8""/> <title"

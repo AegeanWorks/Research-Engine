@@ -1,0 +1,4 @@
+pmid,species,finding,attached
+42415272,HUMAN n=39 six scans/day 2026 (Hum Brain Mapp),ReHo reliable across sessions while ALFF/fALFF showed diurnal variation and declined with longer inter-scan intervals; limbic and subcortical regions had low reliability with a 10:00 dip,yes - EVIDENCE + PARTIAL + MEASUREMENT_ABSENT (method reliability)
+42129352,HUMAN children OW/OB n=38 vs NW n=68 2026 (Int J Obes),altered prefrontal-caudate functional and effective connectivity; baseline caudate-to-caudate and vmPFC-to-SFG connectivity predicted eating behaviour changes at 1-year follow-up,yes - EVIDENCE + TEMPORAL + appetite bridge
+41443331,MOUSE amylin rs-fMRI 2026 (Mol Metab),"peripheral amylin rapidly reconfigured networks via area postrema, parabrachial nucleus, hypothalamus and mesolimbic circuits; all effects absent in RAMP1/3 knockout mice",yes - ANIMAL + CVO/hypothalamus/appetite bridges (KO null)

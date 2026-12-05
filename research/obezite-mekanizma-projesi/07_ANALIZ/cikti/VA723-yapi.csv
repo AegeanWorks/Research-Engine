@@ -1,0 +1,30 @@
+metric,value
+rule,source concentration (application 557)
+target,mek:CB1
+distinct_sources_before,105
+distinct_sources_after,108
+genuinely_new_sources,PMID:41254232;PMID:41781471;PMID:43031926
+predicate_clearable,1
+verified_records,3
+counter_direction,41781471 cachectic weight loss with eCB lipids opposite to obesity; 43031926 mixed oil cannot assign CB1 causality
+null_result,43031926/41254232/41781471 no hypothalamic leptin or fructose co-measurement; MEASUREMENT_ABSENT
+bridges,43031926 -> inflammation; 41254232 -> appetite
+human_triad,rat and mouse work; no human hypothalamic CB1 plus fructose plus leptin measurement
+subagent_workflow,ses_dd36c4ef1ffeihJxW852x2VDZQ re-verified in main session
+components,1
+largest,2151
+edges_added,14
+edges,7073
+nodes,2151
+new_human_triads,0
+triad_cell,FILLED — PMID 25941364 + fulltext 27207544
+top_bet_1,mek:fruktoz=730463.212
+top_bet_2,mek:istah_davranis=586513.379
+top_bet_3,mek:hipotalamus=502722.208
+top_bet_4,mek:inflamasyon=203745.339
+top_bet_5,mek:CBF=177130.221
+top_bet_6,mek:DNL=169580.087
+top_bet_7,mek:FGF21=156104.538
+top_bet_8,mek:leptin=144079.222
+top_bet_9,mek:MRS_BRAIN_FRUCTOZ=131097.644
+top_bet_10,mek:CB1=125663.606

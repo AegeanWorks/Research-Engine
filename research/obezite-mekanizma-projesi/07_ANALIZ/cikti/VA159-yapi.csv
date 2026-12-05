@@ -1,0 +1,26 @@
+metric,value
+rule,weak-evidence hub (application 9 — FINAL)
+target,mek:NG2_glia
+verified_records,4
+preprint,"PPR911489 (bioRxiv, PREPRINT_MECHANISM)"
+remaining_weak_hubs,9
+remaining_list,mek:inflamasyon;mek:bagirsak_beyin_ekseni;mek:ürik_asit;mek:fNIRS;mek:PET_beyin_metabolizma;mek:RS_fMRI;mek:CB1;mek:NG2_glia;mek:STAT3
+all_remaining_previously_targeted,True
+rule_fixed_point,"applying the rule adds non-fulltext edges, so the zero-FULLTEXT_VERIFIED condition never clears"
+components,1
+largest,446
+edges_added,10
+edges,881
+nodes,446
+new_human_triads,0
+triad_cell,FILLED — PMID 25941364 + fulltext 27207544
+top_bet_1,mek:fruktoz=43936.494
+top_bet_2,mek:istah_davranis=21173.119
+top_bet_3,mek:hipotalamus=18436.001
+top_bet_4,mek:leptin=17641.743
+top_bet_5,mek:POMC-AgRP=12542.281
+top_bet_6,mek:inflamasyon=8324.353
+top_bet_7,iddia:2263=7761.794
+top_bet_8,mek:tanycit=5616.059
+top_bet_9,PMID:25941364=5399.108
+top_bet_10,mek:bagirsak_beyin_ekseni=4533.041

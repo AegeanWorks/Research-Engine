@@ -1,0 +1,9 @@
+item,value,verdict
+SS offset 100-400,400 kayit indirildi (next=500),CAP_BYPASS_OK
+Europe PMC cap,offSet<=49; ~350 kayit erisilemez,NON_ANSWER
+toplam SS alinti kaydi,~500 (offset 0-500),SCANNED_TITLES
+yeni insan uculusu,0 — 26107810'da leptin olcumu yok,NEAR_MISS
+CANDIDATE:27207544,Altered Brain Response to Drinking Glucose and Fructose in Obese Adolescents,LEDGER'DA VAR — tekrar eklenmedi
+CANDIDATE:23280226,"Fructose vs Glucose regional cerebral blood flow, appetite/reward",LEDGER'DA VAR (3 atif)
+CANDIDATE:25449399,Effects of sugar solutions on hypothalamic appetite regulation,TAM METIN OKUNMADI — aday olarak kayitli
+CANDIDATE:26537945,"No difference in ad libitum energy intake, fructose/glucose/HFCS",LEDGER'DA VAR

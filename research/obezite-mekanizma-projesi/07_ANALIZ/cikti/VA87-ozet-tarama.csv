@@ -1,0 +1,13 @@
+scope,records,level,hits,result,verdict
+Semantic Scholar DOI:10.1210/jc.2003-031855 citations,~500 (5 offset pages),abstract (100) + abstract (400 deeper),19 leptin mentions with CNS/fructose keywords,0 human fructose+CNS+leptin triad,SYSTEMATIC_NULL
+Europe PMC /citations,452 (offSet<=49 accessible),first 100 full list + deep slice,,0 triad,PARTIAL_NULL
+OpenAlex cited-by W1854089373,136,"unread (429, API key needed)",,—,NON_ANSWER
+LEPTIN_HIT:30572328,RAT,Chronic stress + fructose diet: hypothalamic insulin signaling,,,NO_HUMAN_TRIAD
+LEPTIN_HIT:26376619,REVIEW,"Sugar consumption, metabolic disease and obesity",,,NO_HUMAN_TRIAD
+LEPTIN_HIT:29961406,ANIMAL,"Maternal HFCS/sucrose: CD36, leptin, ghrelin fetal programming",,,NO_HUMAN_TRIAD
+LEPTIN_HIT:28353649,REVIEW,High dietary fructose: direct/indirect dangerous factors,,,NO_HUMAN_TRIAD
+LEPTIN_HIT:21684298,RAT,"Dietary fructose, fat and leptin responsiveness",,,NO_HUMAN_TRIAD
+LEPTIN_HIT:18703413,RAT,Fructose-induced leptin resistance exacerbates weight gain,,,NO_HUMAN_TRIAD
+LEPTIN_HIT:18784330,REVIEW,Fructose-induced leptin resistance: discovery,,,NO_HUMAN_TRIAD
+LEPTIN_HIT:19064538,REVIEW,Endocrine and metabolic effects of sweetened beverages,,,NO_HUMAN_TRIAD
+LEPTIN_HIT:23512943,HUMAN,"SSB -> leptin (already linked VA83, no CNS)",,,NO_HUMAN_TRIAD

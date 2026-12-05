@@ -1,0 +1,4 @@
+pmid,species,finding,attached
+34734493,HUMAN ABCD n=169 + n=238 2021 (Obesity),MBH/amygdala T2 ratio associated with baseline BMI z-score and predicted 1-year adiposity gain in children at risk for obesity,yes - EVIDENCE + TEMPORAL + PARTIAL (association only)
+33084253,HUMAN n=31 multi-site pilot 2021 (Pediatr Obes),no study-site differences in T2 relaxation across nine ROIs; regional differences present; MBH gliosis associated with increased adiposity in children,yes - EVIDENCE + PARTIAL (small multi-site pilot)
+24914942,MOUSE HFD 16 weeks + chow 4 weeks 2014 (Endocrinology),"astrocyte/microglial activation in arcuate nucleus largely REVERSED after diet reversal, but MRI T2 signal did NOT detect the reversal; POMC neuron number unchanged across groups",yes - ANIMAL + TEMPORAL + MEASUREMENT_ABSENT + POMC bridge

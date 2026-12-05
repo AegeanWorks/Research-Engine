@@ -1,0 +1,30 @@
+metric,value
+rule,source concentration (application 423)
+target,mek:fMRI_food_cue
+distinct_sources_before,80
+distinct_sources_after,83
+genuinely_new_sources,PMID:18568078;PMID:21169809;PMID:21926468
+predicate_clearable,1
+verified_records,3
+counter_direction,21926468 glucose linked inhibition absent in obesity; 18568078 leptin reverses weight-loss reactivity; 21169809 reactivity falls after surgery
+null_result,18568078 leptin deficient weight-reduced state; fructose unmeasured in all; MEASUREMENT_ABSENT
+bridges,all -> appetite; 18568078 -> leptin/hypothalamus
+subagent_workflow,ses_dd69135d0ffeXYXjJhbvJyWpLw re-verified in main session
+human_triad,human clamp and surgery studies; no hypothalamic fructose plus cue fMRI plus leptin measurement
+components,1
+largest,1749
+edges_added,11
+edges,5524
+nodes,1749
+new_human_triads,0
+triad_cell,FILLED — PMID 25941364 + fulltext 27207544
+top_bet_1,mek:fruktoz=491842.803
+top_bet_2,mek:istah_davranis=391612.721
+top_bet_3,mek:hipotalamus=306156.39
+top_bet_4,mek:inflamasyon=131537.999
+top_bet_5,mek:DNL=109731.672
+top_bet_6,mek:CBF=108397.07
+top_bet_7,mek:leptin=107081.854
+top_bet_8,mek:FGF21=99357.33
+top_bet_9,mek:PET_beyin_metabolizma=85578.333
+top_bet_10,mek:MRS_BRAIN_FRUCTOZ=78458.648

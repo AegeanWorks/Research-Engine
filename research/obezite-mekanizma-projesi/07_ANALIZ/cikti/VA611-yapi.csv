@@ -1,0 +1,30 @@
+metric,value
+rule,source concentration (application 445)
+target,mek:CVO
+distinct_sources_before,84
+distinct_sources_after,87
+genuinely_new_sources,PMID:37391028;PMID:38805791;PMID:39607925
+predicate_clearable,1
+verified_records,3
+counter_direction,39607925 absent thirst despite deficit; 37391028 no vascular BBB labelling
+null_result,37391028 BBB and receptor internalisation nulls; mek:susuzluk absent so no thirst bridge; MEASUREMENT_ABSENT
+bridges,37391028 -> BBB/hypothalamus
+subagent_workflow,ses_dd663ef8dffexNxX8RvcMxRd2s re-verified in main session
+human_triad,"squirrel, human and mouse work; no human hypothalamic CVO plus fructose plus leptin measurement"
+components,1
+largest,1815
+edges_added,9
+edges,5776
+nodes,1815
+new_human_triads,0
+triad_cell,FILLED — PMID 25941364 + fulltext 27207544
+top_bet_1,mek:fruktoz=526277.133
+top_bet_2,mek:istah_davranis=419776.777
+top_bet_3,mek:hipotalamus=334269.288
+top_bet_4,mek:inflamasyon=143125.885
+top_bet_5,mek:CBF=121409.235
+top_bet_6,mek:DNL=118758.105
+top_bet_7,mek:leptin=113988.941
+top_bet_8,mek:FGF21=108704.281
+top_bet_9,mek:PET_beyin_metabolizma=89069.118
+top_bet_10,mek:MRS_BRAIN_FRUCTOZ=86742.232

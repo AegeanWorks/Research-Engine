@@ -1,0 +1,4 @@
+query,total_count,triad_found,note
+AREA[InterventionName]fructose AND AREA[OutcomeMeasureTitle](leptin) AND AREA[OutcomeMeasureTitle](appetite OR hypothalamic OR brain),0,NO,"CT.gov v2 API, 0 kayit"
+fructose AND (fMRI OR magnetic resonance OR hypothalamic),65,NO,"en yakinlar karaciger/kas MRS, egzersiz, gebelik — uculu yok"
+kumulatif,,0,"T578/T588 + VA59(12) + VA61(10) + VA62(2 CT.gov) = 24 arama, 0 uculu"

@@ -1,0 +1,30 @@
+metric,value
+rule,source concentration (application 518)
+target,mek:hipotalamik_gliosis
+distinct_sources_before,96
+distinct_sources_after,99
+genuinely_new_sources,PMID:29422055;PMID:32222288;PMID:34093866
+predicate_clearable,1
+verified_records,3
+counter_direction,34093866 gliosis protective; 29422055 in vivo in vitro discordance; 32222288 early IL10 versus late TNF
+null_result,29422055 in vitro null; 32222288 early astrocyte TNF null; MEASUREMENT_ABSENT
+bridges,all -> hypothalamus/astrocyte; 29422055/32222288 -> microglia; 34093866/32222288 -> inflammation
+subagent_workflow,ses_dd4619422ffef33M2OlRBfFA2f re-verified in main session
+human_triad,mouse work; no human hypothalamic gliosis plus fructose plus leptin measurement
+components,1
+largest,2034
+edges_added,18
+edges,6643
+nodes,2034
+new_human_triads,0
+triad_cell,FILLED — PMID 25941364 + fulltext 27207544
+top_bet_1,mek:fruktoz=655311.228
+top_bet_2,mek:istah_davranis=519782.013
+top_bet_3,mek:hipotalamus=443049.522
+top_bet_4,mek:inflamasyon=179982.109
+top_bet_5,mek:CBF=157972.456
+top_bet_6,mek:DNL=149808.178
+top_bet_7,mek:FGF21=139179.013
+top_bet_8,mek:leptin=134252.848
+top_bet_9,mek:MRS_BRAIN_FRUCTOZ=120218.864
+top_bet_10,mek:CB1=110176.105

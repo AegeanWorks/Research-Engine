@@ -1,0 +1,32 @@
+metric,value
+rule,source concentration (application 138)
+target,mek:ürik_asit
+distinct_sources_before,28
+distinct_sources_after,31
+genuinely_new_sources,PMID:42232530;PMID:42740985;PMID:42743064
+predicate_clearable,1
+verified_records,3
+null_results,42743064 no between-diet urate difference; 42232530 urate fell 43% with no CKD-MBD biomarker change; both MEASUREMENT_ABSENT
+counter_direction,42740985 urate-lowering therapy associated with increased cardiometabolic risk (HR 1.18) and mortality (HR 1.52)
+bridges,none added: renal/cardiometabolic/diet compartments without hypothalamic or fructose measures
+already_in_graph,"43016920, 42688589, 42930531, 42834140 present; reviews and preprints excluded"
+retries,EPMC fetch timed out; core abstracts retrieved via curl.exe against the same REST endpoints
+human_triad,three human studies; no hypothalamic uric acid + fructose + appetite/leptin measurement
+tier_cleared,no 28-source mek nodes remain after VA305
+components,1
+largest,897
+edges_added,8
+edges,1877
+nodes,897
+new_human_triads,0
+triad_cell,FILLED — PMID 25941364 + fulltext 27207544
+top_bet_1,mek:fruktoz=155675.057
+top_bet_2,mek:istah_davranis=93338.833
+top_bet_3,mek:hipotalamus=73328.5
+top_bet_4,mek:leptin=43619.112
+top_bet_5,mek:inflamasyon=31112.476
+top_bet_6,mek:POMC-AgRP=27440.631
+top_bet_7,mek:CBF=24969.932
+top_bet_8,mek:DNL=21964.521
+top_bet_9,mek:FGF21=20963.43
+top_bet_10,mek:KHK=20943.933

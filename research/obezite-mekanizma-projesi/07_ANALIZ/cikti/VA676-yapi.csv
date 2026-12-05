@@ -1,0 +1,30 @@
+metric,value
+rule,source concentration (application 510)
+target,mek:BBB
+distinct_sources_before,98
+distinct_sources_after,101
+genuinely_new_sources,PMID:41390724;PMID:42321883;PMID:43064339
+predicate_clearable,1
+verified_records,3
+counter_direction,42321883 acute disruption with null CBF link
+null_result,42321883 CBF absent; 43064339 no causal manipulation; MEASUREMENT_ABSENT
+bridges,41390724 -> inflammation
+subagent_workflow,ses_dd47e2f21ffevYNOjqYPCKgviW re-verified in main session
+human_triad,"mouse, cell and rat work; no human hypothalamic BBB plus fructose plus leptin measurement"
+components,1
+largest,2010
+edges_added,10
+edges,6554
+nodes,2010
+new_human_triads,0
+triad_cell,FILLED — PMID 25941364 + fulltext 27207544
+top_bet_1,mek:fruktoz=637587.741
+top_bet_2,mek:istah_davranis=510163.497
+top_bet_3,mek:hipotalamus=429332.486
+top_bet_4,mek:inflamasyon=176366.937
+top_bet_5,mek:CBF=153569.65
+top_bet_6,mek:DNL=148181.98
+top_bet_7,mek:leptin=132370.37
+top_bet_8,mek:FGF21=131674.622
+top_bet_9,mek:MRS_BRAIN_FRUCTOZ=114829.452
+top_bet_10,mek:NG2_glia=106582.117

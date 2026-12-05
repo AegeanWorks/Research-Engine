@@ -1,0 +1,18 @@
+metric,value
+fulltext_verified,4
+new_ledger_missing_study,PMID 15181085 Teff 2004 (human fructose->leptin)
+new_triad,0
+edges_added,5
+canonical_edges,135
+map_nodes,138
+triad_cell,FILLED — PMID 25941364
+top_bet_1,iddia:2263=3118.167
+top_bet_2,mek:POMC-AgRP=2499.0
+top_bet_3,mek:fruktoz=2353.5
+top_bet_4,mek:leptin=1657.333
+top_bet_5,mek:hipotalamus=1262.167
+top_bet_6,iddia:152=1198.333
+top_bet_7,PMID:42269609=1147.5
+top_bet_8,iddia:2632=661.5
+top_bet_9,iddia:2719=520.0
+top_bet_10,iddia:1943=426.0

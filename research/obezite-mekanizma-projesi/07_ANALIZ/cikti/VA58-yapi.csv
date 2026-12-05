@@ -1,0 +1,24 @@
+metric,value
+focus_nodes,12
+missing_evidence_endpoints,7
+evidence_links,11
+measurement_absent_links,7
+extended_components,1
+extended_nodes,19
+top_bet_1,mek:leptin=101.0
+top_bet_2,iddia:152=89.0
+top_bet_3,iddia:2263=84.0
+top_bet_4,mek:POMC-AgRP=48.0
+top_bet_5,mek:fruktoz=33.0
+top_bet_6,mek:hipotalamus=33.0
+top_bet_7,iddia:2719=32.0
+top_bet_8,katman:ACOT=17.0
+top_bet_9,iddia:1046=0.0
+top_bet_10,iddia:2151=0.0
+endpoint,iddia:2151 -> mek:hipotalamus (hops=isolated)
+endpoint,iddia:2214 -> mek:fruktoz (hops=isolated)
+endpoint,iddia:2250 -> mek:POMC-AgRP (hops=isolated)
+endpoint,iddia:2265 -> iddia:2263 (hops=isolated)
+endpoint,iddia:2268 -> iddia:2263 (hops=isolated)
+endpoint,iddia:2336 -> iddia:2263 (hops=isolated)
+endpoint,iddia:2632 -> mek:hipotalamus (hops=isolated)

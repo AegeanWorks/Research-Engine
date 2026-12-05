@@ -1,0 +1,31 @@
+metric,value
+rule,source concentration (application 215)
+target,mek:poliyol_yolu
+distinct_sources_before,41
+distinct_sources_after,44
+genuinely_new_sources,PMID:39764459;PMID:41212880;PMID:41394924
+predicate_clearable,1
+verified_records,3
+counter_direction,41394924 triple therapy reduced polyol-pathway activation; 39764459 ALR/SD inhibition lowered erythrocyte sorbitol and AGE
+null_result,41212880 cemtirestat had no effect on most skeletal parameters in ZDF rats; MEASUREMENT_ABSENT
+bridges,41394924 -> inflammation; 39764459 -> fructose context via sorbitol dehydrogenase (in vitro scope noted)
+already_in_graph,"42511318, 42548485, 42538062, 41089670 present; reviews and computational-only studies excluded"
+retries,EPMC fetch timed out; core abstracts retrieved via curl.exe against the same REST endpoints
+human_triad,rat diabetes models and human erythrocyte ex vivo work; no hypothalamic polyol + fructose + appetite/leptin measurement
+components,1
+largest,1128
+edges_added,10
+edges,2790
+nodes,1128
+new_human_triads,0
+triad_cell,FILLED — PMID 25941364 + fulltext 27207544
+top_bet_1,mek:fruktoz=231887.392
+top_bet_2,mek:istah_davranis=151080.458
+top_bet_3,mek:hipotalamus=108940.564
+top_bet_4,mek:inflamasyon=57021.577
+top_bet_5,mek:leptin=54024.227
+top_bet_6,mek:CBF=42077.318
+top_bet_7,mek:FGF21=37622.199
+top_bet_8,mek:DNL=36863.764
+top_bet_9,mek:PET_beyin_metabolizma=36829.132
+top_bet_10,mek:poliyol_yolu=35349.968

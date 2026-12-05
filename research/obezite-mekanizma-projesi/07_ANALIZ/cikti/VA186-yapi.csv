@@ -1,0 +1,28 @@
+metric,value
+rule,source concentration (application 19)
+target,mek:CBF
+correction,"VA185 claimed all >=8 nodes cleared - FALSE, audit showed CBF at 8 sources"
+distinct_sources_before,8
+distinct_sources_after,12
+genuinely_new_sources,PMID:41057689;PMID:41439617;PMID:41978122;PMID:42723264
+predicate_clearable,1
+verified_records,4
+human_records,"all four - 41057689, 41978122, 41439617, 42723264"
+scope_limit,"42723264 single-arm pilot; 41978122 and 41439617 may share a lab, source identity preserved"
+components,1
+largest,538
+edges_added,5
+edges,1034
+nodes,538
+new_human_triads,0
+triad_cell,FILLED — PMID 25941364 + fulltext 27207544
+top_bet_1,mek:fruktoz=68178.686
+top_bet_2,mek:istah_davranis=31099.443
+top_bet_3,mek:hipotalamus=26163.126
+top_bet_4,mek:leptin=21155.247
+top_bet_5,mek:POMC-AgRP=15227.594
+top_bet_6,mek:inflamasyon=12004.419
+top_bet_7,iddia:2263=8901.014
+top_bet_8,mek:bagirsak_beyin_ekseni=6815.675
+top_bet_9,mek:tanycit=6328.334
+top_bet_10,mek:PET_beyin_metabolizma=5939.693

@@ -1,0 +1,30 @@
+metric,value
+rule,source concentration (application 332)
+target,mek:ChREBP
+distinct_sources_before,64
+distinct_sources_after,67
+genuinely_new_sources,PMID:40024748;PMID:40079381;PMID:41161405
+predicate_clearable,1
+verified_records,3
+counter_direction,41161405 insulin represses ChREBP; 40079381 organic acids lower ChREBP-beta under fructose
+null_result,40024748 no additive ureagenic effect; MEASUREMENT_ABSENT
+bridges,all three -> DNL; 40079381 -> fructose/KHK
+subagent_workflow,ses_dd74fe816ffe4RzIE9xOW1ANVN re-verified in main session
+human_triad,cell and mouse work; no human hypothalamic ChREBP plus fructose plus leptin measurement
+components,1
+largest,1479
+edges_added,13
+edges,4403
+nodes,1479
+new_human_triads,0
+triad_cell,FILLED — PMID 25941364 + fulltext 27207544
+top_bet_1,mek:fruktoz=352293.214
+top_bet_2,mek:istah_davranis=282860.157
+top_bet_3,mek:hipotalamus=204291.908
+top_bet_4,mek:inflamasyon=92331.558
+top_bet_5,mek:DNL=83455.22
+top_bet_6,mek:leptin=78245.562
+top_bet_7,mek:CBF=76764.164
+top_bet_8,mek:PET_beyin_metabolizma=66326.875
+top_bet_9,mek:FGF21=63999.042
+top_bet_10,mek:NG2_glia=53486.517

@@ -1,0 +1,30 @@
+metric,value
+rule,source concentration (application 276)
+target,mek:ürik_asit
+distinct_sources_before,52
+distinct_sources_after,55
+genuinely_new_sources,PMID:40641858;PMID:42545761;PMID:42940323
+predicate_clearable,1
+verified_records,3
+counter_direction,42545761 urate lowering without metabolic or cardiac benefit
+null_result,"42545761 no benefit on LV mass, BP or insulin sensitivity and no fructose/KHK/DNL readout; MEASUREMENT_ABSENT"
+bridges,42940323 -> fructose/inflammation; 40641858 -> inflammation (asserted)
+subagent_workflow,ses_dd7dea34effexkZBGvVcCBltVC; all 3 PMIDs re-verified via EPMC core EXT_ID
+human_triad,human RCT/cohort and mouse model; no hypothalamic urate plus fructose plus leptin/appetite measurement
+components,1
+largest,1311
+edges_added,11
+edges,3605
+nodes,1311
+new_human_triads,0
+triad_cell,FILLED — PMID 25941364 + fulltext 27207544
+top_bet_1,mek:fruktoz=295681.655
+top_bet_2,mek:istah_davranis=217793.246
+top_bet_3,mek:hipotalamus=147011.463
+top_bet_4,mek:inflamasyon=73526.678
+top_bet_5,mek:leptin=66714.512
+top_bet_6,mek:DNL=57547.979
+top_bet_7,mek:CBF=55897.752
+top_bet_8,mek:PET_beyin_metabolizma=54728.73
+top_bet_9,mek:FGF21=49422.004
+top_bet_10,mek:poliyol_yolu=45417.689

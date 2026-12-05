@@ -1,0 +1,20 @@
+metric,value
+verified_records,7
+key_bridges,G6PC->tanycyte; leptin->tanycyte->POMC
+components,1
+largest,322
+edges_added,20
+edges,590
+nodes,322
+new_human_triads,0
+triad_cell,FILLED — PMID 25941364 + fulltext 27207544
+top_bet_1,mek:fruktoz=27186.855
+top_bet_2,mek:hipotalamus=10499.341
+top_bet_3,mek:leptin=10341.972
+top_bet_4,mek:POMC-AgRP=8382.174
+top_bet_5,mek:istah_davranis=6428.061
+top_bet_6,iddia:2263=5764.362
+top_bet_7,PMID:25941364=3928.015
+top_bet_8,mek:inflamasyon=2540.902
+top_bet_9,PMID:18627777=2488.198
+top_bet_10,PMID:18971329=2440.919

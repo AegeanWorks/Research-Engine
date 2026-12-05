@@ -1,0 +1,27 @@
+metric,value
+rule,"source concentration (application 13, threshold>=8)"
+target,mek:poliyol_yolu
+distinct_sources_before,5
+distinct_sources_after,9
+genuinely_new_sources,PMID:40973819;PMID:41154825;PMID:41897445;PMID:42548485
+predicate_clearable,1
+verified_records,4
+fructose_specific_record,"40973819 - SORD reverse reaction, NAD+/NADH shift from fructose+glucose"
+scope_limit,"all 4 new records are cancer/cell models, not neuro-metabolic in vivo"
+components,1
+largest,514
+edges_added,4
+edges,1002
+nodes,514
+new_human_triads,0
+triad_cell,FILLED — PMID 25941364 + fulltext 27207544
+top_bet_1,mek:fruktoz=62753.206
+top_bet_2,mek:istah_davranis=29394.471
+top_bet_3,mek:hipotalamus=22131.937
+top_bet_4,mek:leptin=20084.363
+top_bet_5,mek:POMC-AgRP=14494.573
+top_bet_6,mek:inflamasyon=11423.931
+top_bet_7,iddia:2263=8524.033
+top_bet_8,mek:bagirsak_beyin_ekseni=6482.308
+top_bet_9,mek:tanycit=6026.861
+top_bet_10,mek:PET_beyin_metabolizma=5669.309

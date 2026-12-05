@@ -1,0 +1,4 @@
+pmid,species,finding,attached
+41022303,MOUSE Dax1 in AgRP neurons with thermogenesis and CRFR1 suppression 2025 (Molecular Metabolism),AgRP specific Dax1 loss raised energy expenditure and BAT thermogenesis with DIO resistance in females,yes - ANIMAL_MECHANISM + EVIDENCE + MEASUREMENT_ABSENT + hypothalamus bridge
+41754099,MOUSE beta hydroxybutyrate with hypothalamic leptin insulin responsiveness and POMC 2026 (Nutrients),ketone enhanced leptin and insulin responses raised POMC and lowered food intake and weight gain,yes - EVIDENCE + PARTIAL + leptin/appetite/hypothalamus bridges
+42790775,MOUSE glucocorticoid receptor deletion in Lepr neurons with negative energy balance 2026 (Metabolism),AgRP fell under restriction while POMC neuron activation was null with reproductive endpoints,yes - EVIDENCE + PARTIAL + MEASUREMENT_ABSENT + counter-direction + hypothalamus/leptin bridges

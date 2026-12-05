@@ -1,0 +1,30 @@
+metric,value
+rule,source concentration (application 408)
+target,mek:KHK
+distinct_sources_before,79
+distinct_sources_after,82
+genuinely_new_sources,PMID:24876114;PMID:33490936;PMID:42362764
+predicate_clearable,1
+verified_records,3
+counter_direction,24876114 KHK knockout protected from diabetic kidney injury; 42362764 drug arms reversed MSG exacerbation
+null_result,42362764 no central or appetite readout; MEASUREMENT_ABSENT
+bridges,all -> fructose; 24876114 -> endogenous fructose pathway; 33490936 -> DNL
+subagent_workflow,ses_dd6b06b7dffebUHYf75wkwgMv5 re-verified in main session; duplicate 26316589 (already staged for GLUT5) replaced by 42362764
+human_triad,"mouse, rat and human tissue; no human hypothalamic KHK plus fructose plus leptin measurement"
+components,1
+largest,1704
+edges_added,13
+edges,5353
+nodes,1704
+new_human_triads,0
+triad_cell,FILLED — PMID 25941364 + fulltext 27207544
+top_bet_1,mek:fruktoz=466643.453
+top_bet_2,mek:istah_davranis=368964.311
+top_bet_3,mek:hipotalamus=290772.994
+top_bet_4,mek:inflamasyon=121969.74
+top_bet_5,mek:DNL=104597.586
+top_bet_6,mek:leptin=104089.629
+top_bet_7,mek:CBF=103208.271
+top_bet_8,mek:FGF21=91227.486
+top_bet_9,mek:PET_beyin_metabolizma=83433.631
+top_bet_10,mek:MRS_BRAIN_FRUCTOZ=76536.768

@@ -1,0 +1,27 @@
+metric,value
+rule,source concentration (application 27)
+target,mek:DNL
+distinct_sources_before,11
+distinct_sources_after,14
+genuinely_new_sources,PMID:41529695;PMID:42012683;PMID:42875375
+predicate_clearable,1
+verified_records,3
+human_records,41529695 and 42012683 - stable-isotope DNL/glucose flux
+temporal,"41529695 - DNL higher at night, measured by stable isotopes in humans"
+components,1
+largest,564
+edges_added,4
+edges,1064
+nodes,564
+new_human_triads,0
+triad_cell,FILLED — PMID 25941364 + fulltext 27207544
+top_bet_1,mek:fruktoz=75020.473
+top_bet_2,mek:istah_davranis=34988.797
+top_bet_3,mek:hipotalamus=28179.47
+top_bet_4,mek:leptin=22412.14
+top_bet_5,mek:POMC-AgRP=15987.978
+top_bet_6,mek:inflamasyon=12838.257
+top_bet_7,iddia:2263=9345.274
+top_bet_8,mek:DNL=7485.025
+top_bet_9,mek:bagirsak_beyin_ekseni=7139.898
+top_bet_10,mek:tanycit=6692.361

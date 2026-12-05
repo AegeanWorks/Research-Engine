@@ -1,0 +1,23 @@
+metric,value
+rule,weak-evidence hub (application 7)
+target,mek:STAT3
+verified_records,3
+temporal_context_source,PMID 42908474 (0/30/180 min leptin)
+unverified,42613859
+components,1
+largest,438
+edges_added,8
+edges,861
+nodes,438
+new_human_triads,0
+triad_cell,FILLED — PMID 25941364 + fulltext 27207544
+top_bet_1,mek:fruktoz=43144.844
+top_bet_2,mek:istah_davranis=19470.584
+top_bet_3,mek:hipotalamus=17609.089
+top_bet_4,mek:leptin=17196.042
+top_bet_5,mek:POMC-AgRP=12215.983
+top_bet_6,mek:inflamasyon=8198.036
+top_bet_7,iddia:2263=7585.667
+top_bet_8,mek:tanycit=5395.189
+top_bet_9,PMID:25941364=5223.767
+top_bet_10,mek:bagirsak_beyin_ekseni=4072.585

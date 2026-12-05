@@ -1,0 +1,30 @@
+metric,value
+rule,source concentration (application 334)
+target,mek:POMC-AgRP
+distinct_sources_before,64
+distinct_sources_after,67
+genuinely_new_sources,PMID:41265140;PMID:41702397;PMID:41912889
+predicate_clearable,1
+verified_records,3
+counter_direction,41265140 bile acids opposite intake directions; 41912889 enhanced leptin sensitivity against HFD
+null_result,41702397 leptin insulin fructose unmeasured; 41265140 leptin/adiposity unmeasured; MEASUREMENT_ABSENT
+bridges,all three -> hypothalamus/appetite; 41912889 -> leptin
+subagent_workflow,ses_dd74f647cffe3ZDxGza2EuUUEx re-verified in main session
+human_triad,mouse and chick work; no human hypothalamic POMC plus fructose plus leptin measurement
+components,1
+largest,1485
+edges_added,17
+edges,4434
+nodes,1485
+new_human_triads,0
+triad_cell,FILLED — PMID 25941364 + fulltext 27207544
+top_bet_1,mek:fruktoz=356493.999
+top_bet_2,mek:istah_davranis=285892.279
+top_bet_3,mek:hipotalamus=206232.053
+top_bet_4,mek:inflamasyon=92696.41
+top_bet_5,mek:DNL=83915.992
+top_bet_6,mek:leptin=78614.514
+top_bet_7,mek:CBF=77042.165
+top_bet_8,mek:PET_beyin_metabolizma=66602.523
+top_bet_9,mek:FGF21=64313.752
+top_bet_10,mek:NG2_glia=53713.398

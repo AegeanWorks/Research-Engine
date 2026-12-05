@@ -1,0 +1,30 @@
+metric,value
+rule,source concentration (application 330)
+target,mek:hipotalamik_gliosis
+distinct_sources_before,63
+distinct_sources_after,66
+genuinely_new_sources,PMID:31726089;PMID:31803004;PMID:33230896
+predicate_clearable,1
+verified_records,3
+counter_direction,31726089 gliosis fell while cytokines stayed unchanged
+null_result,31803004 gliosis not manipulated; 31726089 cytokine null; MEASUREMENT_ABSENT
+bridges,33230896/31803004/31726089 -> hypothalamus/astrocyte; 33230896/31803004 -> leptin; 31726089 -> inflammation null
+subagent_workflow,ses_dd7505fecffe5Tq6djMPrlqxM2 re-verified in main session
+human_triad,mouse and rat models; no human hypothalamic gliosis plus fructose plus leptin measurement
+components,1
+largest,1473
+edges_added,19
+edges,4378
+nodes,1473
+new_human_triads,0
+triad_cell,FILLED — PMID 25941364 + fulltext 27207544
+top_bet_1,mek:fruktoz=349746.426
+top_bet_2,mek:istah_davranis=280865.213
+top_bet_3,mek:hipotalamus=203069.495
+top_bet_4,mek:inflamasyon=91944.043
+top_bet_5,mek:DNL=79372.118
+top_bet_6,mek:leptin=78055.778
+top_bet_7,mek:CBF=76480.146
+top_bet_8,mek:PET_beyin_metabolizma=66033.049
+top_bet_9,mek:FGF21=63602.494
+top_bet_10,mek:NG2_glia=53279.11

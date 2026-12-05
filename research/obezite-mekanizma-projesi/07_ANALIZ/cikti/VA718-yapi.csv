@@ -1,0 +1,30 @@
+metric,value
+rule,source concentration (application 552)
+target,mek:FGF21
+distinct_sources_before,103
+distinct_sources_after,106
+genuinely_new_sources,PMID:28938434;PMID:30338119;PMID:32640184
+predicate_clearable,1
+verified_records,3
+counter_direction,28938434 insulin not glucose drives FGF21; 32640184 sugar suppressed while weight and expenditure null; 30338119 low-dose null
+null_result,28938434/32640184 no central-appetite-leptin co-measurement; MEASUREMENT_ABSENT
+bridges,30338119 -> fructose; 32640184 -> hypothalamus/appetite
+human_triad,human dose series and mouse work; no human hypothalamic FGF21 plus fructose plus leptin measurement
+subagent_workflow,ses_dd397cd8bffe9yPqiMBs6l7UKh re-verified in main session
+components,1
+largest,2136
+edges_added,10
+edges,7013
+nodes,2136
+new_human_triads,0
+triad_cell,FILLED — PMID 25941364 + fulltext 27207544
+top_bet_1,mek:fruktoz=722257.191
+top_bet_2,mek:istah_davranis=580198.526
+top_bet_3,mek:hipotalamus=490861.829
+top_bet_4,mek:inflamasyon=200986.564
+top_bet_5,mek:CBF=175610.395
+top_bet_6,mek:DNL=167171.338
+top_bet_7,mek:FGF21=155058.078
+top_bet_8,mek:leptin=143200.226
+top_bet_9,mek:MRS_BRAIN_FRUCTOZ=130182.053
+top_bet_10,mek:CB1=121086.397

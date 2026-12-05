@@ -1,0 +1,30 @@
+metric,value
+rule,source concentration (application 520)
+target,mek:AMPK
+distinct_sources_before,98
+distinct_sources_after,101
+genuinely_new_sources,PMID:41294864;PMID:42893482;PMID:42952933
+predicate_clearable,1
+verified_records,3
+counter_direction,41294864 AICAR works without AMPK
+null_result,41294864 AMPK null; MEASUREMENT_ABSENT
+bridges,42893482/42952933 -> DNL
+subagent_workflow,ses_dd4475b18ffeFbYe3Djam0gKt2 re-verified in main session
+human_triad,"mouse, mouse and cell work; no hypothalamic AMPK plus fructose plus leptin measurement"
+components,1
+largest,2040
+edges_added,9
+edges,6666
+nodes,2040
+new_human_triads,0
+triad_cell,FILLED — PMID 25941364 + fulltext 27207544
+top_bet_1,mek:fruktoz=658533.35
+top_bet_2,mek:istah_davranis=521613.629
+top_bet_3,mek:hipotalamus=444442.899
+top_bet_4,mek:inflamasyon=180606.899
+top_bet_5,mek:CBF=158420.764
+top_bet_6,mek:DNL=156705.3
+top_bet_7,mek:FGF21=139966.641
+top_bet_8,mek:leptin=134625.841
+top_bet_9,mek:MRS_BRAIN_FRUCTOZ=120529.808
+top_bet_10,mek:CB1=110537.525

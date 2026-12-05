@@ -1,0 +1,4 @@
+pmid,species,finding,attached
+25100858,MOUSE NG2 KO hippocampus 2016 (Cereb Cortex),"neuron-NG2 synapses formed normally without NG2; short-term plasticity, connectivity, AMPAR current kinetics and density unaffected; NG2-independent developmental acceleration",yes - EVIDENCE + MEASUREMENT_ABSENT + hippocampus bridge
+37686294,MOUSE juvenile/adult hippocampus 2023 (IJMS),innervation of hippocampal NG2 glia decreased between postnatal day 10 and 60; adults showed extrasynaptic GABA-A activation with gamma2 down and alpha5 up,yes - EVIDENCE + TEMPORAL + PARTIAL + hippocampus bridge
+42493478,MOUSE OL-lineage Rlim ablation 2026 (Adv Sci),"RLIM polyubiquitinates SLC7A11 to sustain membrane localisation; lineage ablation reduced SLC7A11, impaired OPC proliferation and caused ferroptosis with myelination defects; GSH supplementation rescued",yes - ANIMAL + PARTIAL (neurodevelopmental model)

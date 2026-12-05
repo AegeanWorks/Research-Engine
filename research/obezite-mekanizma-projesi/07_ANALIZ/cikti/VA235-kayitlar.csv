@@ -1,0 +1,4 @@
+pmid,species,finding,attached
+41807678,MOUSE,tanycyte G6PT silencing prevents obesity from early postnatal overnutrition,yes + TEMPORAL (developmental window)
+40316705,MOUSE,"adenosine signalling from tanycytes to AGRP/NPY neurons via TSPO, connexin-43 and A1 receptors",yes - POMC-AgRP bridge
+42441404,MOUSE female,tanycyte BMAL1 clock regulates high-fat-diet weight gain; female-specific arcuate neurogenesis,yes - TEMPORAL + PARTIAL (sex)

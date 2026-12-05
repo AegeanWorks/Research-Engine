@@ -1,0 +1,28 @@
+metric,value
+rule,source concentration (application 32)
+target,mek:ChREBP
+distinct_sources_before,12
+distinct_sources_after,15
+genuinely_new_sources,PMID:40076869;PMID:41373582;PMID:42119922
+predicate_clearable,1
+verified_records,3
+human_record,"41373582 - n=55, MASLD tissue gene expression"
+partial,42119922 - Bmal1 not ChREBP regulated cholesterol accumulation in vitro
+temporal,40076869 - 12/24/48-week HFD time course
+components,1
+largest,579
+edges_added,5
+edges,1086
+nodes,579
+new_human_triads,0
+triad_cell,FILLED — PMID 25941364 + fulltext 27207544
+top_bet_1,mek:fruktoz=78606.761
+top_bet_2,mek:istah_davranis=35841.379
+top_bet_3,mek:hipotalamus=30620.049
+top_bet_4,mek:leptin=23041.774
+top_bet_5,mek:POMC-AgRP=16434.059
+top_bet_6,mek:inflamasyon=13665.054
+top_bet_7,iddia:2263=9578.83
+top_bet_8,mek:CBF=7837.154
+top_bet_9,mek:DNL=7703.612
+top_bet_10,mek:bagirsak_beyin_ekseni=7355.13

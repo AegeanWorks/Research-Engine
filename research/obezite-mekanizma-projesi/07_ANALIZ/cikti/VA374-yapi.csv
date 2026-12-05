@@ -1,0 +1,31 @@
+metric,value
+rule,source concentration (application 207)
+target,mek:GLUT5
+distinct_sources_before,40
+distinct_sources_after,43
+genuinely_new_sources,PMID:34130330;PMID:39970850;PMID:41194024
+predicate_clearable,1
+verified_records,3
+null_result,34130330 no GLUT5 difference in fructose malabsorption and no breath-hydrogen correlation; 39970850 amyloid plaque burden unchanged by sugar source; MEASUREMENT_ABSENT
+counter_direction,39970850 Slc2a5 decreased in AD microglia while glucose transporter Slc2a1 increased; 41194024 GLUT5 tracked tumour grade but not other clinical features
+bridges,34130330 and 39970850 -> fructose; 39970850 -> microglia
+already_in_graph,"41224716, 42360090, 41843684, 41205649, 42675041, 39953803, 42787161 present; reviews and GLUT8-focused tobacco study excluded"
+retries,EPMC fetch timed out; core abstracts retrieved via curl.exe against the same REST endpoints
+human_triad,human duodenal biopsies and RCC samples plus mouse AD model; no hypothalamic GLUT5 + fructose + appetite/leptin measurement
+components,1
+largest,1104
+edges_added,13
+edges,2690
+nodes,1104
+new_human_triads,0
+triad_cell,FILLED — PMID 25941364 + fulltext 27207544
+top_bet_1,mek:fruktoz=225927.958
+top_bet_2,mek:istah_davranis=145356.143
+top_bet_3,mek:hipotalamus=106828.74
+top_bet_4,mek:inflamasyon=53820.32
+top_bet_5,mek:leptin=52828.584
+top_bet_6,mek:CBF=39070.98
+top_bet_7,mek:FGF21=34673.16
+top_bet_8,mek:DNL=34652.907
+top_bet_9,mek:POMC-AgRP=34411.748
+top_bet_10,mek:PET_beyin_metabolizma=33089.565

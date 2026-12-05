@@ -1,0 +1,7 @@
+item,detail,verdict
+leptin -> AMPK,"ICV leptin decreased pAMPK (Thr172) in Arc and PVN, not in LHA/VMN/DMN",CONFIRMED
+AMPK -> ACC,decreased Ser79 phospho-ACC = ACC activation; CA-AMPK overexpression in Arc blocked it,CONFIRMED
+ACC -> malonyl-CoA,"Arc malonyl-CoA rose after leptin, blocked by TOFA; PVN palmitoyl-CoA rose instead",CONFIRMED
+behavior,"TOFA abolished leptin-induced hypophagia, weight loss and NPY mRNA downregulation",CONFIRMED
+convergence with fructose,leptin: AMPK down / malonyl-CoA up; fructose (18971329): AMPK up / malonyl-CoA down,OPPOSITE_SAME_AXIS
+CNS/human,"rat, ICV; no human, no fructose in this protocol",ABSENT

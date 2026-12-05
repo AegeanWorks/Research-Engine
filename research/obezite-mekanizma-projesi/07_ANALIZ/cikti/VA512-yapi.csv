@@ -1,0 +1,30 @@
+metric,value
+rule,source concentration (application 345)
+target,mek:mikroglia
+distinct_sources_before,67
+distinct_sources_after,70
+genuinely_new_sources,PMID:36318114;PMID:37582706;PMID:38250049
+predicate_clearable,1
+verified_records,3
+counter_direction,36318114 loss of microglial phagocytosis protective; 38250049 microglial inhibition beneficial
+null_result,36318114 glucose tolerance unchanged; no human cell-specific data; MEASUREMENT_ABSENT
+bridges,all three -> hypothalamus/inflammation; 37582706 -> leptin
+subagent_workflow,ses_dd734aa35ffeshuxD4t4zVhETm re-verified in main session
+human_triad,rodent work plus human scRNA correlation; no hypothalamic fructose plus microglia plus leptin co-measurement
+components,1
+largest,1518
+edges_added,17
+edges,4585
+nodes,1518
+new_human_triads,0
+triad_cell,FILLED — PMID 25941364 + fulltext 27207544
+top_bet_1,mek:fruktoz=365803.963
+top_bet_2,mek:istah_davranis=296184.226
+top_bet_3,mek:hipotalamus=219940.515
+top_bet_4,mek:inflamasyon=98599.743
+top_bet_5,mek:DNL=85982.79
+top_bet_6,mek:leptin=84508.563
+top_bet_7,mek:CBF=79933.602
+top_bet_8,mek:FGF21=67923.951
+top_bet_9,mek:PET_beyin_metabolizma=67771.723
+top_bet_10,mek:NG2_glia=56668.612

@@ -1,0 +1,30 @@
+metric,value
+rule,source concentration (application 341)
+target,mek:tanycit
+distinct_sources_before,65
+distinct_sources_after,68
+genuinely_new_sources,PMID:31469345;PMID:34970803;PMID:35879461
+predicate_clearable,1
+verified_records,3
+counter_direction,34970803 TSH up with TRH null; 31469345 blocking sensor improves balance; 35879461 longer suckling less adiposity
+null_result,34970803 TRH mRNA unchanged; all lack fructose; MEASUREMENT_ABSENT
+bridges,all three -> hypothalamus; 34970803 -> CVO; 35879461 -> BBB
+subagent_workflow,ses_dd740116affeB9ipELLL5yPdeN re-verified in main session
+human_triad,rodent work; no human hypothalamic tanycyte plus fructose plus leptin measurement
+components,1
+largest,1506
+edges_added,17
+edges,4527
+nodes,1506
+new_human_triads,0
+triad_cell,FILLED — PMID 25941364 + fulltext 27207544
+top_bet_1,mek:fruktoz=361743.492
+top_bet_2,mek:istah_davranis=294352.972
+top_bet_3,mek:hipotalamus=214087.373
+top_bet_4,mek:inflamasyon=94499.072
+top_bet_5,mek:DNL=85345.99
+top_bet_6,mek:leptin=82777.29
+top_bet_7,mek:CBF=79053.968
+top_bet_8,mek:FGF21=67550.848
+top_bet_9,mek:PET_beyin_metabolizma=67052.669
+top_bet_10,mek:NG2_glia=56258.13

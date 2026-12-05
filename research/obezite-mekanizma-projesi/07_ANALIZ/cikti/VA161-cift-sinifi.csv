@@ -1,0 +1,15 @@
+a,b,edge_types,class,verdict
+PPR:PPR1155779,mek:fruktoz,PREPRINT_MECHANISM,Qeios preprint (VA80 fulltext = hypothesis synthesis),legitimate hypothesis/preprint — NOT upgradeable to evidence
+PPR:1155779,mek:hipotalamus,HYPOTHESIS_LINK,Qeios preprint (VA80 fulltext = hypothesis synthesis),legitimate hypothesis/preprint — NOT upgradeable to evidence
+PPR:1155779,iddia:2263,HYPOTHESIS_LINK,Qeios preprint (VA80 fulltext = hypothesis synthesis),legitimate hypothesis/preprint — NOT upgradeable to evidence
+PMID:33024433,mek:MRS_BRAIN_FRUCTOZ,HYPOTHESIS_LINK,peer-reviewed hypothesis/review,legitimate hypothesis/preprint — NOT upgradeable to evidence
+PMID:36774227,mek:MRS_BRAIN_FRUCTOZ,HYPOTHESIS_LINK,peer-reviewed hypothesis/review,legitimate hypothesis/preprint — NOT upgradeable to evidence
+DOI:10.32388/r2nfg9,mek:KHK,PREPRINT_MECHANISM,Qeios preprint (VA80 fulltext = hypothesis synthesis),legitimate hypothesis/preprint — NOT upgradeable to evidence
+DOI:10.32388/r2nfg9,mek:poliyol_yolu,PREPRINT_MECHANISM,Qeios preprint (VA80 fulltext = hypothesis synthesis),legitimate hypothesis/preprint — NOT upgradeable to evidence
+DOI:10.32388/r2nfg9,mek:ürik_asit,PREPRINT_MECHANISM,Qeios preprint (VA80 fulltext = hypothesis synthesis),legitimate hypothesis/preprint — NOT upgradeable to evidence
+DOI:10.32388/r2nfg9,mek:hipotalamus,PREPRINT_MECHANISM,Qeios preprint (VA80 fulltext = hypothesis synthesis),legitimate hypothesis/preprint — NOT upgradeable to evidence
+DOI:10.32388/r2nfg9,iplik:A_purinergik_ATP_adenozin,PREPRINT_MECHANISM,Qeios preprint (VA80 fulltext = hypothesis synthesis),legitimate hypothesis/preprint — NOT upgradeable to evidence
+PMID:40089786,mek:BBB,HYPOTHESIS_LINK,peer-reviewed hypothesis/review,legitimate hypothesis/preprint — NOT upgradeable to evidence
+PPR:PPR911489,mek:NG2_glia,PREPRINT_MECHANISM,Qeios preprint (VA80 fulltext = hypothesis synthesis),legitimate hypothesis/preprint — NOT upgradeable to evidence
+PPR:PPR911489,mek:BBB,PREPRINT_MECHANISM,Qeios preprint (VA80 fulltext = hypothesis synthesis),legitimate hypothesis/preprint — NOT upgradeable to evidence
+PPR:PPR911489,mek:hipotalamus,PREPRINT_MECHANISM,Qeios preprint (VA80 fulltext = hypothesis synthesis),legitimate hypothesis/preprint — NOT upgradeable to evidence

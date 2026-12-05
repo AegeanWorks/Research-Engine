@@ -1,0 +1,31 @@
+metric,value
+rule,source concentration (application 253)
+target,mek:bagirsak_beyin_ekseni
+distinct_sources_before,48
+distinct_sources_after,51
+genuinely_new_sources,PMID:32776827;PMID:41508004;PMID:41786245
+predicate_clearable,1
+verified_records,3
+counter_direction,41508004 obesity-linked decreased NTS GLP-1 with partial reversal; 41786245 inverse neuron-count/weight correlation and ablation versus activation
+null_result,32776827 vagal signalling and portal GLP-1 measured with no genotype difference; MEASUREMENT_ABSENT
+bridges,appetite bridges for all three; 41508004 -> POMC-AgRP (partial)
+subagent_workflow,candidate discovery by explore subagent ses_dd815faf6ffeLZ4CZN6q3IyiPH; all 3 PMIDs re-verified via EPMC core EXT_ID in main session
+already_in_graph,"42269609, 43024513, 42916053, 42255680 already present; protocol 41141981 and review 42674291 excluded"
+human_triad,rat and mouse gut-brain paradigms; no human hypothalamic fructose plus leptin/appetite measurement
+components,1
+largest,1242
+edges_added,11
+edges,3290
+nodes,1242
+new_human_triads,0
+triad_cell,FILLED — PMID 25941364 + fulltext 27207544
+top_bet_1,mek:fruktoz=275134.781
+top_bet_2,mek:istah_davranis=192816.438
+top_bet_3,mek:hipotalamus=126687.349
+top_bet_4,mek:inflamasyon=66563.579
+top_bet_5,mek:leptin=59207.263
+top_bet_6,mek:CBF=49118.757
+top_bet_7,mek:PET_beyin_metabolizma=49080.752
+top_bet_8,mek:DNL=48664.242
+top_bet_9,mek:FGF21=45848.241
+top_bet_10,mek:poliyol_yolu=42331.359

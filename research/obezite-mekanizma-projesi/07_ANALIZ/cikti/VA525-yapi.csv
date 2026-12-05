@@ -1,0 +1,30 @@
+metric,value
+rule,source concentration (application 358)
+target,mek:tanycit
+distinct_sources_before,68
+distinct_sources_after,71
+genuinely_new_sources,PMID:15111491;PMID:38069840;PMID:42881274
+predicate_clearable,1
+verified_records,3
+counter_direction,15111491 GK mRNA rose while function fell; 38069840 inhibitor abolished cytokines; 42881274 sex difference
+null_result,15111491 reversible deficit; 42881274 males non-cyclic; MEASUREMENT_ABSENT
+bridges,all three -> hypothalamus; 38069840/42881274 -> BBB; 42881274 -> CVO; 15111491 -> astrocyte
+subagent_workflow,ses_dd7190eafffeQ3SIU8MA2ydKF0 re-verified in main session
+human_triad,human and mouse tanycyte maps; no hypothalamic fructose plus tanycyte plus leptin measurement
+components,1
+largest,1557
+edges_added,16
+edges,4750
+nodes,1557
+new_human_triads,0
+triad_cell,FILLED — PMID 25941364 + fulltext 27207544
+top_bet_1,mek:fruktoz=387482.106
+top_bet_2,mek:istah_davranis=310593.907
+top_bet_3,mek:hipotalamus=232831.186
+top_bet_4,mek:inflamasyon=103271.097
+top_bet_5,mek:DNL=90268.6
+top_bet_6,mek:leptin=89118.563
+top_bet_7,mek:CBF=83643.405
+top_bet_8,mek:FGF21=72345.685
+top_bet_9,mek:PET_beyin_metabolizma=69679.868
+top_bet_10,mek:NG2_glia=60296.469

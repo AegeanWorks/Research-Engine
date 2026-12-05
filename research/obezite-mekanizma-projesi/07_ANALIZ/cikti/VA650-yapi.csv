@@ -1,0 +1,30 @@
+metric,value
+rule,source concentration (application 484)
+target,mek:KHK
+distinct_sources_before,92
+distinct_sources_after,95
+genuinely_new_sources,PMID:34252535;PMID:35777901;PMID:38200154
+predicate_clearable,1
+verified_records,3
+counter_direction,35777901 fructose metabolism is cardioprotective here
+null_result,38200154 KHK C flux not assayed; 35777901 no lipogenic endpoint; MEASUREMENT_ABSENT
+bridges,all -> fructose; 38200154 -> endogenous fructose; 35777901 -> GLUT5
+subagent_workflow,ses_dd52d5181ffezZ2WxIuN9fMjp6 re-verified in main session
+human_triad,"mouse, cell and rat work; no human hypothalamic KHK plus fructose plus leptin measurement"
+components,1
+largest,1932
+edges_added,16
+edges,6255
+nodes,1932
+new_human_triads,0
+triad_cell,FILLED — PMID 25941364 + fulltext 27207544
+top_bet_1,mek:fruktoz=600755.913
+top_bet_2,mek:istah_davranis=474172.453
+top_bet_3,mek:hipotalamus=384720.159
+top_bet_4,mek:inflamasyon=159324.775
+top_bet_5,mek:DNL=138385.623
+top_bet_6,mek:CBF=137359.212
+top_bet_7,mek:leptin=124210.7
+top_bet_8,mek:FGF21=122313.667
+top_bet_9,mek:MRS_BRAIN_FRUCTOZ=104705.277
+top_bet_10,mek:PET_beyin_metabolizma=98279.46

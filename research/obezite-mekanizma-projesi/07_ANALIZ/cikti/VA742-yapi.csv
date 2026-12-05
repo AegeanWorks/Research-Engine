@@ -1,0 +1,30 @@
+metric,value
+rule,source concentration (application 568)
+target,mek:MRS_BRAIN_FRUCTOZ
+distinct_sources_before,108
+distinct_sources_after,111
+genuinely_new_sources,PMID:1903044;PMID:3108615;PMID:37693649
+predicate_clearable,1
+verified_records,3
+counter_direction,3108615 pharmacologic suppression of the polyol peak; 1903044 aging increase
+null_result,37693649 CSF not parenchymal brain; MEASUREMENT_ABSENT
+bridges,all -> fructose only
+human_triad,human CSF and rat NMR work; no human hypothalamic MRS fructose plus leptin measurement
+subagent_workflow,ses_dd32c15a0ffesR5BdqBubuBcsr re-verified in main session
+components,1
+largest,2208
+edges_added,8
+edges,7285
+nodes,2208
+new_human_triads,0
+triad_cell,FILLED — PMID 25941364 + fulltext 27207544
+top_bet_1,mek:fruktoz=772205.425
+top_bet_2,mek:istah_davranis=620805.768
+top_bet_3,mek:hipotalamus=535262.229
+top_bet_4,mek:inflamasyon=214086.658
+top_bet_5,mek:CBF=187910.348
+top_bet_6,mek:DNL=178066.757
+top_bet_7,mek:FGF21=166142.798
+top_bet_8,mek:leptin=146512.407
+top_bet_9,mek:MRS_BRAIN_FRUCTOZ=135498.474
+top_bet_10,mek:NG2_glia=132704.338

@@ -1,0 +1,31 @@
+metric,value
+rule,source concentration (application 258)
+target,mek:hipotalamik_gliosis
+distinct_sources_before,49
+distinct_sources_after,52
+genuinely_new_sources,PMID:24742194;PMID:32560726;PMID:37572666
+predicate_clearable,1
+verified_records,3
+counter_direction,24742194 gliotic ob/ob mice remained ghrelin sensitive; 37572666 reducing microglial inflammation worsened glucose tolerance while increasing it improved tolerance
+null_result,24742194 no causal gliosis-ghrelin coupling despite measured gliosis; MEASUREMENT_ABSENT
+bridges,24742194 and 32560726 -> hypothalamus/astrocyte/leptin; 32560726/37572666 -> inflammation; 37572666 -> microglia
+subagent_workflow,candidate discovery by explore subagent ses_dd805a4e3ffe1n9iwACThjz3kY; all 3 PMIDs re-verified via EPMC core EXT_ID in main session
+already_in_graph,26453898 backup not used; 30537237/34848489 correlational imaging; 43078116/30875909 reviews; preprints and duplicates excluded
+human_triad,mouse hypothalamic gliosis models; no human hypothalamic fructose plus leptin/appetite measurement
+components,1
+largest,1257
+edges_added,19
+edges,3361
+nodes,1257
+new_human_triads,0
+triad_cell,FILLED — PMID 25941364 + fulltext 27207544
+top_bet_1,mek:fruktoz=277823.648
+top_bet_2,mek:istah_davranis=199734.306
+top_bet_3,mek:hipotalamus=131650.13
+top_bet_4,mek:inflamasyon=68360.65
+top_bet_5,mek:leptin=61789.343
+top_bet_6,mek:CBF=49724.43
+top_bet_7,mek:PET_beyin_metabolizma=49505.712
+top_bet_8,mek:DNL=49120.355
+top_bet_9,mek:FGF21=46402.422
+top_bet_10,mek:poliyol_yolu=42865.866

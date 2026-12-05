@@ -1,0 +1,27 @@
+metric,value
+rule,"source concentration (application 11, threshold>=8)"
+target,mek:ChREBP
+distinct_sources_before,4
+distinct_sources_after,9
+genuinely_new_sources,PMID:41238906;PMID:41625241;PMID:42356398;PMID:42626966;PMID:42653001
+predicate_clearable,1
+verified_records,5
+partial_result,"42356398 - ChREBP dispensable for myofiber type switch, required for regeneration"
+reused_source,"41238906 - already linked to FGF21, new ChREBP edge"
+components,1
+largest,506
+edges_added,6
+edges,993
+nodes,506
+new_human_triads,0
+triad_cell,FILLED — PMID 25941364 + fulltext 27207544
+top_bet_1,mek:fruktoz=61055.673
+top_bet_2,mek:istah_davranis=28599.196
+top_bet_3,mek:hipotalamus=21270.301
+top_bet_4,mek:leptin=19862.197
+top_bet_5,mek:POMC-AgRP=14276.691
+top_bet_6,mek:inflamasyon=11250.005
+top_bet_7,iddia:2263=8389.151
+top_bet_8,mek:bagirsak_beyin_ekseni=6394.973
+top_bet_9,mek:tanycit=5971.588
+top_bet_10,mek:PET_beyin_metabolizma=5590.154

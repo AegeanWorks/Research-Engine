@@ -1,0 +1,30 @@
+metric,value
+rule,source concentration (application 140)
+target,mek:FGF21
+distinct_sources_before,29
+distinct_sources_after,32
+genuinely_new_sources,PMID:42462724;PMID:42923530;PMID:43024104
+predicate_clearable,1
+verified_records,3
+null_result,42462724 dual agonist improved metabolic outcomes without affecting food intake; MEASUREMENT_ABSENT
+bridges,42923530 -> inflammation; 42462724 -> leptin/STAT3; 43024104 -> AMPK/inflammation/fructose
+already_in_graph,"42883860, 42570698, 42588053, 42564630, 42957849, 42903659 present; reviews excluded"
+retries,EPMC fetch timed out; core abstracts retrieved via curl.exe against the same REST endpoints
+human_triad,human biomarker and hepatocytes plus mouse models; no hypothalamic FGF21 + fructose + appetite/leptin measurement
+components,1
+largest,903
+edges_added,13
+edges,1900
+nodes,903
+new_human_triads,0
+triad_cell,FILLED — PMID 25941364 + fulltext 27207544
+top_bet_1,mek:fruktoz=156916.422
+top_bet_2,mek:istah_davranis=93543.722
+top_bet_3,mek:hipotalamus=73907.087
+top_bet_4,mek:leptin=44121.03
+top_bet_5,mek:inflamasyon=32674.233
+top_bet_6,mek:POMC-AgRP=27561.548
+top_bet_7,mek:CBF=25115.852
+top_bet_8,mek:DNL=22503.402
+top_bet_9,mek:FGF21=22198.824
+top_bet_10,mek:KHK=21020.078

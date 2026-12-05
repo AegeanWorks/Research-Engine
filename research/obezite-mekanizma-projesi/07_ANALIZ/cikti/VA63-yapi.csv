@@ -1,0 +1,16 @@
+metric,value
+communities_attached,2
+matrix_rows_v3,6
+leptin_cell_carriers,iddia:2253 + iddia:1919 (BOS)
+map_nodes,24
+map_edges,24
+top_bet_1,iddia:2263=169.0
+top_bet_2,mek:leptin=167.0
+top_bet_3,iddia:152=124.0
+top_bet_4,mek:POMC-AgRP=63.0
+top_bet_5,mek:hipotalamus=43.0
+top_bet_6,iddia:2719=42.0
+top_bet_7,iddia:2258=22.0
+top_bet_8,katman:ACOT=22.0
+top_bet_9,mek:fruktoz=22.0
+top_bet_10,iddia:1046=0.0

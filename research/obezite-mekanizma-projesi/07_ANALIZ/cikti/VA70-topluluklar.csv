@@ -1,0 +1,13 @@
+community,size,claims,label,attach_target,non_claim_nodes
+C40,6,5,TEE/AEE enerji harcama (Speakman 2023),mek:leptin,PMID:37100994
+C41,6,4,AKR1B10 hipotalamik kanal (katman:AKR1B10),katman:AKR1B10,PMID:43027341;katman:AKR1B10
+C42,6,2,DGAT / ER-stres ipligi (katman:DGAT),katman:DGAT,PMID:40631782;PMID:41798834;iplik:D_ERstres_inflamasyon;katman:DGAT
+C43,6,4,FOXA2 gelisimsel TF (katman:FOXA2),katman:FOXA2,PMID:42535799;katman:FOXA2
+C44,6,4,seipin/BSCL2 (katman:seipin),katman:seipin,PMID:35303367;katman:seipin
+C45,6,5,insan AgRP hucre kaynagi / E_GABA olcumu yok,mek:POMC-AgRP,PMID:25555215
+C46,6,5,KHK inhibitörü PF-06835919 klinik (kilo sonlanimi yok),mek:fruktoz,PMID:06835919
+C47,6,5,izokalorik fruktoz kilo aldirmiyor (Sievenpiper),mek:fruktoz,PMID:22351714
+C48,6,4,AR/AKR1B1 poliyol + ChREBP/SREBP1c derlemeleri,mek:fruktoz,PMID:42789949;PMID:43043510
+C49,6,4,sarkozin/folat dongusu NADPH,mek:hipotalamus,PMID:40907840;PMID:42453293
+C50,6,5,Severi 2021 figür duzeyi veri sorunu,iddia:2263,PMID:34360816
+C51,6,4,SINTER mastositoz DXA (alt küme),iddia:1943,PMID:1131683;PMID:8238983

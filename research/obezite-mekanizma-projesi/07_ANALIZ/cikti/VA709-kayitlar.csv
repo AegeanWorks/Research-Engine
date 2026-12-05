@@ -1,0 +1,4 @@
+pmid,species,finding,attached
+38988142,HUMAN type 2 diabetes with ASL perfusion and resting-state fMRI 2024 (Brain and Behavior),hippocampal CBF fell while ALFF and ReHo rose and HbA1c correlated negatively with subfield measures,yes - EVIDENCE + counter-direction + RS-fMRI bridge
+40330592,HUMAN metabolic syndrome with cerebral small vessel disease and 3D-pCASL 2025 (Frontiers in Aging Neuroscience),frontotemporal perfusion and gray matter fell with frontal CBF mediating cognition and CSVD rather than single metabolic components driving it,yes - EVIDENCE + PARTIAL + component null
+41691115,HUMAN overweight prediabetes with almond crossover trial and pCASL 2026 (European Journal of Clinical Nutrition),five-month almond intervention changed neither cognition nor whole-brain or regional CBF,yes - EVIDENCE + PARTIAL + MEASUREMENT_ABSENT + null

@@ -1,0 +1,9 @@
+community,size,claims,label,attach_target,non_claim_nodes
+C5,25,21,GLP-1/semaglutid + area postrema + Hall UPF,mek:leptin,PMID:31105044;glp-1;hall kd;semaglutid
+C6,24,19,C4S/ARSB insülin tuzağı + kan-beyin bariyeri,mek:POMC-AgRP,PMID:23520469;PMID:25943740;PMID:34931084;PMID:38452767;PMID:39047908
+C7,23,19,Klimentidis çapraz-tür obezite,mek:hipotalamus,PMID:21106594;klimentidis;memeli;çapraz
+C8,22,19,histaminerjik H1/H3/pitolisant,iddia:961,PMID:06366464;h3;pitolisant
+C9,21,17,sigara bırakma / Flegal popülasyon kayması,iddia:1046,PMID:22782848;PMID:7565970;flegal;sigara
+C10,20,17,POMC K-ATP / UCP2 (Parton 2007),mek:POMC-AgRP,PMID:17728716;PMID:22201683;PMID:40957996
+C11,19,16,PFAS/PFOA + ACOT,katman:ACOT,PMID:34766696;pfas;pfoa
+C12,19,16,maternal/paternal obezite → melanokortin programlama,mek:POMC-AgRP,PMID:42335027;maternal;paternal

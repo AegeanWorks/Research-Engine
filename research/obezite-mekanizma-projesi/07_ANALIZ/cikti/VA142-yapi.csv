@@ -1,0 +1,23 @@
+metric,value
+targets,mek:MRS_BRAIN_FRUCTOZ(4);mek:NG2_glia(4)
+mrs_degree_after,9
+ng2_degree_after,5
+verified_records,5
+human_records,"41185142 (7T DMI, n=15); 41893947 (MRS)"
+components,1
+largest,381
+edges_added,10
+edges,747
+nodes,381
+new_human_triads,0
+triad_cell,FILLED — PMID 25941364 + fulltext 27207544
+top_bet_1,mek:fruktoz=34842.308
+top_bet_2,mek:leptin=14650.643
+top_bet_3,mek:hipotalamus=14037.857
+top_bet_4,mek:istah_davranis=10471.422
+top_bet_5,mek:POMC-AgRP=10288.343
+top_bet_6,iddia:2263=6753.334
+top_bet_7,mek:inflamasyon=5389.95
+top_bet_8,mek:tanycit=5168.307
+top_bet_9,PMID:25941364=4592.85
+top_bet_10,PMID:18971329=2175.481

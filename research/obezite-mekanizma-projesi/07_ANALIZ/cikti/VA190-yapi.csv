@@ -1,0 +1,26 @@
+metric,value
+rule,source concentration (application 23)
+target,mek:AMPK
+distinct_sources_before,10
+distinct_sources_after,13
+genuinely_new_sources,PMID:42555357;PMID:42810392;PMID:42988947
+predicate_clearable,1
+verified_records,3
+contrary_evidence,42988947 - chronic AMPK activation causes glycogen storage cardiomyopathy in PRKAG2 variants
+components,1
+largest,552
+edges_added,4
+edges,1049
+nodes,552
+new_human_triads,0
+triad_cell,FILLED — PMID 25941364 + fulltext 27207544
+top_bet_1,mek:fruktoz=72372.568
+top_bet_2,mek:istah_davranis=32791.476
+top_bet_3,mek:hipotalamus=26866.041
+top_bet_4,mek:leptin=21672.637
+top_bet_5,mek:POMC-AgRP=15654.535
+top_bet_6,mek:inflamasyon=12310.747
+top_bet_7,iddia:2263=9135.389
+top_bet_8,mek:bagirsak_beyin_ekseni=6967.753
+top_bet_9,mek:tanycit=6515.707
+top_bet_10,mek:PET_beyin_metabolizma=6104.012

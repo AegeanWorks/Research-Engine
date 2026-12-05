@@ -1,0 +1,30 @@
+metric,value
+rule,source concentration (application 313)
+target,mek:ChREBP
+distinct_sources_before,60
+distinct_sources_after,63
+genuinely_new_sources,PMID:16184193;PMID:16873678;PMID:22466288
+predicate_clearable,1
+verified_records,3
+counter_direction,16873678 inhibition improves steatosis; 16184193 AMPK not mediator and saturated fats null
+null_result,No fructose/KHK measurement in any record and PUFA saturated-arm null; MEASUREMENT_ABSENT
+bridges,16873678/16184193/22466288 -> DNL; 16184193 -> AMPK null
+subagent_workflow,ses_dd7731f40ffeiTlykKMEZB111W re-verified in main session
+human_triad,mouse and human adipose readout; no hypothalamic fructose plus ChREBP plus leptin measurement
+components,1
+largest,1422
+edges_added,15
+edges,4121
+nodes,1422
+new_human_triads,0
+triad_cell,FILLED — PMID 25941364 + fulltext 27207544
+top_bet_1,mek:fruktoz=332686.254
+top_bet_2,mek:istah_davranis=260989.425
+top_bet_3,mek:hipotalamus=182539.438
+top_bet_4,mek:inflamasyon=85475.372
+top_bet_5,mek:DNL=75210.97
+top_bet_6,mek:leptin=74559.562
+top_bet_7,mek:CBF=69523.667
+top_bet_8,mek:PET_beyin_metabolizma=62515.572
+top_bet_9,mek:FGF21=58712.876
+top_bet_10,mek:NG2_glia=50002.069

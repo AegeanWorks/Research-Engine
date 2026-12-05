@@ -1,0 +1,30 @@
+metric,value
+rule,source concentration (application 298)
+target,mek:ChREBP
+distinct_sources_before,57
+distinct_sources_after,60
+genuinely_new_sources,PMID:35124887;PMID:35785250;PMID:36447485
+predicate_clearable,1
+verified_records,3
+counter_direction,36447485 ChREBP loss prevents obesity; 35785250 C16 decreased while medium chains rose
+null_result,36447485 no sucrase/Glut5 induction; 35124887 weight and ceramides unchanged; MEASUREMENT_ABSENT
+bridges,35124887/36447485 -> fructose/DNL; 35785250 -> AMPK/DNL
+subagent_workflow,ses_dd7a5ff19ffeOk4JDd7cqe8xhq; all 3 PMIDs re-verified via EPMC core EXT_ID
+human_triad,"rat, mouse and goat models; no human hypothalamic fructose plus ChREBP plus leptin/appetite measurement"
+components,1
+largest,1377
+edges_added,16
+edges,3912
+nodes,1377
+new_human_triads,0
+triad_cell,FILLED — PMID 25941364 + fulltext 27207544
+top_bet_1,mek:fruktoz=314658.93
+top_bet_2,mek:istah_davranis=244659.195
+top_bet_3,mek:hipotalamus=168554.206
+top_bet_4,mek:inflamasyon=81845.882
+top_bet_5,mek:leptin=71209.593
+top_bet_6,mek:DNL=68500.694
+top_bet_7,mek:CBF=62605.828
+top_bet_8,mek:PET_beyin_metabolizma=58970.467
+top_bet_9,mek:FGF21=54245.64
+top_bet_10,mek:poliyol_yolu=47671.167

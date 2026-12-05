@@ -1,0 +1,4 @@
+pmid,species,finding,attached
+43005538,MOUSE liquiritigenin with MASLD and AMPK PPAR axis 2026 (Food Science and Nutrition),liquiritigenin raised p-AMPK and improved steatosis and insulin tolerance while AMPK inhibition abolished the benefit,yes - ANIMAL_MECHANISM + EVIDENCE + DNL/inflammation bridges
+43064284,HUMAN trophoblast hypoxia with fibronectin and metformin AMPK 2026 (European Journal of Pharmacology),fibronectin suppressed GLUT1 and lowered lactate while metformin decreased p-AMPK in treated but increased it in silenced cells,yes - EVIDENCE + PARTIAL + MEASUREMENT_ABSENT + counter
+42980480,HUMAN papillary thyroid cancer cells with glucose deprivation metformin and YAP 2026 (Endocrine-Related Cancer),energy stress suppressed YAP nuclear localization and SREBP lipogenic programs while Compound C and YAP overexpression restored them,yes - EVIDENCE + PARTIAL + DNL bridge

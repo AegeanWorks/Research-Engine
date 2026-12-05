@@ -1,0 +1,30 @@
+metric,value
+rule,source concentration (application 514)
+target,mek:MRS_BRAIN_FRUCTOZ
+distinct_sources_before,96
+distinct_sources_after,99
+genuinely_new_sources,PMID:23715622;PMID:28074323;PMID:35111373
+predicate_clearable,1
+verified_records,3
+counter_direction,35111373 reversal; 23715622 lactate up with oxidation flat
+null_result,28074323 only 2 of 9 patients; no fructose measured in any; MEASUREMENT_ABSENT
+bridges,35111373 -> fructose at diet level
+subagent_workflow,ses_dd47d6112ffeHXPcdl9opVheqb re-verified in main session
+human_triad,mouse and human MRS; no hypothalamic fructose plus MRS plus leptin measurement
+components,1
+largest,2022
+edges_added,11
+edges,6588
+nodes,2022
+new_human_triads,0
+triad_cell,FILLED — PMID 25941364 + fulltext 27207544
+top_bet_1,mek:fruktoz=650553.065
+top_bet_2,mek:istah_davranis=514373.055
+top_bet_3,mek:hipotalamus=432628.709
+top_bet_4,mek:inflamasyon=177582.808
+top_bet_5,mek:CBF=154720.091
+top_bet_6,mek:DNL=149105.225
+top_bet_7,mek:FGF21=138241.724
+top_bet_8,mek:leptin=132939.368
+top_bet_9,mek:MRS_BRAIN_FRUCTOZ=119510.307
+top_bet_10,mek:CB1=109490.867

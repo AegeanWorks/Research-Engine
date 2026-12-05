@@ -1,0 +1,30 @@
+metric,value
+rule,source concentration (application 371)
+target,mek:NG2_glia
+distinct_sources_before,71
+distinct_sources_after,74
+genuinely_new_sources,PMID:41018676;PMID:41446777;PMID:42623448
+predicate_clearable,1
+verified_records,3
+counter_direction,41446777 more OPCs with less myelin; 41018676 absent age-related NG2 rise; 42623448 male-specific defect
+null_result,41018676 NG2-age null in MDD; MEASUREMENT_ABSENT
+bridges,41446777 -> microglia/inflammation; 41018676 -> inflammation partial; 42623448 -> hypothalamus
+subagent_workflow,ses_dd6ef52f8ffer88tVhl2tDgb1P re-verified in main session
+human_triad,human postmortem and mouse work; no hypothalamic NG2 plus fructose plus leptin measurement
+components,1
+largest,1596
+edges_added,12
+edges,4901
+nodes,1596
+new_human_triads,0
+triad_cell,FILLED — PMID 25941364 + fulltext 27207544
+top_bet_1,mek:fruktoz=411855.408
+top_bet_2,mek:istah_davranis=323440.182
+top_bet_3,mek:hipotalamus=244193.749
+top_bet_4,mek:inflamasyon=108762.31
+top_bet_5,mek:DNL=93598.537
+top_bet_6,mek:leptin=93136.144
+top_bet_7,mek:CBF=86331.46
+top_bet_8,mek:FGF21=77957.886
+top_bet_9,mek:PET_beyin_metabolizma=77340.959
+top_bet_10,mek:NG2_glia=62404.35

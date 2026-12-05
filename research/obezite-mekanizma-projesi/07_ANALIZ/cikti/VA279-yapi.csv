@@ -1,0 +1,30 @@
+metric,value
+rule,source concentration (application 112)
+target,mek:tanycit
+distinct_sources_before,24
+distinct_sources_after,27
+genuinely_new_sources,PMID:38641253;PMID:39087621;PMID:42350670
+predicate_clearable,1
+verified_records,3
+state_dependence,42350670 tanycyte GLP-1R required in chow but dispensable after 12-week HFD; MEASUREMENT_ABSENT
+null_result,39087621 Fgfr1 cKO impaired glucose tolerance without extra weight gain
+bridges,"39087621 -> FGF21; 38641253 -> G6PC, appetite and POMC-AgRP (Npy)"
+rejected,"preprints without PMID (ciliary calcium, annexinA1 EV) excluded; 41807678/40316705/39047908/32173924/41945430/36949050/35198055 already in graph"
+human_triad,tanycyte is hypothalamic; glucose/GLP-1/G6P measured but fructose not; five-element triad remains open
+components,1
+largest,819
+edges_added,11
+edges,1592
+nodes,819
+new_human_triads,0
+triad_cell,FILLED — PMID 25941364 + fulltext 27207544
+top_bet_1,mek:fruktoz=140064.673
+top_bet_2,mek:istah_davranis=73980.029
+top_bet_3,mek:hipotalamus=59307.972
+top_bet_4,mek:leptin=38549.221
+top_bet_5,mek:POMC-AgRP=25459.681
+top_bet_6,mek:inflamasyon=23940.229
+top_bet_7,mek:CBF=19699.709
+top_bet_8,mek:DNL=19136.561
+top_bet_9,mek:FGF21=18528.187
+top_bet_10,mek:KHK=17982.455

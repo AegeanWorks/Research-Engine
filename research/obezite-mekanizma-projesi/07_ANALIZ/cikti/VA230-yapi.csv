@@ -1,0 +1,29 @@
+metric,value
+rule,source concentration (application 63)
+target,mek:CB1
+distinct_sources_before,17
+distinct_sources_after,20
+genuinely_new_sources,PMID:25352999;PMID:36499556;PMID:42414306
+predicate_clearable,1
+verified_records,3
+diet_dependence,"25352999 - same VMN CB1 deletion protective on chow but causes leptin resistance on HFD, PARTIAL"
+cross_node,25352999 writes to CB1 and leptin nodes - VMN CB1 determines leptin action
+sex_dimension,36499556 female rats and 42414306 stronger effects in females
+scope_note,42414306 is vascular/peripheral — indirect link to central claim
+components,1
+largest,672
+edges_added,7
+edges,1220
+nodes,672
+new_human_triads,0
+triad_cell,FILLED — PMID 25941364 + fulltext 27207544
+top_bet_1,mek:fruktoz=104440.08
+top_bet_2,mek:istah_davranis=46520.108
+top_bet_3,mek:hipotalamus=39604.042
+top_bet_4,mek:leptin=28853.414
+top_bet_5,mek:POMC-AgRP=19146.281
+top_bet_6,mek:inflamasyon=17068.45
+top_bet_7,mek:CBF=11638.171
+top_bet_8,mek:DNL=11326.666
+top_bet_9,mek:KHK=11175.481
+top_bet_10,iddia:2263=11078.462

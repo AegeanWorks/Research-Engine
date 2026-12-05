@@ -1,0 +1,30 @@
+metric,value
+rule,source concentration (application 348)
+target,mek:GLUT5
+distinct_sources_before,67
+distinct_sources_after,70
+genuinely_new_sources,PMID:35734423;PMID:36268513;PMID:37116192
+predicate_clearable,1
+verified_records,3
+counter_direction,37116192 alpha-fructopyranose GLUT5-independent; 35734423 miRNA negatively regulates GLUT5
+null_result,37116192 GLUT-independent uptake; MEASUREMENT_ABSENT
+bridges,all three -> fructose
+subagent_workflow,ses_dd728d3d6ffea35f32X62qLlOW re-verified in main session
+human_triad,cell and mouse work; no human hypothalamic GLUT5 plus fructose plus leptin measurement
+components,1
+largest,1527
+edges_added,11
+edges,4617
+nodes,1527
+new_human_triads,0
+triad_cell,FILLED — PMID 25941364 + fulltext 27207544
+top_bet_1,mek:fruktoz=372912.882
+top_bet_2,mek:istah_davranis=298900.566
+top_bet_3,mek:hipotalamus=221008.825
+top_bet_4,mek:inflamasyon=99187.194
+top_bet_5,mek:DNL=88522.081
+top_bet_6,mek:leptin=86606.107
+top_bet_7,mek:CBF=80365.535
+top_bet_8,mek:FGF21=68531.013
+top_bet_9,mek:PET_beyin_metabolizma=68408.803
+top_bet_10,mek:NG2_glia=56991.366

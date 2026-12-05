@@ -1,0 +1,4 @@
+pmid,species,finding,attached
+26645739,HUMAN 24 Prader Willi adults with basal ganglia resting connectivity 2016 (Journal of Psychiatry and Neuroscience),obsessive eating tracked striatum hypothalamic coupling while reduced ventral striatum limbic coupling tracked eating obsession,yes - EVIDENCE + PARTIAL + MEASUREMENT_ABSENT + counter-direction + hypothalamus/appetite bridges
+29596854,HUMAN 42 depressed overweight youth with insulin resistance and resting connectivity 2019 (Hormones and Behavior),greater insulin resistance tracked food seeking and frontolimbic dysconnectivity with reversal by insulin resistance level,yes - EVIDENCE + PARTIAL + counter-direction + appetite bridge
+30062852,HUMAN 22 sleeve gastrectomy patients with resting connectivity density 2018 (Human Brain Mapping),surgery reduced default mode connectivity density with drops tracking BMI loss,yes - EVIDENCE + PARTIAL + counter-direction + appetite bridge

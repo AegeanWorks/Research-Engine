@@ -1,0 +1,17 @@
+metric,value
+classified_edges,904
+confirmed_artifacts_removed,281
+components_before,1
+components_after,6
+largest_before,1815
+largest_after,1810
+top_betweenness_1,mek:leptin=649835.927
+top_betweenness_2,mek:fruktoz=586441.915
+top_betweenness_3,mek:POMC-AgRP=511416.549
+top_betweenness_4,mek:hipotalamus=407310.726
+top_betweenness_5,mek:inflamasyon=65298.752
+top_betweenness_6,iddia:2258=38938.064
+top_betweenness_7,iddia:929=36908.857
+top_betweenness_8,iddia:1046=34794.046
+top_betweenness_9,iddia:2718=32426.152
+top_betweenness_10,iddia:961=29493.906

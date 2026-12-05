@@ -1,0 +1,3 @@
+flag,source,finding,verdict
+MEASUREMENT_ABSENT from iddia:2250,ledger claim 2250,"aldolase/G3BP1 condensates are pancreatic beta-cell; claim text explicitly says 'hipotalamus degil, aktarim yok (K12e)'",FALSE POSITIVE — absence edge is CORRECT; no cross-tissue transfer
+EPMC query 'aldolase G3BP1 POMC AgRP hypothalamus',OPEN_ACCESS:Y,0 hits,no aldolase/G3BP1-hypothalamic POMC record found

@@ -1,0 +1,31 @@
+metric,value
+rule,source concentration (application 165)
+target,mek:astrosit
+distinct_sources_before,33
+distinct_sources_after,36
+genuinely_new_sources,PMID:40708167;PMID:41305664;PMID:41615759
+predicate_clearable,1
+verified_records,3
+null_result,40708167 hypothalamic astrocytes did not increase glycolysis in response to glutamate unlike cortical astrocytes; MEASUREMENT_ABSENT
+counter_direction,41305664 neuroinflammation appeared despite milder metabolic phenotype on fast-food diet; 41615759 astrocyte reactivity reduced alpha-synuclein spreading
+bridges,40708167 -> hypothalamus/AMPK; 41305664 and 41615759 -> inflammation
+already_in_graph,"42722379, 42453293, 42985128, 42811021, 41082168, 42441404, 42392258, 41594774 present; reviews excluded"
+retries,EPMC fetch timed out; core abstracts retrieved via curl.exe against the same REST endpoints
+human_triad,human/mouse astrocyte cultures and rat diet models; no hypothalamic astrocyte + fructose + appetite/leptin measurement
+components,1
+largest,978
+edges_added,14
+edges,2174
+nodes,978
+new_human_triads,0
+triad_cell,FILLED — PMID 25941364 + fulltext 27207544
+top_bet_1,mek:fruktoz=178141.924
+top_bet_2,mek:istah_davranis=112259.046
+top_bet_3,mek:hipotalamus=84962.746
+top_bet_4,mek:leptin=47769.153
+top_bet_5,mek:inflamasyon=39266.937
+top_bet_6,mek:POMC-AgRP=30029.133
+top_bet_7,mek:CBF=29889.097
+top_bet_8,mek:FGF21=27201.316
+top_bet_9,mek:DNL=26419.059
+top_bet_10,mek:poliyol_yolu=25597.015

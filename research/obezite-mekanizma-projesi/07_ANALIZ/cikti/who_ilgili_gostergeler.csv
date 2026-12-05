@@ -1,0 +1,68 @@
+IndicatorCode,IndicatorName,Language
+EQ_OVERWEIGHTADULT,Prevalence of overweight and obesity,EN
+NCD_BMI_18C,"Underweight among adults, BMI < 18.5 kg/m2 (crude estimate) (%)",EN
+NCD_BMI_25C,"Overweight among adults, BMI ≥ 25 kg/m2 (crude estimate) (%)",EN
+NCD_BMI_30A,"Obesity among adults, BMI ≥ 30 kg/m2 (age-standardized estimate) (%)",EN
+NCD_BMI_PLUS1C,"Overweight among children and adolescents, BMI-for-age > +1 standard deviations above the median (crude estimate) (%)",EN
+NCD_BMI_18A,"Underweight among adults, BMI < 18.5 kg/m2 (age-standardized estimate) (%)",EN
+NCD_BMI_30C,"Obesity among adults, BMI ≥ 30 kg/m2 (crude estimate) (%)",EN
+NCD_BMI_MINUS2A,"Prevalence of thinness among children and adolescents, BMI < -2 standard deviations below the median (age-standardized estimate) (%)",EN
+NCD_BMI_MINUS2C,"Thinness among children and adolescents, BMI-for-age < -2 standard deviations below the median (%)",EN
+NCD_CCS_DiabetesReg,Existence of a diabetes registry,EN
+NCD_CCS_DiabetesTest,"General availability of diabetes testing (by blood glucose measurement, OGTT, or HbA1c) at the primary health care level",EN
+NCD_CCS_DiabPlan,Existence of operational policy/strategy/action plan for diabetes,EN
+NCD_BMI_25A,"Overweight among adults, BMI ≥ 25 kg/m2 (age-standardized estimate) (%)",EN
+NCD_BMI_PLUS2A,"Prevalence of obesity among children and adolescents, BMI > +2 standard deviations above the median (age-standardized estimate) (%)",EN
+NCD_BMI_MEAN,Mean BMI (kg/m²) (age-standardized estimate),EN
+NCD_BMI_MEANC,Mean BMI (kg/m&#xb2;) (crude estimate),EN
+NCD_BMI_PLUS1A,"Prevalence of overweight among children and adolescents, BMI > +1 standard deviations above the median (age-standardized estimate) (%)",EN
+NCD_BMI_PLUS2C,"Obesity among children and adolescents, BMI-for-age > +2 standard deviations above the median (crude estimate) (%)",EN
+NCD_CCS_HbA1c,General availability of diabetes testing (by HbA1c) at the primary health care level,EN
+NCD_CCS_paaware,Implementation of physical activity public awareness program,EN
+NCDMORT3070,"Probability (%) of dying between age 30 and exact age 70 from any of cardiovascular disease, cancer, diabetes, or chronic respiratory disease",EN
+NCD_PAA,Prevalence of insufficient physical activity among adults aged 18+ years (age-standardized estimate) (%),EN
+NCD_CCS_diabtest,"General availability of diabetes testing (by blood glucose measurement, OGTT) at the primary health care level",EN
+NCD_CCS_dietpaaware,Implementation of diet and/or physical activity public awareness program,EN
+NCD_PAC,Prevalence of insufficient physical activity among adults aged 18+ years (crude estimate) (%),EN
+NUTOVERWEIGHTNUM,"Overweight numbers among children under 5 years of age (thousands), model-based estimates",EN
+NUTOVERWEIGHTPREV,"Overweight prevalence among children under 5 years of age (% weight-for-height >+2 SD), model-based estimates",EN
+obesewm,"Obesity prevalence in non-pregnant women aged 15-49 years, BMI >= 30 (%)",EN
+NUTRITION_ANT_WHZ_NE2,"Overweight prevalence among children under 5 years of age (% weight-for-height >+2 SD), survey-based estimates",EN
+overwgt5,Overweight prevalence in children aged <five years (%),EN
+overwgt3,Overweight prevalence in children aged <three years (%),EN
+SA_0000001421,"Age-standardized DALYs, diabetes mellitus, per 100,000",EN
+SA_0000001440,"Age-standardized death rates, diabetes mellitus, per 100,000",EN
+WHOSIS_000009,Children aged <5 years overweight (%),EN
+WHOSIS_000010,Adults aged &#8805; 20 years who are obese (%),EN
+NCD_CCS_PA_POL_WORK,Existence of policy promoting physical activity: workplace initiatives,EN
+NCD_CCS_PA_GUIDELINES_OLDADULTS,Existence of national guidelines for physical activity for older adults,EN
+NCD_CCS_PA_POL_WALKBIKE,Existence of policy promoting physical activity: walking and cycling,EN
+PRISON_F1_BMI25_TOT,In-prison people who have BMI >= 25 (number of prisoners who are overweight),EN
+NCD_CCS_PA_GUIDELINES_5to19,Existence of national guidelines for physical activity for children and adolescents aged 5-19,EN
+NCD_CCS_PA_POL_CHILDCARE,Existence of policy promoting physical activity: childcare settings,EN
+NCD_CCS_PA_POL_PUBLIC,Existence of policy promoting physical activity: public open spaces,EN
+NCD_CCS_OVWT_SVY,"Has conducted a recent, national adult risk factor survey covering overweight and obesity",EN
+NCD_CCS_PA_GUIDELINES_UNDER5,Existence of national guidelines for physical activity for children under 5,EN
+NCD_CCS_PA_TAX,Existence of tax incentives to promote physical activity,EN
+PHYSICALACTIVITY_ACTIVESYSTEMS,Physical activity policies focused on active systems,EN
+NCD_CCS_DIAB_TARGET,Existence of a national target on diabetes,EN
+NCD_CCS_PA_GUIDELINES,Existence of national guidelines for physical activity,EN
+NCD_CCS_PA_POL_COMM_BASED,Existence of policy promoting physical activity: community-based and sports initiatives,EN
+NCD_CCS_OBES_TARGET,Existence of a national target on obesity,EN
+NCD_CCS_DIAB_SVY,"Has conducted a recent, national adult risk factor survey covering raised blood glucose/diabetes",EN
+NCD_CCS_OvwtPlan,Existence of operational policy/strategy/action plan to reduce overweight/obesity,EN
+NCD_CCS_PA_POL_AGEING,Existence of policy promoting physical activity: active ageing,EN
+NCD_DIABETES_PREVALENCE_CRUDE,"Prevalence of diabetes, crude",EN
+PHYSICALACTIVITY_REGION,Physical activity regional summary,EN
+PHYSICALACTIVITY_ACTIVEPEOPLE,Physical activity policies focused on active people,EN
+NCD_CCS_OBES_MGMT_GUIDE,Existence of evidence-based national guidelines/protocols/standards for the management of overweight/obesity,EN
+NCD_DIABETES_TREATMENT_AGESTD,"Diabetes treatment coverage, age-standardized",EN
+NCD_DIABETES_TREATMENT_CRUDE,"Diabetes treatment coverage, crude",EN
+NCD_CCS_diab_retin,General availability of diabetic retinopathy screening in the public health system,EN
+PHYSICALACTIVITY_ACTIVEENVIRONMENTS,Physical activity active environments,EN
+PRISON_F1_BMI30_TOT,In-prison people who have BMI >= 30 (number of prisoners who are obese),EN
+PHYSICALACTIVITY_ACTIVESOCIETIES,Physical activity policies for activie societies,EN
+NCD_DIABETES_PREVALENCE_AGESTD,"Prevalence of diabetes, age-standardized",EN
+NCD_CCS_PA_GUIDELINES_ADULTS,Existence of national guidelines for physical activity for adults,EN
+NCD_CCS_DIAB_GUIDE,Existence of evidence-based national guidelines/protocols/standards for the management of diabetes,EN
+PRISON_D4_DIABETES_DIAG_TOT,In-prison diabetes mellitus diagnosis (number of diagnoses),EN

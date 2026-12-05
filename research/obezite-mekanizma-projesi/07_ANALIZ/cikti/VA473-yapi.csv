@@ -1,0 +1,30 @@
+metric,value
+rule,source concentration (application 306)
+target,mek:fMRI_food_cue
+distinct_sources_before,58
+distinct_sources_after,61
+genuinely_new_sources,PMID:28017966;PMID:28655900;PMID:35475232
+predicate_clearable,1
+verified_records,3
+counter_direction,28017966 hypo- rather than hyper-reactivity; 35475232 opposite predictive sign by treatment
+null_result,28655900 no intake or reward effect; no leptin measurement; MEASUREMENT_ABSENT
+bridges,28017966/35475232 -> appetite; 28655900 -> hypothalamus/appetite-null
+subagent_workflow,ses_dd78947d8ffe65MxeH2R2JcPLg re-verified in main session
+human_triad,human food-cue fMRI; no hypothalamic fructose plus leptin/appetite measurement
+components,1
+largest,1401
+edges_added,11
+edges,4023
+nodes,1401
+new_human_triads,0
+triad_cell,FILLED — PMID 25941364 + fulltext 27207544
+top_bet_1,mek:fruktoz=325609.427
+top_bet_2,mek:istah_davranis=256314.645
+top_bet_3,mek:hipotalamus=176016.735
+top_bet_4,mek:inflamasyon=83552.405
+top_bet_5,mek:leptin=72567.546
+top_bet_6,mek:DNL=69884.004
+top_bet_7,mek:CBF=65537.221
+top_bet_8,mek:PET_beyin_metabolizma=61606.256
+top_bet_9,mek:FGF21=55432.356
+top_bet_10,mek:poliyol_yolu=48537.869

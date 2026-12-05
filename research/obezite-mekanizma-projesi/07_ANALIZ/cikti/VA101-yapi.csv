@@ -1,0 +1,19 @@
+metric,value
+fulltext_verified,PMID 23280226 (PMC4076145)
+key_result,"human hypothalamic CBF: glucose -5.45, fructose +2.84, diff 8.3 p=0.01"
+leptin,"measured, no difference; too short (4-6h needed)"
+new_human_triads,0
+edges_added,4
+canonical_edges,244
+map_nodes,182
+triad_cell,FILLED — PMID 25941364
+top_bet_1,mek:fruktoz=4561.466
+top_bet_2,mek:leptin=3934.714
+top_bet_3,mek:POMC-AgRP=3695.15
+top_bet_4,iddia:2263=2659.193
+top_bet_5,mek:hipotalamus=2605.763
+top_bet_6,PMID:18971329=1345.105
+top_bet_7,iddia:2632=756.75
+top_bet_8,iddia:2719=740.0
+top_bet_9,PMID:30572328=695.024
+top_bet_10,iddia:152=695.024

@@ -1,0 +1,30 @@
+metric,value
+rule,source concentration (application 107)
+target,mek:astrosit
+distinct_sources_before,23
+distinct_sources_after,26
+genuinely_new_sources,PMID:39251668;PMID:39780483;PMID:40541637
+predicate_clearable,1
+verified_records,3
+protective_direction,39780483 astrocyte loss increases body weight; astrocytes restrain energy surfeit
+method_limit,40541637 GFAP sparse in chow-fed brain and male-only HFD response; MEASUREMENT_ABSENT
+bridges,39251668 -> hippocampus (same astrocyte preparation measured)
+already_in_graph,"41082168, 38199310, 42589311 present; not re-counted"
+human_triad,no human hypothalamic astrocyte + fructose + appetite/leptin measurement
+components,1
+largest,804
+edges_added,8
+edges,1546
+nodes,804
+new_human_triads,0
+triad_cell,FILLED — PMID 25941364 + fulltext 27207544
+top_bet_1,mek:fruktoz=136366.924
+top_bet_2,mek:istah_davranis=69871.211
+top_bet_3,mek:hipotalamus=57890.795
+top_bet_4,mek:leptin=37430.456
+top_bet_5,mek:POMC-AgRP=24860.544
+top_bet_6,mek:inflamasyon=23052.194
+top_bet_7,mek:CBF=19085.724
+top_bet_8,mek:DNL=18805.605
+top_bet_9,mek:KHK=18348.479
+top_bet_10,mek:FGF21=16518.11

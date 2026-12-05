@@ -1,0 +1,31 @@
+metric,value
+rule,source concentration (application 151)
+target,mek:ChREBP
+distinct_sources_before,31
+distinct_sources_after,34
+genuinely_new_sources,PMID:38668731;PMID:40117836;PMID:41975073
+predicate_clearable,1
+verified_records,3
+null_results,41975073 ChREBP loss did not change DNA damage or colitis severity despite reduced carcinogenesis; MEASUREMENT_ABSENT
+counter_direction,38668731 MLXIPL Gln241His lowers triglycerides yet raises steatotic-liver-disease risk and mortality
+bridges,40117836 -> inflammation; 38668731 -> DNL
+already_in_graph,"42356398, 41973151, 41408829, 43024666, 42060612, 42653001, 42119922 present; reviews excluded"
+retries,EPMC fetch timed out; core abstracts retrieved via curl.exe against the same REST endpoints
+human_triad,human biobank genetics plus mouse cancer/fibrosis; no hypothalamic ChREBP + fructose + appetite/leptin measurement
+components,1
+largest,936
+edges_added,9
+edges,2014
+nodes,936
+new_human_triads,0
+triad_cell,FILLED — PMID 25941364 + fulltext 27207544
+top_bet_1,mek:fruktoz=165715.798
+top_bet_2,mek:istah_davranis=100207.325
+top_bet_3,mek:hipotalamus=78120.566
+top_bet_4,mek:leptin=44955.094
+top_bet_5,mek:inflamasyon=35309.403
+top_bet_6,mek:POMC-AgRP=28467.376
+top_bet_7,mek:CBF=28424.046
+top_bet_8,mek:DNL=23627.735
+top_bet_9,mek:FGF21=23349.873
+top_bet_10,mek:KHK=22728.722

@@ -1,0 +1,4 @@
+pmid,species,finding,attached
+38246589,MOUSE area postrema AgRP cells with DREADD and feeding 2024 (Molecular Metabolism),hindbrain AgRP cells drove hyperphagia and weight gain even in mice lacking hypothalamic AgRP,yes - EVIDENCE + ANIMAL_MECHANISM + tanycite/appetite bridges + hypothalamic counter
+38987598,MOUSE area postrema and NTS GLP1R circuits with satiety and aversion 2024 (Nature),AP activation drove aversion and reduced intake while NTS drove satiety without aversion and agonists still worked when aversion was blocked,yes - EVIDENCE + ANIMAL_MECHANISM + appetite bridge + counter
+42888305,MOUSE choroid plexus epithelial cilia remodeling by insulin 2026 (Cellular and Molecular Life Sciences),insulin increased multiciliated clusters and axoneme length while insulin receptors were absent from the cilium,yes - EVIDENCE + PARTIAL + MEASUREMENT_ABSENT + null

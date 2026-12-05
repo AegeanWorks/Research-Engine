@@ -1,0 +1,4 @@
+pmid,species,finding,attached
+42331788,MOUSE acetyl-L-carnitine with OPC proliferation null and myelin rescue 2026 (Translational Psychiatry),ALC expanded myelin sheaths without changing OPC proliferation while cuprizone abolished the rescue,yes - EVIDENCE + ANIMAL_MECHANISM + MEASUREMENT_ABSENT + counter
+42746370,MOUSE TLR2 inhibitory peptide with OPC maturation and cuprizone remyelination 2026 (NeuroImmune Pharmacology and Therapeutics),wtTIDM raised myelin proteins and remyelination but failed in TLR2 null OPCs while mutant peptide was inert,yes - EVIDENCE + ANIMAL_MECHANISM + counter + inflammation bridge
+42725558,HUMAN tauopathy and THY-Tau22 mice with ENT1 inhibition and lipid connectivity 2026 (Alzheimers and Dementia),CNPase fell in human hippocampus while J4 improved myelin markers and connectivity in mice with lipid transcription changes,yes - EVIDENCE + PARTIAL + ANIMAL_MECHANISM

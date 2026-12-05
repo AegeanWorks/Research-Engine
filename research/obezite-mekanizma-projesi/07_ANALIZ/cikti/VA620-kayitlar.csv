@@ -1,0 +1,4 @@
+pmid,species,finding,attached
+38773070,MOUSE seipin deficiency with lipid dysregulation and OPC differentiation 2024 (Cell Death and Disease),Bscl2 loss distorted lipid droplets and sphingolipid genes impairing OPC differentiation and myelin while rosiglitazone rescued,yes - ANIMAL_MECHANISM + EVIDENCE + MEASUREMENT_ABSENT + DNL bridge
+39243989,MOUSE OPC specific TNFR2 ablation with microglia activation 2025 (Brain Behavior and Immunity),Tnfrsf1b loss advanced disease and raised foamy microglia while the expected pro differentiation role was refuted,yes - ANIMAL_MECHANISM + EVIDENCE + PARTIAL + counter-direction + microglia/inflammation bridges
+40061215,HUMAN fetal tissue with maternal obesity and oligodendrocyte differentiation 2025 (Obstetrics and Gynecology Research),maternal obesity lowered MBP and Olig1 while early OPC marker Nkx2.2 stayed unchanged,yes - EVIDENCE + PARTIAL + MEASUREMENT_ABSENT + counter-direction

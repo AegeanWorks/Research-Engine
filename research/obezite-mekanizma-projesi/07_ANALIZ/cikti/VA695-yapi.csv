@@ -1,0 +1,30 @@
+metric,value
+rule,source concentration (application 529)
+target,mek:GLUT5
+distinct_sources_before,99
+distinct_sources_after,102
+genuinely_new_sources,PMID:28428423;PMID:29913554;PMID:37797237
+predicate_clearable,1
+verified_records,3
+counter_direction,37797237 GLUT2 null; 29913554 GLUT2 compensates for GLUT5
+null_result,29913554 no GLUT5 specific flux; MEASUREMENT_ABSENT
+bridges,all -> fructose; 28428423 -> KHK
+subagent_workflow,ses_dd41bac30ffefFiLtsffm4Jyls re-verified in main session
+human_triad,human and animal work; no hypothalamic GLUT5 plus fructose plus leptin measurement
+components,1
+largest,2067
+edges_added,10
+edges,6770
+nodes,2067
+new_human_triads,0
+triad_cell,FILLED — PMID 25941364 + fulltext 27207544
+top_bet_1,mek:fruktoz=678306.153
+top_bet_2,mek:istah_davranis=540101.421
+top_bet_3,mek:hipotalamus=455685.964
+top_bet_4,mek:inflamasyon=186012.285
+top_bet_5,mek:CBF=160269.772
+top_bet_6,mek:DNL=159901.14
+top_bet_7,mek:FGF21=142666.459
+top_bet_8,mek:leptin=138792.486
+top_bet_9,mek:MRS_BRAIN_FRUCTOZ=122167.763
+top_bet_10,mek:CB1=114955.491

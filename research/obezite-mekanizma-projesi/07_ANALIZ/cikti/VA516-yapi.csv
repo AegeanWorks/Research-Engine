@@ -1,0 +1,30 @@
+metric,value
+rule,source concentration (application 349)
+target,mek:POMC-AgRP
+distinct_sources_before,67
+distinct_sources_after,70
+genuinely_new_sources,PMID:41270338;PMID:42277019;PMID:42953340
+predicate_clearable,1
+verified_records,3
+counter_direction,42277019 obesity with improved glucose tolerance; 42953340 more adiposity without hyperphagia; 41270338 higher POMC with lower leptin
+null_result,42953340 no hyperphagia and normal glucose; 41270338 mRNA only; MEASUREMENT_ABSENT
+bridges,42277019 -> hypothalamus/gut-brain; 42953340 -> hypothalamus/leptin; 41270338 -> hypothalamus/leptin/fructose
+subagent_workflow,ses_dd7289b6fffetfRCGUuAR2Tc8e re-verified in main session
+human_triad,mouse and rat work; no human hypothalamic POMC plus fructose plus leptin measurement
+components,1
+largest,1530
+edges_added,18
+edges,4635
+nodes,1530
+new_human_triads,0
+triad_cell,FILLED — PMID 25941364 + fulltext 27207544
+top_bet_1,mek:fruktoz=374396.97
+top_bet_2,mek:istah_davranis=299098.531
+top_bet_3,mek:hipotalamus=223342.534
+top_bet_4,mek:inflamasyon=99319.421
+top_bet_5,mek:DNL=88686.81
+top_bet_6,mek:leptin=87266.135
+top_bet_7,mek:CBF=80606.827
+top_bet_8,mek:FGF21=68619.269
+top_bet_9,mek:PET_beyin_metabolizma=68531.583
+top_bet_10,mek:NG2_glia=57137.426

@@ -1,0 +1,4 @@
+pmid,species,finding,attached
+40935617,HUMAN colorectal cancer tissue with GLUT5 in cancer-associated fibroblasts 2025 (Gut),GLUT5 in both tumour cells and fibroblasts tracked aggressive disease and fructose-driven CAF signalling promoted metastasis,yes - EVIDENCE + PARTIAL + MEASUREMENT_ABSENT + fructose bridge
+38019251,CELL MCF-7 breast cancer with fructose glucose mixes and GLUT5 GLUT7 GLUT11 2023 (Asian Pacific Journal of Cancer Prevention),fructose induced GLUT5 mRNA most at 75 to 25 mix while viability and migration were lower than with glucose,yes - EVIDENCE + PARTIAL + MEASUREMENT_ABSENT + counter-direction + fructose bridge
+39628646,PIG intestinal iron dextran absorption with GLUT5 and DMT1 2024 (Animal Nutrition),iron dextran raised GLUT5 protein but not DMT1 and GLUT5 knockdown lowered iron transport,yes - ANIMAL_MECHANISM + EVIDENCE + MEASUREMENT_ABSENT + counter-direction

@@ -1,0 +1,27 @@
+metric,value
+rule,source concentration (application 37)
+target,mek:poliyol_yolu
+distinct_sources_before,13
+distinct_sources_after,16
+genuinely_new_sources,PMID:40837338;PMID:42353810;PMID:42386885
+predicate_clearable,1
+verified_records,3
+human_records,42353810 genetics; 42386885 synovial fibroblasts
+retrieval_note,EPMC timed out on bulk queries; single-record HTTPS GET used for verification
+components,1
+largest,594
+edges_added,3
+edges,1104
+nodes,594
+new_human_triads,0
+triad_cell,FILLED — PMID 25941364 + fulltext 27207544
+top_bet_1,mek:fruktoz=83205.344
+top_bet_2,mek:istah_davranis=37242.161
+top_bet_3,mek:hipotalamus=31423.91
+top_bet_4,mek:leptin=23836.941
+top_bet_5,mek:POMC-AgRP=16875.919
+top_bet_6,mek:inflamasyon=13989.662
+top_bet_7,iddia:2263=9818.537
+top_bet_8,mek:CBF=8019.27
+top_bet_9,mek:DNL=7938.21
+top_bet_10,mek:bagirsak_beyin_ekseni=7570.066

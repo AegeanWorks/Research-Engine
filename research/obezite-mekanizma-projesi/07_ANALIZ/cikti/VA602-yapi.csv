@@ -1,0 +1,30 @@
+metric,value
+rule,source concentration (application 436)
+target,mek:NG2_glia
+distinct_sources_before,83
+distinct_sources_after,86
+genuinely_new_sources,PMID:34260928;PMID:38583571;PMID:41570153
+predicate_clearable,1
+verified_records,3
+counter_direction,34260928 obese state blunts response and PNN digestion raises intake; 38583571 male hyperphagia absent; 41570153 repair independent of demand
+null_result,41570153 no obesity fructose or hypothalamic readout; MEASUREMENT_ABSENT
+bridges,34260928/38583571 -> hypothalamus; 41570153 -> inflammation
+subagent_workflow,ses_dd67d6906ffejO7GH1wrHLfABr re-verified in main session
+human_triad,mouse work; no human hypothalamic NG2 plus fructose plus leptin measurement
+components,1
+largest,1788
+edges_added,14
+edges,5671
+nodes,1788
+new_human_triads,0
+triad_cell,FILLED — PMID 25941364 + fulltext 27207544
+top_bet_1,mek:fruktoz=512675.202
+top_bet_2,mek:istah_davranis=408532.351
+top_bet_3,mek:hipotalamus=321684.523
+top_bet_4,mek:inflamasyon=139043.722
+top_bet_5,mek:CBF=117176.97
+top_bet_6,mek:DNL=113882.616
+top_bet_7,mek:leptin=111994.321
+top_bet_8,mek:FGF21=106933.997
+top_bet_9,mek:PET_beyin_metabolizma=87775.314
+top_bet_10,mek:MRS_BRAIN_FRUCTOZ=85476.83

@@ -1,0 +1,30 @@
+metric,value
+rule,source concentration (application 384)
+target,mek:CB1
+distinct_sources_before,74
+distinct_sources_after,77
+genuinely_new_sources,PMID:21803969;PMID:25535367;PMID:30217553
+predicate_clearable,1
+verified_records,3
+counter_direction,25535367 peripheral rescue without central or obesity rescue; 21803969 agonist reversal
+null_result,25535367 hypothalamic anandamide unchanged; endogenous ligands unmeasured in all; MEASUREMENT_ABSENT
+bridges,21803969 -> AMPK/DNL; 30217553 -> hypothalamus/appetite; 25535367 -> hypothalamic null
+subagent_workflow,ses_dd6d653edffeno9aQ3dHkuBlC0 re-verified in main session
+human_triad,cell and mouse work; no human hypothalamic CB1 plus fructose plus leptin measurement
+components,1
+largest,1632
+edges_added,13
+edges,5055
+nodes,1632
+new_human_triads,0
+triad_cell,FILLED — PMID 25941364 + fulltext 27207544
+top_bet_1,mek:fruktoz=428474.787
+top_bet_2,mek:istah_davranis=339767.653
+top_bet_3,mek:hipotalamus=260366.148
+top_bet_4,mek:inflamasyon=111932.07
+top_bet_5,mek:DNL=96975.621
+top_bet_6,mek:leptin=94918.125
+top_bet_7,mek:CBF=93725.337
+top_bet_8,mek:FGF21=80340.697
+top_bet_9,mek:PET_beyin_metabolizma=80204.598
+top_bet_10,mek:MRS_BRAIN_FRUCTOZ=66389.382

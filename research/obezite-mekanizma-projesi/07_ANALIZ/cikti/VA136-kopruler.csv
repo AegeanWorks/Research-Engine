@@ -1,0 +1,3 @@
+source,target,edge_type,evidence
+mek:poliyol_yolu,mek:istah_davranis,EVIDENCE_LINK,41214144: KHK knockout causally reduces preference/reinforcement behaviour
+mek:KHK,mek:istah_davranis,EVIDENCE_LINK,41214144: KHK-A/C mediates alcohol intake reinforcement

@@ -1,0 +1,30 @@
+metric,value
+rule,source concentration (application 482)
+target,mek:BBB
+distinct_sources_before,91
+distinct_sources_after,94
+genuinely_new_sources,PMID:41478465;PMID:42083907;PMID:42498078
+predicate_clearable,1
+verified_records,3
+counter_direction,41478465 central versus peripheral opposite effects
+null_result,41478465 antagonist alone null; MEASUREMENT_ABSENT
+bridges,no supported hypothalamus/tanycyte/leptin/RS-fMRI bridge
+subagent_workflow,ses_dd52db9a2ffeBLz6FKfHnoAwiU re-verified in main session
+human_triad,human tissue and mice; no human hypothalamic BBB plus fructose plus leptin measurement
+components,1
+largest,1926
+edges_added,9
+edges,6224
+nodes,1926
+new_human_triads,0
+triad_cell,FILLED — PMID 25941364 + fulltext 27207544
+top_bet_1,mek:fruktoz=592569.518
+top_bet_2,mek:istah_davranis=472091.649
+top_bet_3,mek:hipotalamus=384261.98
+top_bet_4,mek:inflamasyon=158686.07
+top_bet_5,mek:CBF=136999.343
+top_bet_6,mek:DNL=136767.714
+top_bet_7,mek:leptin=123987.964
+top_bet_8,mek:FGF21=121761.058
+top_bet_9,mek:MRS_BRAIN_FRUCTOZ=104331.288
+top_bet_10,mek:PET_beyin_metabolizma=97920.108

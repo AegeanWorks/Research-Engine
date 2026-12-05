@@ -1,0 +1,31 @@
+metric,value
+rule,source concentration (application 261)
+target,mek:CBF
+distinct_sources_before,50
+distinct_sources_after,53
+genuinely_new_sources,PMID:40214756;PMID:42263845;PMID:42473186
+predicate_clearable,1
+verified_records,3
+counter_direction,42263845 ketone ester produced an insulin-CBF pattern opposite to typical peripheral insulin resistance
+null_result,42473186 no perfusion acquired despite brain glucose and structural endpoints; MEASUREMENT_ABSENT for CBF
+bridges,"all three -> PET_beyin_metabolizma (ASL, pCASL or MRS glucose)"
+subagent_workflow,candidate discovery by explore subagent ses_dd80555ffffe5ndKVrnxEN35nX; all 3 PMIDs re-verified via EPMC core EXT_ID in main session
+already_in_graph,41633980 SSRI CBF null dropped for weak metabolic bridge; 42841520 alternate; protocols/reviews excluded
+human_triad,human perfusion and spectroscopy cohorts; no hypothalamic fructose plus appetite/leptin measurement
+components,1
+largest,1266
+edges_added,8
+edges,3397
+nodes,1266
+new_human_triads,0
+triad_cell,FILLED — PMID 25941364 + fulltext 27207544
+top_bet_1,mek:fruktoz=283098.463
+top_bet_2,mek:istah_davranis=201435.787
+top_bet_3,mek:hipotalamus=133101.895
+top_bet_4,mek:inflamasyon=68973.515
+top_bet_5,mek:leptin=63402.765
+top_bet_6,mek:PET_beyin_metabolizma=51892.059
+top_bet_7,mek:CBF=51828.371
+top_bet_8,mek:DNL=50046.502
+top_bet_9,mek:FGF21=46755.834
+top_bet_10,mek:poliyol_yolu=43127.53

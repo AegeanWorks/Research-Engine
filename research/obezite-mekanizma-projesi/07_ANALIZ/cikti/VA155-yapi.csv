@@ -1,0 +1,23 @@
+metric,value
+rule,weak-evidence hub (application 5)
+target,mek:PET_beyin_metabolizma
+verified_connected,3
+verified_unmapped,42369351
+new_validity_condition,FDG-PET signal depends on systemic glucose/insulin and tracer kinetics
+components,1
+largest,431
+edges_added,7
+edges,844
+nodes,431
+new_human_triads,0
+triad_cell,FILLED — PMID 25941364 + fulltext 27207544
+top_bet_1,mek:fruktoz=42383.277
+top_bet_2,mek:istah_davranis=18830.462
+top_bet_3,mek:hipotalamus=16871.9
+top_bet_4,mek:leptin=16848.116
+top_bet_5,mek:POMC-AgRP=11791.191
+top_bet_6,iddia:2263=7472.831
+top_bet_7,mek:inflamasyon=7405.209
+top_bet_8,mek:tanycit=5386.144
+top_bet_9,PMID:25941364=5147.369
+top_bet_10,mek:bagirsak_beyin_ekseni=4015.86

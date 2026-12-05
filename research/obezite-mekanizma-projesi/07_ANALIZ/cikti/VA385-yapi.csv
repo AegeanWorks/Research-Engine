@@ -1,0 +1,31 @@
+metric,value
+rule,source concentration (application 218)
+target,mek:MRS_BRAIN_FRUCTOZ
+distinct_sources_before,42
+distinct_sources_after,45
+genuinely_new_sources,PMID:42122474;PMID:42384016;PMID:42951684
+predicate_clearable,1
+verified_records,3
+counter_direction,42384016 ketone availability improved working-memory and brain activation during hypoglycaemia rather than worsening it
+null_result,42384016 counterregulatory hormone responses unchanged; 42951684 prefrontal NAAG difference only a trend; MEASUREMENT_ABSENT
+bridges,42122474 and 42384016 -> brain metabolic imaging; no fructose-specific MRS measurement in this turn
+already_in_graph,"42613015, 42216701, 41934329, 40273422, 41219687 present; reviews excluded"
+retries,EPMC fetch timed out; core abstracts retrieved via curl.exe against the same REST endpoints
+human_triad,human MRS cohorts only; no hypothalamic fructose MRS + appetite/leptin measurement
+components,1
+largest,1137
+edges_added,10
+edges,2825
+nodes,1137
+new_human_triads,0
+triad_cell,FILLED — PMID 25941364 + fulltext 27207544
+top_bet_1,mek:fruktoz=235764.55
+top_bet_2,mek:istah_davranis=154969.356
+top_bet_3,mek:hipotalamus=109788.234
+top_bet_4,mek:inflamasyon=57440.705
+top_bet_5,mek:leptin=54315.198
+top_bet_6,mek:CBF=42348.073
+top_bet_7,mek:PET_beyin_metabolizma=38784.035
+top_bet_8,mek:FGF21=37949.556
+top_bet_9,mek:DNL=37240.922
+top_bet_10,mek:poliyol_yolu=35651.695

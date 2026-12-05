@@ -1,0 +1,26 @@
+metric,value
+rule,source concentration (application 45)
+target,mek:AMPK
+distinct_sources_before,14
+distinct_sources_after,17
+genuinely_new_sources,PMID:42066046;PMID:42490903;PMID:43060730
+predicate_clearable,1
+verified_records,3
+measurement_limit,43060730 - p-Thr172 does not identify active heterotrimer or source
+components,1
+largest,618
+edges_added,4
+edges,1134
+nodes,618
+new_human_triads,0
+triad_cell,FILLED — PMID 25941364 + fulltext 27207544
+top_bet_1,mek:fruktoz=88367.346
+top_bet_2,mek:istah_davranis=39830.707
+top_bet_3,mek:hipotalamus=34817.742
+top_bet_4,mek:leptin=25811.962
+top_bet_5,mek:POMC-AgRP=17595.196
+top_bet_6,mek:inflamasyon=14906.707
+top_bet_7,iddia:2263=10184.16
+top_bet_8,mek:CBF=8507.179
+top_bet_9,mek:FGF21=8299.877
+top_bet_10,mek:DNL=8259.699

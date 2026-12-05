@@ -1,0 +1,4 @@
+pmid,species,finding,attached
+20106992,RAT AP/SFO electrolytic lesions 2010 (Am J Physiol Regul),"AP, SFO or combined lesions altered exendin-4-induced c-fos in limbic, hypothalamic and hindbrain structures but did NOT acutely prevent its anorectic effect",yes - EVIDENCE + MEASUREMENT_ABSENT + appetite/hypothalamus bridges
+27338632,HUMAN 3 patients 2017 (Brain Pathol),autoantibodies against SFO (and OVLT in one case) caused adipsic hypernatremia without MRI-detectable hypothalamic lesions; patient Ig transferred the water/salt and vasopressin phenotype to mice with SFO microgliosis,yes - EVIDENCE + PARTIAL (rare disease) + BBB bridge
+39647283,MOUSE AngII hypertensive heart failure 2025 (Int Immunopharmacol),"SFO endothelial SGLT2 rose, prevented cGAS ubiquitination/degradation and amplified neuroinflammation and sympathoexcitation; SGLT2 knockdown or empagliflozin preserved mitochondrial function",yes - ANIMAL + PARTIAL (cardiovascular) + inflammation bridge

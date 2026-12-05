@@ -1,0 +1,32 @@
+metric,value
+rule,source concentration (application 208)
+target,mek:hipotalamik_gliosis
+distinct_sources_before,40
+distinct_sources_after,43
+genuinely_new_sources,PMID:36299984;PMID:37814324;PMID:40553808
+predicate_clearable,1
+verified_records,3
+counter_direction,36299984 polyphenol intervention reduced arcuate microgliosis and restored feeding rhythm rather than causing it
+null_result,37814324 CD8 infiltrates were region-specific and present in only about 40% of obese people; 40553808 fasting blunted ODN anorexia in both sexes; MEASUREMENT_ABSENT
+bridges,37814324 -> hypothalamus/inflammation/POMC/circumventricular; 36299984 -> appetite/microglia/hypothalamus; 40553808 -> appetite/hypothalamus
+scope_note,41652508 measured hippocampal rather than hypothalamic gliosis and was excluded; preprints without PMID excluded
+already_in_graph,"42997298, 40603647, 40240914, 42392258, 42805954, 42440439 present; reviews excluded"
+retries,EPMC fetch timed out; core abstracts retrieved via curl.exe against the same REST endpoints
+human_triad,human post-mortem cohort plus mouse and rat models; no hypothalamic gliosis + fructose + appetite/leptin in one record
+components,1
+largest,1107
+edges_added,19
+edges,2709
+nodes,1107
+new_human_triads,0
+triad_cell,FILLED — PMID 25941364 + fulltext 27207544
+top_bet_1,mek:fruktoz=226077.895
+top_bet_2,mek:istah_davranis=146656.674
+top_bet_3,mek:hipotalamus=107459.024
+top_bet_4,mek:inflamasyon=54201.394
+top_bet_5,mek:leptin=52827.219
+top_bet_6,mek:CBF=39106.365
+top_bet_7,mek:FGF21=34771.06
+top_bet_8,mek:DNL=34722.848
+top_bet_9,mek:POMC-AgRP=34624.183
+top_bet_10,mek:PET_beyin_metabolizma=33159.849

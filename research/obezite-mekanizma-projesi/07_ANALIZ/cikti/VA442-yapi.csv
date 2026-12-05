@@ -1,0 +1,30 @@
+metric,value
+rule,source concentration (application 275)
+target,mek:tanycit
+distinct_sources_before,52
+distinct_sources_after,55
+genuinely_new_sources,PMID:35464310;PMID:39019342;PMID:39401613
+predicate_clearable,1
+verified_records,3
+counter_direction,39401613 uptake terminates ghrelin signalling; 39019342 tanycyte activation suppresses LH and NPY
+null_result,35464310 only a subtle metabolic phenotype despite structural tanycyte loss; MEASUREMENT_ABSENT
+bridges,39401613 -> BBB/hypothalamus; 39019342 -> hypothalamus/POMC-AgRP/appetite; 35464310 -> hypothalamus
+subagent_workflow,ses_dd7e99165ffeEacZvkhWfYVgXu; all 3 PMIDs re-verified via EPMC core EXT_ID
+human_triad,rat and mouse tanycyte studies; no human hypothalamic fructose plus leptin/appetite measurement
+components,1
+largest,1308
+edges_added,15
+edges,3594
+nodes,1308
+new_human_triads,0
+triad_cell,FILLED — PMID 25941364 + fulltext 27207544
+top_bet_1,mek:fruktoz=293743.072
+top_bet_2,mek:istah_davranis=217355.316
+top_bet_3,mek:hipotalamus=146619.847
+top_bet_4,mek:inflamasyon=72110.965
+top_bet_5,mek:leptin=66357.958
+top_bet_6,mek:DNL=57412.79
+top_bet_7,mek:CBF=55784.005
+top_bet_8,mek:PET_beyin_metabolizma=54575.305
+top_bet_9,mek:FGF21=49319.222
+top_bet_10,mek:poliyol_yolu=45327.671

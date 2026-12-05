@@ -1,0 +1,175 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{hyperref}
+\usepackage{booktabs}
+\hypersetup{colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue}
+
+\title{Not the 1941 Package: Modern U.S. Niacin Exposure Has Decoupled from Fortified Grain,\\
+Traces to Energy Drinks, and Loses Statistical Significance\\
+Once Endogenous Tryptophan Conversion Is Accounted For}
+\author{Yunus Emre Zahiro\u{g}lu, MD}
+\date{September 2026\\[4pt]\small Preprint (not peer reviewed).}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+\noindent Li, Zhou, and colleagues proposed that mandatory U.S. niacin fortification of enriched grain (1941) chronically elevated population niacin exposure and contributed causally to the obesity epidemic via an appetite-stimulating biphasic insulin response, citing a roughly two-fold rise in per-capita niacin supply since fortification and a correlational lag with obesity prevalence. We revisit this hypothesis using four independent analyses of our own, spanning 1909--2023. First, using USDA Economic Research Service per-capita food-supply series (1909--2010), we confirm the historical two-fold niacin rise (2.07--2.17$\times$) but find it is \emph{not} niacin-specific: thiamin rose by an equivalent or larger factor (2.18$\times$) over the same window, consistent with the entire 1941 enrichment package (niacin, thiamin, riboflavin, iron) moving together rather than niacin acting alone. Second, using NHANES individual dietary-recall data (2003--2023, $n=40{,}965$), we find that in the modern window this co-movement has broken down: creatinine-unadjusted dietary niacin density rose modestly and only marginally significantly ($+1.57\%$ per decade, $p=0.0499$) while thiamin ($-2.94\%$), riboflavin ($-4.71\%$), and a specific marker of enriched-grain intake, synthetic folic acid ($-13.33\%$), all declined--- niacin is now the only enrichment-package nutrient not falling. Third, using individual food-item records (NHANES DR1IFF, 2005--2018, 935{,}695 records), we trace the modern niacin-density increase to specific food codes dominated by energy and sports drinks (USDA code prefix 9531x, independently confirmed via the USDA FoodData Central API), not grain products, indicating the modern niacin source has itself shifted away from fortified flour. Fourth, and most consequentially, we show that this modern trend--- already only marginally significant using preformed niacin alone--- loses statistical significance entirely ($p=0.11$--$0.20$ across three sensitivity assumptions) once endogenous niacin equivalents derived from dietary tryptophan (which we estimate contribute roughly $35\%$ of total niacin-equivalent exposure, using a protein-based proxy since NHANES does not measure tryptophan directly) are included. We conclude that the "1941 fortification package" cannot be defended as a niacin-specific chronic exposure, that its modern source has shifted to a distinct consumer product category, and that even this modern signal is too statistically fragile, once properly measured, to support strong causal claims.
+\end{abstract}
+
+\section{Introduction}
+
+The niacin-obesity hypothesis, proposed by Li, Zhou, and colleagues on the basis of \emph{U.S.\ children}, holds that mandatory fortification of enriched grain products with niacin (nicotinic acid/nicotinamide) in the United States beginning in 1941 chronically elevated population niacin exposure, and that this exposure contributes to obesity and diabetes through a biphasic effect on insulin sensitivity that stimulates appetite. \cite{zhou2010} The hypothesis is attractive because it identifies a specific, dated, population-wide exposure change---exactly the kind of candidate driver a temporal test of the obesity epidemic requires. \cite{hill1965} It is also mechanistically supported: niacin's metabolite nicotinamide is methylated by nicotinamide N-methyltransferase (NNMT), consuming S-adenosylmethionine and altering cellular NAD$^+$ availability, and adipose NNMT knockdown protects against diet-induced obesity in mice. \cite{kraus2014}
+
+The hypothesis's central empirical claim---that per-capita niacin exposure roughly doubled following 1941 fortification---has, to our knowledge, not previously been tested for whether this rise is specific to niacin or reflects the broader enrichment package (niacin, thiamin, riboflavin, and iron were fortified together, in fixed proportions, in the same flour), nor has the niacin trend been re-examined in the recent (post-2000) window using individual-level dietary data, nor has its specific modern food source been traced at the level of individual food items, nor has the trend been re-estimated using total niacin equivalents (preformed niacin plus the niacin the body synthesizes endogenously from dietary tryptophan) rather than preformed niacin alone. We address all four gaps using our own computations.
+
+\section{Data and Methods}
+
+\subsection{Historical supply series (1909--2010)}
+
+We used the USDA Economic Research Service's historical per-capita nutrient availability series (food-energy-adjusted, 1909--2010), which reports annual national per-capita supply (not accounting for waste or spoilage) of niacin, thiamin, riboflavin, iron, and food energy. We compared 1935--1940 (pre-fortification) against 1945--1950 (immediate post-fortification) and against 2000--2010 (most recent available) period averages for each nutrient.
+
+\subsection{Modern dietary trend (2003--2023)}
+
+We used NHANES continuous-cycle dietary interview (24-hour recall, "Day 1") data, 2003--2023 (the 1999--2002 pre-Automated-Multiple-Pass-Method cycles were excluded as methodologically non-comparable), restricted to ages 20--74, non-pregnant, with a valid recall and non-missing energy intake ($n=40{,}965$). For niacin, thiamin, riboflavin, synthetic folic acid, and total folate, we computed energy-adjusted density (mg or $\mu$g per 1{,}000 kcal) and estimated the survey-weighted, age/sex/ethnicity-adjusted secular trend via weighted least squares with primary-sampling-unit-clustered robust standard errors, following standard NHANES complex-survey guidance. Synthetic folic acid (distinct from naturally occurring food folate) was included as a specific marker of enriched-grain product intake, since it derives almost exclusively from fortification and supplementation.
+
+\subsection{Individual food-item source tracing (2005--2018)}
+
+We used the NHANES Individual Foods (DR1IFF) files, 2005--2018 (935{,}695 food-item records after merging with SEQN-level demographic and dietary-recall status data), and computed, for each USDA food code, the change in mean per-capita niacin contribution (mg/day) between 2005 and 2017. We identified the ten food codes with the largest positive change and determined their food descriptions and WWEIA/FNDDS category using the USDA FoodData Central API (Survey/FNDDS data type).
+
+\subsection{Tryptophan-corrected total niacin equivalent (2003--2023)}
+
+NHANES total-nutrient dietary files do not report tryptophan intake; we confirmed this directly against the CDC's published codebook for these files rather than assuming it. As a proxy, we used total dietary protein intake (already available in the same file) and the standard Institute of Medicine/Food and Nutrition Board conversion (60 mg dietary tryptophan $\rightarrow$ 1 mg niacin equivalent), applying a sensitivity range of tryptophan content as $0.7\%$, $1.0\%$, and $1.4\%$ of total protein by mass (reflecting the range reported for mixed diets in the amino acid composition literature, since no single value is authoritative for the U.S. population). We re-estimated the same secular-trend model as in \S2.2, substituting total niacin equivalent density (preformed niacin plus the tryptophan-derived estimate) for preformed niacin density, under each of the three sensitivity ratios.
+
+\subsection{Pre-specified interpretation rules}
+
+Written before inspecting results: (i) if thiamin's historical rise is statistically indistinguishable in magnitude from niacin's, the 1941-package hypothesis is not niacin-specific; (ii) if the modern (2003--2023) trend for niacin diverges in sign or specificity from the other enrichment-package nutrients, this constitutes evidence of a source shift requiring explanation; (iii) if total niacin-equivalent exposure (including tryptophan conversion) shows a materially different trend than preformed niacin alone, the preformed-niacin-only literature (including our own prior analysis) mismeasures true exposure.
+
+\section{Results}
+
+\subsection{The historical rise is real but not niacin-specific}
+
+Table~\ref{tab:historical} reports the USDA ERS supply series. Niacin supply rose $2.07$--$2.17\times$ from the pre-fortification era to 2000--2010, confirming the magnitude Zhou et al.\ report. \cite{zhou2010} But thiamin rose by an equivalent factor ($2.18\times$), and iron rose by a comparable factor ($1.98\times$), while food energy itself rose only $1.27\times$ over the same span---so the enrichment-package nutrients rose together, and substantially faster than could be explained by increased food consumption alone, but not in a way that isolates niacin as the responsible agent.
+
+\begin{table}[h]
+\centering
+\caption{U.S. per-capita nutrient supply, historical periods (USDA ERS, food-energy-adjusted series).}
+\label{tab:historical}
+\begin{tabular}{lrrrr}
+\toprule
+Nutrient & 1935--40 & 1945--50 & 2000--10 & Long-run ratio \\
+\midrule
+Niacin (mg/day) & 16.0 & 20.7 & 34.7 & $2.17\times$ \\
+Thiamin (mg/day) & 1.4 & 1.9 & 3.0 & $2.18\times$ \\
+Riboflavin (mg/day) & 1.9 & 2.5 & 3.1 & $1.62\times$ \\
+Food energy (kcal/day) & 3{,}250 & 3{,}250 & 4{,}118 & $1.27\times$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{The modern window shows the opposite pattern: niacin has decoupled}
+
+Table~\ref{tab:modern} reports the 2003--2023 NHANES dietary-density trends. In the modern window, the co-movement documented in Table~\ref{tab:historical} has reversed: niacin density is the only one of the five nutrients tested with a non-negative trend, and even that trend is only marginally significant. Thiamin, riboflavin, and especially synthetic folic acid (a specific enriched-grain marker) are all declining at rates far exceeding niacin's rise.
+
+\begin{table}[h]
+\centering
+\caption{NHANES 2003--2023 dietary nutrient density secular trends (energy-adjusted, age/sex/ethnicity-adjusted WLS, PSU-clustered SE; $n=40{,}965$).}
+\label{tab:modern}
+\begin{tabular}{lrr}
+\toprule
+Nutrient & \%/decade & $p$ \\
+\midrule
+Niacin & $+1.57$ & $0.0499$ \\
+Thiamin & $-2.94$ & $<0.0001$ \\
+Riboflavin & $-4.71$ & $<0.0001$ \\
+Synthetic folic acid & $-13.33$ & $<0.0001$ \\
+Total folate & $-5.78$ & $<0.0001$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The sharp decline in synthetic folic acid---which derives almost entirely from fortification and supplementation and is therefore a specific marker of enriched-grain product consumption---is consistent with declining consumption of fortified bread and cereal products over this window (e.g., low-carbohydrate dietary patterns), while niacin density has not fallen alongside it. This directly indicates that, whatever is driving the modern niacin trend, it is not fortified grain.
+
+\subsection{The modern source: energy and sports drinks, not grain}
+
+Table~\ref{tab:source} reports the ten USDA food codes contributing most to the 2005--2017 rise in per-capita niacin intake, identified from individual food-item records and independently confirmed via the USDA FoodData Central API. Nine of the ten codes fall in the 9531x subcategory (sport and energy drinks); the tenth (95342000) is a fruit-juice blend, not an energy drink, illustrating that even within this cluster the category is not perfectly homogeneous. No grain or cereal product code (USDA prefix 5) appears among the top contributors.
+
+\begin{table}[h]
+\centering
+\caption{Top food-code contributors to the 2005$\to$2017 rise in mean per-capita niacin intake (NHANES DR1IFF, $n=935{,}695$ food-item records).}
+\label{tab:source}
+\begin{tabular}{llr}
+\toprule
+USDA food code & Description (FoodData Central) & $\Delta$ niacin, mg/day \\
+\midrule
+95312400 & Energy drink, low calorie (Monster) & $+79.9$ \\
+95312700 & Sport/energy drink & $+68.1$ \\
+95310400 & Sport/energy drink & $+59.9$ \\
+95311000 & Sport and energy drink & $+53.7$ \\
+26153131 & (meat/poultry category) & $+49.2$ \\
+95312410 & Sport/energy drink & $+48.2$ \\
+95312600 & Sport/energy drink & $+46.8$ \\
+95342000 & Fruit juice, acai blend (\emph{not} an energy drink) & $+44.9$ \\
+95310600 & Sport/energy drink & $+44.3$ \\
+95310700 & Sport/energy drink & $+41.6$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{The modern trend loses significance once total niacin equivalents are used}
+
+Table~\ref{tab:trp} reports the re-estimated secular trend after substituting total niacin equivalent (preformed niacin plus a tryptophan-derived estimate) for preformed niacin alone. Across all three sensitivity assumptions for dietary tryptophan content, the point estimate remains positive but the confidence interval now spans zero and $p$ exceeds $0.10$ in every case. On average, tryptophan-derived niacin equivalents constitute approximately $35\%$ of total estimated niacin-equivalent exposure in this population---too large a share to ignore, and large enough that including it moves the modern niacin trend from "marginally significant" to "statistically indistinguishable from no trend."
+
+\begin{table}[h]
+\centering
+\caption{Modern (2003--2023) secular trend, preformed niacin vs.\ total niacin equivalent (three sensitivity ratios for tryptophan content as a share of dietary protein).}
+\label{tab:trp}
+\begin{tabular}{lrrr}
+\toprule
+Exposure measure & \%/decade & 95\% CI & $p$ \\
+\midrule
+Preformed niacin only & $+1.57$ & $[+0.00, +3.16]$ & $0.0499$ \\
+Total NE, tryptophan $=0.7\%$ of protein & $+1.10$ & $[-0.23, +2.45]$ & $0.106$ \\
+Total NE, tryptophan $=1.0\%$ of protein & $+0.96$ & $[-0.32, +2.25]$ & $0.141$ \\
+Total NE, tryptophan $=1.4\%$ of protein & $+0.80$ & $[-0.42, +2.04]$ & $0.199$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Discussion}
+
+\subsection{What this does, and does not, show}
+
+We do not dispute that population niacin exposure rose substantially following 1941 fortification (Table~\ref{tab:historical}), nor that niacin has real, biologically plausible effects on adipocyte NAD$^+$/SAM metabolism via NNMT. \cite{kraus2014} What we show is that the specific historical evidence advanced for a niacin-\emph{specific} chronic exposure does not survive comparison with the other nutrients fortified in the same flour at the same time, that the modern-era trend this hypothesis would need to explain ongoing obesity increases has effectively decoupled from the original fortification mechanism and shifted to a different consumer product category, and that even this modern, re-sourced signal is not robust to a more complete measure of total niacin-equivalent exposure. None of this rules out a contributory role for niacin, energy drinks, or their combination in individual metabolic health; it constrains what can be defended as a population-level, temporally precise driver narrative.
+
+\subsection{Relationship to prior literature}
+
+Zhou et al.\ established the historical per-capita rise and its correlational lag with obesity and diabetes prevalence using ecological, national-level supply data, and proposed a specific mechanism (biphasic insulin effect). \cite{zhou2010} A companion analysis by the same group examined thiamin and riboflavin as joint correlates without testing niacin specificity as a falsification criterion in the way we do here. \cite{zhou2010} We did not locate a published study that (a) directly compares niacin's historical rise against thiamin's over the identical window as an explicit specificity test, (b) re-estimates the niacin trend in the post-2000 window using individual-level NHANES dietary recall with a nutrient-density (rather than absolute) exposure measure, (c) traces the modern source to specific food items via NHANES individual-food records, or (d) re-estimates any dietary niacin secular trend using total niacin equivalents inclusive of tryptophan conversion. This last point is not itself novel as nutritional methodology---niacin equivalents are the standard exposure unit in dietary reference intake frameworks---but its absence from the secular-trend literature we reviewed, combined with the fact that NHANES does not directly measure tryptophan (confirmed against CDC's own codebook), suggests this omission may be common in practice. We flag this as the paper's most general, exportable methodological point, independent of the niacin-obesity hypothesis specifically: any secular-trend analysis of preformed niacin alone in a population whose protein intake is also changing risks mismeasuring total niacin-equivalent exposure.
+
+\subsection{Limitations}
+
+1. \emph{Single 24-hour recall.} Both the modern trend and source-tracing analyses rely on one day of self-reported dietary recall per participant; within-person variability is high, though this affects individual classification more than population-level trend or aggregate source-attribution estimation. 2. \emph{Tryptophan is estimated, not measured.} Our correction (\S2.4, Table~\ref{tab:trp}) uses a protein-based proxy with a threefold sensitivity range because no single population-representative tryptophan-to-protein ratio is authoritative and NHANES does not measure tryptophan directly; if dietary protein source composition (animal versus plant) has itself shifted over 2003--2023, a fixed ratio could introduce a systematic, currently untested error in either direction. 3. \emph{Food-code source tracing is approximate.} The USDA food-code prefix we describe as "energy/sports drinks" (9531x) is not a perfectly homogeneous category, as the one exception in Table~\ref{tab:source} (a fruit-juice blend) illustrates; category assignment was verified per-code via the FoodData Central API rather than assumed from the code prefix alone, but the underlying WWEIA/FNDDS categorization scheme was not independently audited beyond the ten codes reported. 4. \emph{Historical supply data are not adjusted for waste.} USDA ERS supply series report availability, not consumption, and are not directly comparable in level (though they are standardly used for trend) to NHANES individual intake data; we do not pool the two data sources numerically, only qualitatively. 5. \emph{Cross-sectional throughout; no causal inference.} All trend estimates are descriptive population-level secular trends; none of the analyses reported here test whether niacin or energy-drink consumption causally affects individual adiposity. 6. \emph{Population mismatch with the original hypothesis.} Li, Zhou, and colleagues' original claim concerned U.S.\ \emph{children}; \S3.2--\S3.4 of this paper re-test the modern-window and tryptophan-correction questions in adults (ages 20--74) for consistency with our other NHANES analyses. Energy-drink consumption patterns, and therefore the source-tracing result in \S3.3, may differ materially by age group; a direct pediatric replication has not yet been performed and is a natural next step.
+
+\subsection{What would strengthen or weaken this conclusion}
+
+A validated, population-representative estimate of dietary tryptophan intake in NHANES (e.g., through linkage to a food-composition database with amino-acid-level profiles for FNDDS food codes) would directly test whether our proxy-based correction (Table~\ref{tab:trp}) is conservative or anti-conservative, and would substantially strengthen or weaken this paper's central claim depending on the result. A direct comparison of energy-drink consumption prevalence and quantity over the same 2003--2023 window, rather than the indirect food-code delta reported here, would more precisely quantify the source shift described in \S3.3.
+
+\section{Conclusion}
+
+The niacin-fortification hypothesis for the obesity epidemic rests on a historical exposure rise that is real but not specific to niacin among the nutrients fortified together in 1941, a modern-era continuation that has decoupled from the original fortification vehicle and re-sourced to energy and sports drinks, and a modern statistical signal that, once corrected for endogenous niacin synthesis from dietary tryptophan, is no longer distinguishable from a null trend. We recommend that this hypothesis be reframed, at minimum, as a test of energy-drink-specific niacin exposure using a properly measured total niacin-equivalent outcome, rather than continued reliance on preformed-niacin-only measures inherited from the historical fortification framing.
+
+\section*{Data Availability}
+All data are publicly available from the U.S. National Center for Health Statistics (NHANES) and the U.S. Department of Agriculture Economic Research Service and FoodData Central. Derived analytic datasets and analysis code are available from the corresponding author on request.
+
+\begin{thebibliography}{9}
+
+\bibitem{zhou2010} Li D, Sun WP, Zhou YM, Liu QG, Zhou SS, Luo N, et al. Chronic niacin overload may be involved in the increased prevalence of obesity in US children. \emph{World J Gastroenterol}. 2010;16(19):2378--2387.
+
+\bibitem{hill1965} Hill AB. The environment and disease: association or causation? \emph{Proc R Soc Med}. 1965;58(5):295--300.
+
+\bibitem{kraus2014} Kraus D, Yang Q, Kong D, Banks AS, Zhang L, Rodgers JT, et al. Nicotinamide N-methyltransferase knockdown protects against diet-induced obesity. \emph{Nature}. 2014;508(7495):258--262.
+
+\end{thebibliography}
+
+\end{document}

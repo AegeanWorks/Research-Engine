@@ -1,0 +1,4 @@
+pmid,species,finding,attached
+34329773,MOUSE Rax precursors generating adult POMC neurons with metabolic benefits 2021 (Molecular Metabolism),Rax lineage yielded new POMC neurons with less fat better glucose and lower weight proportional to neuron number,yes - ANIMAL_MECHANISM + EVIDENCE + PARTIAL + hypothalamus/astrocyte/POMC bridges
+36001982,MOUSE central FGF21 with memory but not metabolism 2022 (Cell Reports),FGF21 was absent from hypothalamus and central production did not regulate energy or sugar intake,yes - MEASUREMENT_ABSENT + counter-direction + hypothalamus negative
+20531973,RAT glial glucokinase localization in developing hypothalamus 2010 (ASN Neuro),glucokinase localized to beta1 tanycytes rising postnatally with no manipulation,yes - EVIDENCE + PARTIAL + hypothalamus/astrocyte bridges

@@ -1,0 +1,30 @@
+metric,value
+rule,source concentration (application 503)
+target,mek:CVO
+distinct_sources_before,95
+distinct_sources_after,98
+genuinely_new_sources,PMID:36752103;PMID:37794528;PMID:39737892
+predicate_clearable,1
+verified_records,3
+counter_direction,37794528 effects independent of intake; 39737892 separate from aversion; 36752103 diet independent
+null_result,37794528 intake and expenditure null; MEASUREMENT_ABSENT
+bridges,37794528 -> hypothalamus; 39737892 -> appetite
+subagent_workflow,ses_dd4a4f286ffeLK1KtorovoUCzK re-verified in main session
+human_triad,mouse and rat work; no human hypothalamic CVO plus fructose plus leptin measurement
+components,1
+largest,1989
+edges_added,14
+edges,6468
+nodes,1989
+new_human_triads,0
+triad_cell,FILLED — PMID 25941364 + fulltext 27207544
+top_bet_1,mek:fruktoz=627619.914
+top_bet_2,mek:istah_davranis=499423.509
+top_bet_3,mek:hipotalamus=417335.808
+top_bet_4,mek:inflamasyon=171838.393
+top_bet_5,mek:CBF=150680.123
+top_bet_6,mek:DNL=146309.376
+top_bet_7,mek:FGF21=130349.064
+top_bet_8,mek:leptin=130053.616
+top_bet_9,mek:MRS_BRAIN_FRUCTOZ=113609.884
+top_bet_10,mek:CB1=101859.593

@@ -1,0 +1,30 @@
+metric,value
+rule,source concentration (application 287)
+target,mek:mikroglia
+distinct_sources_before,54
+distinct_sources_after,57
+genuinely_new_sources,PMID:41519472;PMID:41594751;PMID:43044588
+predicate_clearable,1
+verified_records,3
+counter_direction,43044588 deletion protective against diet stress yet disrupts basal balance; 41594751 delayed and indirect hypothalamic signal
+null_result,41594751 no cell-specific isolation and prior 24-week HFD cytokine null; MEASUREMENT_ABSENT
+bridges,all three -> hypothalamus/inflammation; 43044588 -> leptin
+subagent_workflow,ses_dd7d02fabffeNvyC27knqjIwu1; all 3 PMIDs re-verified via EPMC core EXT_ID
+human_triad,"mouse, rat and human-context data; no hypothalamic fructose plus leptin/appetite measurement"
+components,1
+largest,1344
+edges_added,16
+edges,3744
+nodes,1344
+new_human_triads,0
+triad_cell,FILLED — PMID 25941364 + fulltext 27207544
+top_bet_1,mek:fruktoz=306074.729
+top_bet_2,mek:istah_davranis=232238.987
+top_bet_3,mek:hipotalamus=155833.171
+top_bet_4,mek:inflamasyon=78311.556
+top_bet_5,mek:leptin=68617.138
+top_bet_6,mek:DNL=62523.805
+top_bet_7,mek:CBF=59919.732
+top_bet_8,mek:PET_beyin_metabolizma=57809.311
+top_bet_9,mek:FGF21=52697.835
+top_bet_10,mek:poliyol_yolu=46612.523

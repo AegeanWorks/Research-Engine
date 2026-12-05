@@ -1,0 +1,27 @@
+metric,value
+rule,source concentration (application 16)
+target,mek:NG2_glia
+distinct_sources_before,7
+distinct_sources_after,11
+genuinely_new_sources,PMID:41801572;PMID:41881962;PMID:42475563;PMID:42742406
+predicate_clearable,1
+verified_records,4
+scope_limit,none of the four new records tests fructose or metabolic load - NG2/OPC biology only
+preprint_note,"one existing source is PPR:PPR911489, not a peer-reviewed record"
+components,1
+largest,527
+edges_added,5
+edges,1019
+nodes,527
+new_human_triads,0
+triad_cell,FILLED — PMID 25941364 + fulltext 27207544
+top_bet_1,mek:fruktoz=66140.927
+top_bet_2,mek:istah_davranis=30231.826
+top_bet_3,mek:hipotalamus=23946.723
+top_bet_4,mek:leptin=20751.91
+top_bet_5,mek:POMC-AgRP=14926.768
+top_bet_6,mek:inflamasyon=11744.254
+top_bet_7,iddia:2263=8724.974
+top_bet_8,mek:bagirsak_beyin_ekseni=6675.899
+top_bet_9,mek:tanycit=6230.52
+top_bet_10,mek:PET_beyin_metabolizma=5822.899

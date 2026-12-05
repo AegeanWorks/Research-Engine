@@ -1,0 +1,30 @@
+metric,value
+rule,source concentration (application 360)
+target,mek:PET_beyin_metabolizma
+distinct_sources_before,68
+distinct_sources_after,71
+genuinely_new_sources,PMID:39258961;PMID:40787193;PMID:41978186
+predicate_clearable,1
+verified_records,3
+counter_direction,39258961 exercise lowered rather than raised brain glucose uptake; 40787193 null diabetes association
+null_result,40787193 no significant diabetes-pattern link; MEASUREMENT_ABSENT (fructose/hypothalamus)
+bridges,no supported CBF/fructose/hypothalamus bridge
+subagent_workflow,ses_dd70d334affe2L5YLaaKqYfWsi re-verified in main session
+human_triad,human FDG PET cohorts; no hypothalamic fructose plus PET plus leptin/appetite measurement
+components,1
+largest,1563
+edges_added,6
+edges,4765
+nodes,1563
+new_human_triads,0
+triad_cell,FILLED — PMID 25941364 + fulltext 27207544
+top_bet_1,mek:fruktoz=391770.484
+top_bet_2,mek:istah_davranis=311651.19
+top_bet_3,mek:hipotalamus=233894.568
+top_bet_4,mek:inflamasyon=104844.37
+top_bet_5,mek:DNL=90688.538
+top_bet_6,mek:leptin=89869.275
+top_bet_7,mek:CBF=83946.305
+top_bet_8,mek:PET_beyin_metabolizma=74522.297
+top_bet_9,mek:FGF21=72562.187
+top_bet_10,mek:NG2_glia=60482.919

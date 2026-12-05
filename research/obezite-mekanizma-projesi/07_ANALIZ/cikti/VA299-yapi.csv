@@ -1,0 +1,31 @@
+metric,value
+rule,source concentration (application 132)
+target,mek:ChREBP
+distinct_sources_before,28
+distinct_sources_after,31
+genuinely_new_sources,PMID:40311678;PMID:41510823;PMID:42020920
+predicate_clearable,1
+verified_records,3
+counter_direction,40311678 hepatic ChREBP knockdown is insulin-sensitising; 41510823 Chrebp loss aggravates sarcopenia; both oppose a simple 'ChREBP always harmful' narrative
+tissue_divergence,42020920 liver ChREBP/DNL markers down but brown-adipose markers up in long-lived mice
+bridges,40311678 -> FGF21 and DNL; 42020920 -> DNL
+already_in_graph,"42653001, 41373582, 41196673, 38532128, 41983435, 29107286 present; reviews excluded"
+retries,"two EPMC queries transiently timed out; re-queried with shorter syntax and EXT_ID lookup, no evidence gap"
+human_triad,mouse liver/muscle/BAT; no human hypothalamic ChREBP + fructose + appetite/leptin measurement
+components,1
+largest,879
+edges_added,9
+edges,1806
+nodes,879
+new_human_triads,0
+triad_cell,FILLED — PMID 25941364 + fulltext 27207544
+top_bet_1,mek:fruktoz=151538.78
+top_bet_2,mek:istah_davranis=87076.3
+top_bet_3,mek:hipotalamus=70331.329
+top_bet_4,mek:leptin=42747.974
+top_bet_5,mek:inflamasyon=29791.354
+top_bet_6,mek:POMC-AgRP=27032.303
+top_bet_7,mek:CBF=24762.524
+top_bet_8,mek:DNL=21536.896
+top_bet_9,mek:KHK=20657.358
+top_bet_10,mek:FGF21=20569.366

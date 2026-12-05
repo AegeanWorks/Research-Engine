@@ -1,0 +1,30 @@
+metric,value
+rule,source concentration (application 549)
+target,mek:fNIRS
+distinct_sources_before,102
+distinct_sources_after,105
+genuinely_new_sources,PMID:38170031;PMID:42001989;PMID:42461954
+predicate_clearable,1
+verified_records,3
+counter_direction,42001989 task-specific activation decrease versus increase; 42461954 null training effect
+null_result,42461954 no cortical or effort effect; MEASUREMENT_ABSENT
+bridges,38170031 -> appetite/food-cue
+human_triad,human cortical cohorts; no hypothalamic fNIRS plus fructose plus leptin measurement
+subagent_workflow,ses_dd3b249f9ffetkRFYpgCRG2rgP re-verified in main session
+components,1
+largest,2127
+edges_added,7
+edges,6976
+nodes,2127
+new_human_triads,0
+triad_cell,FILLED — PMID 25941364 + fulltext 27207544
+top_bet_1,mek:fruktoz=717850.251
+top_bet_2,mek:istah_davranis=575803.888
+top_bet_3,mek:hipotalamus=482722.153
+top_bet_4,mek:inflamasyon=198768.011
+top_bet_5,mek:CBF=174636.414
+top_bet_6,mek:DNL=166635.297
+top_bet_7,mek:FGF21=151610.771
+top_bet_8,mek:leptin=142833.692
+top_bet_9,mek:MRS_BRAIN_FRUCTOZ=129626.194
+top_bet_10,mek:CB1=120517.277

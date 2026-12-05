@@ -1,0 +1,19 @@
+metric,value
+fulltext_verified,"PMID 29507217, 14532332"
+new_ledger_missing_study,PMID 14532332
+bridge_result,salt -> endogenous fructose -> hyperleptinemia + hypothalamic leptin resistance
+new_human_triads,0
+edges_added,6
+canonical_edges,235
+map_nodes,180
+triad_cell,FILLED — PMID 25941364
+top_bet_1,mek:fruktoz=4518.129
+top_bet_2,mek:leptin=3881.21
+top_bet_3,mek:POMC-AgRP=3658.546
+top_bet_4,iddia:2263=2755.658
+top_bet_5,mek:hipotalamus=2467.58
+top_bet_6,PMID:18971329=1346.53
+top_bet_7,iddia:2632=746.833
+top_bet_8,iddia:2719=730.0
+top_bet_9,PMID:30572328=695.693
+top_bet_10,iddia:152=695.693

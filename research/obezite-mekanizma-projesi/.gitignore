@@ -1,0 +1,86 @@
+# ══════════════════════════════════════════════════════════════════════════════
+# Obezite Mekanizma Projesi — .gitignore
+# T189 (2026-10-10) · Gerekçe: iddia 778 · İlk commit: bfb9232
+#
+# TASARIM KURALI: "yeniden üretilebilir olan dışlanır, üretilemeyen versiyonlanır."
+#   Depo ölçümü: toplam 6.133,9 MB / 2.202 dosya
+#     · 07_ANALIZ/veri/ altı  → ~6.125 MB  (ham .xpt 4.941,8 MB · .dat 718,9 · .zip 171 · .parquet 150,5)
+#     · çekirdek (.md/.py/.tex) → 6,3 MB / 427 dosya      ← VERSİYONLANIR
+#     · 07_ANALIZ/cikti/        → 1,17 MB / 94 dosya      ← VERSİYONLANIR (denetim kaydı)
+#   → Dışlama sonrası depo ≈ 8 MB. Git bu boyutta sorunsuz çalışır.
+#
+# NEDEN ham veri dışlanıyor: NHANES/BRFSS/WHO/FDC verisi KAMUYA AÇIK ve yeniden
+# indirilebilir; git'te ikili veri sürüm geçmişini şişirir ve diff'i anlamsızdır.
+# NEDEN cikti/ versiyonlanıyor: CSV çıktıları iddiaların KANIT kaydıdır — T185-T188
+# denetimleri bu dosyaların zaman içindeki hâlini karşılaştırarak yürütüldü.
+# ══════════════════════════════════════════════════════════════════════════════
+
+# ── Ham ve türetilmiş veri (yeniden indirilebilir / yeniden üretilebilir) ──────
+07_ANALIZ/veri/
+
+# Güvenlik ağı: veri uzantıları nereye konursa konsun dışlanır
+*.xpt
+*.dat
+*.zip
+*.parquet
+*.sas7bdat
+*.xlsx
+*.xls
+
+# ⚠ İSTİSNA: analiz çıktıları KALIR (denetim kaydı)
+!07_ANALIZ/cikti/
+!07_ANALIZ/cikti/**
+
+# ── Python ────────────────────────────────────────────────────────────────────
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+.ipynb_checkpoints/
+
+# ── LaTeX ara dosyaları ───────────────────────────────────────────────────────
+*.aux
+*.log
+*.out
+*.toc
+*.synctex.gz
+*.fls
+*.fdb_latexmk
+*.bbl
+*.blg
+
+# ── İşletim sistemi / editör ──────────────────────────────────────────────────
+Thumbs.db
+desktop.ini
+.DS_Store
+.vscode/
+.idea/
+
+# ── Geçici / döküntü (T184'te kök dizinde bulundu, iddia 757d) ────────────────
+found_debug*.txt
+found_section.txt
+*.tmp
+*.bak
+~$*
+
+# --- T229: indirilen calistirilabilirler ve derleme onbellegi (proje kurali:
+# "yeniden uretilebilir olan dislanir, uretilemeyen versiyonlanir").
+# Gerekce: 06_MAKALELER/kimi_3.2.15.exe (415,8 MB) bir commit'e girip GitHub'in
+# 100 MB dosya sinirina takildi ve push REDDEDILDI (pre-receive hook).
+*.exe
+__pycache__/
+*.pyc
+# AIKit transient state
+.aikit/*.lock
+.aikit/*.bak
+.aikit/*.tmp_*
+.aikit/*.corrupt_*
+# Reforge review packets are local audit evidence; .aikit/reforge.json is the committed run memory.
+.aikit/reforge.reviews/
+node_modules/
+# AIKit transient state
+.aikit/*.log
+.aikit/cache/
+.aikit/reforge.json
+.aikit/reforge/

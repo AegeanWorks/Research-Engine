@@ -1,0 +1,30 @@
+metric,value
+rule,source concentration (application 111)
+target,mek:MRS_BRAIN_FRUCTOZ
+distinct_sources_before,24
+distinct_sources_after,27
+genuinely_new_sources,PMID:29868598;PMID:41085037;PMID:42480881
+predicate_clearable,1
+verified_records,3
+method_limit,"42480881 low-SNR dynamic DMI/MRSI quantification instability; MEASUREMENT_ABSENT (glucose DMI, not fructose)"
+partial,29868598 ex-vivo 13C-NMR brain extracts (not in vivo MRS); 41085037 myo-inositol not fructose
+bridges,29868598 -> fructose (fructose diet); 41085037 -> appetite (eating-anxiety task)
+already_in_graph,"41873554, 42123692, 42429375, 43043510, 40297675, 40089786, 41205649, 41843684 present; not re-counted"
+human_triad,no human hypothalamic MRS + fructose + appetite/leptin measurement in any record
+components,1
+largest,816
+edges_added,9
+edges,1581
+nodes,816
+new_human_triads,0
+triad_cell,FILLED — PMID 25941364 + fulltext 27207544
+top_bet_1,mek:fruktoz=139539.429
+top_bet_2,mek:istah_davranis=73258.23
+top_bet_3,mek:hipotalamus=59250.927
+top_bet_4,mek:leptin=38331.192
+top_bet_5,mek:POMC-AgRP=25220.978
+top_bet_6,mek:inflamasyon=23893.494
+top_bet_7,mek:CBF=19629.29
+top_bet_8,mek:DNL=19085.087
+top_bet_9,mek:FGF21=18066.67
+top_bet_10,mek:KHK=17909.05

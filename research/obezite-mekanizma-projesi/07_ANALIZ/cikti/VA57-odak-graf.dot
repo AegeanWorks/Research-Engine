@@ -1,0 +1,28 @@
+digraph VA57_bridge_gap {
+  rankdir=LR;
+  node[shape=box,fontsize=8];
+  graph[label="VA57 durable bridges -> open human gap (T578/T588)"];
+  "iddia:1046" [style=filled,fillcolor=gold];
+  "iddia:152" [style=filled,fillcolor=lightblue];
+  "iddia:2258" [style=filled,fillcolor=gold];
+  "iddia:2263" [style=filled,fillcolor=lightcoral];
+  "iddia:2718" [style=filled,fillcolor=gold];
+  "iddia:2719" [style=filled,fillcolor=lightblue];
+  "iddia:929" [style=filled,fillcolor=gold];
+  "katman:ACOT" [style=filled,fillcolor=gold];
+  "mek:POMC-AgRP" [style=filled,fillcolor=lightblue];
+  "mek:fruktoz" [style=filled,fillcolor=lightblue];
+  "mek:hipotalamus" [style=filled,fillcolor=lightcoral];
+  "mek:leptin" [style=filled,fillcolor=lightcoral];
+  "iddia:1046" -> "mek:POMC-AgRP";
+  "iddia:152" -> "mek:POMC-AgRP";
+  "iddia:152" -> "mek:hipotalamus";
+  "iddia:152" -> "mek:leptin";
+  "iddia:2258" -> "mek:fruktoz";
+  "iddia:2263" -> "mek:fruktoz";
+  "iddia:2263" -> "mek:leptin";
+  "iddia:2718" -> "katman:ACOT";
+  "iddia:2719" -> "katman:ACOT";
+  "iddia:2719" -> "mek:leptin";
+  "iddia:929" -> "mek:POMC-AgRP";
+}

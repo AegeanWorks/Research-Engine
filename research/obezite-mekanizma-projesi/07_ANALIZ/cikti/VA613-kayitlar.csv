@@ -1,0 +1,4 @@
+pmid,species,finding,attached
+41705339,MOUSE angiotensin 1 7 activating arcuate POMC neurons 2026 (Hypertension),angiotensin raised POMC firing through Mas receptors and lowered blood pressure but failed to activate POMC neurons in obese mice,yes - EVIDENCE + PARTIAL + MEASUREMENT_ABSENT + counter-direction + hypothalamus bridge
+41872137,MOUSE obese adipose transplant with activity based anorexia and AgRP ablation 2026 (Translational Psychiatry),obese fat transplant improved survival while neonatal AgRP ablation abolished the protection,yes - ANIMAL_MECHANISM + EVIDENCE + counter-direction + appetite bridge
+41986358,MOUSE POMC specific METTL14 m6A pathways guarding energy balance 2026 (Nature Communications),Mettl14 or Ythdc1 loss caused hyperphagia obesity and steatosis while Ythdf2 loss conferred resistance and POMC restoration rescued,yes - ANIMAL_MECHANISM + EVIDENCE + counter-direction + appetite bridge

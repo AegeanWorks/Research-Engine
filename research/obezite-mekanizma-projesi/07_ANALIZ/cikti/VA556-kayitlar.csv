@@ -1,0 +1,4 @@
+pmid,species,finding,attached
+42425177,HUMAN 30 adults in resistance exercise trial with prefrontal fNIRS and task switching 2026 (Behavioural Brain Research),prefrontal oxygenation rose across sets then plateaued without condition differences while switching performance did not improve,yes - EVIDENCE + MEASUREMENT_ABSENT + counter-direction
+42471308,HUMAN 57 women with subthreshold depression in aerobic exercise RCT with frontal fNIRS 2026 (Translational Psychiatry),symptoms improved while DLPFC and FEF activation and connectivity fell and somatic relief tracked frontal enhancement,yes - EVIDENCE + MEASUREMENT_ABSENT + counter-direction
+43083249,HUMAN 90 preschool children with fitness visuospatial memory and fNIRS 2026 (Journal of Intelligence),fitness tracked memory while ventral attention activation was strongly negatively associated with performance,yes - EVIDENCE + PARTIAL + MEASUREMENT_ABSENT + counter-direction

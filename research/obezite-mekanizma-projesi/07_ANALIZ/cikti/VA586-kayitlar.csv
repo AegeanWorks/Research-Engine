@@ -1,0 +1,4 @@
+pmid,species,finding,attached
+42299884,HUMAN men with overweight obesity in isocaloric protein reduction trial 2026 (Obesity Silver Spring),lower protein with carbohydrate substitution raised FGF21 and reduced body weight while receptor and downstream markers stayed unchanged,yes - EVIDENCE + PARTIAL + MEASUREMENT_ABSENT + mechanistic null
+41010281,CATTLE ketosis with FGF21 MAPK1 imbalance and hepatic lipid 2025 (Life Basel),MAPK1 rose with disrupted lipid homeostasis while knockdown reversed lipid accumulation and FGF21 fusion protein normalised hepatic lipid metabolism,yes - ANIMAL_MECHANISM + EVIDENCE + PARTIAL
+43011241,HUMAN 81 type 2 diabetes patients with serum FGF21 during pemafibrate 2027 (Diabetology International),FGF21 rose while TG hsCRP and UACR fell but higher baseline and larger increases tracked less favourable renal changes without a control group,yes - EVIDENCE + MEASUREMENT_ABSENT + counter-direction

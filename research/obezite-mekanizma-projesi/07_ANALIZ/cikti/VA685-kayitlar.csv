@@ -1,0 +1,4 @@
+pmid,species,finding,attached
+41554412,MOUSE cajanolactone A with MAFLD liver DNL and ChREBP 2026 (Biochemical Pharmacology),compound reversed HFD dyslipidaemia and suppressed DNL with SREBP1c ChREBP signalling and gut barrier repair,yes - ANIMAL_MECHANISM + EVIDENCE + PARTIAL + MEASUREMENT_ABSENT + counter-direction + DNL bridge
+42436161,MOUSE glucoraphenin with Western diet obesity and ChREBP lipogenesis 2026 (npj Science of Food),compound reduced weight gain leptin and steatosis while suppressing liver FAS SREBP1 ACC and ChREBP,yes - ANIMAL_MECHANISM + EVIDENCE + PARTIAL + MEASUREMENT_ABSENT + counter-direction + DNL bridge
+36759348,MOUSE liver Tcf7l2 with ChREBP O GlcNAcylation and DNL 2023 (Diabetologia),Tcf7l2 loss worsened steatosis through cell autonomous DNL and ChREBP modulation while restoration helped,yes - ANIMAL_MECHANISM + EVIDENCE + PARTIAL + counter-direction + DNL bridge

@@ -1,0 +1,30 @@
+metric,value
+rule,source concentration (application 472)
+target,mek:fMRI_food_cue
+distinct_sources_before,89
+distinct_sources_after,92
+genuinely_new_sources,PMID:25279500;PMID:30983543;PMID:33084195
+predicate_clearable,1
+verified_records,3
+counter_direction,25279500 short versus long term opposite effects; 30983543 glucose null
+null_result,30983543 glucose null; MEASUREMENT_ABSENT
+bridges,all -> appetite; 25279500 -> leptin/hypothalamus; 33084195 -> RS-fMRI
+subagent_workflow,ses_dd635a1ceffec7aLVJxf3jsAcl re-verified in main session
+human_triad,human cohorts; one reaches leptin plus hypothalamus but no fructose measurement
+components,1
+largest,1896
+edges_added,14
+edges,6099
+nodes,1896
+new_human_triads,0
+triad_cell,FILLED — PMID 25941364 + fulltext 27207544
+top_bet_1,mek:fruktoz=573339.792
+top_bet_2,mek:istah_davranis=461753.789
+top_bet_3,mek:hipotalamus=368395.269
+top_bet_4,mek:inflamasyon=154085.734
+top_bet_5,mek:DNL=133351.175
+top_bet_6,mek:CBF=132122.972
+top_bet_7,mek:leptin=121107.322
+top_bet_8,mek:FGF21=119837.827
+top_bet_9,mek:MRS_BRAIN_FRUCTOZ=98896.102
+top_bet_10,mek:PET_beyin_metabolizma=96424.298

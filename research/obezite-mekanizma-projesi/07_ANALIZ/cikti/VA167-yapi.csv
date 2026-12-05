@@ -1,0 +1,25 @@
+metric,value
+rule,evidence monoculture (application 4)
+target,mek:bagirsak_beyin_ekseni
+edge_types_before,ANIMAL_MECHANISM;EVIDENCE_LINK;REVIEW_LINK
+edge_types_after,ANIMAL_MECHANISM;EVIDENCE_LINK;REVIEW_LINK;TEMPORAL_CONTEXT
+predicate_clearable,1
+verified_records,3
+not_attached,"FULLTEXT_VERIFIED not added - full text not read this turn, core abstract only"
+components,1
+largest,458
+edges_added,6
+edges,921
+nodes,458
+new_human_triads,0
+triad_cell,FILLED — PMID 25941364 + fulltext 27207544
+top_bet_1,mek:fruktoz=48621.074
+top_bet_2,mek:istah_davranis=24461.559
+top_bet_3,mek:hipotalamus=19020.418
+top_bet_4,mek:leptin=17475.423
+top_bet_5,mek:POMC-AgRP=12904.907
+top_bet_6,mek:inflamasyon=9541.989
+top_bet_7,iddia:2263=7600.027
+top_bet_8,mek:bagirsak_beyin_ekseni=5400.922
+top_bet_9,mek:tanycit=5387.53
+top_bet_10,PMID:25941364=4877.221

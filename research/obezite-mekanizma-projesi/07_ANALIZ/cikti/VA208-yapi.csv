@@ -1,0 +1,26 @@
+metric,value
+rule,source concentration (application 41)
+target,mek:MRS_BRAIN_FRUCTOZ
+distinct_sources_before,14
+distinct_sources_after,17
+genuinely_new_sources,PMID:39597065;PMID:40347387;PMID:42445753
+predicate_clearable,1
+verified_records,3
+scope_note,"all three are human brain MRS in metabolic disease, NOT fructose-specific MRS - indirect"
+components,1
+largest,606
+edges_added,3
+edges,1119
+nodes,606
+new_human_triads,0
+triad_cell,FILLED — PMID 25941364 + fulltext 27207544
+top_bet_1,mek:fruktoz=86054.136
+top_bet_2,mek:istah_davranis=39143.709
+top_bet_3,mek:hipotalamus=31929.523
+top_bet_4,mek:leptin=25028.966
+top_bet_5,mek:POMC-AgRP=17205.232
+top_bet_6,mek:inflamasyon=14599.368
+top_bet_7,iddia:2263=10014.403
+top_bet_8,mek:CBF=8248.578
+top_bet_9,mek:FGF21=8167.911
+top_bet_10,mek:DNL=8099.068

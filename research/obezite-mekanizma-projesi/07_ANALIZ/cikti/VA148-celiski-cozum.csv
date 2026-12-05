@@ -1,0 +1,4 @@
+partial_edge,study,finding,verdict
+PARTIAL_MEASUREMENT -> hipotalamus,PMID 37108533 (human n=31),"IV glucose vs saline fMRI; hypothalamic reactivity measured, NO fructose arm",KEPT — partial because comparator sugar only
+PARTIAL_MEASUREMENT -> hipotalamus,PMID 28551112 (human),ASL + fMRI: hypothalamic response to glucose predicts striatal food-cue attenuation; NO fructose arm,KEPT — partial because comparator sugar only
+citation sweep,CITES:37108533 and CITES:28551112,0 citing records in EPMC,no fructose extension found

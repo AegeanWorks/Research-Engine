@@ -1,0 +1,29 @@
+metric,value
+rule,source concentration (application 101)
+target,mek:AMPK
+distinct_sources_before,23
+distinct_sources_after,26
+genuinely_new_sources,PMID:21115336;PMID:27669115;PMID:33879516
+predicate_clearable,1
+verified_records,3
+partial,21115336 female-only hepatic AMPK activation; 27669115 hormone-dependent HepG2 response
+bridges,21115336 -> KHK; 27669115 -> ACC; 33879516 -> appetite and hypothalamus
+already_in_graph,"43103266, 41525196, 39922455 present; not re-counted"
+human_triad,human HepG2 only; no hypothalamic AMPK + fructose + appetite/leptin measurement
+components,1
+largest,786
+edges_added,9
+edges,1490
+nodes,786
+new_human_triads,0
+triad_cell,FILLED — PMID 25941364 + fulltext 27207544
+top_bet_1,mek:fruktoz=132313.48
+top_bet_2,mek:istah_davranis=66181.516
+top_bet_3,mek:hipotalamus=55620.705
+top_bet_4,mek:leptin=36405.77
+top_bet_5,mek:POMC-AgRP=24315.406
+top_bet_6,mek:inflamasyon=21370.295
+top_bet_7,mek:CBF=18690.654
+top_bet_8,mek:KHK=17945.422
+top_bet_9,mek:DNL=16691.173
+top_bet_10,mek:hipotalamik_gliosis=15919.341

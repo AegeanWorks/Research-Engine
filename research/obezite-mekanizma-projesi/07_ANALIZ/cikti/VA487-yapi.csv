@@ -1,0 +1,30 @@
+metric,value
+rule,source concentration (application 320)
+target,mek:fMRI_food_cue
+distinct_sources_before,61
+distinct_sources_after,64
+genuinely_new_sources,PMID:22461323;PMID:30559151;PMID:33491312
+predicate_clearable,1
+verified_records,3
+counter_direction,33491312 obesity reverses lean hippocampal glucose response; 22461323 insulin suppresses cue reactivity
+null_result,30559151 no ghrelin-behaviour correlation and unchanged hunger; MEASUREMENT_ABSENT
+bridges,33491312/22461323 -> appetite; 30559151 -> hypothalamus/appetite
+subagent_workflow,ses_dd76aca93ffeblA9J9s6xA2No7 re-verified in main session
+human_triad,human fMRI; no hypothalamic fructose plus food-cue plus leptin co-measurement
+components,1
+largest,1443
+edges_added,12
+edges,4233
+nodes,1443
+new_human_triads,0
+triad_cell,FILLED — PMID 25941364 + fulltext 27207544
+top_bet_1,mek:fruktoz=340480.081
+top_bet_2,mek:istah_davranis=269359.168
+top_bet_3,mek:hipotalamus=192235.78
+top_bet_4,mek:inflamasyon=86796.823
+top_bet_5,mek:DNL=76494.63
+top_bet_6,mek:leptin=74762.802
+top_bet_7,mek:CBF=72514.128
+top_bet_8,mek:PET_beyin_metabolizma=64498.312
+top_bet_9,mek:FGF21=59762.515
+top_bet_10,mek:NG2_glia=50781.248

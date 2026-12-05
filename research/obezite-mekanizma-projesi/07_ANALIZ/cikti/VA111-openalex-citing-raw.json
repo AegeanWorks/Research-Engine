@@ -1,0 +1,1336 @@
+{
+  "source": "OpenAlex API filter=cites:W1854089373 via browser",
+  "count": 133,
+  "works": [
+    {
+      "oa": "W2193179560",
+      "doi": "10.3109/10408363.2015.1084990",
+      "title": "Sugar consumption, metabolic disease and obesity: The state of the controversy",
+      "year": 2015,
+      "pmid": "26376619",
+      "pmcid": "4822166",
+      "oa_ok": true,
+      "cites": 884
+    },
+    {
+      "oa": "W2785515118",
+      "doi": "10.1172/jci96702",
+      "title": "Fructose metabolism and metabolic disease",
+      "year": 2018,
+      "pmid": "29388924",
+      "pmcid": "5785258",
+      "oa_ok": true,
+      "cites": 641
+    },
+    {
+      "oa": "W904937988",
+      "doi": "10.1016/j.appet.2015.07.011",
+      "title": "Simply adding the word “fruit” makes sugar healthier: The misleading effect of symbolic information on the perceived healthiness of food",
+      "year": 2015,
+      "pmid": "26184340",
+      "pmcid": "",
+      "oa_ok": false,
+      "cites": 190
+    },
+    {
+      "oa": "W2997878306",
+      "doi": "10.3390/nu12010094",
+      "title": "Intestinal Fructose and Glucose Metabolism in Health and Disease",
+      "year": 2019,
+      "pmid": "31905727",
+      "pmcid": "7019254",
+      "oa_ok": true,
+      "cites": 166
+    },
+    {
+      "oa": "W2153477980",
+      "doi": "10.1002/hbm.22607",
+      "title": "Resting-state functional connectivity of the human hypothalamus",
+      "year": 2014,
+      "pmid": "25131690",
+      "pmcid": "6869436",
+      "oa_ok": true,
+      "cites": 138
+    },
+    {
+      "oa": "W2896642106",
+      "doi": "10.1016/j.cell.2018.07.044",
+      "title": "Carbotoxicity—Noxious Effects of Carbohydrates",
+      "year": 2018,
+      "pmid": "30340032",
+      "pmcid": "6265656",
+      "oa_ok": true,
+      "cites": 129
+    },
+    {
+      "oa": "W4283458218",
+      "doi": "10.1016/j.foodqual.2022.104672",
+      "title": "Factors influencing the visual deliciousness / eye-appeal of food",
+      "year": 2022,
+      "pmid": "",
+      "pmcid": "",
+      "oa_ok": true,
+      "cites": 120
+    },
+    {
+      "oa": "W2622239194",
+      "doi": "10.3945/ajcn.116.145151",
+      "title": "Fructose replacement of glucose or sucrose in food or beverages lowers postprandial glucose and insulin without raising triglycerides: a systematic review and meta-analysis",
+      "year": 2017,
+      "pmid": "28592611",
+      "pmcid": "",
+      "oa_ok": true,
+      "cites": 115
+    },
+    {
+      "oa": "W2587867739",
+      "doi": "10.1172/jci.insight.90508",
+      "title": "The human brain produces fructose from glucose",
+      "year": 2017,
+      "pmid": "28239653",
+      "pmcid": "5313070",
+      "oa_ok": true,
+      "cites": 111
+    },
+    {
+      "oa": "W3169542018",
+      "doi": "10.1016/j.tifs.2021.05.025",
+      "title": "Satiety from healthier and functional foods",
+      "year": 2021,
+      "pmid": "",
+      "pmcid": "",
+      "oa_ok": false,
+      "cites": 101
+    },
+    {
+      "oa": "W3093231197",
+      "doi": "10.1007/s11892-020-01342-8",
+      "title": "Tissue-Specific Fructose Metabolism in Obesity and Diabetes",
+      "year": 2020,
+      "pmid": "33057854",
+      "pmcid": "10208418",
+      "oa_ok": true,
+      "cites": 86
+    },
+    {
+      "oa": "W3156132912",
+      "doi": "10.3390/biology10040336",
+      "title": "Macronutrient Determinants of Obesity, Insulin Resistance and Metabolic Health",
+      "year": 2021,
+      "pmid": "33923531",
+      "pmcid": "8072595",
+      "oa_ok": true,
+      "cites": 84
+    },
+    {
+      "oa": "W2605264219",
+      "doi": "10.1097/mco.0000000000000374",
+      "title": "Carbohydrate craving: not everything is sweet",
+      "year": 2017,
+      "pmid": "28375878",
+      "pmcid": "5837018",
+      "oa_ok": true,
+      "cites": 79
+    },
+    {
+      "oa": "W4315434906",
+      "doi": "10.1016/j.ajcnut.2023.01.002",
+      "title": "Could Alzheimer’s disease be a maladaptation of an evolutionary survival pathway mediated by intracerebral fructose and uric acid metabolism?",
+      "year": 2023,
+      "pmid": "36774227",
+      "pmcid": "10196606",
+      "oa_ok": true,
+      "cites": 53
+    },
+    {
+      "oa": "W2791467562",
+      "doi": "10.1016/j.arr.2018.02.003",
+      "title": "Healthy brain aging: Interplay between reactive species, inflammation and energy supply",
+      "year": 2018,
+      "pmid": "29452266",
+      "pmcid": "",
+      "oa_ok": false,
+      "cites": 97
+    },
+    {
+      "oa": "W2928315112",
+      "doi": "10.3390/nu11040777",
+      "title": "Appetite and Protein Intake Strata of Older Adults in the European Union: Socio-Demographic and Health Characteristics, Diet-Related and Physical Activity Behaviours",
+      "year": 2019,
+      "pmid": "30987278",
+      "pmcid": "6521269",
+      "oa_ok": true,
+      "cites": 78
+    },
+    {
+      "oa": "W3085103046",
+      "doi": "10.3389/fnagi.2020.560865",
+      "title": "Cerebral Fructose Metabolism as a Potential Mechanism Driving Alzheimer’s Disease",
+      "year": 2020,
+      "pmid": "33024433",
+      "pmcid": "7516162",
+      "oa_ok": true,
+      "cites": 77
+    },
+    {
+      "oa": "W2971575234",
+      "doi": "10.1159/000503147",
+      "title": "Hypothalamic Structural and Functional Imbalances in Anorexia Nervosa",
+      "year": 2019,
+      "pmid": "31484186",
+      "pmcid": "13136526",
+      "oa_ok": true,
+      "cites": 66
+    },
+    {
+      "oa": "W2974718577",
+      "doi": "10.1016/j.ehb.2019.100818",
+      "title": "U.S. obesity as delayed effect of excess sugar",
+      "year": 2019,
+      "pmid": "31540873",
+      "pmcid": "",
+      "oa_ok": true,
+      "cites": 64
+    },
+    {
+      "oa": "W2995281887",
+      "doi": "10.1093/nutrit/nuz089",
+      "title": "The Western diet: a blind spot of eating disorder research?—a narrative review and recommendations for treatment and research",
+      "year": 2019,
+      "pmid": "31846028",
+      "pmcid": "7682725",
+      "oa_ok": true,
+      "cites": 59
+    },
+    {
+      "oa": "W2945287063",
+      "doi": "10.3390/nu11051156",
+      "title": "Satiating Effect of a Ketogenic Diet and Its Impact on Muscle Improvement and Oxidation State in Multiple Sclerosis Patients",
+      "year": 2019,
+      "pmid": "31126118",
+      "pmcid": "6566517",
+      "oa_ok": true,
+      "cites": 58
+    },
+    {
+      "oa": "W3121514044",
+      "doi": "10.1080/09637486.2020.1862068",
+      "title": "Fructose and high fructose corn syrup: are they a two-edged sword?",
+      "year": 2021,
+      "pmid": "33499690",
+      "pmcid": "",
+      "oa_ok": false,
+      "cites": 57
+    },
+    {
+      "oa": "W2335639490",
+      "doi": "10.1016/j.physbeh.2016.04.004",
+      "title": "Recent studies of the effects of sugars on brain systems involved in energy balance and reward: Relevance to low calorie sweeteners",
+      "year": 2016,
+      "pmid": "27068180",
+      "pmcid": "5003688",
+      "oa_ok": true,
+      "cites": 56
+    },
+    {
+      "oa": "W2972003441",
+      "doi": "10.1016/j.tins.2019.08.006",
+      "title": "Intergenerational Metabolic Syndrome and Neuronal Network Hyperexcitability in Autism",
+      "year": 2019,
+      "pmid": "31495451",
+      "pmcid": "6779523",
+      "oa_ok": true,
+      "cites": 56
+    },
+    {
+      "oa": "W2790680355",
+      "doi": "10.1016/j.physbeh.2018.02.052",
+      "title": "Dietary influences on cognition",
+      "year": 2018,
+      "pmid": "29501837",
+      "pmcid": "6071323",
+      "oa_ok": true,
+      "cites": 55
+    },
+    {
+      "oa": "W2751790104",
+      "doi": "10.1210/jc.2016-3921",
+      "title": "Is It Me or My Hormones? Neuroendocrine Activation Profiles to Visual Food Stimuli Across the Menstrual Cycle",
+      "year": 2017,
+      "pmid": "28911135",
+      "pmcid": "",
+      "oa_ok": true,
+      "cites": 49
+    },
+    {
+      "oa": "W2781769378",
+      "doi": "10.3389/fpsyt.2017.00297",
+      "title": "Influences of Dietary Added Sugar Consumption on Striatal Food-Cue Reactivity and Postprandial GLP-1 Response",
+      "year": 2018,
+      "pmid": "29403396",
+      "pmcid": "5777392",
+      "oa_ok": true,
+      "cites": 49
+    },
+    {
+      "oa": "W3161352532",
+      "doi": "10.1097/cm9.0000000000001545",
+      "title": "Fructose and metabolic diseases: too much to be good",
+      "year": 2021,
+      "pmid": "34010200",
+      "pmcid": "8183764",
+      "oa_ok": true,
+      "cites": 48
+    },
+    {
+      "oa": "W2626721010",
+      "doi": "10.3390/nu9060600",
+      "title": "Targeting Overconsumption of Sugar-Sweetened Beverages vs. Overall Poor Diet Quality for Cardiometabolic Diseases Risk Prevention: Place Your Bets!",
+      "year": 2017,
+      "pmid": "28608806",
+      "pmcid": "5490579",
+      "oa_ok": true,
+      "cites": 47
+    },
+    {
+      "oa": "W2998898826",
+      "doi": "10.1007/s11682-019-00215-3",
+      "title": "Basal ganglia lateralization in different types of reward",
+      "year": 2020,
+      "pmid": "31927758",
+      "pmcid": "",
+      "oa_ok": false,
+      "cites": 47
+    },
+    {
+      "oa": "W4385975910",
+      "doi": "10.1007/s00394-023-03232-7",
+      "title": "Fructose: a modulator of intestinal barrier function and hepatic health?",
+      "year": 2023,
+      "pmid": "37596353",
+      "pmcid": "10611622",
+      "oa_ok": true,
+      "cites": 47
+    },
+    {
+      "oa": "W2765088028",
+      "doi": "10.1016/j.appet.2017.10.023",
+      "title": "Shaping children's healthy eating habits with food placements? Food placements of high and low nutritional value in cartoons, Children's BMI, food-related parental mediation strategies, and food choice",
+      "year": 2017,
+      "pmid": "29056518",
+      "pmcid": "",
+      "oa_ok": false,
+      "cites": 46
+    },
+    {
+      "oa": "W3174927778",
+      "doi": "10.1016/j.neubiorev.2021.06.034",
+      "title": "Neural mechanisms underlying the role of fructose in overfeeding",
+      "year": 2021,
+      "pmid": "34182019",
+      "pmcid": "",
+      "oa_ok": false,
+      "cites": 40
+    },
+    {
+      "oa": "W3118301184",
+      "doi": "10.1007/s13679-020-00421-x",
+      "title": "An Exploration of the Role of Sugar-Sweetened Beverage in Promoting Obesity and Health Disparities",
+      "year": 2021,
+      "pmid": "33411311",
+      "pmcid": "7788552",
+      "oa_ok": true,
+      "cites": 34
+    },
+    {
+      "oa": "W3192191251",
+      "doi": "10.3748/wjg.v27.i30.4999",
+      "title": "Brain-gut-liver interactions across the spectrum of insulin resistance in metabolic fatty liver disease",
+      "year": 2021,
+      "pmid": "34497431",
+      "pmcid": "8384743",
+      "oa_ok": true,
+      "cites": 33
+    },
+    {
+      "oa": "W2791922938",
+      "doi": "10.1002/oby.22107",
+      "title": "Effects of Physical Activity and Sedentary Behavior on Brain Response to High‐Calorie Food Cues in Young Adults",
+      "year": 2018,
+      "pmid": "29352524",
+      "pmcid": "5821522",
+      "oa_ok": true,
+      "cites": 32
+    },
+    {
+      "oa": "W2802430008",
+      "doi": "10.1016/j.neuroscience.2018.04.029",
+      "title": "Influences of Hunger, Satiety and Oral Glucose on Functional Brain Connectivity: A Multimethod Resting-State fMRI Study",
+      "year": 2018,
+      "pmid": "29723574",
+      "pmcid": "",
+      "oa_ok": false,
+      "cites": 32
+    },
+    {
+      "oa": "W2622667767",
+      "doi": "10.1201/9781315120171-6",
+      "title": "The Use of Functional Magnetic Resonance Imaging in the Study of Appetite and Obesity",
+      "year": 2017,
+      "pmid": "28880516",
+      "pmcid": "",
+      "oa_ok": false,
+      "cites": 31
+    },
+    {
+      "oa": "W4383874597",
+      "doi": "10.1016/j.exer.2023.109573",
+      "title": "Long-term high fructose intake promotes lacrimal gland dysfunction by inducing gut dysbiosis in mice",
+      "year": 2023,
+      "pmid": "37442219",
+      "pmcid": "",
+      "oa_ok": false,
+      "cites": 17
+    },
+    {
+      "oa": "W4400691010",
+      "doi": "10.1016/j.exer.2024.110008",
+      "title": "Long-term high fructose intake reprograms the circadian transcriptome and disrupts homeostasis in mouse extra-orbital lacrimal glands",
+      "year": 2024,
+      "pmid": "39025460",
+      "pmcid": "",
+      "oa_ok": false,
+      "cites": 14
+    },
+    {
+      "oa": "W7154685324",
+      "doi": "10.1038/s42255-026-01506-y",
+      "title": "Fructose: metabolic signal and modern hazard",
+      "year": 2026,
+      "pmid": "41998215",
+      "pmcid": "13178449",
+      "oa_ok": true,
+      "cites": 14
+    },
+    {
+      "oa": "W4407852452",
+      "doi": "10.1016/j.jfca.2025.107369",
+      "title": "US infant formulas contain primarily added sugars: An analysis of infant formulas on the US market",
+      "year": 2025,
+      "pmid": "42221942",
+      "pmcid": "13218734",
+      "oa_ok": true,
+      "cites": 13
+    },
+    {
+      "oa": "W2792305137",
+      "doi": "10.1002/oby.22124",
+      "title": "High Fat and Sugar Consumption During Ad Libitum Intake Predicts Weight Gain",
+      "year": 2018,
+      "pmid": "29504262",
+      "pmcid": "5866204",
+      "oa_ok": true,
+      "cites": 39
+    },
+    {
+      "oa": "W653647970",
+      "doi": "10.1016/j.neuroscience.2015.06.015",
+      "title": "Differences in bingeing behavior and cocaine reward following intermittent access to sucrose, glucose or fructose solutions",
+      "year": 2015,
+      "pmid": "26079112",
+      "pmcid": "4504752",
+      "oa_ok": true,
+      "cites": 37
+    },
+    {
+      "oa": "W4220931997",
+      "doi": "10.3390/nu14071425",
+      "title": "Dysmetabolism and Neurodegeneration: Trick or Treat?",
+      "year": 2022,
+      "pmid": "35406040",
+      "pmcid": "9003269",
+      "oa_ok": true,
+      "cites": 29
+    },
+    {
+      "oa": "W3181715160",
+      "doi": "10.1016/b978-0-12-819975-6.00005-4",
+      "title": "Resting-state functional connectivity of the human hypothalamus",
+      "year": 2021,
+      "pmid": "34225957",
+      "pmcid": "",
+      "oa_ok": false,
+      "cites": 26
+    },
+    {
+      "oa": "W2898949234",
+      "doi": "10.1038/s41598-018-34647-6",
+      "title": "Enhanced food-related responses in the ventral medial prefrontal cortex in narcolepsy type 1",
+      "year": 2018,
+      "pmid": "30401926",
+      "pmcid": "6219562",
+      "oa_ok": true,
+      "cites": 22
+    },
+    {
+      "oa": "W3013633279",
+      "doi": "10.3390/nu12040909",
+      "title": "Dietary Fructose Intake and Hippocampal Structure and Connectivity during Childhood",
+      "year": 2020,
+      "pmid": "32224933",
+      "pmcid": "7230400",
+      "oa_ok": true,
+      "cites": 22
+    },
+    {
+      "oa": "W2502854007",
+      "doi": "10.1002/hbm.23316",
+      "title": "Glucose modulates food‐related salience coding of midbrain neurons in humans",
+      "year": 2016,
+      "pmid": "27411574",
+      "pmcid": "6867299",
+      "oa_ok": true,
+      "cites": 17
+    },
+    {
+      "oa": "W3112606087",
+      "doi": "10.7150/ijms.52347",
+      "title": "The effects of different types of aquatic exercise training interventions on a high-fructose diet-fed mice",
+      "year": 2020,
+      "pmid": "33437204",
+      "pmcid": "7797553",
+      "oa_ok": true,
+      "cites": 14
+    },
+    {
+      "oa": "W2793613433",
+      "doi": "10.3389/fpsyt.2018.00071",
+      "title": "Acute Effects of Glucose and Fructose Administration on the Neural Correlates of Cognitive Functioning in Healthy Subjects: A Pilot Study",
+      "year": 2018,
+      "pmid": "29593582",
+      "pmcid": "5857887",
+      "oa_ok": true,
+      "cites": 12
+    },
+    {
+      "oa": "W4412083358",
+      "doi": "10.3390/life15071075",
+      "title": "Neural Mechanisms and Alterations of Sweet Sensing: Insights from Functional Magnetic Resonance Imaging Studies",
+      "year": 2025,
+      "pmid": "40724577",
+      "pmcid": "12298449",
+      "oa_ok": true,
+      "cites": 7
+    },
+    {
+      "oa": "W4411086309",
+      "doi": "10.1371/journal.pone.0325510",
+      "title": "The effects of visual stimulation on the cortical activity of brainstem stroke dysphagia patients: A functional near-infrared spectroscopy study",
+      "year": 2025,
+      "pmid": "40478896",
+      "pmcid": "12143532",
+      "oa_ok": true,
+      "cites": 5
+    },
+    {
+      "oa": "W2905987070",
+      "doi": "10.1159/000496391",
+      "title": "Chronic Stress Combined with a Fructose Diet Reduces Hypothalamic Insulin Signaling and Antioxidative Defense in Female Rats",
+      "year": 2018,
+      "pmid": "30572328",
+      "pmcid": "",
+      "oa_ok": false,
+      "cites": 28
+    },
+    {
+      "oa": "W2904138668",
+      "doi": "10.1016/j.appet.2018.12.023",
+      "title": "The effect of a memory-game with images of vegetables on children's vegetable intake: An experimental study",
+      "year": 2018,
+      "pmid": "30576726",
+      "pmcid": "",
+      "oa_ok": false,
+      "cites": 21
+    },
+    {
+      "oa": "W3104327189",
+      "doi": "10.3390/nu12113531",
+      "title": "Fructose, Omega 3 Fatty Acids, and Vitamin E: Involvement in Pediatric Non-Alcoholic Fatty Liver Disease",
+      "year": 2020,
+      "pmid": "33212947",
+      "pmcid": "7698421",
+      "oa_ok": true,
+      "cites": 21
+    },
+    {
+      "oa": "W2967426171",
+      "doi": "10.5772/intechopen.88366",
+      "title": "Carbohydrates and the Brain: Roles and Impact",
+      "year": 2019,
+      "pmid": "",
+      "pmcid": "",
+      "oa_ok": true,
+      "cites": 15
+    },
+    {
+      "oa": "W3010696033",
+      "doi": "10.1016/b978-0-12-816918-6.00009-3",
+      "title": "An overview of addiction to sugar",
+      "year": 2020,
+      "pmid": "",
+      "pmcid": "",
+      "oa_ok": false,
+      "cites": 15
+    },
+    {
+      "oa": "W2619818880",
+      "doi": "10.1016/j.appet.2017.05.038",
+      "title": "Resting state hypothalamic response to glucose predicts glucose-induced attenuation in the ventral striatal response to food cues",
+      "year": 2017,
+      "pmid": "28551112",
+      "pmcid": "5557629",
+      "oa_ok": true,
+      "cites": 14
+    },
+    {
+      "oa": "W4293440287",
+      "doi": "10.37349/edd.2022.00005",
+      "title": "Fructose, a trigger of metabolic diseases?—a narrative review",
+      "year": 2022,
+      "pmid": "",
+      "pmcid": "",
+      "oa_ok": true,
+      "cites": 10
+    },
+    {
+      "oa": "W4306318508",
+      "doi": "10.1016/j.psj.2022.102249",
+      "title": "Comparison of oral administration of fructose and glucose on food intake and physiological parameters in broiler chicks",
+      "year": 2022,
+      "pmid": "36335736",
+      "pmcid": "9640322",
+      "oa_ok": true,
+      "cites": 10
+    },
+    {
+      "oa": "W3112433818",
+      "doi": "10.4162/nrp.2021.15.2.187",
+      "title": "Feeding pattern, biochemical, anthropometric and histological effects of prolonged ad libitum access to sucrose, honey and glucose-fructose solutions in Wistar rats",
+      "year": 2021,
+      "pmid": "33841723",
+      "pmcid": "8007410",
+      "oa_ok": true,
+      "cites": 8
+    },
+    {
+      "oa": "W3186492538",
+      "doi": "10.52881/gsbdergi.958923",
+      "title": "HEDONİK AÇLIK VE MAKRO BESİN ÖĞELERİ İLE İLİŞKİSİ",
+      "year": 2022,
+      "pmid": "",
+      "pmcid": "",
+      "oa_ok": true,
+      "cites": 8
+    },
+    {
+      "oa": "W4399885493",
+      "doi": "10.1024/0300-9831/a000808",
+      "title": "Defining a vitamin A5/X specific deficiency – vitamin A5/X as a critical dietary factor for mental health",
+      "year": 2024,
+      "pmid": "38904956",
+      "pmcid": "",
+      "oa_ok": true,
+      "cites": 7
+    },
+    {
+      "oa": "W4410277923",
+      "doi": "10.1016/j.ejphar.2025.177719",
+      "title": "Estradiol replacement enhances sweet taste preference in ovariectomized Rats: Interaction with energy intake regulation",
+      "year": 2025,
+      "pmid": "40360019",
+      "pmcid": "",
+      "oa_ok": true,
+      "cites": 3
+    },
+    {
+      "oa": "W2300211549",
+      "doi": "10.1016/j.cobeha.2016.03.002",
+      "title": "Brain, hormone and appetite responses to glucose versus fructose",
+      "year": 2016,
+      "pmid": "",
+      "pmcid": "",
+      "oa_ok": false,
+      "cites": 15
+    },
+    {
+      "oa": "W2590354750",
+      "doi": "10.1098/rspb.2016.2759",
+      "title": "High monetary reward rates and caloric rewards decrease temporal persistence",
+      "year": 2017,
+      "pmid": "28228517",
+      "pmcid": "5326537",
+      "oa_ok": true,
+      "cites": 13
+    },
+    {
+      "oa": "W2604186966",
+      "doi": "10.1016/j.appet.2017.04.001",
+      "title": "Sugar, perceived healthfulness, and satiety: When does a sugary preload lead people to eat more?",
+      "year": 2017,
+      "pmid": "28389137",
+      "pmcid": "",
+      "oa_ok": false,
+      "cites": 13
+    },
+    {
+      "oa": "W2513356353",
+      "doi": "10.1371/journal.pone.0161228",
+      "title": "Effects of Chronic Consumption of Sugar-Enriched Diets on Brain Metabolism and Insulin Sensitivity in Adult Yucatan Minipigs",
+      "year": 2016,
+      "pmid": "27583555",
+      "pmcid": "5008621",
+      "oa_ok": true,
+      "cites": 12
+    },
+    {
+      "oa": "W2896348755",
+      "doi": "10.3389/fnut.2018.00094",
+      "title": "The Effect of Glucose or Fructose Added to a Semi-solid Meal on Gastric Emptying Rate, Appetite, and Blood Biochemistry",
+      "year": 2018,
+      "pmid": "30364080",
+      "pmcid": "6191474",
+      "oa_ok": true,
+      "cites": 12
+    },
+    {
+      "oa": "W2745631764",
+      "doi": "10.1016/b978-0-12-805308-9.00032-4",
+      "title": "Appetite as Motivated Choice",
+      "year": 2016,
+      "pmid": "",
+      "pmcid": "",
+      "oa_ok": false,
+      "cites": 10
+    },
+    {
+      "oa": "W2769641200",
+      "doi": "10.1002/oby.22068",
+      "title": "Energy Expenditure and Hormone Responses in Humans After Overeating High‐Fructose Corn Syrup Versus Whole‐Wheat Foods",
+      "year": 2017,
+      "pmid": "29193741",
+      "pmcid": "5739953",
+      "oa_ok": true,
+      "cites": 10
+    },
+    {
+      "oa": "W2532630193",
+      "doi": "10.1038/srep35727",
+      "title": "Differential effects of L-tryptophan and L-leucine administration on brain resting state functional networks and plasma hormone levels",
+      "year": 2016,
+      "pmid": "27760995",
+      "pmcid": "5071755",
+      "oa_ok": true,
+      "cites": 9
+    },
+    {
+      "oa": "W7117701800",
+      "doi": "10.18413/rrpharmacology.11.730",
+      "title": "Glucose effects on the brain in the healthy and unhealthy individuals: metabolic and cognitive aspects",
+      "year": 2025,
+      "pmid": "",
+      "pmcid": "",
+      "oa_ok": true,
+      "cites": 2
+    },
+    {
+      "oa": "W7143853043",
+      "doi": "10.31083/fbe46304",
+      "title": "Fructose Metabolism and Disease Mechanisms: From Nutritional Excess to Obesity and Multiorgan Pathophysiology",
+      "year": 2026,
+      "pmid": "41914164",
+      "pmcid": "",
+      "oa_ok": true,
+      "cites": 2
+    },
+    {
+      "oa": "W7164187622",
+      "doi": "10.1016/j.neuron.2026.05.013",
+      "title": "Attenuated hypothalamic response to fructose via a dedicated gut-brain pathway",
+      "year": 2026,
+      "pmid": "42269609",
+      "pmcid": "13726889",
+      "oa_ok": true,
+      "cites": 2
+    },
+    {
+      "oa": "W7214701697",
+      "doi": "10.64447/2026nam0038",
+      "title": "AUF DEM ETIKETT STEHT „OHNE ZUCKER“: DIE ZUCKERSTEUER UND DIE GRENZEN EINER REGULIERUNG, DIE DEM WORT FOLGT STATT DEM SIGNAL",
+      "year": 2026,
+      "pmid": "",
+      "pmcid": "",
+      "oa_ok": true,
+      "cites": 2
+    },
+    {
+      "oa": "W2604962765",
+      "doi": "10.1097/mco.0000000000000376",
+      "title": "Fructose use in clinical nutrition: metabolic effects and potential consequences",
+      "year": 2017,
+      "pmid": "28383298",
+      "pmcid": "",
+      "oa_ok": false,
+      "cites": 6
+    },
+    {
+      "oa": "W2732319683",
+      "doi": "10.1016/j.biosystems.2017.06.004",
+      "title": "Carrying pieces of information in organocatalytic bytes: Semiopoiesis—A new theory of life and its origins",
+      "year": 2017,
+      "pmid": "28698018",
+      "pmcid": "",
+      "oa_ok": false,
+      "cites": 6
+    },
+    {
+      "oa": "W2741007877",
+      "doi": "10.2307/j.ctt1rfzxmw",
+      "title": "Conversation about Healthy Eating",
+      "year": 2017,
+      "pmid": "",
+      "pmcid": "",
+      "oa_ok": true,
+      "cites": 2
+    },
+    {
+      "oa": "W2604162886",
+      "doi": "10.1002/9781119044970.ch4",
+      "title": "Sweetness and satiety",
+      "year": 2017,
+      "pmid": "",
+      "pmcid": "",
+      "oa_ok": false,
+      "cites": 9
+    },
+    {
+      "oa": "W3125772785",
+      "doi": "10.1016/j.neuroscience.2021.01.016",
+      "title": "Task- and Rest-based Functional Brain Connectivity in Food-related Reward Processes among Healthy Adolescents",
+      "year": 2021,
+      "pmid": "33484819",
+      "pmcid": "",
+      "oa_ok": true,
+      "cites": 7
+    },
+    {
+      "oa": "W2191983374",
+      "doi": "10.3109/09637486.2015.1118618",
+      "title": "Good appearance of food gives an appetizing impression and increases cerebral blood flow of frontal pole in healthy subjects",
+      "year": 2015,
+      "pmid": "26653329",
+      "pmcid": "",
+      "oa_ok": false,
+      "cites": 6
+    },
+    {
+      "oa": "W1802393553",
+      "doi": "10.1016/j.appet.2015.10.013",
+      "title": "Post-exercise appetite was affected by fructose content but not glycemic index of pre-exercise meals",
+      "year": 2015,
+      "pmid": "26478187",
+      "pmcid": "",
+      "oa_ok": false,
+      "cites": 5
+    },
+    {
+      "oa": "W3024570582",
+      "doi": "10.1016/j.nutres.2020.05.002",
+      "title": "Fructose vs glucose decreased liking/wanting and subsequent intake of high-energy foods in young women",
+      "year": 2020,
+      "pmid": "32516689",
+      "pmcid": "",
+      "oa_ok": false,
+      "cites": 4
+    },
+    {
+      "oa": "W3095170736",
+      "doi": "10.3390/nu12113283",
+      "title": "Impacts of Acute Sucralose and Glucose on Brain Activity during Food Decisions in Humans",
+      "year": 2020,
+      "pmid": "33120899",
+      "pmcid": "7692777",
+      "oa_ok": true,
+      "cites": 4
+    },
+    {
+      "oa": "W3107184632",
+      "doi": "10.26559/mersinsbd.687364",
+      "title": "Şeker Bağımlılığı: Gerçek mi hayal ürünü mü?",
+      "year": 2020,
+      "pmid": "",
+      "pmcid": "",
+      "oa_ok": true,
+      "cites": 4
+    },
+    {
+      "oa": "W4366090350",
+      "doi": "10.3390/ijms24087370",
+      "title": "Hypothalamic Reactivity and Connectivity following Intravenous Glucose Administration",
+      "year": 2023,
+      "pmid": "37108533",
+      "pmcid": "10139105",
+      "oa_ok": true,
+      "cites": 4
+    },
+    {
+      "oa": "W2908138274",
+      "doi": "10.26596/wn.201893284-291",
+      "title": "The negative impact of fructose overconsumption on health",
+      "year": 2018,
+      "pmid": "",
+      "pmcid": "",
+      "oa_ok": true,
+      "cites": 3
+    },
+    {
+      "oa": "W4412424555",
+      "doi": "10.1016/j.molmet.2025.102209",
+      "title": "Fructose-induced synaptic and neuronal adaptations at neuropeptide Y/agouti-related peptide neurons",
+      "year": 2025,
+      "pmid": "40653085",
+      "pmcid": "12304765",
+      "oa_ok": true,
+      "cites": 2
+    },
+    {
+      "oa": "W4211197100",
+      "doi": "10.14324/111.9781911576754",
+      "title": "A Conversation about Healthy Eating",
+      "year": 2017,
+      "pmid": "",
+      "pmcid": "",
+      "oa_ok": true,
+      "cites": 1
+    },
+    {
+      "oa": "W4386522469",
+      "doi": "10.1007/978-3-662-67597-7_4",
+      "title": "Molecules Determine Our Food",
+      "year": 2023,
+      "pmid": "",
+      "pmcid": "",
+      "oa_ok": false,
+      "cites": 1
+    },
+    {
+      "oa": "W2307550839",
+      "doi": "10.1038/ijo.2016.7",
+      "title": "Sweeteners and health: findings from recent research and their impact on obesity and related metabolic conditions",
+      "year": 2016,
+      "pmid": "27001641",
+      "pmcid": "",
+      "oa_ok": false,
+      "cites": 6
+    },
+    {
+      "oa": "W2965783247",
+      "doi": "10.1007/978-3-030-24958-8_9",
+      "title": "Nutrigenomics as a Strategy for Neuronal Health",
+      "year": 2019,
+      "pmid": "",
+      "pmcid": "",
+      "oa_ok": false,
+      "cites": 5
+    },
+    {
+      "oa": "W3001181138",
+      "doi": "10.1016/j.bbr.2020.112505",
+      "title": "Differential effects of hunger on cerebral blood flow in healthy adolescents",
+      "year": 2020,
+      "pmid": "31982461",
+      "pmcid": "",
+      "oa_ok": true,
+      "cites": 3
+    },
+    {
+      "oa": "W3082934113",
+      "doi": "10.1007/978-3-662-61151-7_4",
+      "title": "Unser Essen wird kompliziert",
+      "year": 2020,
+      "pmid": "",
+      "pmcid": "",
+      "oa_ok": false,
+      "cites": 1
+    },
+    {
+      "oa": "W4295135820",
+      "doi": "10.1007/978-3-662-65108-7_4",
+      "title": "Moleküle definieren unsere Nahrung",
+      "year": 2022,
+      "pmid": "",
+      "pmcid": "",
+      "oa_ok": false,
+      "cites": 1
+    },
+    {
+      "oa": "W4400333483",
+      "doi": "10.1360/tb-2024-0380",
+      "title": "Neuroimaging association between children’s slowness in eating and body mass index: A study based on Chinese children’s brain structural norms",
+      "year": 2024,
+      "pmid": "",
+      "pmcid": "",
+      "oa_ok": true,
+      "cites": 1
+    },
+    {
+      "oa": "W3163099399",
+      "doi": "",
+      "title": "Playing with food: the impact of marketing via online games on children's behaviour",
+      "year": 2021,
+      "pmid": "",
+      "pmcid": "",
+      "oa_ok": true,
+      "cites": 3
+    },
+    {
+      "oa": "W7129012505",
+      "doi": "10.32388/r2nfg9",
+      "title": "The KHK–Polyol Axis as a Convergent Energetic Bottleneck in Chronic Disease Persistence",
+      "year": 2026,
+      "pmid": "",
+      "pmcid": "",
+      "oa_ok": true,
+      "cites": 2
+    },
+    {
+      "oa": "W2801958817",
+      "doi": "",
+      "title": "Behaviour and Neural Indices of the Abuse Liability associated with Intraoral Self-administration of High Fructose Corn Syrup",
+      "year": 2018,
+      "pmid": "",
+      "pmcid": "",
+      "oa_ok": true,
+      "cites": 1
+    },
+    {
+      "oa": "W2938665094",
+      "doi": "",
+      "title": "The effect on satiety of ingesting sucrose and isomaltulose sweetened beverages",
+      "year": 2019,
+      "pmid": "",
+      "pmcid": "",
+      "oa_ok": true,
+      "cites": 1
+    },
+    {
+      "oa": "W2996527601",
+      "doi": "10.26153/tsw/2583",
+      "title": "Sugar Intake In The United States: An “Inescapable” Trap",
+      "year": 2019,
+      "pmid": "",
+      "pmcid": "",
+      "oa_ok": true,
+      "cites": 1
+    },
+    {
+      "oa": "W2531592364",
+      "doi": "10.1201/9781315370958-19",
+      "title": "The Influence of Stress on Obesity Development in Children",
+      "year": 2016,
+      "pmid": "",
+      "pmcid": "",
+      "oa_ok": false,
+      "cites": 0
+    },
+    {
+      "oa": "W2570620214",
+      "doi": "10.18174/388426",
+      "title": "The interplay between mouth and mind : explaining variation in taste-related brain activation",
+      "year": 2016,
+      "pmid": "",
+      "pmcid": "",
+      "oa_ok": true,
+      "cites": 0
+    },
+    {
+      "oa": "W2765521302",
+      "doi": "",
+      "title": "The psychophysiology of time perception and temporal decision making",
+      "year": 2017,
+      "pmid": "",
+      "pmcid": "",
+      "oa_ok": true,
+      "cites": 0
+    },
+    {
+      "oa": "W2803772122",
+      "doi": "10.5451/unibas-006798095",
+      "title": "The brain – gut interaction: defining the role of the nutrient-induced human brain activation matrix",
+      "year": 2018,
+      "pmid": "",
+      "pmcid": "",
+      "oa_ok": true,
+      "cites": 0
+    },
+    {
+      "oa": "W2902273584",
+      "doi": "10.7213/1981-4178.2018.16015",
+      "title": "Infusion of glucose and fructose in healthy horses",
+      "year": 2018,
+      "pmid": "",
+      "pmcid": "",
+      "oa_ok": true,
+      "cites": 0
+    },
+    {
+      "oa": "W2905688542",
+      "doi": "",
+      "title": "Time-dependent reversal of diet-induced metabolic syndrome in rats switched to a corn starch diet",
+      "year": 2018,
+      "pmid": "",
+      "pmcid": "",
+      "oa_ok": false,
+      "cites": 0
+    },
+    {
+      "oa": "W2972774598",
+      "doi": "10.1530/ey.16.12.8",
+      "title": "Carbotoxicity-noxious effects of carbohydrates",
+      "year": 2019,
+      "pmid": "",
+      "pmcid": "",
+      "oa_ok": false,
+      "cites": 0
+    },
+    {
+      "oa": "W3010360567",
+      "doi": "",
+      "title": "Acute cognitive effects of different glycaemic responses in healthy adults",
+      "year": 2020,
+      "pmid": "",
+      "pmcid": "",
+      "oa_ok": true,
+      "cites": 0
+    },
+    {
+      "oa": "W3081004401",
+      "doi": "10.1039/9781839160608-00001",
+      "title": "Diabetes and Obesity: An Overview of Nutritional Effects",
+      "year": 2020,
+      "pmid": "",
+      "pmcid": "",
+      "oa_ok": false,
+      "cites": 0
+    },
+    {
+      "oa": "W3160251829",
+      "doi": "10.5204/thesis.eprints.208972",
+      "title": "Sugar consumption and expression of neuronal nicotinic receptors in the Nucleus Accumbens",
+      "year": 2021,
+      "pmid": "",
+      "pmcid": "",
+      "oa_ok": true,
+      "cites": 0
+    },
+    {
+      "oa": "W3199768083",
+      "doi": "",
+      "title": "Maternal sugar intake with maternal weight and body composition changes during and after pregnancy",
+      "year": 2021,
+      "pmid": "",
+      "pmcid": "",
+      "oa_ok": true,
+      "cites": 0
+    },
+    {
+      "oa": "W4213120741",
+      "doi": "10.3390/books978-3-03897-054-5",
+      "title": "Dietary Fructose and Glucose: The Multifacetted Aspects of Their Metabolism and Implication for Human Health",
+      "year": 2018,
+      "pmid": "",
+      "pmcid": "",
+      "oa_ok": true,
+      "cites": 0
+    },
+    {
+      "oa": "W4213158119",
+      "doi": "10.3390/books978-3-03897-084-2",
+      "title": "Dietary Fructose and Glucose: The Multifacetted Aspects of Their Metabolism and Implication for Human Health",
+      "year": 2018,
+      "pmid": "",
+      "pmcid": "",
+      "oa_ok": true,
+      "cites": 0
+    },
+    {
+      "oa": "W4248758172",
+      "doi": "10.1201/9781315370958-10",
+      "title": "Food Reward and Appetite Regulation in Children",
+      "year": 2016,
+      "pmid": "",
+      "pmcid": "",
+      "oa_ok": false,
+      "cites": 0
+    },
+    {
+      "oa": "W4250019790",
+      "doi": "10.3390/books978-3-03943-231-8",
+      "title": "Nutrition and Central Nervous System",
+      "year": 2020,
+      "pmid": "",
+      "pmcid": "",
+      "oa_ok": true,
+      "cites": 0
+    },
+    {
+      "oa": "W4250863222",
+      "doi": "10.3410/f.734245524.793552366",
+      "title": "Faculty Opinions recommendation of Carbotoxicity-Noxious Effects of Carbohydrates.",
+      "year": 2018,
+      "pmid": "",
+      "pmcid": "",
+      "oa_ok": true,
+      "cites": 0
+    },
+    {
+      "oa": "W4296046783",
+      "doi": "10.14306/renhyd.26.4.1692",
+      "title": "High free sugars content in regular and low-calorie sweetened beverages from the argentine market",
+      "year": 2022,
+      "pmid": "",
+      "pmcid": "",
+      "oa_ok": true,
+      "cites": 0
+    },
+    {
+      "oa": "W4362574985",
+      "doi": "10.22215/etd/2022-15414",
+      "title": "Behavioural and Neurological Effects of Fructose Cessation and Reexposure",
+      "year": 2022,
+      "pmid": "",
+      "pmcid": "",
+      "oa_ok": true,
+      "cites": 0
+    },
+    {
+      "oa": "W4385567563",
+      "doi": "10.1016/j.pranut.2023.05.011",
+      "title": "Place des sources alternatives de sucre, entre message sanitaire et quête de naturel",
+      "year": 2023,
+      "pmid": "",
+      "pmcid": "",
+      "oa_ok": true,
+      "cites": 0
+    },
+    {
+      "oa": "W4394991915",
+      "doi": "10.70675/6a69793bzd639z47c3z8784zce017624cd82",
+      "title": "Etude de la communication de l’hypothalamus avec la périphérie chez l’Homme : répercussions sur l’activité métabolique cérébrale et le contrôle de l’homéostasie énergétique",
+      "year": 2020,
+      "pmid": "",
+      "pmcid": "",
+      "oa_ok": true,
+      "cites": 0
+    },
+    {
+      "oa": "W4402655529",
+      "doi": "10.1093/oso/9780190671051.003.0040",
+      "title": "Non-nutritive Sweeteners and Reward Mechanisms",
+      "year": 2024,
+      "pmid": "",
+      "pmcid": "",
+      "oa_ok": false,
+      "cites": 0
+    },
+    {
+      "oa": "W4404403893",
+      "doi": "10.31234/osf.io/vhkeu",
+      "title": "US Infant Formulas Contain Primarily Added Sugars: An Analysis of the Infant Formulas on the US Market",
+      "year": 2024,
+      "pmid": "",
+      "pmcid": "",
+      "oa_ok": true,
+      "cites": 0
+    },
+    {
+      "oa": "W4404838708",
+      "doi": "10.2139/ssrn.5037726",
+      "title": "Infant Formulas Sold in the United States Contain Primarily Added Sugars: Findings from an Empirical Analysis of Infant Formula Products",
+      "year": 2024,
+      "pmid": "",
+      "pmcid": "",
+      "oa_ok": true,
+      "cites": 0
+    },
+    {
+      "oa": "W4405098623",
+      "doi": "10.22215/etd/2024-16241",
+      "title": "Comparative effects of common dietary sugars on metabolism and food-seeking.",
+      "year": 2024,
+      "pmid": "",
+      "pmcid": "",
+      "oa_ok": true,
+      "cites": 0
+    },
+    {
+      "oa": "W4413790909",
+      "doi": "10.1093/med/9780197688908.003.0006",
+      "title": "Effects of Sugars and Non-Nutritive Sweeteners on Neural and Endocrine Regulation of Eating Behavior",
+      "year": 2025,
+      "pmid": "",
+      "pmcid": "",
+      "oa_ok": false,
+      "cites": 0
+    },
+    {
+      "oa": "W7151991429",
+      "doi": "10.70675/c509f961z7098z4c0bz92b0z8ba14be2e725",
+      "title": "Impact de la consommation de fructose sur la microglie et la santé cérébrale",
+      "year": 2024,
+      "pmid": "",
+      "pmcid": "",
+      "oa_ok": true,
+      "cites": 0
+    },
+    {
+      "oa": "W7168299542",
+      "doi": "10.1007/s10571-026-01781-z",
+      "title": "Maternal Isocaloric Monosaccharide Diets Reorganize Dorsal–Ventral Hippocampal Maturation and Ventral Plasticity in Rat Offspring",
+      "year": 2026,
+      "pmid": "42446595",
+      "pmcid": "13593985",
+      "oa_ok": true,
+      "cites": 0
+    },
+    {
+      "oa": "W7210196264",
+      "doi": "",
+      "title": "Dietary Fructose and Glucose: The Multifacetted Aspects of Their Metabolism and Implication for Human Health (Vol. 1)",
+      "year": 2018,
+      "pmid": "",
+      "pmcid": "",
+      "oa_ok": true,
+      "cites": 0
+    },
+    {
+      "oa": "W7211995157",
+      "doi": "10.64447/2023nam0036",
+      "title": "AUF DEM ETIKETT STEHT „OHNE ZUCKER“: DIE ZUCKERSTEUER UND DIE GRENZEN EINER REGULIERUNG, DIE DEM WORT FOLGT STATT DEM SIGNAL",
+      "year": 2026,
+      "pmid": "",
+      "pmcid": "",
+      "oa_ok": true,
+      "cites": 0
+    },
+    {
+      "oa": "W7220518423",
+      "doi": "",
+      "title": "น้ำตาล: ความเสี่ยง นโยบายและการขับเคลื่อนเพื่อส่งเสริมสุขภาพ",
+      "year": 2020,
+      "pmid": "",
+      "pmcid": "",
+      "oa_ok": true,
+      "cites": 0
+    }
+  ]
+}

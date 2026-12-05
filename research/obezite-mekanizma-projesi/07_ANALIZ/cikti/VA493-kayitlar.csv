@@ -1,0 +1,4 @@
+pmid,species,finding,attached
+41682997,MOUSE fructose plus potassium oxonate with Lactobacillus rhamnosus exopolysaccharides 2026 (Foods),exopolysaccharides lowered serum urate and hepatic xanthine oxidase with less fatty degeneration and better intestinal barrier,yes - ANIMAL_MECHANISM + EVIDENCE + PARTIAL + fructose/DNL bridges
+40768486,MOUSE ob/ob obesity with hepatic pyruvate and xanthine oxidase profiling 2025 (PLoS One),ob/ob mice had high urate lipids and XOD but hepatocyte XOD activity did not correlate with M1 polarization,yes - ANIMAL_MECHANISM + EVIDENCE + PARTIAL + MEASUREMENT_ABSENT + counter-direction + inflammation-null bridge
+41341685,RAT streptozotocin diabetes with benzbromarone and renal URAT1 2025 (Journal of Diabetes Research),benzbromarone raised serum urate and attenuated renal damage while XO and GLUT9 were unchanged and protection was independent of uricosuria,yes - EVIDENCE + PARTIAL + MEASUREMENT_ABSENT + counter-direction

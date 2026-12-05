@@ -1,0 +1,4 @@
+pmid,species,finding,attached
+27903745,MOUSE AraC microglia expansion blockade in high saturated fat diet 2017 (Diabetes),blocking microglial proliferation blunted intake weight gain and adiposity and restored hypothalamic leptin sensitivity,yes - EVIDENCE + ANIMAL_MECHANISM + hypothalamus/microglia/inflammation bridges
+28542876,MOUSE hypothalamic lipid laden astrocytes with microglia chemotaxis 2017 (FEBS Letters),saturated fat conditions made astrocytes accumulate lipid droplets and their conditioned medium drove microglial chemotaxis and cytokines,yes - EVIDENCE + PARTIAL + hypothalamus/astrocyte/microglia/inflammation bridges
+35050175,MOUSE microglial calcitonin receptor knockout with amylin pSTAT3 and metabolic outcomes 2022 (Metabolites),ARC pSTAT3 fell but body weight fat mass glucose tolerance and insulin release were unchanged after correction,yes - MEASUREMENT_ABSENT + EVIDENCE + counter + hypothalamus/microglia/POMC bridges

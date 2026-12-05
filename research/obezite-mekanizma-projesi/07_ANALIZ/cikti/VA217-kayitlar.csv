@@ -1,0 +1,4 @@
+pmid,species,finding,attached
+42269969,HUMAN (461),PESA cohort: circulating palmitoleic acid (DNL biomarker) vs cerebral glucose hypometabolism,yes - PET and DNL nodes
+42103919,HUMAN (54),simultaneous PET/fMRI: separate and synergistic effects of T2DM and MCI on cerebral metabolism,yes - PET and RS-fMRI nodes
+41938118,HUMAN (54),hybrid PET/fMRI in T2DM and MCI - LIKELY SAME COHORT as 42103919,yes - shared-cohort warning logged

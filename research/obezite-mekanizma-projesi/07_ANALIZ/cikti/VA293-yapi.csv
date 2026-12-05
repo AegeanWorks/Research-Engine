@@ -1,0 +1,30 @@
+metric,value
+rule,source concentration (application 126)
+target,mek:CVO
+distinct_sources_before,27
+distinct_sources_after,30
+genuinely_new_sources,PMID:29284375;PMID:30355499;PMID:42498824
+predicate_clearable,1
+verified_records,3
+null_result,"29284375 one-week high-fat high-sugar diet did not change median-eminence BBB permeability, tight junctions or GLUT-1; MEASUREMENT_ABSENT"
+region_dependence,42498824 area postrema versus hypothalamic Gipr knockout produced opposite effects on appetite and GLP-1 synergy
+protective_direction,30355499 macrophage iNOS inhibition abrogated median-eminence inflammation and barrier permeability without changing adiposity
+already_in_graph,"39112471, 39456189, 39822067 present; amylin/GIPR reviews excluded"
+human_triad,rat/mouse CVO studies; no human hypothalamic CVO + fructose + appetite/leptin measurement
+components,1
+largest,861
+edges_added,13
+edges,1742
+nodes,861
+new_human_triads,0
+triad_cell,FILLED — PMID 25941364 + fulltext 27207544
+top_bet_1,mek:fruktoz=146924.349
+top_bet_2,mek:istah_davranis=82080.056
+top_bet_3,mek:hipotalamus=67046.154
+top_bet_4,mek:leptin=42296.54
+top_bet_5,mek:inflamasyon=29273.132
+top_bet_6,mek:POMC-AgRP=26574.037
+top_bet_7,mek:CBF=23235.228
+top_bet_8,mek:DNL=20226.509
+top_bet_9,mek:FGF21=19563.52
+top_bet_10,mek:KHK=19379.445

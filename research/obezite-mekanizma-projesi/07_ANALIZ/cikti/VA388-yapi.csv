@@ -1,0 +1,31 @@
+metric,value
+rule,source concentration (application 221)
+target,mek:fMRI_food_cue
+distinct_sources_before,42
+distinct_sources_after,45
+genuinely_new_sources,PMID:39198584;PMID:40681585;PMID:40845935
+predicate_clearable,1
+verified_records,3
+null_result,40845935 sign-tracking associated with waist-to-hip ratio but not BMI; MEASUREMENT_ABSENT
+counter_direction,40845935 central adiposity without BMI difference; 39198584 higher hippocampal-reward coupling after gestational-diabetes exposure
+bridges,all three -> appetite; 39198584 -> hippocampus
+already_in_graph,"42657320, 43051149, 42949946, 42477311, 42834140, 42938517 present; reviews/preprints excluded"
+retries,EPMC fetch timed out; core abstracts retrieved via curl.exe against the same REST endpoints
+human_triad,human food-cue fMRI cohorts; no hypothalamic food-cue fMRI + fructose + appetite/leptin measurement
+components,1
+largest,1146
+edges_added,11
+edges,2858
+nodes,1146
+new_human_triads,0
+triad_cell,FILLED — PMID 25941364 + fulltext 27207544
+top_bet_1,mek:fruktoz=237467.983
+top_bet_2,mek:istah_davranis=158546.753
+top_bet_3,mek:hipotalamus=110798.966
+top_bet_4,mek:inflamasyon=57655.361
+top_bet_5,mek:leptin=54708.099
+top_bet_6,mek:CBF=43765.447
+top_bet_7,mek:PET_beyin_metabolizma=38968.446
+top_bet_8,mek:FGF21=38374.568
+top_bet_9,mek:DNL=38025.454
+top_bet_10,mek:poliyol_yolu=35942.102

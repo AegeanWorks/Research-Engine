@@ -1,0 +1,30 @@
+metric,value
+rule,source concentration (application 453)
+target,mek:GLUT5
+distinct_sources_before,86
+distinct_sources_after,89
+genuinely_new_sources,PMID:36500626;PMID:37201952;PMID:39824341
+predicate_clearable,1
+verified_records,3
+counter_direction,37201952 inhibitor-like PFKFB3 loss increases GLUT5; 39824341 same fructose load supportive versus harmful by species
+null_result,36500626 GLUT5 density inferred from tracer; MEASUREMENT_ABSENT
+bridges,all -> fructose; 39824341 -> KHK
+subagent_workflow,ses_dd65a3dc3ffe0vrtTK6ILkEJoj re-verified in main session
+human_triad,"mouse, rodent and rat work; no human hypothalamic GLUT5 plus fructose plus leptin measurement"
+components,1
+largest,1839
+edges_added,11
+edges,5867
+nodes,1839
+new_human_triads,0
+triad_cell,FILLED — PMID 25941364 + fulltext 27207544
+top_bet_1,mek:fruktoz=544397.156
+top_bet_2,mek:istah_davranis=430552.871
+top_bet_3,mek:hipotalamus=341977.106
+top_bet_4,mek:inflamasyon=145852.109
+top_bet_5,mek:CBF=123281.868
+top_bet_6,mek:DNL=122709.853
+top_bet_7,mek:leptin=115647.329
+top_bet_8,mek:FGF21=113894.16
+top_bet_9,mek:MRS_BRAIN_FRUCTOZ=91970.082
+top_bet_10,mek:PET_beyin_metabolizma=91957.618

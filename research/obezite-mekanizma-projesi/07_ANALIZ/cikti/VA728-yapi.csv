@@ -1,0 +1,30 @@
+metric,value
+rule,source concentration (application 562)
+target,mek:RS_fMRI
+distinct_sources_before,105
+distinct_sources_after,108
+genuinely_new_sources,PMID:28718512;PMID:36717308;PMID:39704789
+predicate_clearable,1
+verified_records,3
+counter_direction,39704789 functional rises versus structural declines; 36717308 low baseline predicts greater gain; 28718512 putamen null in other networks
+null_result,36717308 appetite hypothalamic and CBF unmeasured; 28718512 three-network null; MEASUREMENT_ABSENT
+bridges,28718512 -> appetite only
+human_triad,human cohorts; no hypothalamic resting-state plus fructose plus leptin measurement
+subagent_workflow,ses_dd36bb82effekySSbsh2QrGwdk re-verified in main session
+components,1
+largest,2166
+edges_added,9
+edges,7133
+nodes,2166
+new_human_triads,0
+triad_cell,FILLED — PMID 25941364 + fulltext 27207544
+top_bet_1,mek:fruktoz=747194.527
+top_bet_2,mek:istah_davranis=594457.082
+top_bet_3,mek:hipotalamus=507944.533
+top_bet_4,mek:inflamasyon=205087.451
+top_bet_5,mek:CBF=182916.24
+top_bet_6,mek:DNL=171913.267
+top_bet_7,mek:FGF21=157738.62
+top_bet_8,mek:leptin=144757.592
+top_bet_9,mek:MRS_BRAIN_FRUCTOZ=132553.96
+top_bet_10,mek:CB1=126587.716

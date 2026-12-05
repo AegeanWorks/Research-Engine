@@ -1,0 +1,4 @@
+pmid,species,finding,attached
+39607925,GROUND SQUIRREL circumventricular organ suppression with months long survival without water 2024 (Science),winter squirrels showed marked CVO hypoactivity and absent thirst despite large fluid deficit,yes - ANIMAL_MECHANISM + EVIDENCE + MEASUREMENT_ABSENT + counter-direction
+38805791,HUMAN 13 subjects with hypertonic saline and NaCl sensing region connectivity 2024 (Autonomic Neuroscience),hypertonic saline raised serum sodium and increased SFO OVLT connectivity with perceived thirst while a control ROI was null,yes - EVIDENCE + PARTIAL + MEASUREMENT_ABSENT + null
+37391028,MOUSE lipidated exendin analogues mapped by whole brain light sheet imaging 2023 (Neuropharmacology),peripheral analogues localised to area postrema and NTS with lipidation extending to hypothalamic nuclei while vasculature showed no labelling,yes - EVIDENCE + MEASUREMENT_ABSENT + null + BBB/hypothalamus bridges

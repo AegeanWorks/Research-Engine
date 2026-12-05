@@ -1,0 +1,29 @@
+metric,value
+rule,source concentration (application 128)
+target,mek:MRS_BRAIN_FRUCTOZ
+distinct_sources_before,27
+distinct_sources_after,30
+genuinely_new_sources,PMID:38764181;PMID:41470820;PMID:41638639
+predicate_clearable,1
+verified_records,3
+null_results,38764181 cerebral TCA-cycle flux unchanged despite lower transport; 41470820 food intake unchanged; MEASUREMENT_ABSENT
+bridges,41470820 -> appetite (standardised buffet food intake measured)
+already_in_graph,"41762352, 42480881, 42216701, 38472611, 41185142 present; 42128812 null recorded but excluded by 3-source cap"
+human_triad,"human 13C/31P MRS; glucose/amino acids measured, not fructose; no hypothalamic MRS"
+components,1
+largest,867
+edges_added,9
+edges,1761
+nodes,867
+new_human_triads,0
+triad_cell,FILLED — PMID 25941364 + fulltext 27207544
+top_bet_1,mek:fruktoz=149071.872
+top_bet_2,mek:istah_davranis=83785.698
+top_bet_3,mek:hipotalamus=67418.663
+top_bet_4,mek:leptin=42537.67
+top_bet_5,mek:inflamasyon=29461.523
+top_bet_6,mek:POMC-AgRP=26744.05
+top_bet_7,mek:CBF=23362.359
+top_bet_8,mek:DNL=20650.088
+top_bet_9,mek:KHK=20409.933
+top_bet_10,mek:FGF21=19708.563

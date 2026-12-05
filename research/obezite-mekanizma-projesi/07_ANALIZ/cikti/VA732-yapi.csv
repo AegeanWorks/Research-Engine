@@ -1,0 +1,30 @@
+metric,value
+rule,source concentration (application 560)
+target,mek:BBB
+distinct_sources_before,106
+distinct_sources_after,109
+genuinely_new_sources,PMID:39681485;PMID:39992249;PMID:41706741
+predicate_clearable,1
+verified_records,3
+counter_direction,41706741 apoER2 loss null with region-restricted apoE3 decrease; 39992249 APOE epsilon4 amplifies permeability
+null_result,41706741 no overt transport effect of apoER2 loss; MEASUREMENT_ABSENT
+bridges,39681485 -> hypothalamus/inflammation
+subagent_workflow,ses_dd3487ff6ffeybfPUPVdAN7bLn re-verified in main session
+human_triad,"mouse, rat and human work; no human hypothalamic BBB plus fructose plus leptin measurement"
+components,1
+largest,2178
+edges_added,10
+edges,7183
+nodes,2178
+new_human_triads,0
+triad_cell,FILLED — PMID 25941364 + fulltext 27207544
+top_bet_1,mek:fruktoz=751968.764
+top_bet_2,mek:istah_davranis=603216.448
+top_bet_3,mek:hipotalamus=515504.087
+top_bet_4,mek:inflamasyon=208283.03
+top_bet_5,mek:CBF=185203.585
+top_bet_6,mek:DNL=172723.122
+top_bet_7,mek:FGF21=158644.76
+top_bet_8,mek:leptin=145226.368
+top_bet_9,mek:MRS_BRAIN_FRUCTOZ=133287.896
+top_bet_10,mek:CB1=127256.641

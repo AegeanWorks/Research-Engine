@@ -1,0 +1,20 @@
+metric,value
+fulltext_verified,PMID 28239653 (PMC5313070)
+key_result,"human brain fructose rises with brain glucose, not plasma fructose"
+limitation,"occipital lobe scanned, not hypothalamus; no leptin/appetite"
+new_mechanism_node,mek:MRS_BRAIN_FRUCTOZ
+new_human_triads,0
+edges_added,6
+canonical_edges,215
+map_nodes,172
+triad_cell,FILLED — PMID 25941364
+top_bet_1,mek:fruktoz=3963.509
+top_bet_2,mek:leptin=3566.832
+top_bet_3,iddia:2263=3400.604
+top_bet_4,mek:POMC-AgRP=3398.167
+top_bet_5,mek:hipotalamus=2159.602
+top_bet_6,PMID:42269609=1287.0
+top_bet_7,PMID:30572328=913.46
+top_bet_8,iddia:152=913.46
+top_bet_9,iddia:2632=723.0
+top_bet_10,iddia:2719=690.0

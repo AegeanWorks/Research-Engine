@@ -1,0 +1,30 @@
+metric,value
+rule,source concentration (application 81)
+target,mek:hipotalamik_gliosis
+distinct_sources_before,19
+distinct_sources_after,22
+genuinely_new_sources,PMID:37053049;PMID:38273035;PMID:40741982
+predicate_clearable,1
+verified_records,3
+human_evidence,"38273035 n=306 children MRI; maternal DM yes, maternal HTN no"
+reverse_direction,40741982 TRF improves glucose tolerance WITH increased hypothalamic gliosis
+null_result,40741982 systemic and ICV BHB changed neither gliosis nor glucose tolerance; MEASUREMENT_ABSENT
+reversibility,37053049 central DHT prevented androgen-deficiency astrogliosis; male-specific
+human_triad,no human hypothalamic gliosis + fructose + appetite/leptin measurement
+components,1
+largest,726
+edges_added,7
+edges,1337
+nodes,726
+new_human_triads,0
+triad_cell,FILLED — PMID 25941364 + fulltext 27207544
+top_bet_1,mek:fruktoz=117600.913
+top_bet_2,mek:istah_davranis=56311.765
+top_bet_3,mek:hipotalamus=45979.444
+top_bet_4,mek:leptin=32401.21
+top_bet_5,mek:POMC-AgRP=21065.027
+top_bet_6,mek:inflamasyon=19761.777
+top_bet_7,mek:CBF=14958.886
+top_bet_8,mek:KHK=13922.395
+top_bet_9,mek:FGF21=13781.395
+top_bet_10,mek:DNL=13321.023

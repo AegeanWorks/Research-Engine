@@ -1,0 +1,27 @@
+metric,value
+edges_reclassified,904
+old_SUBSTANTIVE,315
+new_SUBSTANTIVE,368
+old_NO_OCCURRENCE,13
+new_NO_OCCURRENCE,5
+resolved_NO_OCCURRENCE,8
+old_QUERY_ONLY,91
+new_QUERY_ONLY,6
+resolved_QUERY_ONLY,85
+prior_disagreements,212
+disagreements_flipped_by_expanded_alias,5
+flips_manually_reverted,5
+final_disagreement_change,0
+canonical_edges,115
+map_nodes,121
+triad_cell,FILLED — PMID 25941364
+top_bet_1,mek:POMC-AgRP=1981.0
+top_bet_2,iddia:2263=1885.5
+top_bet_3,mek:leptin=1834.5
+top_bet_4,iddia:152=1533.5
+top_bet_5,mek:fruktoz=1469.5
+top_bet_6,mek:hipotalamus=865.0
+top_bet_7,iddia:2632=605.0
+top_bet_8,iddia:2250=536.0
+top_bet_9,iddia:2091=514.0
+top_bet_10,iddia:2719=435.0

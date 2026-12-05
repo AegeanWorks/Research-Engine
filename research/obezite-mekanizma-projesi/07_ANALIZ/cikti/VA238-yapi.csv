@@ -1,0 +1,29 @@
+metric,value
+rule,source concentration (application 71)
+target,mek:mikroglia
+distinct_sources_before,18
+distinct_sources_after,21
+genuinely_new_sources,PMID:39535032;PMID:39985299;PMID:41418890
+predicate_clearable,1
+verified_records,3
+new_edge_type,IN_VITRO_MECHANISM - cell-line mechanism is not ANIMAL_MECHANISM
+human_arm,"41418890 human cohort measures plasma inflammation and anxiety, NOT microglia; microglia genes measured only in GLUT5_KO mice"
+boundary,"39535032 HFD not fructose; protective direction logged as PARTIAL, not as fructose support"
+human_evidence,human cohort present but no human hypothalamic microglia + fructose + appetite/leptin triad
+components,1
+largest,696
+edges_added,7
+edges,1268
+nodes,696
+new_human_triads,0
+triad_cell,FILLED — PMID 25941364 + fulltext 27207544
+top_bet_1,mek:fruktoz=110833.211
+top_bet_2,mek:istah_davranis=50513.748
+top_bet_3,mek:hipotalamus=41743.138
+top_bet_4,mek:leptin=30361.661
+top_bet_5,mek:POMC-AgRP=20059.925
+top_bet_6,mek:inflamasyon=18465.381
+top_bet_7,mek:CBF=14183.604
+top_bet_8,mek:DNL=12742.882
+top_bet_9,mek:KHK=11625.203
+top_bet_10,mek:FGF21=11521.724

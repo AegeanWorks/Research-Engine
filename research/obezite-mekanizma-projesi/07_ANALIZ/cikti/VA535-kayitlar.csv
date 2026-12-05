@@ -1,0 +1,4 @@
+pmid,species,finding,attached
+36045720,CELL and MOUSE beta-hydroxybutyrate with hepatocyte FGF21 via HDAC inhibition 2022 (Open Life Sciences),ketone raised FGF21 expression in hepatocytes and mice through histone deacetylase inhibition reproduced by entinostat,yes - EVIDENCE + ANIMAL_MECHANISM
+38631460,HUMAN and MOUSE glucagon with FGF21 GDF15 in MASLD 2024 (Metabolism),FGF21 and GDF15 tracked insulin rather than glucagon and glucagon did not raise FGF21 with insulin held constant or in isolated liver,yes - EVIDENCE + MEASUREMENT_ABSENT + counter-direction
+38959886,HUMAN adults with obesity in weight-loss maintenance with FGF21 adiponectin leptin and sphingolipids 2024 (Cell Reports Medicine),maintenance lowered FGF21 and leptin raised adiponectin and differed from regain with no CNS measure,yes - EVIDENCE + PARTIAL + MEASUREMENT_ABSENT + counter-direction + leptin bridge

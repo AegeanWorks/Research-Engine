@@ -1,0 +1,30 @@
+metric,value
+rule,source concentration (application 486)
+target,mek:mikroglia
+distinct_sources_before,91
+distinct_sources_after,94
+genuinely_new_sources,PMID:40190403;PMID:41228515;PMID:42440064
+predicate_clearable,1
+verified_records,3
+counter_direction,41228515 sex opposite weight; 42440064 metabolic effect independent of depletion
+null_result,42440064 no microglia dependent metabolic effect; MEASUREMENT_ABSENT
+bridges,40190403/41228515 -> hypothalamus; 40190403 -> inflammation
+subagent_workflow,ses_dd52cf777ffe2wb6esRgvvqiZN re-verified in main session
+human_triad,mouse work; no human hypothalamic microglia plus fructose plus leptin measurement
+components,1
+largest,1938
+edges_added,9
+edges,6272
+nodes,1938
+new_human_triads,0
+triad_cell,FILLED — PMID 25941364 + fulltext 27207544
+top_bet_1,mek:fruktoz=602049.304
+top_bet_2,mek:istah_davranis=476120.801
+top_bet_3,mek:hipotalamus=390891.264
+top_bet_4,mek:inflamasyon=160588.481
+top_bet_5,mek:DNL=138794.177
+top_bet_6,mek:CBF=137996.811
+top_bet_7,mek:leptin=124726.503
+top_bet_8,mek:FGF21=122649.593
+top_bet_9,mek:MRS_BRAIN_FRUCTOZ=105031.075
+top_bet_10,mek:PET_beyin_metabolizma=98663.634

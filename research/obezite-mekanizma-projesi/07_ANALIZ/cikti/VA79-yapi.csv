@@ -1,0 +1,21 @@
+metric,value
+openalex_cited_by,HTTP 429 (polite mailto also failed)
+ss_pmids,77
+epmc_pmids,75
+shared,74
+epmc_only,1
+ss_only,3
+difference_new_triads,0
+canonical_edges,128
+map_nodes,133
+triad_cell,FILLED — PMID 25941364
+top_bet_1,iddia:2263=2552.5
+top_bet_2,mek:POMC-AgRP=2374.5
+top_bet_3,mek:fruktoz=2199.0
+top_bet_4,mek:leptin=1679.0
+top_bet_5,iddia:152=1296.0
+top_bet_6,mek:hipotalamus=1132.5
+top_bet_7,PMID:42269609=1039.5
+top_bet_8,iddia:2632=747.5
+top_bet_9,iddia:2719=495.0
+top_bet_10,iddia:2214=470.5

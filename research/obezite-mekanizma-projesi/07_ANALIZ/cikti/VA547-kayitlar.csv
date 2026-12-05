@@ -1,0 +1,4 @@
+pmid,species,finding,attached
+40596051,HUMAN 71 older adults with obesity and insulin resistance with resting-state network topology 2025 (Scientific Reports),HOMA2-IR tracked executive function and hippocampal topology while central executive network and neuron-derived vesicle markers were null,yes - EVIDENCE + PARTIAL + MEASUREMENT_ABSENT + counter-direction
+37578129,HUMAN 300 Human Connectome Project subjects with habenula resting connectivity and HbA1c 2023 (Brain Connectivity),no BMI association with habenula connectivity and the BMI by HbA1c interaction failed correction,yes - EVIDENCE + PARTIAL + MEASUREMENT_ABSENT + counter-direction
+35864386,HUMAN 25 obese patients before and twelve months after sleeve gastrectomy 2022 (Clinical Autonomic Research),insula to caudate resting connectivity fell after surgery while structural FA rose and right insula FA tracked BMI and external eating,yes - EVIDENCE + PARTIAL + counter-direction + appetite bridge

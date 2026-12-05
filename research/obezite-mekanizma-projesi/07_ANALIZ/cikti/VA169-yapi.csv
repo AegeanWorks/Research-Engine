@@ -1,0 +1,26 @@
+metric,value
+rule,source concentration (application 2)
+target,mek:hipotalamik_gliosis
+distinct_sources_before,6
+distinct_sources_after,10
+genuinely_new_sources,PMID:40001261;PMID:40603647;PMID:41065953;PMID:42443271
+predicate_clearable,1
+verified_records,4
+human_primary_record,"42443271 - exploratory, left hypothalamus only, not generalized"
+components,1
+largest,464
+edges_added,6
+edges,932
+nodes,464
+new_human_triads,0
+triad_cell,FILLED — PMID 25941364 + fulltext 27207544
+top_bet_1,mek:fruktoz=49820.236
+top_bet_2,mek:istah_davranis=25204.374
+top_bet_3,mek:hipotalamus=19232.61
+top_bet_4,mek:leptin=17926.581
+top_bet_5,mek:POMC-AgRP=13068.509
+top_bet_6,mek:inflamasyon=9872.142
+top_bet_7,iddia:2263=7702.11
+top_bet_8,mek:bagirsak_beyin_ekseni=5809.435
+top_bet_9,mek:tanycit=5427.25
+top_bet_10,PMID:25941364=4922.97

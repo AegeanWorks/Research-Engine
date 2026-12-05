@@ -1,0 +1,386 @@
+{
+  "source": "OpenAlex AND-search (fructose,leptin,hypothalamus) via browser",
+  "count": 38,
+  "works": [
+    {
+      "oa": "W2093621351",
+      "doi": "10.2298/abs1402829m",
+      "title": "Leptin and glucocorticoid signaling pathways in the hypothalamus of female and male fructose-fed rats",
+      "year": 2014,
+      "pmid": "",
+      "pmcid": "",
+      "oa_ok": true,
+      "cites": 5
+    },
+    {
+      "oa": "W2794222065",
+      "doi": "10.1073/pnas.1713837115",
+      "title": "High salt intake causes leptin resistance and obesity in mice by stimulating endogenous fructose production and metabolism",
+      "year": 2018,
+      "pmid": "29507217",
+      "pmcid": "5866545",
+      "oa_ok": true,
+      "cites": 320
+    },
+    {
+      "oa": "W1553624144",
+      "doi": "10.1016/s1875-5364(09)60038-8",
+      "title": "Fructose Induced Leptin Dysfunction and Improvement by Quercetin and Rutin in Rats",
+      "year": 2008,
+      "pmid": "",
+      "pmcid": "",
+      "oa_ok": false,
+      "cites": 19
+    },
+    {
+      "oa": "W2106401737",
+      "doi": "10.1016/j.jnutbio.2013.12.005",
+      "title": "High-fructose diet leads to visceral adiposity and hypothalamic leptin resistance in male rats — do glucocorticoids play a role?",
+      "year": 2014,
+      "pmid": "24565674",
+      "pmcid": "",
+      "oa_ok": false,
+      "cites": 82
+    },
+    {
+      "oa": "W2900489747",
+      "doi": "10.18860/jim.v2i2.5776",
+      "title": "FRUCTOSE ALTERS THE EXPRESSION OF TYPE B LEPTIN RECEPTOR IN HYPHOTALAMUS AND INTESTINUM OF Rattus Novergicus",
+      "year": 2018,
+      "pmid": "",
+      "pmcid": "",
+      "oa_ok": true,
+      "cites": 0
+    },
+    {
+      "oa": "W2893311508",
+      "doi": "10.1002/mnfr.201800777",
+      "title": "Chronic Liquid Fructose, but not Glucose, Supplementation Selectively Induces Visceral Adipose Tissue Leptin Resistance and Hypertrophy in Female Sprague‐Dawley Rats",
+      "year": 2018,
+      "pmid": "30260587",
+      "pmcid": "",
+      "oa_ok": false,
+      "cites": 24
+    },
+    {
+      "oa": "W4287577818",
+      "doi": "10.18388/abp.2020_6075",
+      "title": "Combination of chronic stress with fructose diet increases AMP-activated protein kinase phosphorylation and affects agouti-related protein and proopiomelanocortin expression in the hypothalamus of male Wistar rats",
+      "year": 2022,
+      "pmid": "35877942",
+      "pmcid": "",
+      "oa_ok": true,
+      "cites": 2
+    },
+    {
+      "oa": "W2300211549",
+      "doi": "10.1016/j.cobeha.2016.03.002",
+      "title": "Brain, hormone and appetite responses to glucose versus fructose",
+      "year": 2016,
+      "pmid": "",
+      "pmcid": "",
+      "oa_ok": false,
+      "cites": 15
+    },
+    {
+      "oa": "W2912834996",
+      "doi": "10.1016/b978-0-12-815260-7.00001-8",
+      "title": "Managing Metabolic Health Impact of Fructose-Containing Beverages",
+      "year": 2019,
+      "pmid": "",
+      "pmcid": "",
+      "oa_ok": false,
+      "cites": 1
+    },
+    {
+      "oa": "W2037204375",
+      "doi": "10.1016/j.physbeh.2014.09.016",
+      "title": "Hexosamine biosynthetic pathway activity in leptin resistant sucrose-drinking rats",
+      "year": 2014,
+      "pmid": "25446204",
+      "pmcid": "4400807",
+      "oa_ok": true,
+      "cites": 15
+    },
+    {
+      "oa": "W3028230372",
+      "doi": "10.1016/j.jnutbio.2020.108419",
+      "title": "Intermittent fasting, adipokines, insulin sensitivity, and hypothalamic neuropeptides in a dietary overload with high-fat or high-fructose diet in mice",
+      "year": 2020,
+      "pmid": "32580132",
+      "pmcid": "",
+      "oa_ok": false,
+      "cites": 66
+    },
+    {
+      "oa": "W1043529915",
+      "doi": "",
+      "title": "THE OREXIN SYSTEM IN INSULIN RESISTANCE RAT MODEL INDUCED BY HIGH-FRUCTOSE DIET",
+      "year": 2003,
+      "pmid": "",
+      "pmcid": "",
+      "oa_ok": false,
+      "cites": 0
+    },
+    {
+      "oa": "W2905987070",
+      "doi": "10.1159/000496391",
+      "title": "Chronic Stress Combined with a Fructose Diet Reduces Hypothalamic Insulin Signaling and Antioxidative Defense in Female Rats",
+      "year": 2018,
+      "pmid": "30572328",
+      "pmcid": "",
+      "oa_ok": false,
+      "cites": 28
+    },
+    {
+      "oa": "W2127874524",
+      "doi": "10.1210/en.2009-1353",
+      "title": "Increased Male Offspring’s Risk of Metabolic-Neuroendocrine Dysfunction and Overweight after Fructose-Rich Diet Intake by the Lactating Mother",
+      "year": 2010,
+      "pmid": "20660072",
+      "pmcid": "",
+      "oa_ok": true,
+      "cites": 68
+    },
+    {
+      "oa": "W2097852075",
+      "doi": "10.1161/hypertensionaha.113.01847",
+      "title": "Increasing Angiotensin-(1–7) Levels in the Brain Attenuates Metabolic Syndrome–Related Risks in Fructose-Fed Rats",
+      "year": 2014,
+      "pmid": "24516106",
+      "pmcid": "",
+      "oa_ok": true,
+      "cites": 44
+    },
+    {
+      "oa": "W2005972439",
+      "doi": "10.1096/fj.14-255158",
+      "title": "Intestinal deletion of leptin signaling alters activity of nutrient transporters and delayed the onset of obesity in mice",
+      "year": 2014,
+      "pmid": "24928195",
+      "pmcid": "4139897",
+      "oa_ok": true,
+      "cites": 34
+    },
+    {
+      "oa": "W2291891714",
+      "doi": "",
+      "title": "Central and Metabolic Effects of High Fructose Consumption: Evidence from Animal and Human Studies",
+      "year": 2014,
+      "pmid": "",
+      "pmcid": "",
+      "oa_ok": false,
+      "cites": 4
+    },
+    {
+      "oa": "W2059451229",
+      "doi": "10.1152/ajpregu.00347.2014",
+      "title": "In vivo and in vitro evidence that chronic activation of the hexosamine biosynthetic pathway interferes with leptin-dependent STAT3 phosphorylation",
+      "year": 2015,
+      "pmid": "25568075",
+      "pmcid": "4360064",
+      "oa_ok": true,
+      "cites": 22
+    },
+    {
+      "oa": "W2018770905",
+      "doi": "10.1016/j.lfs.2014.05.019",
+      "title": "Effects of dietary glucose and fructose upon cannabinoid CB1 receptor functionality in the rat brain: A pilot study",
+      "year": 2014,
+      "pmid": "24928368",
+      "pmcid": "",
+      "oa_ok": false,
+      "cites": 6
+    },
+    {
+      "oa": "W4409907444",
+      "doi": "10.1016/j.mce.2025.112559",
+      "title": "Interactive effects of light at night and high fructose intake on the central circadian clock and endocrine outputs in rats",
+      "year": 2025,
+      "pmid": "40311860",
+      "pmcid": "",
+      "oa_ok": true,
+      "cites": 6
+    },
+    {
+      "oa": "W4234371443",
+      "doi": "10.1210/edrv.31.4.9992",
+      "title": "Increased Male Offspring’s Risk of Metabolic-Neuroendocrine Dysfunction and Overweight after Fructose-Rich Diet Intake by the Lactating Mother",
+      "year": 2010,
+      "pmid": "",
+      "pmcid": "",
+      "oa_ok": false,
+      "cites": 4
+    },
+    {
+      "oa": "W2930728680",
+      "doi": "10.13016/mvtp-ndzh",
+      "title": "O-GLCNACYLATION IS NOT INCREASED IN THE HYPOTHALAMUS OF RATS GIVEN 6 WEEK ACCESS TO SUCROSE SOLUTION DESPITE MARKERS OF METABOLIC DYSREGULATION",
+      "year": 2018,
+      "pmid": "",
+      "pmcid": "",
+      "oa_ok": true,
+      "cites": 0
+    },
+    {
+      "oa": "W4392123590",
+      "doi": "10.5455/ovj.2024.v14.i1.39",
+      "title": "The Corrective role of superparamagnetic iron oxide nanoparticles for the genes controlling hypothalamus-pituitary-testis-axis in male obesity associated secondary hypogonadism",
+      "year": 2024,
+      "pmid": "38633156",
+      "pmcid": "11018430",
+      "oa_ok": true,
+      "cites": 7
+    },
+    {
+      "oa": "W7139619971",
+      "doi": "",
+      "title": "Preclinical pharmacological characterization of GLP-1 agonists, PPARα activators, and peripheral CB1 antagonists in the treatment of high-fat high-fructose diet–induced metabolic and neuroendocrine dysregulation",
+      "year": 2026,
+      "pmid": "",
+      "pmcid": "",
+      "oa_ok": true,
+      "cites": 0
+    },
+    {
+      "oa": "W2765270077",
+      "doi": "10.5281/zenodo.826606",
+      "title": "The role of glucocorticoid hormones in diet-induced metabolic diseases",
+      "year": 2017,
+      "pmid": "",
+      "pmcid": "",
+      "oa_ok": true,
+      "cites": 1
+    },
+    {
+      "oa": "W4295442787",
+      "doi": "10.1016/j.lfs.2022.120947",
+      "title": "Modulation of hypothalamic AMPK and hypothalamic neuropeptides in the control of eating behavior: A systematic review",
+      "year": 2022,
+      "pmid": "36096244",
+      "pmcid": "",
+      "oa_ok": false,
+      "cites": 11
+    },
+    {
+      "oa": "W7111509607",
+      "doi": "",
+      "title": "Interakcije signalnih puteva insulina, leptina i glukokortikoida u hipotalamusu i skeletnom mišiću pacova tokom metaboličkih poremećaja izazvanih ishranom obogaćenom fruktozom i stresom",
+      "year": 2023,
+      "pmid": "",
+      "pmcid": "",
+      "oa_ok": true,
+      "cites": 0
+    },
+    {
+      "oa": "W1971154442",
+      "doi": "10.1152/jn.01170.2002",
+      "title": "Enhanced Responses of the Chorda Tympani Nerve to Sugars in the Ventromedial Hypothalamic Obese Rat",
+      "year": 2003,
+      "pmid": "12634283",
+      "pmcid": "",
+      "oa_ok": false,
+      "cites": 25
+    },
+    {
+      "oa": "W2089266364",
+      "doi": "10.1210/endo.141.6.7566",
+      "title": "Perspective: Hexosamines and Nutrient Sensing",
+      "year": 2000,
+      "pmid": "10830271",
+      "pmcid": "",
+      "oa_ok": false,
+      "cites": 149
+    },
+    {
+      "oa": "W7213360712",
+      "doi": "10.1093/ejendo/lvag096.353",
+      "title": "ECE_2756 - Central-peripheral circadian misalignment: increased corticosterone levels in the inactive phase disrupt adipose BMAL1 and promote lipid accumulation in the obese rat model",
+      "year": 2026,
+      "pmid": "",
+      "pmcid": "",
+      "oa_ok": true,
+      "cites": 0
+    },
+    {
+      "oa": "W767841338",
+      "doi": "10.13016/m25s6d",
+      "title": "THE EFFECTS OF SUGAR INTAKE ON ENERGY CONTROL",
+      "year": 2015,
+      "pmid": "",
+      "pmcid": "",
+      "oa_ok": true,
+      "cites": 1
+    },
+    {
+      "oa": "W2472246733",
+      "doi": "10.1097/jps.0000000000000055",
+      "title": "Physiology of Energy Management",
+      "year": 2015,
+      "pmid": "",
+      "pmcid": "",
+      "oa_ok": false,
+      "cites": 0
+    },
+    {
+      "oa": "W2159834686",
+      "doi": "10.1210/en.2004-0146",
+      "title": "Enough Is Enough: Nutrient Sensors and Insulin Resistance",
+      "year": 2004,
+      "pmid": "15087436",
+      "pmcid": "",
+      "oa_ok": false,
+      "cites": 4
+    },
+    {
+      "oa": "W2146177003",
+      "doi": "10.1113/expphysiol.2014.081976",
+      "title": "Gut instinct: body weight homeostasis in health and obesity",
+      "year": 2014,
+      "pmid": "25210108",
+      "pmcid": "",
+      "oa_ok": false,
+      "cites": 2
+    },
+    {
+      "oa": "W2007700773",
+      "doi": "10.1210/edrv.20.6.0383",
+      "title": "Current and Potential Drugs for Treatment of Obesity",
+      "year": 1999,
+      "pmid": "10605627",
+      "pmcid": "",
+      "oa_ok": false,
+      "cites": 360
+    },
+    {
+      "oa": "W1990425757",
+      "doi": "10.1046/j.1463-1326.2003.00242.x",
+      "title": "Sounding board: diabetes mellitus in the elderly: a truly heterogeneous entity?",
+      "year": 2003,
+      "pmid": "12630932",
+      "pmcid": "",
+      "oa_ok": false,
+      "cites": 2
+    },
+    {
+      "oa": "W2024441931",
+      "doi": "10.1097/01.ede.0000197405.28469.a3",
+      "title": "Epidemiologic Research in the Face of an Obesity Epidemic",
+      "year": 2006,
+      "pmid": "16477248",
+      "pmcid": "",
+      "oa_ok": false,
+      "cites": 13
+    },
+    {
+      "oa": "W2955799898",
+      "doi": "10.1093/af/vfz020",
+      "title": "The use of zebrafish (Danio rerio) as biomedical models",
+      "year": 2019,
+      "pmid": "32002264",
+      "pmcid": "6951987",
+      "oa_ok": true,
+      "cites": 388
+    }
+  ]
+}

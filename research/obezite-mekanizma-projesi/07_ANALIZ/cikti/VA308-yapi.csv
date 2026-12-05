@@ -1,0 +1,31 @@
+metric,value
+rule,source concentration (application 141)
+target,mek:NG2_glia
+distinct_sources_before,29
+distinct_sources_after,32
+genuinely_new_sources,PMID:41508773;PMID:42836739;PMID:42939313
+predicate_clearable,1
+verified_records,3
+null_results,42939313 CNS-penetrant siponimod produced no glial or behavioural change; MEASUREMENT_ABSENT
+counter_direction,"41508773 microglia depletion increased cortical oligodendrocyte density, so reactive microglia transiently impair differentiation"
+bridges,41508773 and 42939313 -> microglia; 42836739 -> CBF and hippocampus
+already_in_graph,"42742406, 41801572, 41957643, 42782771, 41331284 present; reviews excluded"
+retries,EPMC fetch timed out; core abstracts retrieved via curl.exe against the same REST endpoints
+human_triad,mouse/rat demyelination models; no human hypothalamic NG2 + fructose + appetite/leptin measurement
+components,1
+largest,906
+edges_added,12
+edges,1912
+nodes,906
+new_human_triads,0
+triad_cell,FILLED — PMID 25941364 + fulltext 27207544
+top_bet_1,mek:fruktoz=157578.848
+top_bet_2,mek:istah_davranis=93653.529
+top_bet_3,mek:hipotalamus=73217.797
+top_bet_4,mek:leptin=44215.323
+top_bet_5,mek:inflamasyon=32765.857
+top_bet_6,mek:POMC-AgRP=27632.86
+top_bet_7,mek:CBF=25598.739
+top_bet_8,mek:DNL=22572.132
+top_bet_9,mek:FGF21=22284.303
+top_bet_10,mek:KHK=21092.458

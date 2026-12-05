@@ -1,0 +1,31 @@
+metric,value
+rule,source concentration (application 148)
+target,mek:tanycit
+distinct_sources_before,30
+distinct_sources_after,33
+genuinely_new_sources,PMID:41242296;PMID:42040903;PMID:42339091
+predicate_clearable,1
+verified_records,3
+null_results,42040903 reporter activity without effective knockout and compensatory BMPR1A; 41242296 tanycyte delivery without metabolic phenotype change; MEASUREMENT_ABSENT
+bridges,42040903 -> hypothalamus; 42339091 -> BBB/hypothalamus; 41242296 -> hypothalamus
+already_in_graph,"42441404, 42722379, 41613416, 42259293, 41807678, 42180652, 42323316, 41945430, 40904345 present; PMID-less Annexin A1 record excluded"
+retries,EPMC fetch timed out and one query returned HTTP 000; core abstracts retrieved via curl.exe against the same REST endpoints
+human_triad,mouse tanycyte studies; no human hypothalamic tanycyte + fructose + appetite/leptin measurement
+tier_cleared,no 30-source mek nodes remain after VA315
+components,1
+largest,927
+edges_added,11
+edges,1983
+nodes,927
+new_human_triads,0
+triad_cell,FILLED — PMID 25941364 + fulltext 27207544
+top_bet_1,mek:fruktoz=163462.429
+top_bet_2,mek:istah_davranis=98720.399
+top_bet_3,mek:hipotalamus=77148.647
+top_bet_4,mek:leptin=44886.999
+top_bet_5,mek:inflamasyon=34317.31
+top_bet_6,mek:POMC-AgRP=28243.526
+top_bet_7,mek:CBF=28188.408
+top_bet_8,mek:DNL=23064.897
+top_bet_9,mek:FGF21=22973.245
+top_bet_10,mek:KHK=22561.77

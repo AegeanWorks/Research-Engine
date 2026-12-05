@@ -1,0 +1,23 @@
+metric,value
+rule,contradiction pairs (application 5)
+target,mek:hipotalamus
+partial_edges_kept,PMID:37108533;PMID:28551112
+reason,human hypothalamic fMRI with GLUCOSE only; no fructose arm or follow-up
+verified_records,4
+components,1
+largest,404
+edges_added,7
+edges,798
+nodes,404
+new_human_triads,0
+triad_cell,FILLED — PMID 25941364 + fulltext 27207544
+top_bet_1,mek:fruktoz=36999.411
+top_bet_2,mek:leptin=15656.014
+top_bet_3,mek:hipotalamus=15501.298
+top_bet_4,mek:istah_davranis=15255.322
+top_bet_5,mek:POMC-AgRP=11040.387
+top_bet_6,iddia:2263=6927.054
+top_bet_7,mek:inflamasyon=5840.845
+top_bet_8,mek:tanycit=5058.543
+top_bet_9,PMID:25941364=4826.889
+top_bet_10,mek:MRS_BRAIN_FRUCTOZ=2457.624

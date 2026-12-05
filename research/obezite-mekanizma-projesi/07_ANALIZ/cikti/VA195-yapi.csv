@@ -1,0 +1,27 @@
+metric,value
+rule,source concentration (application 28)
+target,mek:CB1
+distinct_sources_before,11
+distinct_sources_after,14
+genuinely_new_sources,PMID:40777046;PMID:42158822;PMID:42451754
+predicate_clearable,1
+verified_records,3
+mechanism,42158822 - insulin upregulates CB1R via ERK/lysosomal degradation
+dissociation,40777046 - splanchnic but not vagal afferents mediate CB1 anorectic effect
+components,1
+largest,567
+edges_added,4
+edges,1068
+nodes,567
+new_human_triads,0
+triad_cell,FILLED — PMID 25941364 + fulltext 27207544
+top_bet_1,mek:fruktoz=75971.903
+top_bet_2,mek:istah_davranis=35170.414
+top_bet_3,mek:hipotalamus=28693.705
+top_bet_4,mek:leptin=22478.004
+top_bet_5,mek:POMC-AgRP=16068.311
+top_bet_6,mek:inflamasyon=12913.536
+top_bet_7,iddia:2263=9394.534
+top_bet_8,mek:DNL=7529.125
+top_bet_9,mek:bagirsak_beyin_ekseni=7170.422
+top_bet_10,mek:tanycit=6717.906

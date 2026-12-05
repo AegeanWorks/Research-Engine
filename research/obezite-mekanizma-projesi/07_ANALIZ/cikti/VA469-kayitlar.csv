@@ -1,0 +1,4 @@
+pmid,species,finding,attached
+42483871,HUMAN 130 MASLD cohort with ASL CBF and ReHo coupling 2026 (Diabetes Obesity & Metabolism),liver stiffness tracked reduced CBF-ReHo coupling more closely than liver fat fraction,yes - EVIDENCE + PARTIAL + MEASUREMENT_ABSENT + CBF bridge
+41539532,HUMAN 91 children with emotional undereating and resting-state fMRI 2026 (Appetite),high emotional undereating showed fewer errors but longer reaction times with altered insula and prefrontal connectivity,yes - EVIDENCE + PARTIAL + counter-direction + appetite bridge
+41792102,HUMAN 87 anorexia nervosa patients and 87 controls with resting-state connectivity and reference chemoarchitecture 2026 (Translational Psychiatry),"degree centrality was elevated but regional homogeneity unchanged and normalised with weight restoration, predicting later weight gain",yes - EVIDENCE + PARTIAL + MEASUREMENT_ABSENT + counter-direction + appetite bridge

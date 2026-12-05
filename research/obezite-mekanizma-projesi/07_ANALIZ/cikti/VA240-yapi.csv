@@ -1,0 +1,29 @@
+metric,value
+rule,source concentration (application 73)
+target,mek:astrosit
+distinct_sources_before,19
+distinct_sources_after,22
+genuinely_new_sources,PMID:25303559;PMID:29596828;PMID:38199310
+predicate_clearable,1
+verified_records,3
+bridges,25303559 -> POMC-AgRP and inflammation; 38199310 -> gut-brain axis
+partial,"29596828 protective NFATc3 deletion, in vivo exposure HFD; 38199310 hippocampus not hypothalamus, female offspring only"
+rejected_duplicate,42936480 already in graph since VA174; not re-counted
+human_evidence,none - no human astrocyte + fructose + appetite/leptin measurement
+components,1
+largest,702
+edges_added,7
+edges,1280
+nodes,702
+new_human_triads,0
+triad_cell,FILLED — PMID 25941364 + fulltext 27207544
+top_bet_1,mek:fruktoz=113047.701
+top_bet_2,mek:istah_davranis=50958.985
+top_bet_3,mek:hipotalamus=42038.571
+top_bet_4,mek:leptin=30658.047
+top_bet_5,mek:POMC-AgRP=20392.48
+top_bet_6,mek:inflamasyon=19065.555
+top_bet_7,mek:CBF=14305.147
+top_bet_8,mek:DNL=12905.342
+top_bet_9,mek:FGF21=11811.285
+top_bet_10,mek:KHK=11710.837

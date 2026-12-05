@@ -1,0 +1,32 @@
+metric,value
+rule,source concentration (application 230)
+target,mek:CB1
+distinct_sources_before,44
+distinct_sources_after,47
+genuinely_new_sources,PMID:41092478;PMID:41775653;PMID:41869774
+predicate_clearable,1
+verified_records,3
+counter_direction,41092478 weight-lowering effect waned after one week; 41869774 CB1 antagonist reduced insulin sensitivity dose-dependently
+null_result,"41869774 no appetite, hypothalamic, AMPK or DNL measurement; MEASUREMENT_ABSENT"
+bridges,41775653 -> appetite/gut-brain; 41092478 -> appetite
+subagent_workflow,candidate discovery by explore subagent ses_dd85fa79fffeU7TxFX2lfgshXp; all 3 PMIDs re-verified via EPMC core EXT_ID in main session
+already_in_graph,"42826789 and 42559446 reviews, 38575140 no metabolic phenotype, 32885412 CB1-independent, 40912963 retraction, 42197032 no measurement"
+retries,EPMC fetch timed out; core abstracts retrieved via curl.exe against the same REST endpoints
+human_triad,mouse obesity models and a human clamp RCT; no hypothalamic CB1 + fructose + appetite/leptin measurement
+components,1
+largest,1173
+edges_added,12
+edges,2981
+nodes,1173
+new_human_triads,0
+triad_cell,FILLED — PMID 25941364 + fulltext 27207544
+top_bet_1,mek:fruktoz=248388.356
+top_bet_2,mek:istah_davranis=164328.929
+top_bet_3,mek:hipotalamus=116522.679
+top_bet_4,mek:inflamasyon=60669.349
+top_bet_5,mek:leptin=55828.142
+top_bet_6,mek:CBF=44921.921
+top_bet_7,mek:DNL=41946.763
+top_bet_8,mek:FGF21=41032.069
+top_bet_9,mek:PET_beyin_metabolizma=39836.533
+top_bet_10,mek:poliyol_yolu=36755.137

@@ -1,0 +1,30 @@
+metric,value
+rule,source concentration (application 433)
+target,mek:KHK
+distinct_sources_before,82
+distinct_sources_after,85
+genuinely_new_sources,PMID:39954938;PMID:41070915;PMID:42320803
+predicate_clearable,1
+verified_records,3
+counter_direction,42320803 phenotype attributed to thyroid/UGT not KHK
+null_result,41070915 no metabolic endpoint; 42320803 KHK independent phenotype; MEASUREMENT_ABSENT
+bridges,39954938/41070915 -> fructose
+subagent_workflow,ses_dd67ddd40ffeGRzWkzGghPNAY7 re-verified in main session
+human_triad,"fly, mouse protein and rat work; no human hypothalamic KHK plus fructose plus leptin measurement"
+components,1
+largest,1779
+edges_added,10
+edges,5635
+nodes,1779
+new_human_triads,0
+triad_cell,FILLED — PMID 25941364 + fulltext 27207544
+top_bet_1,mek:fruktoz=505367.61
+top_bet_2,mek:istah_davranis=405954.458
+top_bet_3,mek:hipotalamus=317592.085
+top_bet_4,mek:inflamasyon=136926.546
+top_bet_5,mek:CBF=116344.973
+top_bet_6,mek:DNL=113353.752
+top_bet_7,mek:leptin=110664.456
+top_bet_8,mek:FGF21=102057.525
+top_bet_9,mek:PET_beyin_metabolizma=87300.582
+top_bet_10,mek:MRS_BRAIN_FRUCTOZ=85068.155

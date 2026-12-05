@@ -1,0 +1,32 @@
+metric,value
+rule,source concentration (application 240)
+target,mek:ChREBP
+distinct_sources_before,46
+distinct_sources_after,49
+genuinely_new_sources,PMID:34784250;PMID:35041621;PMID:36432414
+predicate_clearable,1
+verified_records,3
+counter_direction,35041621 ChREBP-beta deficiency did not reproduce total-knockout whitening or metabolic phenotypes
+null_result,35041621 no beta-dependent phenotype; MEASUREMENT_ABSENT
+bridges,34784250 and 36432414 -> DNL
+subagent_workflow,candidate discovery by explore subagent ses_dd83aac64ffeI4XXaBD6BKL5GZ; all 3 PMIDs re-verified via EPMC core EXT_ID in main session
+already_in_graph,"30737251 and 37047391 lacked ChREBP measurement, 29531563 genotype-only; reviews/protocol excluded"
+retries,EPMC fetch timed out; core abstracts retrieved via curl.exe against the same REST endpoints
+human_triad,mouse knockout and human cohort/iPSC hepatocytes; no hypothalamic ChREBP + fructose + appetite/leptin measurement
+components,1
+largest,1203
+edges_added,10
+edges,3120
+nodes,1203
+new_human_triads,0
+triad_cell,FILLED — PMID 25941364 + fulltext 27207544
+top_bet_1,mek:fruktoz=256909.689
+top_bet_2,mek:istah_davranis=179149.189
+top_bet_3,mek:hipotalamus=121185.505
+top_bet_4,mek:inflamasyon=62596.795
+top_bet_5,mek:leptin=57578.749
+top_bet_6,mek:CBF=46122.322
+top_bet_7,mek:PET_beyin_metabolizma=45047.865
+top_bet_8,mek:DNL=44814.582
+top_bet_9,mek:FGF21=42363.323
+top_bet_10,mek:poliyol_yolu=39281.172

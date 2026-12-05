@@ -1,0 +1,26 @@
+metric,value
+rule,source concentration (application 34)
+target,mek:astrosit
+distinct_sources_before,13
+distinct_sources_after,16
+genuinely_new_sources,PMID:33513436;PMID:36477150;PMID:38453901
+predicate_clearable,1
+verified_records,3
+note,all three are hypothalamic astrocyte mechanisms in mice; no human data this turn
+components,1
+largest,585
+edges_added,3
+edges,1093
+nodes,585
+new_human_triads,0
+triad_cell,FILLED — PMID 25941364 + fulltext 27207544
+top_bet_1,mek:fruktoz=80701.182
+top_bet_2,mek:istah_davranis=36152.85
+top_bet_3,mek:hipotalamus=30840.86
+top_bet_4,mek:leptin=23458.184
+top_bet_5,mek:POMC-AgRP=16627.609
+top_bet_6,mek:inflamasyon=13790.84
+top_bet_7,iddia:2263=9670.71
+top_bet_8,mek:CBF=7915.972
+top_bet_9,mek:DNL=7788.712
+top_bet_10,mek:bagirsak_beyin_ekseni=7415.552

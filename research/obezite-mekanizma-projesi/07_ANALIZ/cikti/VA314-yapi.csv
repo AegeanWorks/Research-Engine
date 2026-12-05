@@ -1,0 +1,30 @@
+metric,value
+rule,source concentration (application 147)
+target,mek:RS_fMRI
+distinct_sources_before,30
+distinct_sources_after,33
+genuinely_new_sources,PMID:41794671;PMID:42280314;PMID:42857127
+predicate_clearable,1
+verified_records,3
+counter_direction,42857127 posterior DMN decreases while other DMN subnetworks increase with cardiometabolic burden
+bridges,42280314 -> appetite (restrained eating and one-year fat-mass change)
+already_in_graph,"42723978, 42230985, 42780438, 42762879, 42393033 present; reviews excluded"
+retries,EPMC fetch timed out; core abstracts retrieved via curl.exe against the same REST endpoints
+human_triad,human resting-state fMRI cohorts; no hypothalamic fructose + appetite/leptin measurement
+components,1
+largest,924
+edges_added,7
+edges,1972
+nodes,924
+new_human_triads,0
+triad_cell,FILLED — PMID 25941364 + fulltext 27207544
+top_bet_1,mek:fruktoz=162936.059
+top_bet_2,mek:istah_davranis=98595.911
+top_bet_3,mek:hipotalamus=75486.041
+top_bet_4,mek:leptin=44707.773
+top_bet_5,mek:inflamasyon=34195.596
+top_bet_6,mek:POMC-AgRP=28153.082
+top_bet_7,mek:CBF=28027.314
+top_bet_8,mek:DNL=23001.64
+top_bet_9,mek:FGF21=22930.028
+top_bet_10,mek:KHK=22504.223

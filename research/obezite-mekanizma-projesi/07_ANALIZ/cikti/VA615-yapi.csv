@@ -1,0 +1,30 @@
+metric,value
+rule,source concentration (application 449)
+target,mek:hipotalamik_gliosis
+distinct_sources_before,84
+distinct_sources_after,87
+genuinely_new_sources,PMID:29077836;PMID:31954709;PMID:34045616
+predicate_clearable,1
+verified_records,3
+counter_direction,29077836 gliosis only in old males; 34045616 inflammation without obesity and astroglial reduction
+null_result,29077836 no early gliosis; 34045616 no GFAP increase; MEASUREMENT_ABSENT
+bridges,all -> hypothalamus/astrocyte; 29077836/34045616 -> microglia/inflammation; 31954709 -> leptin
+subagent_workflow,ses_dd66361c5ffeVK3A5qdyjsUFQH re-verified in main session
+human_triad,rat work; no human hypothalamic gliosis plus fructose plus leptin measurement
+components,1
+largest,1827
+edges_added,19
+edges,5822
+nodes,1827
+new_human_triads,0
+triad_cell,FILLED — PMID 25941364 + fulltext 27207544
+top_bet_1,mek:fruktoz=529906.699
+top_bet_2,mek:istah_davranis=426458.845
+top_bet_3,mek:hipotalamus=340960.765
+top_bet_4,mek:inflamasyon=144693.119
+top_bet_5,mek:CBF=122406.357
+top_bet_6,mek:DNL=119446.343
+top_bet_7,mek:leptin=115193.94
+top_bet_8,mek:FGF21=109401.325
+top_bet_9,mek:MRS_BRAIN_FRUCTOZ=91373.801
+top_bet_10,mek:PET_beyin_metabolizma=91210.67

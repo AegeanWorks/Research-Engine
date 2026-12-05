@@ -1,0 +1,7 @@
+item,detail,verdict
+design,"12 healthy men, double-blind crossover, 30% kcal fructose vs glucose mixed meal, 7 h, blood at 0/1/4/7 h",CONFIRMED
+leptin assay,"serum leptin by RIA (Millipore), sensitivity 0.5 ng/mL, fasting 2.9+-0.3 ng/mL",CONFIRMED
+leptin result,postprandial leptin NOT different between fructose and glucose meals,NULL_MEASURED
+authors' explanation,"contrast with Teff 2004: 7h vs 12h, single vs multiple meals, sex, mixed meal — longer sampling might reveal divergence",TIME_WINDOW_NUANCE
+other results,insulin lower at 1h after fructose; fat oxidation change correlated with BMI r=-0.59 (p=0.04),CONFIRMED
+CNS,no brain/CNS/appetite measurement,ABSENT

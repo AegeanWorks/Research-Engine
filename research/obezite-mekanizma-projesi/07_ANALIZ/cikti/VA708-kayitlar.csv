@@ -1,0 +1,4 @@
+pmid,species,finding,attached
+39681558,MOUSE ABHD6 loss in nucleus accumbens versus VTA with diet-induced obesity 2024 (Nature Communications),postsynaptic accumbens ABHD6 loss prevented obesity and lowered food seeking while VTA loss did not,yes - EVIDENCE + ANIMAL_MECHANISM + PARTIAL + MEASUREMENT_ABSENT + appetite bridge
+41182267,RAT oral dronabinol with hedonic reactions and regional CB1 protein 2026 (Cannabis and Cannabinoid Research),dronabinol raised sucrose and alcohol hedonia while hippocampal CB1 fell and accumbens/amygdala CB1 stayed null,yes - EVIDENCE + ANIMAL_MECHANISM + PARTIAL + counter-direction + appetite bridge
+37212036,RAT fructose high salt metabolic syndrome with CB1 antagonists AM6545 and AM4113 2023 (Biomolecules and Biomedicine),"CB1 blockade lowered prostate weight, endocannabinoids and IL-6/TNF-alpha in a peripheral model",yes - EVIDENCE + ANIMAL_MECHANISM + PARTIAL + MEASUREMENT_ABSENT + inflammation bridge

@@ -1,0 +1,30 @@
+metric,value
+rule,source concentration (application 542)
+target,mek:CB1
+distinct_sources_before,102
+distinct_sources_after,105
+genuinely_new_sources,PMID:37212036;PMID:39681558;PMID:41182267
+predicate_clearable,1
+verified_records,3
+counter_direction,39681558 accumbens versus VTA opposite; 41182267 hedonia up while hippocampal CB1 down; 37212036 blockade lowered ligands
+null_result,39681558/37212036 hypothalamus and POMC-AgRP unmeasured; MEASUREMENT_ABSENT
+bridges,39681558/41182267 -> appetite; 37212036 -> inflammation
+human_triad,mouse and rat work; no human hypothalamic CB1 plus fructose plus leptin measurement
+subagent_workflow,ses_dd3b30bb2ffenWSWToVOQMUaSv re-verified in main session
+components,1
+largest,2106
+edges_added,14
+edges,6911
+nodes,2106
+new_human_triads,0
+triad_cell,FILLED — PMID 25941364 + fulltext 27207544
+top_bet_1,mek:fruktoz=696974.112
+top_bet_2,mek:istah_davranis=561551.693
+top_bet_3,mek:hipotalamus=477350.612
+top_bet_4,mek:inflamasyon=195194.804
+top_bet_5,mek:CBF=166790.544
+top_bet_6,mek:DNL=165014.438
+top_bet_7,mek:FGF21=149197.844
+top_bet_8,mek:leptin=141852.897
+top_bet_9,mek:MRS_BRAIN_FRUCTOZ=127852.767
+top_bet_10,mek:CB1=119289.259

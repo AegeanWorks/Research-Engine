@@ -1,0 +1,7 @@
+pmid,species,finding,attached
+42094865,HUMAN (31),double-blind parallel-arm 10-week glucose vs fructose beverage trial; fructose-specific plasma metabolome shifts,yes + TEMPORAL
+41698947,HUMAN+MOUSE,"GCN5 acetylates SREBP1c promoter, drives DNL in MASLD",yes
+40499904,MOUSE,ASO substrate-flux restriction: DNL reduction trend in control mice NOT significant (DNL -53.7% with GPT2 ASO but ns),yes - PARTIAL
+40604307,REVIEW,"DNL measurement and four unresolved paradoxes: timing, acetyl-CoA and NADPH sources",yes
+30246717,HUMAN HepG2,"fructose induces ER stress/XBP-1, upregulates ChREBP/SREBP1c and lipogenic enzymes",yes
+41408829,MOUSE,"BAT fructose uptake independent of ChREBP, does NOT raise DNL; already linked to GLUT5","yes - PARTIAL, re-used source"

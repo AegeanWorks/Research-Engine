@@ -1,0 +1,30 @@
+metric,value
+rule,source concentration (application 104)
+target,mek:DNL
+distinct_sources_before,23
+distinct_sources_after,26
+genuinely_new_sources,PMID:28559436;PMID:40334788;PMID:42172899
+predicate_clearable,1
+verified_records,3
+null_result,40334788 HF and HF/HFr steatosis similar despite higher DNL; MEASUREMENT_ABSENT
+partial,28559436 sex-specific FGF21/lipogenesis vs inflammation; 42172899 hepatocyte Bckdha model
+bridges,28559436 -> FGF21 and inflammation
+already_in_graph,"42094865, 42641959, 40267913 present; not re-counted"
+human_triad,all animal; no human hypothalamic DNL + fructose + appetite/leptin measurement
+components,1
+largest,795
+edges_added,9
+edges,1519
+nodes,795
+new_human_triads,0
+triad_cell,FILLED — PMID 25941364 + fulltext 27207544
+top_bet_1,mek:fruktoz=134258.141
+top_bet_2,mek:istah_davranis=67796.231
+top_bet_3,mek:hipotalamus=56758.465
+top_bet_4,mek:leptin=36890.093
+top_bet_5,mek:POMC-AgRP=24564.113
+top_bet_6,mek:inflamasyon=22897.448
+top_bet_7,mek:CBF=18879.517
+top_bet_8,mek:DNL=18602.625
+top_bet_9,mek:KHK=18145.721
+top_bet_10,mek:FGF21=16315.725

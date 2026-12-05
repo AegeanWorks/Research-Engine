@@ -1,0 +1,6 @@
+source,target,edge_type,evidence
+mek:heksosamin_yolu,mek:fruktoz,EVIDENCE_LINK,25446204/25568075: glucose AND fructose availability stimulate HBP
+mek:heksosamin_yolu,mek:STAT3,EVIDENCE_LINK,25568075: chronic HBP activation interferes with leptin-dependent STAT3 phosphorylation
+mek:STAT3,mek:leptin,EVIDENCE_LINK,25568075: STAT3 is the leptin signalling readout
+mek:CB1,mek:hipotalamus,EVIDENCE_LINK,24928368: CB1 functionality measured in dorsomedial/ventromedial hypothalamus
+mek:CB1,mek:fruktoz,EVIDENCE_LINK,24928368: fructose solution changes brain CB1 receptor functionality

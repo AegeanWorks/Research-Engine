@@ -1,0 +1,30 @@
+metric,value
+rule,source concentration (application 513)
+target,mek:GLUT5
+distinct_sources_before,96
+distinct_sources_after,99
+genuinely_new_sources,PMID:28955901;PMID:36496710;PMID:37507736
+predicate_clearable,1
+verified_records,3
+counter_direction,36496710 uptake falls without GLUT5 change
+null_result,36496710 GLUT5 unchanged; MEASUREMENT_ABSENT
+bridges,all -> fructose
+subagent_workflow,ses_dd47d8f7effez6RX8bLk8sVQge re-verified in main session
+human_triad,human and mouse and cell work; no hypothalamic GLUT5 plus fructose plus leptin measurement
+components,1
+largest,2019
+edges_added,8
+edges,6577
+nodes,2019
+new_human_triads,0
+triad_cell,FILLED — PMID 25941364 + fulltext 27207544
+top_bet_1,mek:fruktoz=647409.215
+top_bet_2,mek:istah_davranis=513534.071
+top_bet_3,mek:hipotalamus=431887.599
+top_bet_4,mek:inflamasyon=177224.795
+top_bet_5,mek:CBF=154481.683
+top_bet_6,mek:DNL=148889.553
+top_bet_7,mek:FGF21=138072.513
+top_bet_8,mek:leptin=132790.552
+top_bet_9,mek:MRS_BRAIN_FRUCTOZ=115270.963
+top_bet_10,mek:CB1=109337.687

@@ -1,0 +1,32 @@
+metric,value
+rule,source concentration (application 233)
+target,mek:poliyol_yolu
+distinct_sources_before,44
+distinct_sources_after,47
+genuinely_new_sources,PMID:38373627;PMID:39710324;PMID:42346335
+predicate_clearable,1
+verified_records,3
+counter_direction,39710324 Nrf-2 inhibition reversed fructose and injury; 42346335 polyol activation attenuated by 8 weeks; 38373627 AR loss co-occurred with gland inflammation
+null_result,39710324 no sorbitol/SORD flux; 38373627 no fructose/KHK/DNL/diabetes readout; MEASUREMENT_ABSENT
+bridges,39710324 -> endogenous fructose/KHK; 42346335 -> lipid metabolism; 38373627 -> inflammation
+subagent_workflow,candidate discovery by explore subagent ses_dd8535817ffe0Skj3K1pAeQCn7; all 3 PMIDs re-verified via EPMC core EXT_ID in main session
+already_in_graph,"43085071, 43027891, 42926079, 42480131, 42511318 present; reviews and off-scope flux studies excluded"
+retries,EPMC fetch timed out; core abstracts retrieved via curl.exe against the same REST endpoints
+human_triad,mouse/rat renal and lens models; no hypothalamic polyol + fructose + appetite/leptin measurement
+components,1
+largest,1182
+edges_added,14
+edges,3020
+nodes,1182
+new_human_triads,0
+triad_cell,FILLED — PMID 25941364 + fulltext 27207544
+top_bet_1,mek:fruktoz=250433.432
+top_bet_2,mek:istah_davranis=167724.235
+top_bet_3,mek:hipotalamus=117992.903
+top_bet_4,mek:inflamasyon=61897.974
+top_bet_5,mek:leptin=56207.84
+top_bet_6,mek:CBF=45494.812
+top_bet_7,mek:DNL=42858.844
+top_bet_8,mek:FGF21=41259.888
+top_bet_9,mek:PET_beyin_metabolizma=40914.929
+top_bet_10,mek:poliyol_yolu=38522.061

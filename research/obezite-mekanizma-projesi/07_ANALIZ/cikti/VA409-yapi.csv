@@ -1,0 +1,32 @@
+metric,value
+rule,source concentration (application 242)
+target,mek:hipotalamik_gliosis
+distinct_sources_before,46
+distinct_sources_after,49
+genuinely_new_sources,PMID:23047490;PMID:27080240;PMID:37534400
+predicate_clearable,1
+verified_records,3
+counter_direction,"27080240 lean hypermetabolic state shows reduced Gfap and alpha-tanycytes, opposite to obesity gliosis"
+null_result,27080240 no gliosis and unchanged solute transporters; MEASUREMENT_ABSENT
+bridges,23047490 -> hypothalamus/inflammation/barrier/astrocyte; 37534400 -> astrocyte/microglia/inflammation/hypothalamus; 27080240 -> astrocyte/tanycyte/circumventricular/hypothalamus
+subagent_workflow,candidate discovery by explore subagent ses_dd838b0a4ffeAVtzwrlgdWC7ct; all 3 PMIDs re-verified via EPMC core EXT_ID in main session
+already_in_graph,"40541637 present; 39775194/41065953/42722379 reviews, 38215799/33584172 retracted, uncitable preprint excluded"
+retries,EPMC fetch timed out; core abstracts retrieved via curl.exe against the same REST endpoints
+human_triad,mouse hypothalamic mapping and dietary models; no hypothalamic gliosis + fructose + appetite/leptin measurement
+components,1
+largest,1209
+edges_added,21
+edges,3150
+nodes,1209
+new_human_triads,0
+triad_cell,FILLED — PMID 25941364 + fulltext 27207544
+top_bet_1,mek:fruktoz=258917.508
+top_bet_2,mek:istah_davranis=179684.889
+top_bet_3,mek:hipotalamus=123155.657
+top_bet_4,mek:inflamasyon=64121.291
+top_bet_5,mek:leptin=58148.93
+top_bet_6,mek:CBF=46379.228
+top_bet_7,mek:PET_beyin_metabolizma=45245.34
+top_bet_8,mek:DNL=45018.568
+top_bet_9,mek:FGF21=42509.513
+top_bet_10,mek:poliyol_yolu=39459.417

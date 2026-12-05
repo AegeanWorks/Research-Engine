@@ -1,0 +1,4 @@
+pmid,species,finding,attached
+34302121,MOUSE IL-4Ralpha null with fructose driven obesity and hepatic KHK isoforms 2021 (International Journal of Obesity),KHK A and C expression and activity were IL-4Ralpha dependent and tracked fatty acid handling and steatosis,yes - EVIDENCE + PARTIAL + fructose/DNL bridges
+36515213,HUMAN phase 2a randomized PF-06835919 trial in NAFLD with type 2 diabetes 2023 (Diabetes Obesity and Metabolism),KHK inhibition lowered liver fat while HbA1c reduction was not significant and weight endpoint was absent,yes - EVIDENCE + PARTIAL + null + counter
+33840666,RAT high sucrose diet with myo-inositol and hepatic KHK expression 2021 (Journal of Oleo Science),myo-inositol lowered KHK and ALDOB transcripts and protein with triglycerides while glycolytic genes were unchanged,yes - EVIDENCE + PARTIAL + pathway selective null + fructose/DNL bridges

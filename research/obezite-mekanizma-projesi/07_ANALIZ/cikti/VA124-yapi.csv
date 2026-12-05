@@ -1,0 +1,24 @@
+metric,value
+pmid_less_works,54
+with_doi,45
+epmc_doi_resolved,1
+crossref_identity_checked,3
+content_unverifiable,53
+preprint_added,10.32388/r2nfg9
+components,1
+largest,294
+edges_added,5
+edges,518
+nodes,294
+new_human_triads,0
+triad_cell,FILLED — PMID 25941364 + fulltext 27207544
+top_bet_1,mek:fruktoz=22669.936
+top_bet_2,mek:hipotalamus=8913.102
+top_bet_3,mek:leptin=8802.012
+top_bet_4,mek:POMC-AgRP=7525.601
+top_bet_5,iddia:2263=5250.466
+top_bet_6,mek:istah_davranis=5242.14
+top_bet_7,PMID:25941364=3567.333
+top_bet_8,PMID:18627777=2461.642
+top_bet_9,PMID:18971329=2350.293
+top_bet_10,mek:inflamasyon=1952.758

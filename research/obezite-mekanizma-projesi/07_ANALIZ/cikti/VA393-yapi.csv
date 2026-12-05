@@ -1,0 +1,32 @@
+metric,value
+rule,source concentration (application 226)
+target,mek:hipotalamik_gliosis
+distinct_sources_before,43
+distinct_sources_after,46
+genuinely_new_sources,PMID:23671260;PMID:32659044;PMID:42986751
+predicate_clearable,1
+verified_records,3
+counter_direction,"23671260 sucrose increased inflammation and microglia while GFAP decreased, dissociating adiposity from astrogliosis"
+null_result,23671260 no hypothalamic astrogliosis despite sucrose-induced adiposity; MEASUREMENT_ABSENT
+bridges,32659044 -> hypothalamus/inflammation/astrocyte/microglia; 23671260 -> hypothalamus/inflammation/microglia/astrocyte; 42986751 -> hypothalamus/inflammation/microglia/circumventricular
+subagent_workflow,candidate discovery by explore subagent ses_dd886f861fferGUNxptSRdbRP1; all 3 PMIDs re-verified via EPMC core EXT_ID in main session
+already_in_graph,30979678 and 37534400 held as reserves; reviews and hippocampal studies excluded
+retries,EPMC fetch timed out; core abstracts retrieved via curl.exe against the same REST endpoints
+human_triad,mouse/rat hypothalamus and median eminence; no hypothalamic gliosis + fructose + appetite/leptin measurement
+components,1
+largest,1161
+edges_added,21
+edges,2933
+nodes,1161
+new_human_triads,0
+triad_cell,FILLED — PMID 25941364 + fulltext 27207544
+top_bet_1,mek:fruktoz=243743.006
+top_bet_2,mek:istah_davranis=160060.511
+top_bet_3,mek:hipotalamus=113997.366
+top_bet_4,mek:inflamasyon=58993.347
+top_bet_5,mek:leptin=55207.911
+top_bet_6,mek:CBF=44404.111
+top_bet_7,mek:DNL=41547.253
+top_bet_8,mek:PET_beyin_metabolizma=39474.966
+top_bet_9,mek:FGF21=38986.353
+top_bet_10,mek:poliyol_yolu=36368.243

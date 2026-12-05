@@ -1,0 +1,30 @@
+metric,value
+rule,source concentration (application 463)
+target,mek:RS_fMRI
+distinct_sources_before,87
+distinct_sources_after,90
+genuinely_new_sources,PMID:33615220;PMID:34432350;PMID:37480977
+predicate_clearable,1
+verified_records,3
+counter_direction,37480977 obesity hypo rather than hyperconnectivity; 33615220 connectivity up with leptin down
+null_result,34432350 pre registered surgery null; MEASUREMENT_ABSENT
+bridges,37480977 -> hypothalamus/appetite; 33615220 -> appetite
+subagent_workflow,ses_dd641c0bdffeABKSM2mk00knfd re-verified in main session
+human_triad,human cohorts; no hypothalamic fructose plus RS-fMRI plus leptin measurement
+components,1
+largest,1869
+edges_added,8
+edges,5984
+nodes,1869
+new_human_triads,0
+triad_cell,FILLED — PMID 25941364 + fulltext 27207544
+top_bet_1,mek:fruktoz=556245.701
+top_bet_2,mek:istah_davranis=451289.234
+top_bet_3,mek:hipotalamus=356975.853
+top_bet_4,mek:inflamasyon=148994.895
+top_bet_5,mek:CBF=126929.136
+top_bet_6,mek:DNL=126800.344
+top_bet_7,mek:leptin=118719.322
+top_bet_8,mek:FGF21=115957.298
+top_bet_9,mek:MRS_BRAIN_FRUCTOZ=97521.49
+top_bet_10,mek:PET_beyin_metabolizma=93282.242

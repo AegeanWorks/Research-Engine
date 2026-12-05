@@ -1,0 +1,30 @@
+metric,value
+rule,source concentration (application 544)
+target,mek:GLUT5
+distinct_sources_before,102
+distinct_sources_after,105
+genuinely_new_sources,PMID:1634504;PMID:27258609;PMID:30565998
+predicate_clearable,1
+verified_records,3
+counter_direction,27258609 uricosuric urate lowering without GLUT5 change; 30565998 renal flux not attributable to GLUT5
+null_result,30565998 GLUT5 not the demonstrated route; MEASUREMENT_ABSENT
+bridges,all -> fructose; 27258609 -> uric acid
+human_triad,human transport assay and rat work; no human hypothalamic GLUT5 plus fructose plus leptin measurement
+subagent_workflow,ses_dd3b2d034ffeixrPBauwl4FhlP re-verified in main session
+components,1
+largest,2112
+edges_added,9
+edges,6927
+nodes,2112
+new_human_triads,0
+triad_cell,FILLED — PMID 25941364 + fulltext 27207544
+top_bet_1,mek:fruktoz=702617.243
+top_bet_2,mek:istah_davranis=563168.144
+top_bet_3,mek:hipotalamus=479708.327
+top_bet_4,mek:inflamasyon=195638.209
+top_bet_5,mek:CBF=173044.835
+top_bet_6,mek:DNL=165358.068
+top_bet_7,mek:FGF21=150368.704
+top_bet_8,mek:leptin=142158.401
+top_bet_9,mek:MRS_BRAIN_FRUCTOZ=128225.671
+top_bet_10,mek:CB1=119668.23

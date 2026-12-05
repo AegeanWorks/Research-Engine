@@ -1,0 +1,4 @@
+pmid,species,finding,attached
+40222363,RAT subfornical organ optogenetic activation with PVN and ganglionic blockade 2025 (Neuroendocrinology),SFO glutamatergic stimulation raised blood pressure dose dependently and was abolished by PVN inhibition but not V1a antagonism,yes - ANIMAL_MECHANISM + EVIDENCE + counter-direction + hypothalamus bridge
+40983715,MOUSE septal GABAergic circuit relaying satiation cues to subfornical organ 2025 (Nature Neuroscience),disrupting the septal to SFO pathway caused excessive water intake and hyponatremia in an anticipatory not osmotic task,yes - ANIMAL_MECHANISM + EVIDENCE + PARTIAL + drinking/appetite bridge
+39764696,MOUSE iDISCO capillary tracing of sensory circumventricular organs 2025 (Journal of Neuroendocrinology),SFO venous portal links and shared AP/NTS capillary beds were mapped while fenestrated capillaries lacked BBB and AP was non-portal,yes - EVIDENCE + MEASUREMENT_ABSENT + PARTIAL + BBB/hypothalamus bridges

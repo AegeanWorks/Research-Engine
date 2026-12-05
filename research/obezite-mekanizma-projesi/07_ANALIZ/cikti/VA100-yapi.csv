@@ -1,0 +1,20 @@
+metric,value
+milestone,VA100 — sole triad study is now a fulltext node
+fulltext_verified,PMID 25941364 (PMC4443321)
+nuance,"brain signal cortical (visual/OFC), hypothalamic ROI null"
+new_mechanism_node,mek:fMRI_food_cue
+new_human_triads,0
+edges_added,5
+canonical_edges,240
+map_nodes,181
+triad_cell,FILLED — PMID 25941364
+top_bet_1,mek:fruktoz=4506.948
+top_bet_2,mek:leptin=3880.835
+top_bet_3,mek:POMC-AgRP=3669.742
+top_bet_4,iddia:2263=2645.251
+top_bet_5,mek:hipotalamus=2559.591
+top_bet_6,PMID:18971329=1339.997
+top_bet_7,iddia:2632=751.75
+top_bet_8,iddia:2719=735.0
+top_bet_9,PMID:30572328=690.884
+top_bet_10,iddia:152=690.884

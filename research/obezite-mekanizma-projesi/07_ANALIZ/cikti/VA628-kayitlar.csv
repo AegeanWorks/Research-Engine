@@ -1,0 +1,4 @@
+pmid,species,finding,attached
+35902915,MOUSE arcuate AgRP not POMC driving fasting PVN CRF 2022 (Cell and Bioscience),fasting raised corticosterone and CRF with falling leptin while POMC activation had no effect and AgRP inhibition reduced CRF,yes - EVIDENCE + MEASUREMENT_ABSENT + counter-direction + hypothalamus/leptin bridges
+41671341,HUMAN and MOUSE TUB variant with leptin sensitivity and AgRP response 2026 (Science Translational Medicine),loss of function variant caused hyperphagic obesity with blunted leptin response while AgRP specific TUB ablation reproduced it,yes - ANIMAL_MECHANISM + EVIDENCE + counter-direction + hypothalamus/leptin/appetite bridges
+38224492,MOUSE sucrose overconsumption with AgRP dynamics and palatable intake 2024 (Cell Reports),high sucrose blunted glucose induced AgRP silencing and promoted palatable intake partly independent of fat,yes - EVIDENCE + PARTIAL + MEASUREMENT_ABSENT + counter-direction + appetite bridge

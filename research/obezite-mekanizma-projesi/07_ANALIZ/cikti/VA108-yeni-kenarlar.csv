@@ -1,0 +1,10 @@
+source,target,edge_type,reason
+mek:inflamasyon,mek:fruktoz,EVIDENCE_LINK,"VA94/95 fulltext: fructose -> hypothalamic IL1b/IL6/TNFa, TLR4/NFkB"
+mek:inflamasyon,mek:hipotalamus,EVIDENCE_LINK,same fulltexts: hypothalamic neuroinflammation
+iplik:A_purinergik_ATP_adenozin,mek:fruktoz,EVIDENCE_LINK,VA89 fulltext: central fructose depletes hypothalamic ATP
+iplik:A_purinergik_ATP_adenozin,mek:AMPK,EVIDENCE_LINK,VA98 fulltext: ATP drop activates AMPK
+iddia:2707,mek:fruktoz,MEASUREMENT_ABSENT,ledger: LAT1/SLC7A5 hypothalamic channel EMPTY
+iddia:2707,mek:hipotalamus,MEASUREMENT_ABSENT,same gap record
+iddia:2787,mek:fruktoz,MEASUREMENT_ABSENT,ledger: EGR1 hypothalamic channel EMPTY
+iddia:2787,mek:hipotalamus,MEASUREMENT_ABSENT,same gap record
+iddia:961,mek:istah_davranis,EVIDENCE_LINK,"ledger: H1 anorexigenic, H1-AMPK brake modulates intake"

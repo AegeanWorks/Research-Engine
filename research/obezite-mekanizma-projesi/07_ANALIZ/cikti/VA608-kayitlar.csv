@@ -1,0 +1,4 @@
+pmid,species,finding,attached
+41203689,MOUSE and CELL GADD45 beta with SIRT1 AMPK SREBP1 hepatic lipogenesis 2025 (Scientific Reports),GADD45 beta loss aggravated steatosis while stabilising SIRT1 raised AMPK phosphorylation and suppressed SREBP1 lipogenic genes,yes - ANIMAL_MECHANISM + EVIDENCE + PARTIAL + DNL bridge
+42935801,MOUSE metformin atorvastatin with AMPK NFkB in MASH 2026 (Frontiers in Endocrinology),combination lowered lipids and cytokines while raising AMPK phosphorylation and compound C largely abolished protection,yes - ANIMAL_MECHANISM + EVIDENCE + MEASUREMENT_ABSENT + counter-direction + DNL bridge
+42410330,MOUSE exercise resistance in obese NZO mice with muscle AMPK 2026 (Diabetes Obesity and Metabolism),training raised muscle AMPK phosphorylation and respiration while glycaemia insulin uptake and AKT stayed null and liver triglycerides rose,yes - PARTIAL + MEASUREMENT_ABSENT + counter-direction

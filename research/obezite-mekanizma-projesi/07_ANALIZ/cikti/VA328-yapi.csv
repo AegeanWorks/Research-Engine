@@ -1,0 +1,30 @@
+metric,value
+rule,source concentration (application 161)
+target,mek:poliyol_yolu
+distinct_sources_before,32
+distinct_sources_after,35
+genuinely_new_sources,PMID:41089670;PMID:41380895;PMID:42644122
+predicate_clearable,1
+verified_records,3
+null_result,41089670 single-patient expanded-access case with safety as primary endpoint and no controlled comparison; MEASUREMENT_ABSENT
+bridges,41380895 -> DNL via ERK-MYC/FASN-ACC1
+already_in_graph,"40837338, 41154825, 41998215, 42480131, 43016920, 42910225, 42653001, 39891559 present; reviews excluded"
+retries,EPMC fetch timed out; core abstracts retrieved via curl.exe against the same REST endpoints
+human_triad,human IPF serum and a single CDG patient plus rodent fibrosis/diabetes; no hypothalamic polyol-pathway + fructose + appetite/leptin measurement
+components,1
+largest,966
+edges_added,10
+edges,2124
+nodes,966
+new_human_triads,0
+triad_cell,FILLED — PMID 25941364 + fulltext 27207544
+top_bet_1,mek:fruktoz=173674.232
+top_bet_2,mek:istah_davranis=109493.541
+top_bet_3,mek:hipotalamus=82698.463
+top_bet_4,mek:leptin=47170.863
+top_bet_5,mek:inflamasyon=37527.57
+top_bet_6,mek:POMC-AgRP=29712.912
+top_bet_7,mek:CBF=29522.116
+top_bet_8,mek:FGF21=26889.557
+top_bet_9,mek:DNL=26116.984
+top_bet_10,mek:poliyol_yolu=25280.264

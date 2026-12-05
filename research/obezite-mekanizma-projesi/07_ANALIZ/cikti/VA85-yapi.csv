@@ -1,0 +1,20 @@
+metric,value
+candidates_verified,2
+fulltext_verified,"PMID 30364080 — no leptin, no CNS"
+animal_verified,PMID 25449399 — rat hypothalamic peptides
+new_human_triads,0
+ledger_missing_added,2
+edges_added,6
+canonical_edges,159
+map_nodes,149
+triad_cell,FILLED — PMID 25941364
+top_bet_1,iddia:2263=2987.231
+top_bet_2,mek:fruktoz=2875.05
+top_bet_3,mek:POMC-AgRP=2786.5
+top_bet_4,mek:leptin=1977.636
+top_bet_5,mek:hipotalamus=1724.748
+top_bet_6,iddia:152=1281.8
+top_bet_7,PMID:42269609=1269.0
+top_bet_8,PMID:25449399=632.695
+top_bet_9,iddia:2632=603.5
+top_bet_10,iddia:2719=575.0

@@ -1,0 +1,905 @@
+edge,verdict,context
+mek:ER-stres->iddia:2100,SUBSTANTIVE,"SUBST:TOZ DİYETİ, IRE1/XBP1 ER STRESİ (PMID 36637806) + HAYVAN META-ANALİZ ( || SUBST:-IRE1 ↓ / XBP1 ↑** (ER stresi-IRE1/XBP1 yolu). 2025 hayvan sistematik "
+mek:ER-stres->iddia:2118,SUBSTANTIVE,"SUBST:ATP/pürin tüketimi→ER stresi (2116), insan akut osmolalite+ürik asit ("
+mek:ER-stres->iddia:2156,SUBSTANTIVE,"SUBST: CHOP**, oksidatif/ER stres belirteçleri; ER stres inhibitörü **4-PBA* || SUBST:tres belirteçleri; ER stres inhibitörü **4-PBA** 10 günlük müdahale. ⚠"
+mek:ER-stres->iddia:2530,SUBSTANTIVE,"SUBST:NEMI + HİPOTALAMIK ER STRESİ/LEPTİN DİRENCİ (GRP78/p-IRE1α/p-PERK/SOCS || SUBST:**hipotalamik ER stresi + leptin direnci**: GRP78↑, p-IRE1α↑, p-PERK↑,"
+mek:ER-stres->iddia:2647,CONFIRMED_ARTIFACT,"NEG[değil (k12]D (42792691), GLUT1 (42494471), ER stres (41197470) — **fruktoz+hipotalamus+SPP1 ölçümü yo"
+mek:ER-stres->iddia:2738,SUBSTANTIVE,"SUBST: (43027341), mikroglial IRE1α/hipotalamik inflamasyon (40120978), m6A "
+mek:ER-stres->iddia:2739,SUBSTANTIVE,SUBST:0978 (2025) MİKROGLIAL IRE1α ER STRESİ SİLİNMESİ → HFD OBEZİTE/GLUKOZ  || SUBST:— 40120978 (2025) MİKROGLIAL IRE1α ER STRESİ SİLİNMESİ → HFD OBEZİTE/G
+mek:ER-stres->iddia:2742,CONFIRMED_ARTIFACT,"NEG[değil (k12]büyüme belirteçleri (40631782), ER stres/YA karaciğer (41197470) — **fruktoz+hipotalamus+D"
+mek:POMC-AgRP->iddia:1262,CONFIRMED_ARTIFACT,NEG[ölçülmedi]on-OA). VA-145: Yoo Fig-kanıtlı ama DIO/AgRP/insülin/gıda/kilo ÖLÇÜLMEDİ; 22289849 duvarlı
+mek:POMC-AgRP->iddia:1266,SUBSTANTIVE,"SUBST: durur. VA-152: Beddows (AgRP %45±%13, turnover %2.6→%0.1) + Yoo (Fig "
+mek:POMC-AgRP->iddia:2089,SUBSTANTIVE,"SUBST:iliş (2079), fruktoz→AgRP eksitasyonu (2080), KHK→pekiştirme (2081) — "
+mek:POMC-AgRP->iddia:2104,CONFIRMED_ARTIFACT,NEG[ölçülmedi] **inme hasarı** ve **tümör** — ARC/POMC/AgRP iştah devresi veya leptin **ölçülmedi**. ⚠ P || NEG[ölçülmedi]me hasarı** ve **tümör** — ARC/POMC/AgRP iştah devresi veya leptin **ölçülmedi**. ⚠ Prepri
+mek:POMC-AgRP->iddia:2106,SUBSTANTIVE,"SUBST: KHK→biliş 2079, fruktoz→AgRP 2080, insan serum fruktoz 2082), T543 (a"
+mek:POMC-AgRP->iddia:2109,SUBSTANTIVE,"NEG[ölçülmedi]Y/AgRP** (oreksijenik) / **POMC/CART** (anoreksijenik) bozulma, inflamasyon/oksidatif stre || SUBST:nyali ↓**, **NPY/AgRP** (oreksijenik) / **POMC/CART** (anoreksijenik) "
+mek:POMC-AgRP->iddia:2164,CONFIRMED_ARTIFACT,"NEG[yok (k12]**, iştah/kilo değil; T541 AgRP eksitasyonu (2080) ile farklı kompartman/sonlanım → birleş"
+mek:POMC-AgRP->iddia:2183,SUBSTANTIVE,"SUBST:/MyD88/NF-κB ↑**, **POMC ve MC4R-pozitif nöron sayısı ↓**; betain bunl || NEG[ölçülmedi]ştah/kilo doğrudan ölçülmedi (POMC/MC4R dolaylı)"
+mek:POMC-AgRP->iddia:2247,NO_KEYWORD,
+mek:POMC-AgRP->iddia:2248,SUBSTANTIVE,SUBST:ULGU (ÖN-KAYIT DIŞI): FRUKTOZ AgRP'Yİ EŞKALORİK GLUKOZDAN ÇOK DAHA ZAY || SUBST:şkalorik glukoza kıyasla AgRP nöron aktivitesini baskılamada belirgin 
+mek:POMC-AgRP->iddia:2249,NO_KEYWORD,
+mek:POMC-AgRP->iddia:2250,NO_KEYWORD,
+mek:POMC-AgRP->iddia:2251,SUBSTANTIVE,"SUBST:ii) **42269609:** fruktoz AgRP'yi glukozdan zayıf baskılıyor, PYY→Y2→v"
+mek:POMC-AgRP->iddia:2256,SUBSTANTIVE,SUBST: (2255). **T575 PYY→Y2→AgRP yolu ile 24525020 PYY3-36 null'u arasında 
+mek:POMC-AgRP->iddia:2282,SUBSTANTIVE,SUBST:LA + hipotalamik **Npy/Agrp** — AGE/RAGE yok. Geniş 2757/3165/2495 hit
+mek:POMC-AgRP->iddia:2307,CONFIRMED_ARTIFACT,"NEG[değil (k12]25, 433.369 hücre + spatial, POMC insan-fare farkı, BMI-GWAS zenginliği) — fruktoz/poliol "
+mek:POMC-AgRP->iddia:2308,SUBSTANTIVE,"SUBST:/KHK/AKR1B1/SORD VE LEPR/POMC/AgRP BİRLİKTE RAPOR EDİLMEDİ (KANAL DOĞR || SUBST:LUT5) AND (leptin OR POMC OR AgRP)` → 114 hit, başlıklar derleme; hipo"
+mek:POMC-AgRP->iddia:2332,SUBSTANTIVE,"SUBST:T — O DA HİPOTALAMİK Npy/Agrp VE KARACİĞER Srebf1 ÖLÇÜYOR, HİPOTALAMİK || NEG[ölçülmedi]toz 31 gün; hipotalamik **Npy/Agrp**, **karaciğerde** Fasn/Srebf1/Ppard/Pparg mRNA; **hipo"
+mek:POMC-AgRP->iddia:2445,SUBSTANTIVE,SUBST: DELESYONU HİPOTALAMİK POMC/LİZOZOM FONKSİYONUNU DİET'E BAĞLI DEĞİŞTİR
+mek:POMC-AgRP->iddia:2457,CONFIRMED_ARTIFACT,"NEG[değil (k12] (41214287), IBS (42688762), POMC/T2D (38397916) — **fruktoz+hipotalamus+trombin/PAR-1 ölç"
+mek:POMC-AgRP->iddia:2515,SUBSTANTIVE,"SUBST:MELANOKORTİN: 42924579 ARC POMC/AgRP + LEPTİN AKSİ — NMU GEÇMİYOR, FRU || SUBST:bezite hipotalamik ARC POMC/AgRP ve **leptin-melanocortin ekseni**; nö"
+mek:POMC-AgRP->iddia:2535,CONFIRMED_ARTIFACT,NEG[ölçülmedi]amus YASAK (K12e); PYY/Y2-AgRP katmanı aktarılmaz (K12g)
+mek:POMC-AgRP->iddia:2553,SUBSTANTIVE,SUBST:GLUTAMAT/Cx HEMİKANAL → POMC UYARILABİLİRLİĞİ — YENİ MEKANİZMA DEĞİL (
+mek:POMC-AgRP->iddia:2568,SUBSTANTIVE,"SUBST::IRS2 AND (hypothalamus OR POMC OR AgRP OR obesity OR ""food intake"")`  || SUBST:D (hypothalamus OR POMC OR AgRP OR obesity OR ""food intake"")` → 73: **"
+mek:POMC-AgRP->iddia:2569,SUBSTANTIVE,SUBST: YOLUNDAN BİRİ; BEYİN/POMC IRS2 İNAKTİVASYONU LEPTİNİN MAP/HR VE YEM A || SUBST:n) ve IRS2/POMC-cre; leptin infüzyonu 7 gün → kontrolarda **yem alımı 
+mek:POMC-AgRP->iddia:2573,CONFIRMED_ARTIFACT,"NEG[değil (k12]53370), insan hipotalamik AgRP/POMC (42736279) — **fruktoz yüklemeli hipotalamik NMB + lep || NEG[sonlanımı yok] (20553370), insan hipotalamik AgRP/POMC (42736279) — **fruktoz yüklemeli hipotalamik NMB "
+mek:POMC-AgRP->iddia:2575,SUBSTANTIVE,"SUBST:20'sini düzenliyor; Pomc/Agrp/Npy/Cart dahil, sinaptik/nörogenez genle || SUBST:ni düzenliyor; Pomc/Agrp/Npy/Cart dahil, sinaptik/nörogenez genleri. ✅"
+mek:POMC-AgRP->iddia:2580,SUBSTANTIVE,"NEG[ölçülmedi]İ: 42665093 HEPATİK SCD1→PPARα/KETON→AgRP↓/CART↑/YEM↓ (9 ATIF) — CD36/FRUKTOZ/HİPOTALAMUS  || SUBST:mini↓ ve yem alımını↓; **AgRP↓, CART↑**, PPARα nükleer translokasyonu↑"
+mek:POMC-AgRP->iddia:2584,SUBSTANTIVE,SUBST:0541585 HİPOTALAMİK FASN POMC NÖRONLARINDA SİLİNİNCE YEM↓/ADİPOZİTE↓/P || SUBST:NCE YEM↓/ADİPOZİTE↓/POMC AKTİVİTESİ↑ — FBP1/FRUKTOZ/LEPTİN YOK (YENİ).
+mek:POMC-AgRP->iddia:2598,SUBSTANTIVE,"SUBST:RDE ÖLÇTÜ (HİPOTALAMUS NPY/AGRP), ZATEN KAYITLI (2 ATIF) → HİPOTALAMIK || SUBST:toz; **hipotalamusta Npy/Agrp mRNA**, **karaciğerde Fasn/Srebf1/Ppard/"
+mek:POMC-AgRP->iddia:2600,SUBSTANTIVE,SUBST: (4 ATIF) HİPOTALAMİK FASN POMC KO → YEM↓/ADİPOZİTE↓ — FRUKTOZ/LEPTİN  || SUBST: erkek fare: FASN'ın POMC nöronlarında pre/postnatal silinmesi → yem a
+mek:POMC-AgRP->iddia:2602,CONFIRMED_ARTIFACT,"NEG[değil (k12]terik nöral devre (40318068), POMC türevleri (38397916) — **fruktoz+hipotalamus+enkefalın "
+mek:POMC-AgRP->iddia:2605,SUBSTANTIVE,SUBST:T EPİGENETİĞİ: 41040868 POMC/NPY/AgRP + LEPTİN/İNSÜLİN RESEPTÖRÜ — ENK || SUBST:res → hipotalamik POMC/NPY/AgRP ve leptin/insülin reseptörlerinin DNA 
+mek:POMC-AgRP->iddia:2614,SUBSTANTIVE,SUBST:alt kümesinde **Npy↑** (Agrp-negatif); kemogenetik PNOC/NPY aktivasyon
+mek:POMC-AgRP->iddia:2615,SUBSTANTIVE,SUBST:NİK NÖRONLAR: 40707058 AGRP/POMC VE DİĞER YEMİ ARTIRAN POPÜLASYONLAR — || NEG[ölçülmedi] tavanı (D3/E3). ⚠ Mevcut AgRP/POMC katmanları aktarılmaz (K12g)
+mek:POMC-AgRP->iddia:2628,SUBSTANTIVE,"SUBST:83940** (α7 nikotinik POMC KO→leptin), birincil silia (43042246), hipo"
+mek:POMC-AgRP->iddia:2629,SUBSTANTIVE,SUBST:83940 α7 NİKOTİNİK AChR POMC KO → ENERJİ DENGESİ+LEPTİN ANOREKSİJENİK  || SUBST: nikotinik AChR** POMC nöronlarında silinince enerji dengesi bozuluyor
+mek:POMC-AgRP->iddia:2640,SUBSTANTIVE,"SUBST:MAL1↓ → ARC/PVN AgRP/NPY/POMC + JAK/STAT3 BOZULMASI, AAV-BMAL1 KURTARI || SUBST:U → SCN BMAL1↓ → ARC/PVN AgRP/NPY/POMC + JAK/STAT3 BOZULMASI, AAV-BMAL"
+mek:POMC-AgRP->iddia:2698,SUBSTANTIVE,"SUBST:LAMİK İNFLAMASYON + POMC↓/AgRP↑, ROSIGLITAZON KURTARIYOR — FRUKTOZ/LEP || SUBST:İNFLAMASYON + POMC↓/AgRP↑, ROSIGLITAZON KURTARIYOR — FRUKTOZ/LEPTİN YO"
+mek:POMC-AgRP->iddia:2699,SUBSTANTIVE,"SUBST:Ğİ → İNFLAMASYON + POMC↓/AgRP↑ + ENERJİ DENGESİZLİĞİ, ROSIGLITAZON KUR || SUBST:e: seipin ARC/POMC-AgRP ekseninde; **seipin KO → hipotalamik inflamasy"
+mek:POMC-AgRP->iddia:2748,SUBSTANTIVE,"SUBST:nisit adenozin/AGRP-NPY (40316705 — **zaten kayıtlı**), Cx43 vagal (41"
+mek:POMC-AgRP->iddia:2754,CONFIRMED_ARTIFACT,"NEG[ölçülmedi] TSPO-KO→ATP→Cx43→ADENOZİN→AgRP/NPY A1R→pERK↓ (ZATEN KAYITLI, K12g).** 2025, D2/E2: tanisi || NEG[ölçülmedi]ı→ektonükleotidaz→adenozin→AgRP/NPY **A1R**→pERK↓→Agrp/Npy↓. ✅ doğru kompartman+iştah, A1R"
+mek:POMC-AgRP->iddia:2778,SUBSTANTIVE,"SUBST:se OR feeding)` → 357: POMC α7nAChR/leptin (42883940), obezite-disrupt"
+mek:POMC-AgRP->iddia:295,SUBSTANTIVE,SUBST:ma iddia 285'in CSF POMC/α-MSH gerilimini çözecek ÖLÇÜM burada.** ★★ *
+mek:POMC-AgRP->iddia:431,SUBSTANTIVE,SUBST:lis 2014'e göre **POMC'ta mTORC2 (Rictor) kaybı obezite ve hiperfaji y || SUBST:isinden sonra POMC nöronlarında p-Akt(S473); ve HFD'li hayvanda TEK do
+mek:POMC-AgRP->iddia:456,SUBSTANTIVE,SUBST:E for 24 weeks** showed **POMC neurons in the arcuate nucleus with deg || SUBST:eduction in the number of POMC neurons** was confirmed in the arcuate 
+mek:ferroptozis->iddia:2217,SUBSTANTIVE,"SUBST:**HİPOTALAMİK FERROPTOZ/PYROPTOZ/NECROPTOZ FRUKTOZLA TEST EDİLMEMİ || SUBST:FRUKTOZLA TEST EDİLMEMİŞ: FERROPTOZ 2 DOLAYLI HİT, PYROPTOZ/NECROPTOZ "
+mek:ferroptozis->iddia:2218,SUBSTANTIVE,"SUBST:KAMPAL NSC DİSFONKSİYONU + FERROPTOZ BELİRTEÇLERİ (41331761); TBI+FRUK || NEG[değil (k12]seq + proliferasyon/apoptoz/**ferroptoz belirteçleri**. ⚠ Hipokampus, hipotalamus değil (K"
+mek:ferroptozis->iddia:2220,SUBSTANTIVE,SUBST:+ HİPOTALAMİK HÜCRE ÖLÜMÜ (FERROPTOZ/PYROPTOZ/NECROPTOZ) + İŞTAH/KİLO 
+mek:ferroptozis->iddia:2758,SUBSTANTIVE,SUBST:'INI İYİLEŞTİRİYOR (FERROPTOZİS↓) — HİPOTALAMUS/LEPTİN/İŞTAH YOK (KANA
+mek:ferroptozis->iddia:2784,SUBSTANTIVE,"SUBST:TABİLİZASYONU, FERROPTOZİS DİRENCİ — HASTA FİBROBLASTI, HİPOTALAMUS/FR"
+mek:ferroptozis->iddia:2793,SUBSTANTIVE,SUBST:1 NÖTRALİZASYONU→NÖRONAL FERROPTOZİS↓/MİKROGLİAL İNFLAMASYON↓ (MetS Hİ
+mek:fruktoz->iddia:1094,SUBSTANTIVE,SUBST:**FRUKTOZ/GLUKOZ BEYİN VE HORMON YANITLARI FARKLI (H || SUBST:talamik CBF −5.45 vs fruktoz +2.84 mL/g/dk; fruktoz insülin/GLP-1 yanı
+mek:fruktoz->iddia:2082,SUBSTANTIVE,SUBST:**İNSAN ENDOJEN FRUKTOZ ÜRETİMİ: HFI HASTALARINDA (n=14) OGTT SIRAS || SUBST:n=14) OGTT SIRASINDA SERUM FRUKTOZU; Aldob⁻/⁻ FARELERDE ¹³C-GLUKOZ→F1P
+mek:fruktoz->iddia:2083,SUBSTANTIVE,"SUBST:ANI: AKR1B1/AR-POLİOL YOLU, FRUKTOZ «SURVIVAL PATHWAY» VE AD — İKİNCİL || SUBST:ahhüt adımı, endojen fruktoz üretimi tarihselden daha önemli olabilir;"
+mek:fruktoz->iddia:2086,SUBSTANTIVE,"SUBST: — T541'İN İNSAN ENDOJEN FRUKTOZ POPÜLASYONUYLA AYNI MEKANİZMA.** *Ket || NEG[yok (k12]Buziau 2026 (HFI hastaları, serum fruktoz) ile **aynı çalışma olduğu varsayılmadı** — kiml"
+mek:fruktoz->iddia:2089,CONFIRMED_ARTIFACT,"NEG[sonlanımı yok] — mikroglia KHK→biliş (2079), fruktoz→AgRP eksitasyonu (2080), KHK→pekiştirme (2081) — il"
+mek:fruktoz->iddia:2092,NO_KEYWORD,
+mek:fruktoz->iddia:2098,SUBSTANTIVE,"SUBST:KÇ'si VE SANTRAL FRUKTOZ SONLANIMI YOK.** Ö1/Ö3 doğru, Ö2 kısmen. Zopo || NEG[ölçülmedi] **hiçbir ajanda CNS/iştah/fruktoz sonlanımı ölçülmedi**. K12e: kemirici AR→obezite ≠ insa"
+mek:fruktoz->iddia:2100,SUBSTANTIVE,"SUBST:TI: YÜKSEK YAĞ + YÜKSEK FRUKTOZ DİYETİ, IRE1/XBP1 ER STRESİ (PMID 3663 || SUBST:alışması: HF+yüksek fruktoz diyetli farelerde sesamin **vücut ağırlığı"
+mek:fruktoz->iddia:2102,SUBSTANTIVE,"SUBST:KİLO NULL VE SANTRAL FRUKTOZ SONLANIMI YOK.** Ö1 kısmen (docking), Ö2 "
+mek:fruktoz->iddia:2104,SUBSTANTIVE,"SUBST:**CNS FRUKTOZ METABOLİZMASI HASTALIK BAĞLAMINDA GERÇEK A || SUBST:lukozu → **SLC2A5-aracılı fruktoz metabolizması** ↑, inhibisyonu tümör"
+mek:fruktoz->iddia:2106,SUBSTANTIVE,"NEG[ölçülmedi]**İNSAN CNS FRUKTOZ + LEPTİN + İŞTAH ÜÇLÜSÜ HÂLÂ ÖLÇÜLMEDİ: `fructose AND || SUBST:ikroglia KHK→biliş 2079, fruktoz→AgRP 2080, insan serum fruktoz 2082),"
+mek:fruktoz->iddia:2108,SUBSTANTIVE,SUBST:**KRONİK FRUKTOZ → HİPOTALAMİK LEPTİN DİRENCİ (KEMİRİCİ) — A || SUBST:İRİCİ) — AMA DİRENÇ FRUKTOZA ÖZGÜ DEĞİL; FRUKTOZA ÖZGÜ OLAN HİPERLEPTİ
+mek:fruktoz->iddia:2109,SUBSTANTIVE,SUBST:**FRUKTOZUN HİPOTALAMUSTA MOLEKÜLER/İNFLAMATUVAR İZİ || SUBST:r 3 hafta yüksek fruktoz → hipotalamusta **19 farklı protein**; ↓mitok
+mek:fruktoz->iddia:2111,SUBSTANTIVE,"SUBST:**İNSAN RKÇ'LERİNDE FRUKTOZ + PERİFERİK LEPTİN + İŞTAH ÖLÇÜLDÜ AMA FRU || SUBST:TİN + İŞTAH ÖLÇÜLDÜ AMA FRUKTOZ-A ÖZGÜ FARK YOK — 2106'YI ÇELİŞTİRMEZ,"
+mek:fruktoz->iddia:2113,SUBSTANTIVE,SUBST:*T547 SENTEZİ: KEMİRİCİDE FRUKTOZ→HİPOTALAMİK LEPTİN DİRENCİ + İNFLAMA || SUBST:irici: 7 ay fruktoz→hipotalamik leptın direnci (ama izokalorik glukozd
+mek:fruktoz->iddia:2114,SUBSTANTIVE,"SUBST: DENEYSEL AJAN MSG, FRUKTOZ DEĞİL.** *«Umami-induced obesity and metab || NEG[değil (k12]:** deneysel ajan MSG/umami; fruktoz bağlantısı **yazarların mekanizma aktarımı**, doğruda"
+mek:fruktoz->iddia:2115,SUBSTANTIVE,SUBST:**ÜRAT DÜŞÜRÜCÜ TEDAVİ FRUKTOZ KAYNAKLI OBEZİTE-HİPERTANSİYONU KEMİRİC || SUBST:1 rat: yüksek-fruktoz diyeti → hiperürisemi + abdominal obezite/hipert
+mek:fruktoz->iddia:2118,SUBSTANTIVE,SUBST:V KAYIT TARAMASI (İLK KEZ): FRUKTOZ + LEPTİN/CSF/HİPOTALAMUS/İŞTAH SON || NEG[sonlanımı yok]trekson/metformin vb.) ama **fruktoz/CNS sonlanımı yok**. Mekanizma: pürin→hipotalamik lep
+mek:fruktoz->iddia:2119,SUBSTANTIVE,"SUBST:**FRUKTOZ HİPOTALAMİK ENDOKANNABİNOİD ENZİM mRNA'SIN || SUBST:**FAAH ↑** (sukroz+fruktoz), **NAPE-PLD ↑** (sukroz), **PLC ↓** (tüm ş"
+mek:fruktoz->iddia:2122,NO_KEYWORD,
+mek:fruktoz->iddia:2132,SUBSTANTIVE,SUBST:**BAT FRUKTOZ METABOLİZMASI VE GELİŞİMSELPROGRAMLAMA (KE || SUBST:HEKSOZİLSERAMİD; ANNE FRUKTOZU FETAL BAT MİYOJENİK PROGRAMINI AÇTI (PM
+mek:fruktoz->iddia:2137,SUBSTANTIVE,SUBST:**FRUKTOZ–MELATONİN CROSSTALK DERLEMESİ: FRUKTOZ İNS || SUBST:ATONİN CROSSTALK DERLEMESİ: FRUKTOZ İNSÜLİN/LEPTİN SİRKADİYEN ÜRETİMİN
+mek:fruktoz->iddia:2139,SUBSTANTIVE,"NEG[ölçülmedi]**KRONİK FRUKTOZ HİPOTALAMUS/BEYİN SAPINDA OREXIN A + DOPAMİN'İ ARTIRD || SUBST:çan, içme suyunda **%10 fruktoz 5 hafta**; kan glukoz/kolesterol/TG ↑;"
+mek:fruktoz->iddia:2145,SUBSTANTIVE,"SUBST:K/GLUKONEOGENEZ — icv FRUKTOZ + AMPKα2 siRNA İLE TEST (PMID 22585831,  || SUBST:2012).** ip ve **icv fruktoz** → hipotalamik **AMPK/ACC fosforilasyonu"
+mek:fruktoz->iddia:2150,SUBSTANTIVE,"SUBST:ENTEROKROMAFFİN HÜCRELERİ: FRUKTOZ 5-HT SALINIMINI UYARMADI — GLUKOZ/S || SUBST:eleri**; glukoz, sukroz, **fruktoz**, αMG yanıtında 5-HT salınımı; BMI"
+mek:fruktoz->iddia:2152,SUBSTANTIVE,SUBST:714129); ANNE İZOKALORİK FRUKTOZU YAVRU HİPOKAMPUSUNU YENİDEN ŞEKİLLEN || SUBST:izokalorik** glukoz/fruktoz diyeti → yavrularda dorsal/ventral hipokam
+mek:fruktoz->iddia:2156,SUBSTANTIVE,SUBST:**FRUKTOZA EN YAKIN KOMŞU: HFHFD (YAĞ+FRUKTOZ) GELİŞ || SUBST:ZA EN YAKIN KOMŞU: HFHFD (YAĞ+FRUKTOZ) GELİŞİMSEL MODELDE HİPOTALAMİK 
+mek:fruktoz->iddia:2164,SUBSTANTIVE,"SUBST:**FRUKTOZ HİPOKAMPAL NMDA ALT BİRİMLERİNİ DEĞİŞTİRDİ || SUBST:istar sıçan, %10 fruktoz 12 hafta; **hipokampal** NMDAr alt birimleri "
+mek:fruktoz->iddia:2165,SUBSTANTIVE,"SUBST:İK NO SALINIMINI ARTIRDI — FRUKTOZ DEĞİL, GUT-BRAIN KORELASYONEL (PMID || SUBST:i önerdi. ⚠ **HFD modeli, fruktoz değil**; NO ölçümü var ama iştah/kil"
+mek:fruktoz->iddia:2170,SUBSTANTIVE,SUBST:**İNSAN FRUKTOZ + MCH/TRH/HPT SONLANIMLARI + İŞTAH/KİLO RKÇ || SUBST:** T559 taramasında insan fruktoz + hipotalamik MCH/galanin/QRFP veya 
+mek:fruktoz->iddia:2173,SUBSTANTIVE,"SUBST:APİN KİLO ARTIŞI YAPMIYOR — FRUKTOZ+GLUT5 GEREKLİ, AMA İNTESTINAL (PMI || SUBST:; kilo artışı diyetteki **fruktoz yüzdesiyle orantılı**; klozapin **in"
+mek:fruktoz->iddia:2177,SUBSTANTIVE,"SUBST:**FRUKTOZ HİPOTALAMİK GLUT2'Yİ ARTIRDI, GLUT1/3'Ü AZ || SUBST:expression»*: sıçan, fruktoz zengini diyet ± ceviz; hipotalamus/hipoka"
+mek:fruktoz->iddia:2180,SUBSTANTIVE,"SUBST:OMBİNASYON NÜANSI: EMF + %15 FRUKTOZ HİPOTALAMİK OREKSİJENİK SİNYALİ/G || SUBST:TIRDI, KİLO ↑ — TEK FRUKTOZ İZOLASYONU YOK (PMID 34476698, 2022).** Pu"
+mek:fruktoz->iddia:2182,SUBSTANTIVE,"SUBST:**FRUKTOZ HİPOTALAMİK DNA METİLOMUNU VE TRANSKRİPTOM || SUBST:tems nutrigenomics: fruktoz tüketen kemirici, **hipotalamus + hipokamp"
+mek:fruktoz->iddia:2183,SUBSTANTIVE,SUBST:**FRUKTOZ HİPOTALAMİK ASTROGLİOSİSİ TLR4/MyD88/NF-κB || SUBST:s»*: sıçan/astrosit fruktoz + betain; fruktoz → hipotalamik **astrogli
+mek:fruktoz->iddia:2185,SUBSTANTIVE,SUBST:**İNSAN FRUKTOZ + HİPOTALAMİK EPİGENETİK + İŞTAH/KİLO RKÇ'S || SUBST:562 taramasında insan fruktoz + hipotalamik DNA metilomu/HDAC/miRNA + 
+mek:fruktoz->iddia:2187,SUBSTANTIVE,SUBST:**HİPOTALAMİK FRUKTOZ+KBB/AQP4 KANALI BOŞ: BAŞLIK 3 HİT (ALAKASIZ/ || SUBST:26: yüksek-tuz+yağ+%30 fruktoz 18 hafta SD sıçan → beyin proteomik/met
+mek:fruktoz->iddia:2188,SUBSTANTIVE,"SUBST:**ÇEKİRDEK AYRIM: YÜKSEK-FRUKTOZ DÜŞÜK-YAĞ DİYETİ 21 GÜNDE PERİFERİK L || SUBST:%60 kcal fruktoz + %10 kcal yağ 21 gün → serum TG aynı, kilo alımı ↓, "
+mek:fruktoz->iddia:2189,SUBSTANTIVE,SUBST:**HİPOKAMPAL KBB KUSURLARI FRUKTOZLA VAR AMA KOMPARTMAN FARKLI: ZO-1/C
+mek:fruktoz->iddia:2190,SUBSTANTIVE,SUBST:**İNSAN FRUKTOZ + HİPOTALAMİK KBB + İŞTAH/KİLO RKÇ'Sİ YOK ( || SUBST: T563 taramasında insan fruktoz + hipotalamik KBB geçirgenliği/AQP4 + 
+mek:fruktoz->iddia:2194,SUBSTANTIVE,"SUBST:**HİPOTALAMİK FRUKTOZ+NÖROJENEZ BİRİNCİL KAYDI YOK: ""DCX/BrdU/neur || SUBST:mesi (28337713) → fruktoz→hipotalamik nörojenez birincil çalışması **y"
+mek:fruktoz->iddia:2195,SUBSTANTIVE,SUBST:**İNSAN FRUKTOZ + HİPOTALAMİK APOPTOZ/NÖROJENEZ + İŞTAH/KİL || SUBST: T564 taramasında insan fruktoz + hipotalamik nöronal hayatta kalma/ap
+mek:fruktoz->iddia:2198,SUBSTANTIVE,"SUBST:**FRUKTOZ → HİPOTALAMİK KOLİNJERJİK/α7nAChR KANALI B || SUBST:AChR KANALI BOŞ: TEK HİT FRUKTOZ ANALOĞU 2,5-AM'IN Fos'U — AP/NTS/lPBN"
+mek:fruktoz->iddia:2200,SUBSTANTIVE,SUBST:**İNSAN FRUKTOZ + HİPOTALAMİK P2X7/α7nAChR + İŞTAH/KİLO RKÇ || SUBST: T565 taramasında insan fruktoz + bu reseptörler + iştah/kilo ölçen ra
+mek:fruktoz->iddia:2203,SUBSTANTIVE,"SUBST:TİN GLUKOZU ALGILIYOR, FRUKTOZU DEĞİL — 28 mM FRUKTOZ GLUKOPENİ-UYARIL || SUBST:RUKTOZU DEĞİL — 28 mM FRUKTOZ GLUKOPENİ-UYARILIŞ SRIF SALINIMINI GERİ "
+mek:fruktoz->iddia:2204,SUBSTANTIVE,SUBST:**FRUKTOZ → HİPOTALAMİK NÖROTENSİN/GHRH KANALLARI BO || NEG[değil (k12] (K12f). 2010: yüksek-yağ/yüksek-fruktoz diyet 13 hafta iri hayvan → OGTT/glukoz infüzyon 
+mek:fruktoz->iddia:2205,SUBSTANTIVE,SUBST:**İNSAN FRUKTOZ + HİPOTALAMİK SRIF/PACAP/NÖROTENSİN + İŞTAH || SUBST:T566 taramasında insan fruktoz + bu hipotalamik nöropeptitler + iştah/
+mek:fruktoz->iddia:2207,SUBSTANTIVE,"SUBST:**FGF21 SUŞA ÖZGÜ FRUKTOZ YANITININ AĞ DÜZENLEYİCİSİ — AMA DOĞRULAMA || SUBST:BL/6J, DBA/2J, FVB/NJ), fruktoz; fizyoloji + gen düzenleme entegrasyon"
+mek:fruktoz->iddia:2208,SUBSTANTIVE,SUBST:F21→OKSİTOSİN YOLU VAR AMA FRUKTOZ-A ÖZGÜ DEĞİL: SIRT1 FGF21 SİNYALİYL || SUBST:en destekliyor. ⚠ **Fruktoz-a özgü değil** (basit şeker/sukroz bağlamı
+mek:fruktoz->iddia:2210,SUBSTANTIVE,SUBST:**FRUKTOZ → HİPOTALAMİK ADİPONEKTİN/IGF-1R BİRİNCİL  || SUBST:receptor)` → birincil fruktoz çalışması **yok**; dönenler zaten kayıtl
+mek:fruktoz->iddia:2212,SUBSTANTIVE,"SUBST:UDAN HİPOTALAMİK NLRP3: %10 FRUKTOZ 10 HAFTA → AMPK/TXNIP ↑, GLUTAMİN- || SUBST:rats»*: sıçan, %10 fruktoz 10 hafta; 4. haftadan itibaren 6 hafta kers"
+mek:fruktoz->iddia:2217,SUBSTANTIVE,SUBST:ERROPTOZ/PYROPTOZ/NECROPTOZ FRUKTOZLA TEST EDİLMEMİŞ: FERROPTOZ 2 DOLA || SUBST:on)` → 2: 31087499 (TBI+fruktoz) ve 34656705 (T557 kayıtlı) → **gerçek
+mek:fruktoz->iddia:2218,SUBSTANTIVE,"SUBST:RTEÇLERİ (41331761); TBI+FRUKTOZ → HİPOTALAMIK DE GENLER + KARACİĞER L || SUBST:99).** 2025: yüksek-fruktoz diyet fare → depresif-benzeri davranış, kı"
+mek:fruktoz->iddia:2220,SUBSTANTIVE,SUBST:**İNSAN FRUKTOZ + HİPOTALAMİK HÜCRE ÖLÜMÜ (FERROPTOZ/PYROPT || SUBST: T569 taramasında insan fruktoz + bu ölüm modları + iştah/kilo ölçen r
+mek:fruktoz->iddia:2223,SUBSTANTIVE,SUBST:**KRİTİK AYRIŞMA: FRUKTOZ BBB'Yİ GEÇİP 10 DK'DA HİPOTALAMİK LAKTATA DÖ || SUBST:AK İŞTAHI BASKILIYOR; FRUKTOZUN OREKSİJENİK ETKİSİNİN NEDENİ DEĞİL (PM
+mek:fruktoz->iddia:2224,SUBSTANTIVE,"SUBST:**İNSAN IV FRUKTOZ fMRI: KORTİKAL BOLD DEĞİŞTİ, HİPOTALAMİK BO || SUBST:DEĞİŞMEDİ — INSAN CNS FRUKTOZ YANITI VAR AMA HİPOTALAMUS YOK (PMID 212"
+mek:fruktoz->iddia:2226,SUBSTANTIVE,"SUBST:**T570 SENTEZİ: FRUKTOZ HİPOTALAMUSA GİRİYOR AMALA LAKTAT SİNYALİ A || NEG[0 hit]ı (2222); (ii) **19523445:** fruktoz BBB geçişi + 10 dk hipotalamik laktat, AMA laktat→AMP"
+mek:fruktoz->iddia:2227,SUBSTANTIVE,"SUBST:**FRUKTOZ → HİPOTALAMİK GLİKOJEN / PPP / METİLGLİOKS || SUBST:aylı: 34476698 (T561 EMF+fruktoz), 24516106 (T554 Ang-(1-7)), 29453986"
+mek:fruktoz->iddia:2228,SUBSTANTIVE,"SUBST:YNI SONUÇ YÜKSEK-FRUKTOZ UYARILMIŞ ASTROSİTLERDE DE (PMID 29453986, 20 || SUBST:sonuçlar yüksek-fruktoz (HFR) uyarılmış WT/KO astrositlerinde**. ⚠ Kar"
+mek:fruktoz->iddia:2230,SUBSTANTIVE,SUBST:**İNSAN FRUKTOZ + HİPOTALAMİK GLİKOJEN/SOAT1/PPP + İŞTAH/Kİ || SUBST:T571 taramasında insan fruktoz + bu hipotalamik alt-akışlar + iştah/ki
+mek:fruktoz->iddia:2231,SUBSTANTIVE,"SUBST:JEN KOLU BOŞ VE NULL, SOAT1 FRUKTOZ-ASTROSİTLERDE İNSÜLİN SİYALİNİ DÜZ || SUBST:OAT1-KO HFD fare + fruktoz-uyarılmış astrositlerde insülin sinyali düz"
+mek:fruktoz->iddia:2233,SUBSTANTIVE,"NEG[değil (k12]t sanılmadı** (K12g); doğrudan fruktoz→hipotalamik mitofaji çalışması **yok** → boşluk, ol || SUBST:i; erişilebilenler: `fructose AND hypothalamus AND PINK1` → 115 hit (d"
+mek:fruktoz->iddia:2235,SUBSTANTIVE,SUBST:**İNSAN FRUKTOZ + HİPOTALAMİK MİTOKONDRİ DİNAMİĞİ/MİTOFAJİ  || SUBST:aramasında insan fruktoz + bu sonlanımlar + iştah/kilo ölçen randomize
+mek:fruktoz->iddia:2236,CONFIRMED_ARTIFACT,"NEG[0 hit]* Ö1/Ö2 boşluk, Ö3 doğru. (i) fruktoz+hipotalamus+DRP1/füzyon → 0 hit, başarılı sorgu (223"
+mek:fruktoz->iddia:2239,SUBSTANTIVE,"SUBST:TEK/DEPRESYON, FRUKTOZ VE HİPOTALAMUS DEĞİL (PMID 41360776, 2025); BBB || NEG[yok (k12]s/depresyon modeli**, fruktoz **değil**, hipotalamus **değil** → T570 laktat eksenine komş"
+mek:fruktoz->iddia:2240,SUBSTANTIVE,SUBST:**İNSAN FRUKTOZ + HİPOTALAMİK İYON/HOMEOSTAZ + İŞTAH/KİLO R || SUBST:T573 taramasında insan fruktoz + hipotalamik Kir4.1/Cx43/Na⁺-K⁺-ATPaz/
+mek:fruktoz->iddia:2241,SUBSTANTIVE,"SUBST:N KANALLARINA GENİŞLEDİ — FRUKTOZ+HİPOTALAMİK ASTROSİT HOMEOSTAZ TEST  || NEG[0 hit]t→eksitabilite kortekste var, fruktoz/hipotalamus değil; BBB derlemesi D3/E3 (2239); (iv) "
+mek:fruktoz->iddia:2242,SUBSTANTIVE,SUBST:**FRUKTOZ → HİPOTALAMİK GDF15/GFRAL KANALI BOŞ: BAŞL || NEG[değil (k12]uğu sanılmadı** (K12g); doğrudan fruktoz+hipotalamus+GDF15/GFRAL birincil çalışması **yok*
+mek:fruktoz->iddia:2243,SUBSTANTIVE,"SUBST:R, EŞKALORİK GLUKOZ NULL — FRUKTOZ TEST EDİLMEDİ (PMID 37847913, 2024) || NEG[test edilmedi]i sensörü, glukoz sensörü değil; **fruktoz hiç test edilmedi**. ⚠ Kemirici, GFRAL hindbrai"
+mek:fruktoz->iddia:2244,SUBSTANTIVE,"SUBST:ete**, iştah/kilo değil; fruktoz değil; GFRAL hindbrain, hipotalamus d"
+mek:fruktoz->iddia:2246,SUBSTANTIVE,"SUBST:Rİ VAR AMA TETİKLEYİCİ FRUKTOZ DEĞİL — GLUKOZ NULL KONTROLÜ, İNSAN KÖP || SUBST: Ö1/Ö2/Ö3 doğru. (i) fruktoz+hipotalamus+GDF15/GFRAL 503/500 → 0/dolay"
+mek:fruktoz->iddia:2247,SUBSTANTIVE,"SUBST:**FRUKTOZ → HİPOTALAMİK NÖROPEPTİT OLGUNLAŞTIRMA/SAL || NEG[yok (k12]uk kaydı**, olumsuz sonuç değil: fruktozun bu makineyi hipotalamusta değiştirdiğine dair k"
+mek:fruktoz->iddia:2248,SUBSTANTIVE,"SUBST:**ANA BULGU (ÖN-KAYIT DIŞI): FRUKTOZ AgRP'Yİ EŞKALORİK GLUKOZDAN ÇOK D || SUBST:brain pathway»*: fare, **fruktoz eşkalorik glukoza kıyasla AgRP nöron "
+mek:fruktoz->iddia:2249,SUBSTANTIVE,"SUBST:**KOMŞU: FRUKTOZ → DEOKSİKOLİK ASİT–TGR5 GUT-BRAIN, BILIŞ B || SUBST:PMID 42106599, 2026).** Fruktoz-zengin diyet sıçan → bilişsel/metaboli"
+mek:fruktoz->iddia:2250,CONFIRMED_ARTIFACT,"NEG[yok (k12]cre**, hipotalamus değil; aldolaz B fruktoz F1P yoluyla dolaylı bağ, fruktoz uygulaması yo || NEG[yok (k12] B fruktoz F1P yoluyla dolaylı bağ, fruktoz uygulaması yok → aktarım yok (K12e); §A.4: ila"
+mek:fruktoz->iddia:2251,SUBSTANTIVE,"SUBST:agogin/SNAP25 hipotalamik fruktoz kolu boş (2247); (ii) **42269609:**  || SUBST:2247); (ii) **42269609:** fruktoz AgRP'yi glukozdan zayıf baskılıyor, "
+mek:fruktoz->iddia:2252,SUBSTANTIVE,SUBST:**ÇAP TÜRLÜ: FRUKTOZ GLP-1'İ UYARIYOR AMA GIP'İ HİÇ ETKİLEMİYOR || SUBST:ns»*: sağlıklı insanda fruktoz → glukoz/insulin/**GLP-1 ↑** (eşkalorik
+mek:fruktoz->iddia:2253,SUBSTANTIVE,SUBST:**İNSAN ERGEN KOHORT: FRUKTOZ → GLP-1-ARACILI HİPERİNSÜLİNEMİ (PMID 30 || SUBST:ör crossover 75 g glukoz/fruktoz; fruktozda plazma glukoz excursiyonla
+mek:fruktoz->iddia:2256,SUBSTANTIVE,"SUBST:**T576 SENTEZİ: FRUKTOZ GLP-1 SALGILATIYOR, GIP'İ UYARMIYOR, LAKTAT"
+mek:fruktoz->iddia:2258,SUBSTANTIVE,"SUBST:**İNSAN BOS FRUKTOZU PLAZMANIN ~20 KATI, SORBİTOL ~9 KATI — 25  || SUBST:İTOL ~9 KATI — 25 GEBE, BOS FRUKTOZ GLUKOZ (ρ0.45) VE SORBİTOL (ρ0.75)"
+mek:fruktoz->iddia:2259,SUBSTANTIVE,"SUBST:OKALİZASYON, «BEYİNDE FRUKTOZ SUBTRAT DEĞİL» YORUMU — 2015/2017 ENDOJE || SUBST:orumu: beyinde fruktoz subtrat kullanılmadığı için **GLUT5 glukoz taşı"
+mek:fruktoz->iddia:2260,SUBSTANTIVE,SUBST:**İNSAN FRUKTOZ+BOS/CNS+LEPTİN+İŞTAH ÜÇLÜSÜ HÂLÂ YOK: 2257/ || NEG[ölçülmedi]06/2112/2118'de «insan CNS fruktoz+leptin+iştah üçlüsü ölçülmedi» kaydı **kısmen güncellen
+mek:fruktoz->iddia:2261,SUBSTANTIVE,"NEG[ölçülmedi]**T577 SENTEZİ: İNSAN CNS FRUKTOZ ÖLÇÜMÜ VAR VE ENDOJEN ÜRETİM GÖSTERİLDİ — AMA İŞTAH/LE || SUBST:mik klamp, beyin içi fruktoz beyin glukozuyla ilişkili → insan beyni p"
+mek:fruktoz->iddia:2262,SUBSTANTIVE,"SUBST:**EUROPE PMC: CNS/BOS FRUKTOZ + LEPTIN AYNI İNSAN ÇALIŞMASINDA YOK — 5 || NEG[değil (k12]erde** leptin+kilo, insan değil, CNS fruktoz yok → hariç. ⚠ Boşluk kaydı, olumsuz sonuç de"
+mek:fruktoz->iddia:2263,SUBSTANTIVE,SUBST:**CNS/BOS FRUKTOZ + İŞTAH/KİLO AYNI İNSAN PROTOKOLÜNDE YOK:  || SUBST:NSAN PROTOKOLÜNDE YOK: BOS FRUKTOZ (26035307) İLE İŞTAH VAS (28216550)
+mek:fruktoz->iddia:2264,SUBSTANTIVE,SUBST:**CT.GOV BAĞIMSIZ DOĞRULAMA: FRUKTOZ+CSF+LEPTIN VE FRUKTOZ+SONLANIM(LE || SUBST:RULAMA: FRUKTOZ+CSF+LEPTIN VE FRUKTOZ+SONLANIM(LEPTIN/İŞTAH/KİLO) SORG
+mek:fruktoz->iddia:2265,CONFIRMED_ARTIFACT,"NEG[yok (k12]2112/2118'in dilini «insan CNS fruktoz ölçümü yok» → «ölçüm var, üçlü test edilmemiş» olar"
+mek:fruktoz->iddia:2267,SUBSTANTIVE,"SUBST:*KLOROID PLEKSUS EPİTELİNDE FRUKTOZ TAŞIYICILARI (GLUT5) DERLEME DÜZEY || SUBST:BELGELİ — T577 YÜKSEK BOS FRUKTOZUNA MEKANİZMA KATMANI, BİRİNCİL AKIN "
+mek:fruktoz->iddia:2268,CONFIRMED_ARTIFACT,"NEG[ölçümü yok]OS SALGISI DERLEMESİ (38672064, 2024): FRUKTOZ-SPESİFİK SALINIM ÖLÇÜMÜ YOK — Ö2 BOŞLUK.**  || NEG[ölçülmedi] D3/E3**, nörodejenerasyon odaklı; **fruktoz akısı ölçülmedi** → T577 BOS fruktoz↔glukoz/s"
+mek:fruktoz->iddia:2269,SUBSTANTIVE,"SUBST:E SİÇAN ASTROSİTLERİNDE FRUKTOZ TÜKETİMİ — K_M 2.8±0.9 mM, V_max 325±3 || SUBST:KOZUN ~1/4; ATP KAYBI FRUKTOZ+GLUKOZLA BENZER ÖNLENDİ AMA OXPHOS BOZUL"
+mek:fruktoz->iddia:2270,SUBSTANTIVE,SUBST:**İNSAN KLOROID PLEKSUS FRUKTOZ + LEPTİN/İŞTAH/KİLO ÜÇLÜSÜ YOK — T578' || SUBST:T579 kloroid pleksus fruktoz taşıyıcıları (2267/2268) ve astrosit fruk
+mek:fruktoz->iddia:2272,SUBSTANTIVE,SUBST:**MİKROGLİAL FRUKTOZ SUBSTRAT OLARAK: GLUT5'E BAĞLI FAGOSİTOZ BAS || SUBST:elopment»*: yüksek-fruktoz diyeti dişi fare yavruları / neonatallerde 
+mek:fruktoz->iddia:2273,SUBSTANTIVE,SUBST:: GLIOBLASTOMADA MİKROGLİAL FRUKTOZ METABOLİZMASI (41843684) VE PREPRI || SUBST:ümör mikroçevresinde fruktoz metabolize eden tek immün hücre; global G
+mek:fruktoz->iddia:2274,SUBSTANTIVE,SUBST:**MİKROGLİAL FRUKTOZ SUBSTRAT + HİPOTALAMUS + LEPTİN/İŞTAH AYNI Ç
+mek:fruktoz->iddia:2277,SUBSTANTIVE,SUBST:**FRUKTOZ → HİPOTALAMİK SERAMİD/SFİNGOLİPİD KANALI B || SUBST:MASI).** `TITLE_ABS:fructose AND TITLE_ABS:hypothalamus AND TITLE_ABS:
+mek:fruktoz->iddia:2278,SUBSTANTIVE,"SUBST:**FRUKTOZ → HİPOTALAMİK LİPİD DAMLACIĞI/PERİLİPİN KA || SUBST:375 hit (mikroglia fruktoz derlemesi 42519336, berberine/MASLD derleme"
+mek:fruktoz->iddia:2280,SUBSTANTIVE,SUBST:**İNSAN FRUKTOZ + HİPOTALAMİK LİPOTOKSİSİTE + LEPTİN/İŞTAH  || SUBST:; hiçbir kayıt **fruktoz+hipotalamik lipotoksisite+leptin/iştah/kilo**
+mek:fruktoz->iddia:2282,SUBSTANTIVE,SUBST:**FRUKTOZ → HİPOTALAMİK AGE/RAGE KANALI BOŞ: BAŞLIK  || NEG[ölçülmedi]L)` → **9 hit**: 42841913 (2026) fruktozlu sıçan **hipotalamik proteom** — nöronal sinyal/
+mek:fruktoz->iddia:2284,SUBSTANTIVE,SUBST:**İNSAN FRUKTOZ + HİPOTALAMİK GLİKASYON/AGE + LEPTİN/İŞTAH  || SUBST:edi; hiçbir kayıt **fruktoz+hipotalamik AGE/RAGE+leptin/iştah/kilo** s
+mek:fruktoz->iddia:2287,SUBSTANTIVE,SUBST:**FRUKTOZ → SANTRAL KETON/BHB–HCAR2 ALGILAMA KANALI  || SUBST:İK KETON ALGILAMASINI FRUKTOZLA ÖLÇMÜYOR (KANAL DOĞRULAMASI).** `fruct
+mek:fruktoz->iddia:2288,SUBSTANTIVE,"SUBST: KOLU KISMEN/KOMPARTMAN DIŞI: FRUKTOZ+BHB 1941 HİT — KARACİĞER/PARα/MA || SUBST:ER/PARα/MASLD DERLEMELERİ, FRUKTOZ+HİPOTALAMİK BHB NEDESEL KANIT YOK ("
+mek:fruktoz->iddia:2289,SUBSTANTIVE,SUBST:**İNSAN FRUKTOZ + SANTRAL KETON ALGILAMA + LEPTİN/İŞTAH ÜÇL || SUBST: ekledi; hiçbir kayıt **fruktoz+hipotalamik keton algılama+leptin/işta
+mek:fruktoz->iddia:2292,SUBSTANTIVE,"SUBST:**FRUKTOZ → HİPOTALAMİK mTORC1/S6K1 KANALI BOŞ: BAŞL || SUBST:p-mTOR) farklı bağlam — fruktoz+hipotalamus kesişimi yok, aktarım/birl"
+mek:fruktoz->iddia:2293,SUBSTANTIVE,"SUBST:17 HİT, HİÇBİRİ FRUKTOZ+HİPOTALAMUS+İŞTAH SONLANIMI ÖLÇMÜYOR (KANAL DO || SUBST:me/general**, fruktoz+hipotalamik mTOR müdahale+iştah yok; `high fruct"
+mek:fruktoz->iddia:2294,SUBSTANTIVE,SUBST:**İNSAN FRUKTOZ + HİPOTALAMİK mTOR + LEPTİN/İŞTAH ÜÇLÜSÜ YO || SUBST:kledi; hiçbir kayıt **fruktoz+hipotalamik mTOR+leptin/iştah/kilo** son
+mek:fruktoz->iddia:2300,SUBSTANTIVE,SUBST:**İNSAN FRUKTOZ + HİPOTALAMİK T1R2/T1R3 + LEPTİN/İŞTAH ÜÇLÜ || SUBST:41953277) — **hiçbiri fruktoz+hipotalamik tatlı-tad reseptörü+leptin/i
+mek:fruktoz->iddia:2302,SUBSTANTIVE,SUBST:**FRUKTOZ → HİPOTALAMİK O-GlcNAcilasyon KANALI BOŞ:  || SUBST:LIK 4 HİT — HİÇBİRİ FRUKTOZU UYARICI OLARAK KULLANMIYOR (KANAL DOĞRULA
+mek:fruktoz->iddia:2305,SUBSTANTIVE,SUBST:**İNSAN FRUKTOZ + HİPOTALAMİK O-GlcNAc + LEPTİN/İŞTAH ÜÇLÜS || SUBST:kledi; hiçbir kayıt **fruktoz+hipotalamik O-GlcNAc/OGT+leptin/iştah/ki
+mek:fruktoz->iddia:2306,CONFIRMED_ARTIFACT,"NEG[ölçülmedi], Ö3 doğru. (i) hipotalamik O-GlcNAc fruktozla ölçülmedi (2302); (ii) OGT↔iştah/leptin mak || NEG[test edilmedi]z/fasting (2303); (iii) manipülasyon fruktozla test edilmedi, 25303527=725 (2304); (iv) in"
+mek:fruktoz->iddia:2307,SUBSTANTIVE,"SUBST:AMUS TEK-HÜCRE ATLANTARINDA FRUKTOZ/POLİOL MAKİNESİ HÜCRE-TİPİ İFADESİ || NEG[değil (k12]arkı, BMI-GWAS zenginliği) — fruktoz/poliol genleri rapor edilmiyor. ⚠ Boşluk, olumsuz son"
+mek:fruktoz->iddia:2308,CONFIRMED_ARTIFACT,"NEG[ölçülmedi] fare, 40653085 fare NPY/AgRP) fruktoz yanıtı var ama **makine genleri ölçülmedi**; insan "
+mek:fruktoz->iddia:2310,SUBSTANTIVE,SUBST:**İNSAN FRUKTOZ + HİPOTALAMİK HÜCRE-TİPİ MAKİNE İFADESİ + L || SUBST:; hiçbir kayıt **fruktoz + insan hipotalamik SLC2A5/KHK/AKR1B1/SORD hü
+mek:fruktoz->iddia:2313,SUBSTANTIVE,"SUBST:**İNSAN HİPOTALAMİK FRUKTOZ fMRI KAYDI VAR: NCT03247114 — 16 KİŞİ, BİR || NEG[değil (k12]namadı. ⚠ **İnsan hipotalamik fruktoz ölçümünün kayıt kanıtı**, sonuç kanıtı değil (K12f);"
+mek:fruktoz->iddia:2314,SUBSTANTIVE,"SUBST:**İNSAN FRUKTOZ ↔ SERUM LEPTİN KAYDI VAR: NCT00651001 — 800 || SUBST:51001 — 800 YETİŞKİN, FFQ FRUKTOZ ALIMI, BİRİNCİL SONLANIM «SERUM LEPT"
+mek:fruktoz->iddia:2315,SUBSTANTIVE,"SUBST:İLEŞENLERİ: İNTRAGASTRİK FRUKTOZ → HİPOTALAMUS DAHİL BEYİN AKTİVİTESİ  || SUBST:32558624, 2022) VE FRUKTOZ VS GLUKOZ → HİPOTALAMİK CBF (23280226, ZATE"
+mek:fruktoz->iddia:2316,SUBSTANTIVE,"SUBST:.gov 4 sorgu: fruktoz+leptin/iştah/hipotalamus kayıtları VAR (2312); ( || SUBST:(2313); (iii) fruktoz↔leptin kaydı NCT00651001, sonuç/yayın yok (2314)"
+mek:fruktoz->iddia:2322,SUBSTANTIVE,SUBST:**FRUKTOZ → HİPOTALAMİK TRP KANALLARI KANALI BOŞ: BA || NEG[0 hit] (KANAL DOĞRULAMASI).** `TITLE_ABS:fructose AND TITLE_ABS:hypothalamus AND TITLE_ABS:(TRPM
+mek:fruktoz->iddia:2323,SUBSTANTIVE,SUBST:RP MANİPÜLASYONU KANALI BOŞ: FRUKTOZ + TRPM5/TRPV1/TRPA1 + İŞTAH/LEPTİ || NEG[değil (k12]a.formülasyon (42620423) — **fruktoz+hipotalamus+TRP blokajı/iştah sonlanımı yok**. ⚠ **Bo
+mek:fruktoz->iddia:2324,SUBSTANTIVE,"SUBST:lut1/KATP İLE TATLI DUYUM, FRUKTOZ YOK.** 41310896 (2025): 20 erkek SD || NEG[ölçülmedi]ISA** — **hipotalamik TRP ölçülmedi, fruktoz maruziyeti yok**. 42084209 (2026): *Drosophil"
+mek:fruktoz->iddia:2325,SUBSTANTIVE,SUBST:**İNSAN FRUKTOZ + HİPOTALAMİK TRP + LEPTİN/İŞTAH ÜÇLÜSÜ YOK || SUBST: ekledi; hiçbir kayıt **fruktoz+hipotalamik TRPM5/TRPV1/TRPA1+leptin/i
+mek:fruktoz->iddia:2327,SUBSTANTIVE,"SUBST:**FRUKTOZ → HİPOTALAMİK GLUT8/SLC2A8 KANALI BOŞ: BAŞ || NEG[değil (k12]imer taşıyıcı derlemeleri, NAFLD fruktoz derlemesi (39062559) — **fruktoz+hipotalamus+GLUT"
+mek:fruktoz->iddia:2328,SUBSTANTIVE,"SUBST: izotop **glukoz/fruktoz/glutamin** labeling, lean ve DIO farelerde ka || NEG[ölçülmedi]HT22 hipokampal nöronlarda fruktoz alımı (SGLT1/Na⁺), KHK knockdown — **GLUT8 ölçülmedi, h"
+mek:fruktoz->iddia:2329,SUBSTANTIVE,SUBST:**İNSAN FRUKTOZ + HİPOTALAMİK GLUT8 + LEPTİN/İŞTAH ÜÇLÜSÜ Y || SUBST: ekledi; hiçbir kayıt **fruktoz+hipotalamik GLUT8/SLC2A8+leptin/iştah/
+mek:fruktoz->iddia:2332,SUBSTANTIVE,"SUBST:**FRUKTOZ → HİPOTALAMİK ChREBP/SREBP1c KANALI BOŞ: B || SUBST: erkek yavrular %10 fruktoz 31 gün; hipotalamik **Npy/Agrp**, **karaci"
+mek:fruktoz->iddia:2333,SUBSTANTIVE,SUBST:KANAL DOĞRULAMASI).** `fructose AND (ChREBP OR SREBP1c) AND (knockout  || SUBST:ar Shockwaves: How the Fructose-Glucose-ChREBP Pathway Hijacks Liver M
+mek:fruktoz->iddia:2335,SUBSTANTIVE,SUBST:**İNSAN FRUKTOZ + HİPOTALAMİK ChREBP/SREBP1c + LEPTİN/İŞTAH || SUBST: ekledi; hiçbir kayıt **fruktoz+hipotalamik ChREBP/SREBP1c+leptin/işta
+mek:fruktoz->iddia:2336,CONFIRMED_ARTIFACT,NEG[ölçülmedi]**T592 SENTEZİ: FRUKTOZUN EN KANONİK TRANSKRİPSİYON FAKTÖRÜ ChREBP BİLE HİPOT || NEG[ölçülmedi]N FAKTÖRÜ ChREBP BİLE HİPOTALAMUS×FRUKTOZ KOMBİNASYONUNDA ÖLÇÜLMEDİ — MERKEZİ KÖPRÜ AÇIK.*
+mek:fruktoz->iddia:2337,SUBSTANTIVE,"SUBST:**FRUKTOZ → HİPOTALAMİK KİNÜRENİN/İDO KANALI BOŞ: BA || NEG[değil (k12]F-psikobiyotik (42552917) — **fruktoz+hipotalamus+kinurenin ölçümü yok**. ⚠ **Boşluk**, ol"
+mek:fruktoz->iddia:2338,SUBSTANTIVE,"SUBST:YON KOMPARTMANLARINDA, FRUKTOZ+HİPOTALAMUS+İŞTAH SONLANIMI YOK (KANAL  || NEG[değil (k12]urenin ruh hali (41516008) — **fruktoz yüklemeli hipotalamik IDO manipülasyonu + leptin/iş"
+mek:fruktoz->iddia:2339,SUBSTANTIVE,"SUBST:VRELERİ HİPOTEZİ — FRUKTOZ/KİNÜRENİN/LEPTİN YOK, D3/E3.** 2026, *«The  || NEG[ölçülmedi] ⚠ **Hipotez/derleme**, **fruktoz maruziyeti yok, kinurenin ölçülmedi, leptin ölçülmedi** "
+mek:fruktoz->iddia:2340,SUBSTANTIVE,SUBST:**İNSAN FRUKTOZ + HİPOTALAMİK KİNÜRENİN + LEPTİN/İŞTAH ÜÇLÜ || SUBST:edi; hiçbir kayıt **fruktoz+hipotalamik kinurenin/IDO+leptin/iştah/kil
+mek:fruktoz->iddia:2342,SUBSTANTIVE,SUBST:**FRUKTOZ → HİPOTALAMİK SPEXIN/GALR2 KANALI BOŞ: BAŞ || NEG[değil (k12]da spexin/obezite (41097254) — **fruktoz+hipotalamus+spexin birincil ölçümü yok**. ⚠ **Boş
+mek:fruktoz->iddia:2343,SUBSTANTIVE,"SUBST:İFERİK/DİYET MODELLERİ, FRUKTOZ+HİPOTALAMUS+İŞTAH/LEPTİN SONLANIMI YOK || NEG[sonlanımı yok]GLP-1 derlemesi (42403816) — **fruktoz yüklemeli hipotalamik spexin manipülasyonu + iştah/"
+mek:fruktoz->iddia:2344,SUBSTANTIVE,"SUBST:26, 128 ÇOCUK) — AMA FRUKTOZ YOK, HİPOTALAMUS YOK, KESİTSEL (PMID 4109 || NEG[ölçülmedi]a **plazma (periferik)**, **fruktoz maruziyeti ölçülmedi**, **hipotalamus ölçülmedi**, kes"
+mek:fruktoz->iddia:2347,SUBSTANTIVE,"SUBST:60 (İDDİA 2134) SÇANDA FRUKTOZ+ALAN → SCN HİPOTALAMUS Per1 GÜN/GECE FA || SUBST:R) — AYNI ÇALIŞMADA FRUKTOZ+HİPOTALAMUS+MELATONİN+LEPTİN.** 2025, 10 h"
+mek:fruktoz->iddia:2352,SUBSTANTIVE,SUBST:**FRUKTOZ → HİPOTALAMİK PENTOZ FOSFAT YOLAĞI (G6PD/N || SUBST:AMASI).** `TITLE_ABS:fructose AND TITLE_ABS:hypothalamus AND TITLE_ABS
+mek:fruktoz->iddia:2353,SUBSTANTIVE,"NEG[değil (k12]astric kanser G6PD/PFKFB3 — **fruktoz+hipotalamus+G6PD manipülasyonu + iştah/leptin yok**. || SUBST:AL DOĞRULAMASI).** `fructose AND (G6PD OR ""pentose phosphate"") AND (in"
+mek:fruktoz->iddia:2354,SUBSTANTIVE,"SUBST:8300 KÜLTÜR ASTROSİT FRUKTOZU Km 2.8 mM İLE TÜKETİYOR (PPP/HİPOTALAMUS || SUBST:osit kültürü → fruktoz tüketimi (Km 2.8±0.9 mM, Vmax 325±32 nmol/mg·h)"
+mek:fruktoz->iddia:2355,SUBSTANTIVE,SUBST:**İNSAN FRUKTOZ + HİPOTALAMİK PPP/G6PD + LEPTİN/İŞTAH ÜÇLÜS || SUBST: ekledi; hiçbir kayıt **fruktoz+hipotalamik G6PD/PPP/NADPH+leptin/işta
+mek:fruktoz->iddia:2357,SUBSTANTIVE,SUBST:**FRUKTOZ → HİPOTALAMİK PARP1/NAD⁺ TÜKETİMİ KANALI B || NEG[0 hit] DOĞRULAMASI).** `TITLE_ABS:fructose AND TITLE_ABS:hypothalamus AND TITLE_ABS:(PARP OR PAR
+mek:fruktoz->iddia:2358,SUBSTANTIVE,"SUBST:ATOS KOMPARTMANLARINDA, FRUKTOZ+HİPOTALAMUS+İŞTAH/LEPTİN YOK (KANAL DO || NEG[değil (k12] ensefalopati** (42990635) — **fruktoz yüklemeli hipotalamik PARP manipülasyonu + leptin/i"
+mek:fruktoz->iddia:2359,CONFIRMED_ARTIFACT,"NEG[ölçülmedi]İPOSİT FARKLILAŞMASINDAKİ ROLÜ — FRUKTOZ MARUZİYETİ YOK, HİPOTALAMUS ÖLÇÜLMEDİ (YENİ).** 2 || NEG[sonlanımı yok]le destek. ⚠ **Derleme**, **fruktoz maruziyeti yok**, **hipotalamus ölçümü yok**, **leptin"
+mek:fruktoz->iddia:2360,CONFIRMED_ARTIFACT,NEG[değil (k12]/2118 → 2312-2321); insan fruktoz+hipotalamik PARP+leptin/iştah çalışması yok. ⚠ 0-hit = s
+mek:fruktoz->iddia:2362,SUBSTANTIVE,"SUBST:**FRUKTOZ → HİPOTALAMİK CD38/NAD⁺ HİDROLİZİ KANALI B || NEG[değil (k12]yabet derlemesi (39620338) — **fruktoz+hipotalamus+CD38 ölçümü yok**. ⚠ **Boşluk**, olumsu"
+mek:fruktoz->iddia:2363,SUBSTANTIVE,"SUBST:IK/MASLD KOMPARTMANLARINDA, FRUKTOZ+HİPOTALAMUS+LEPTİN/İŞTAH YOK (KANA || NEG[değil (k12]nhibitörleri kanser (42445041) — **fruktoz yüklemeli hipotalamik CD38 manipülasyonu + lept"
+mek:fruktoz->iddia:2364,CONFIRMED_ARTIFACT,"NEG[ölçülmedi]**CD38 ölçülmedi**, **fruktoz maruziyeti yok**, **leptin/iştah sonlanımı yok** — kompartma"
+mek:fruktoz->iddia:2367,SUBSTANTIVE,"SUBST:**FRUKTOZ → HİPOTALAMİK EAAT1/2 / GLUTAMIN SENTETAZ  || NEG[değil (k12]6480 (zaten ledger: hipotalamik fruktoz→ependimal C3/mikroglia, **EAAT/GS geçmiyor**). ⚠ *"
+mek:fruktoz->iddia:2368,SUBSTANTIVE,"SUBST:PSİ/EAAT2 MODÜLATÖRLERİ, FRUKTOZ+HİPOTALAMUS+LEPTİN/İŞTAH YOK (KANAL D || NEG[sonlanımı yok]ral lob epilepsi (41009625) — **fruktoz yüklemeli hipotalamik EAAT/GS manipülasyonu + lept"
+mek:fruktoz->iddia:2370,SUBSTANTIVE,"NEG[ölçülmedi] 2172/42936480 KOMŞUSU: HİPOTALAMİK FRUKTOZ VAR AMA ÖLÇÜLEN C3/MİKROGLİAL İNFLAMASYON — EA || SUBST:xFAD AD fare, yüksek fruktoz → hipotalamus+hipokampus hücre-tipi trans"
+mek:fruktoz->iddia:2372,SUBSTANTIVE,"SUBST:**FRUKTOZ → HİPOTALAMİK KAVEOLA/LİPİD SAL KANALI BOŞ || NEG[değil (k12]/glukolipid (40696355) — **fruktoz+hipotalamus+kaveola ölçümü yok**. ⚠ **Boşluk**, olumsuz"
+mek:fruktoz->iddia:2373,SUBSTANTIVE,"SUBST:BLAST/ENDOTELYUMDA — FRUKTOZ+HİPOTALAMUS+LEPTİN/İŞTAH YOK (KANAL DOĞRU || NEG[değil (k12]834 n-3 PUFA JCR:LA-cp) — **fruktoz/hipotalamus/iştah yok**. ⚠ **Boşluk**, olumsuz sonuç d"
+mek:fruktoz->iddia:2375,SUBSTANTIVE,SUBST:**İNSAN FRUKTOZ + HİPOTALAMİK KAVEOLA + LEPTİN/İŞTAH ÜÇLÜSÜ || SUBST: ekledi; hiçbir kayıt **fruktoz+hipotalamik kaveolin/lipid sal+leptin/
+mek:fruktoz->iddia:2377,SUBSTANTIVE,"SUBST:**FRUKTOZ → HİPOTALAMİK MR/NR3C2 KANALI BOŞ: BAŞLIK  || NEG[ölçülmedi]ng-Evans sıçan, **HFD + yüksek fruktoz mısır şurubu + TBI**, HPA ekseni/stres davranışı, q"
+mek:fruktoz->iddia:2378,SUBSTANTIVE,"SUBST:POZİT KOMPARTMANLARINDA, FRUKTOZ+HİPOTALAMUS+LEPTİN/İŞTAH YOK (KANAL D || SUBST:oz metabolizması (⚠ **fruktoz yok, hipotalamus yok**); **42171670** (2"
+mek:fruktoz->iddia:2380,SUBSTANTIVE,SUBST:**İNSAN FRUKTOZ + HİPOTALAMİK MR + LEPTİN/İŞTAH ÜÇLÜSÜ YOK  || SUBST: ekledi; hiçbir kayıt **fruktoz+hipotalamik MR/NR3C2+leptin/iştah/kilo
+mek:fruktoz->iddia:2382,SUBSTANTIVE,"SUBST:**FRUKTOZ → HİPOTALAMİK VDR KANALI BOŞ: BAŞLIK 0 HİT || NEG[değil (k12] MASLD/obezite derlemeleri — **fruktoz+hipotalamus+VDR ölçümü yok**. ⚠ **Boşluk**, olumsuz"
+mek:fruktoz->iddia:2383,SUBSTANTIVE,"SUBST:ERSETİN KOMPARTMANLARINDA, FRUKTOZ+HİPOTALAMUS+LEPTİN/İŞTAH YOK (KANAL || NEG[değil (k12]in/VDR/adiponektin (39006943) — **fruktoz yüklemeli hipotalamik VDR manipülasyonu + leptin"
+mek:fruktoz->iddia:2384,CONFIRMED_ARTIFACT,"NEG[ölçülmedi]in/iştah sonlanımı yok**, fruktoz tek başına maruziyet değil (western diet+şeker), D2/E2 k"
+mek:fruktoz->iddia:2387,SUBSTANTIVE,"SUBST:**FRUKTOZ → HİPOTALAMİK AROMATAZ/CYP19A1 KANALI BOŞ: || SUBST:t systematic review — fruktoz+leptin+iştah içerir, **aromataz ölçmez**"
+mek:fruktoz->iddia:2388,SUBSTANTIVE,"SUBST:NSER/KAS KOMPARTMANLARINDA, FRUKTOZ+HİPOTALAMUS+LEPTİN/İŞTAH YOK (KANA || NEG[sonlanımı yok]1496), PCOS/obezite (43048285) — **fruktoz yüklemeli hipotalamik aromataz manipülasyonu + "
+mek:fruktoz->iddia:2390,SUBSTANTIVE,SUBST:**İNSAN FRUKTOZ + HİPOTALAMİK AROMATAZ + LEPTİN/İŞTAH ÜÇLÜS || SUBST: ekledi; hiçbir kayıt **fruktoz+hipotalamik CYP19A1+leptin/iştah/kilo*
+mek:fruktoz->iddia:2392,SUBSTANTIVE,"SUBST:**FRUKTOZ → HİPOTALAMİK GLO1/GLİOKSALAZ KANALI BOŞ:  || NEG[ölçümü yok] — zaten T594), mindful eating/fruktoz iştah (40297675), astrosit-nöron coupling (42332783"
+mek:fruktoz->iddia:2395,SUBSTANTIVE,SUBST:**İNSAN FRUKTOZ + HİPOTALAMİK GLO1 + LEPTİN/İŞTAH ÜÇLÜSÜ YO || SUBST: ekledi; hiçbir kayıt **fruktoz+hipotalamik GLO1/glioksalaz+leptin/işt
+mek:fruktoz->iddia:2397,SUBSTANTIVE,"SUBST:**FRUKTOZ → HİPOTALAMİK POLİAMİN/ODC1 KANALI BOŞ: BA || NEG[değil (k12]lic interface (42502483) — **fruktoz+hipotalamus+ODC/poliamin ölçümü yok**. ⚠ **Boşluk**, "
+mek:fruktoz->iddia:2398,SUBSTANTIVE,"SUBST:A/CANDIDA/PODOSİT/NAFLD, FRUKTOZ+HİPOTALAMUS+İŞTAH/LEPTİN YOK (KANAL D || NEG[değil (k12]r metabolizması derlemeleri — **fruktoz yüklemeli hipotalamik ODC manipülasyonu + leptin/i"
+mek:fruktoz->iddia:2400,SUBSTANTIVE,SUBST:**İNSAN FRUKTOZ + HİPOTALAMİK POLİAMİN + LEPTİN/İŞTAH ÜÇLÜS || SUBST:edi; hiçbir kayıt **fruktoz+hipotalamik ODC1/poliamin+leptin/iştah/kil
+mek:fruktoz->iddia:2402,SUBSTANTIVE,"SUBST:**FRUKTOZ → HİPOTALAMİK KREATİN/FOSFOKREATİN ENERJİ  || NEG[değil (k12]r takviyesi (42588113) — **fruktoz+hipotalamus+kreatin/CKB ölçümü yok**. ⚠ **Boşluk**, olu"
+mek:fruktoz->iddia:2403,SUBSTANTIVE,"SUBST:BÖBREK KOMPARTMANLARINDA, FRUKTOZ+HİPOTALAMUS+LEPTİN/İŞTAH YOK (KANAL  || NEG[sonlanımı yok]akviyesi riskleri (42588113) — **fruktoz yüklemeli hipotalamik kreatin manipülasyonu + lep"
+mek:fruktoz->iddia:2405,SUBSTANTIVE,SUBST:**İNSAN FRUKTOZ + HİPOTALAMİK KREATİN + LEPTİN/İŞTAH ÜÇLÜSÜ || SUBST:kledi; hiçbir kayıt **fruktoz+hipotalamik kreatin/CKB/SLC6A8+leptin/iş
+mek:fruktoz->iddia:2407,SUBSTANTIVE,"SUBST:**FRUKTOZ → HİPOTALAMİK PDH/PDK GLUKOZ-OKSİDASYON KA || NEG[değil (k12]d/karaciğer (39699315) — **fruktoz+hipotalamus+PDH/PDK ölçümü yok**. ⚠ **Boşluk**, olumsuz"
+mek:fruktoz->iddia:2408,SUBSTANTIVE,"SUBST:LİN KOMPARTMANLARINDA, FRUKTOZ+HİPOTALAMUS+LEPTİN/İŞTAH YOK (KANAL DOĞ || NEG[sonlanımı yok]platin direnci (41904526) — **fruktoz yüklemeli hipotalamik PDH/PDK manipülasyonu + leptin"
+mek:fruktoz->iddia:2409,CONFIRMED_ARTIFACT,"NEG[ölçülmedi]PDK aktivitesi ölçülmedi**, **fruktoz maruziyeti yok**, **leptin/iştah sonlanımı yok** (sa"
+mek:fruktoz->iddia:2410,SUBSTANTIVE,SUBST:**İNSAN FRUKTOZ + HİPOTALAMİK PDH/PDK + LEPTİN/İŞTAH ÜÇLÜSÜ || SUBST: ekledi; hiçbir kayıt **fruktoz+hipotalamik PDH/PDK+leptin/iştah/kilo*
+mek:fruktoz->iddia:2412,SUBSTANTIVE,"NEG[ölçülmedi]**FRUKTOZ → HİPOTALAMİK cAMP/FOSFODIESTERAZ (PDE) KANALI BOŞ:  || NEG[ölçülmedi]→ **2 hit**: 36551765 (yüksek fruktoz 21 hafta sıçan → HPG testosteron/LH↓, Leydig forskol"
+mek:fruktoz->iddia:2413,SUBSTANTIVE,SUBST:TİN DİRENCİ DERLEMESİ — FRUKTOZ+HİPOTALAMUS+İŞTAH/LEPTİN YOK (KANAL DO || NEG[değil (k12] MTOR derlemesi (42934234) — **fruktoz yüklemeli hipotalamik PDE manipülasyonu + leptin/iş
+mek:fruktoz->iddia:2414,SUBSTANTIVE,"SUBST:*KOMŞU 36551765 HİPOTALAMİK FRUKTOZ+HPG VAR AMA PDE YOK: 21 HAFTA FRUK || SUBST:G VAR AMA PDE YOK: 21 HAFTA FRUKTOZ → TESTOSTERON/LH↓, LEYDIG hüCRELER"
+mek:fruktoz->iddia:2415,SUBSTANTIVE,SUBST:**İNSAN FRUKTOZ + HİPOTALAMİK PDE + LEPTİN/İŞTAH ÜÇLÜSÜ YOK || SUBST: ekledi; hiçbir kayıt **fruktoz+hipotalamik PDE/cAMP+leptin/iştah/kilo
+mek:fruktoz->iddia:2417,SUBSTANTIVE,"SUBST:**FRUKTOZ → HİPOTALAMİK TİROZİN HİDROKSİLAZ (TH) KAN || NEG[değil (k12]10), otonomik (42444650) — **fruktoz+hipotalamus+TH ölçümü yok**. ⚠ **Boşluk**, olumsuz so"
+mek:fruktoz->iddia:2418,SUBSTANTIVE,"SUBST: TATLANDIRICI DERLEMESİ, FRUKTOZ+HİPOTALAMUS+İŞTAH/LEPTİN YOK (KANAL D || NEG[değil (k12]ktol-fenilalanin (41547294) — **fruktoz yüklemeli hipotalamik TH manipülasyonu + leptin/iş"
+mek:fruktoz->iddia:2419,SUBSTANTIVE,"SUBST:YAŞLANMA/KOGNİSYON), FRUKTOZ/LEPTİN/İŞTAH YOK (YENİ).** 2026, Syn1-cre || NEG[sonlanımı yok]si** bu bağlamda geçiyor, **fruktoz maruziyeti yok**, **leptin/iştah sonlanımı yok** (yaşl"
+mek:fruktoz->iddia:2420,CONFIRMED_ARTIFACT,"NEG[ölçülmedi]okasyon. ⚠ **TH ölçülmedi, fruktoz maruziyeti yok** — güçlü komşu ama TH katmanına aktarıl"
+mek:fruktoz->iddia:2421,SUBSTANTIVE,"SUBST:**T609 SENTEZİ: FRUKTOZ→HİPOTALAMİK TH TEST EDİLMEDİ — GÜÇLÜ KOMŞUL || SUBST: molekül+kompartman, fruktoz/iştah yok (2419); (iv) komşu 42230648 doğ"
+mek:fruktoz->iddia:2422,SUBSTANTIVE,"SUBST:**FRUKTOZ → HİPOTALAMİK TAAR1 KANALI BOŞ: BAŞLIK 0 H || NEG[değil (k12]iyota sinyalleri (42738852) — **fruktoz+hipotalamus+TAAR1 ölçümü yok**. ⚠ **Boşluk**, olum"
+mek:fruktoz->iddia:2423,SUBSTANTIVE,SUBST:ALAMİK DEVRE+YEM ÖLÇTÜ (FRUKTOZ/LEPTİN YOK); 41155326 JP-14 FRUKTOZ Lİ || SUBST:N YOK); 41155326 JP-14 FRUKTOZ LİPİT BİRİKİMİNİ AZALTTI (ZEBRA BALIĞI/
+mek:fruktoz->iddia:2424,SUBSTANTIVE,"SUBST:ENLİYOR AMA HİPOTALAMUS/FRUKTOZ/LEPTİN/İŞTAH YOK (KANAL DOĞRULAMASI).* || NEG[sonlanımı yok]⚠ **hipotalamus ölçümü yok**, **fruktoz maruziyeti yok**, **leptin/iştah sonlanımı yok** —"
+mek:fruktoz->iddia:2425,SUBSTANTIVE,SUBST:**İNSAN FRUKTOZ + HİPOTALAMİK TAAR1 + LEPTİN/İŞTAH ÜÇLÜSÜ Y || SUBST: ekledi; hiçbir kayıt **fruktoz+hipotalamik TAAR1+leptin/iştah/kilo** 
+mek:fruktoz->iddia:2427,SUBSTANTIVE,SUBST:**FRUKTOZ → HİPOTALAMİK KISSPEPTİN/KISS1R KANALI BOŞ || SUBST:onu) — **temiz fruktoz→hipotalamik kisspeptin birincili yok**. Geniş 1
+mek:fruktoz->iddia:2428,SUBSTANTIVE,"SUBST:T HPG/KARACİĞER/İSKEMİ, FRUKTOZ+HİPOTALAMUS+LEPTİN/İŞTAH YOK (KANAL DO || NEG[sonlanımı yok], spexin (41788558 — T594) — **fruktoz yüklemeli hipotalamik kisspeptin manipülasyonu + le"
+mek:fruktoz->iddia:2429,CONFIRMED_ARTIFACT,"NEG[sonlanımı yok]holojisini iyileştirdi. ⚠ **Fruktoz maruziyeti yok**, **leptin/iştah sonlanımı yok** (HPG/"
+mek:fruktoz->iddia:2430,CONFIRMED_ARTIFACT,"NEG[değil (k12]kompartmanı**, **hipotalamus/fruktoz/leptin/iştah ölçümü yok**. ⚠ Hayvan→insan YASAK (K12e"
+mek:fruktoz->iddia:2432,SUBSTANTIVE,"SUBST:**FRUKTOZ → HİPOTALAMİK PRLR KANALI BOŞ: BAŞLIK 0 Hİ || NEG[değil (k12]ipogonadotropizm (36359843) — **fruktoz+hipotalamus+PRLR ölçümü yok**. ⚠ **Boşluk**, olums"
+mek:fruktoz->iddia:2433,SUBSTANTIVE,"SUBST:İYONU + NPY↑ + YEM↓ AMA FRUKTOZ/LEPTİN YOK (KANAL DOĞRULAMASI).** `fru || NEG[değil (k12]843), **42722665** (aşağıda) — **fruktoz yüklemeli hipotalamik PRLR manipülasyonu + leptin"
+mek:fruktoz->iddia:2434,CONFIRMED_ARTIFACT,"NEG[ölçülmedi]iyet prolaktin/laktasyon, fruktoz YOK**, **leptin ölçülmedi**. ⚠ T609 TH farklı maruziyett || NEG[ölçülmedi]09 TH farklı maruziyette (fruktoz arandı, boşluk) — **birleştirilmez** (K12g); hayvan→insa"
+mek:fruktoz->iddia:2435,SUBSTANTIVE,"SUBST:KTİN-OBEZİTE DERLEMESİ (FRUKTOZ/PRLR BİRİNCİL ÖLÇÜM YOK, D3/E3) (YENİ) || NEG[ölçümü yok]ştah/adiposit/insülin/HPG — ⚠ fruktoz ölçümü yok, hipotalamik PRLR birincil ölçümü yok. ⚠ "
+mek:fruktoz->iddia:2437,SUBSTANTIVE,"SUBST:**FRUKTOZ → HİPOTALAMİK VİSFATİN/NAMPT KANALI BOŞ: B || NEG[değil (k12]D vitamin/saat (41977424) — **fruktoz+hipotalamus+NAMPT ölçümü yok**. ⚠ **Boşluk**, olumsu"
+mek:fruktoz->iddia:2438,SUBSTANTIVE,"SUBST:66/KO ÇALIŞMALARI VAR AMA FRUKTOZ+LEPTİN ÜÇLÜSÜ YOK (KANAL DOĞRULAMASI || NEG[değil (k12]), 31900990/33788980 (aşağıda) — **fruktoz yüklemeli hipotalamik NAMPT manipülasyonu + lep"
+mek:fruktoz->iddia:2442,SUBSTANTIVE,SUBST:**FRUKTOZ → HİPOTALAMİK SORTİLİN/SORT1 KANALI BOŞ: B || NEG[ölçülmedi]ıf) ergen sıçan hipotalamus **fruktoz proteomik** — ⚠ **sortilin ölçülmedi**; diğer hitler
+mek:fruktoz->iddia:2443,SUBSTANTIVE,"SUBST:CİĞER/DİSLİPİDEMİ, FRUKTOZ+HİPOTALAMUS+LEPTİN/İŞTAH YOK (KANAL DOĞRULA || NEG[sonlanımı yok]slipidemi derlemeleri — **fruktoz yüklemeli hipotalamik sortilin manipülasyonu + leptin/iş"
+mek:fruktoz->iddia:2444,CONFIRMED_ARTIFACT,"NEG[değil (k12]partmanı**, **hipotalamus/fruktoz/leptin/iştah ölçümü yok**. ⚠ Hayvan→insan YASAK (K12e); "
+mek:fruktoz->iddia:2445,CONFIRMED_ARTIFACT,"NEG[ölçülmedi]ilin — ayrı molekül**, **fruktoz ölçülmedi**, iştah sonlanımı yok. ⚠ T598/T613 lizozom/NAD"
+mek:fruktoz->iddia:2447,SUBSTANTIVE,"SUBST:**FRUKTOZ → HİPOTALAMİK OMENTİN/ITLN1 KANALI BOŞ: BA || NEG[değil (k12]42), berberin (43027341) — **fruktoz+hipotalamus+omentin ölçümü yok**. ⚠ **Boşluk**, olums"
+mek:fruktoz->iddia:2448,SUBSTANTIVE,"SUBST:L-33/İNTELECTİN-2/MASLD, FRUKTOZ+HİPOTALAMUS+LEPTİN/İŞTAH YOK (KANAL D || NEG[sonlanımı yok]meleri (42352016, 42346373) — **fruktoz yüklemeli hipotalamik omentin manipülasyonu + lept"
+mek:fruktoz->iddia:2449,SUBSTANTIVE,"SUBST:İN-1 ÖLÇTÜ — HİPOTALAMUS/FRUKTOZ/LEPTİN/İŞTAH YOK (YENİ).** 2024 kesit || NEG[ölçülmedi] ⚠ **hipotalamus ölçülmedi**, **fruktoz maruziyeti yok**, **leptin/iştah sonlanımı yok** ("
+mek:fruktoz->iddia:2450,SUBSTANTIVE,SUBST:**İNSAN FRUKTOZ + HİPOTALAMİK OMENTİN + LEPTİN/İŞTAH ÜÇLÜSÜ || SUBST:kledi; hiçbir kayıt **fruktoz+hipotalamik omentin/ITLN1+leptin/iştah/k
+mek:fruktoz->iddia:2452,SUBSTANTIVE,"SUBST:**FRUKTOZ → HİPOTALAMİK ENDOTELİN/EDN1 KANALI BOŞ: B || NEG[değil (k12], BBB glukoz (39822067) — **fruktoz+hipotalamus+endotelin ölçümü yok**. ⚠ **Boşluk**, olum"
+mek:fruktoz->iddia:2453,SUBSTANTIVE,"SUBST:BÖBREK/GLP-1 DERLEMESİ, FRUKTOZ+HİPOTALAMUS+LEPTİN/İŞTAH YOK (KANAL DO || NEG[sonlanımı yok]8), GLP-1 ötesi (42514335) — **fruktoz yüklemeli hipotalamik endotelin manipülasyonu + lep"
+mek:fruktoz->iddia:2454,SUBSTANTIVE,"SUBST:YİNSAPI VAR, ENDOTELİN/FRUKTOZ/LEPTİN YOK), 40315132 TUZ-HİPERTANSİYON || NEG[ölçülmedi] ⚠ **endotelin geçmiyor**, fruktoz ölçülmedi, leptin/iştah yok. 40315132 (2025, D3/E3): tu"
+mek:fruktoz->iddia:2455,SUBSTANTIVE,SUBST:**İNSAN FRUKTOZ + HİPOTALAMİK ENDOTELİN + LEPTİN/İŞTAH ÜÇLÜ || SUBST:kledi; hiçbir kayıt **fruktoz+hipotalamik endotelin/EDN1+leptin/iştah/
+mek:fruktoz->iddia:2457,SUBSTANTIVE,"SUBST:**FRUKTOZ → HİPOTALAMİK TROMBİN/PAR-1 (F2R) KANALI B || NEG[değil (k12]62), POMC/T2D (38397916) — **fruktoz+hipotalamus+trombin/PAR-1 ölçümü yok**. ⚠ **Boşluk**,"
+mek:fruktoz->iddia:2458,SUBSTANTIVE,"SUBST:UDİN/MASLD/ENDOKARDİYAK, FRUKTOZ+HİPOTALAMUS+LEPTİN/İŞTAH YOK (KANAL D || NEG[değil (k12]nsülin reseptörü (41509552) — **fruktoz yüklemeli hipotalamik PAR-1 manipülasyonu + leptin"
+mek:fruktoz->iddia:2459,SUBSTANTIVE,"SUBST:T GLUKOZ DUYUMU (D3/E3, FRUKTOZ/LEPTİN/İŞTAH YOK), 41214287 KARACİĞER- || NEG[ölçülmedi]trombin/PAR-1 geçmiyor**, fruktoz ölçülmedi, leptin/iştah yok. 41214287 (derleme, zaten 1 "
+mek:fruktoz->iddia:2460,SUBSTANTIVE,SUBST:**İNSAN FRUKTOZ + HİPOTALAMİK PAR-1 + LEPTİN/İŞTAH ÜÇLÜSÜ Y || SUBST: ekledi; hiçbir kayıt **fruktoz+hipotalamik trombin/PAR-1+leptin/iştah
+mek:fruktoz->iddia:2462,SUBSTANTIVE,"SUBST:**FRUKTOZ → MEMELİ HİPOTALAMİK SUBSTANS P/TAKYKİNİN  || SUBST:51668 (Drosophila fruktoz devresi), ghrelin (41303478), IBS (39274340)"
+mek:fruktoz->iddia:2463,SUBSTANTIVE,SUBST:OPHILA'DA TAKYKİNİN→Gr43a FRUKTOZ SENSÖRÜ→FRUKTOZ ALIM İSTEĞİ NEDENSEL || SUBST:NİN→Gr43a FRUKTOZ SENSÖRÜ→FRUKTOZ ALIM İSTEĞİ NEDENSEL (KANAL DOĞRULAM
+mek:fruktoz->iddia:2465,SUBSTANTIVE,SUBST:**İNSAN FRUKTOZ + MEMELİ HİPOTALAMİK TAC1 + LEPTİN/İŞTAH ÜÇ || SUBST:ekledi; hiçbir kayıt **fruktoz+memeli hipotalamik substans P/TACR1+lep
+mek:fruktoz->iddia:2467,SUBSTANTIVE,"NEG[ölçülmedi]**FRUKTOZ → HİPOTALAMİK UROKORTİN/UCN1-3/CRHR2 KANALI BOŞ: BAŞ || NEG[değil (k12]inger-Westphal (36561364) — **fruktoz+hipotalamus+urokortin ölçümü yok**. ⚠ **Boşluk**, ol"
+mek:fruktoz->iddia:2468,SUBSTANTIVE,"SUBST:/PTSD/OBEZİTE DERLEMESİ, FRUKTOZ+HİPOTALAMUS+LEPTİN/İŞTAH YOK (KANAL D || NEG[sonlanımı yok]orexin devreleri (39317446) — **fruktoz yüklemeli hipotalamik urokortin manipülasyonu + le"
+mek:fruktoz->iddia:2469,SUBSTANTIVE,"SUBST:ETEYİ İYİLEŞTİRDİ — FRUKTOZ/LEPTİN/İŞTAH YOK (YENİ).** 2024, D2/E2: SP || NEG[sonlanımı yok]P5 etkisini baskıladı. ⚠ **Fruktoz maruziyeti yok**, **leptin/iştah sonlanımı yok** (stres"
+mek:fruktoz->iddia:2471,SUBSTANTIVE,"SUBST:**T619 SENTEZİ: FRUKTOZ→HİPOTALAMİK UROKORTİN TEST EDİLMEDİ — KOMŞU || SUBST: VE METABOLİK DERLEME, FRUKTOZ MARUZİYETİ YOK; İNSAN KÖPRÜSÜ AÇIK.** Ö"
+mek:fruktoz->iddia:2472,SUBSTANTIVE,"SUBST:**FRUKTOZ → HİPOTALAMİK KORTİSTATİN/CST/SSTR KANALI  || NEG[değil (k12]), incretin (33803183) — **fruktoz+hipotalamus+kortistatin ölçümü yok**. ⚠ **Boşluk**, olu"
+mek:fruktoz->iddia:2473,SUBSTANTIVE,"SUBST:ER/NET/PANKREAS/SSTR PET, FRUKTOZ+HİPOTALAMUS+LEPTİN/İŞTAH YOK (KANAL  || NEG[sonlanımı yok]072), SSTR PET/CT (37297914) — **fruktoz yüklemeli hipotalamik kortistatin manipülasyonu +"
+mek:fruktoz->iddia:2474,SUBSTANTIVE,"SUBST:İTE ROLÜNÜ ANLATIYOR, FRUKTOZ/KORTİSTATİN/LEPTİN YOK D3/E3 (YENİ).** 2 || NEG[ölçülmedi]**kortistatin geçmiyor**, **fruktoz ölçülmedi**, **leptin/iştah birincil ölçümü yok**. ✅ S"
+mek:fruktoz->iddia:2477,SUBSTANTIVE,"SUBST:**FRUKTOZ → HİPOTALAMİK ADRENOMEDULLİN/ADM/CALCRL KA || NEG[değil (k12]ikroproteinler (41465308) — **fruktoz+hipotalamus+ADM ölçümü yok**. ⚠ **Boşluk**, olumsuz "
+mek:fruktoz->iddia:2478,SUBSTANTIVE,"SUBST:AH BİRİNCİLLERİ — AMA FRUKTOZ+MAMALİ HİPOTALAMUS+LEPTİN YOK (KANAL DOĞ || SUBST:527, 20596793) — **fruktoz yüklemeli memeli hipotalamik ADM manipülasy"
+mek:fruktoz->iddia:2480,CONFIRMED_ARTIFACT,"NEG[ölçülmedi]DÜLATÖR — AMA HİPOTALAMUS DEĞİL, FRUKTOZ ÖLÇÜLMEDİ (YENİ).** 2023, D2/E2, fare: ADM resept || NEG[ölçülmedi]mus değil (tat tomurcuğu)**, **fruktoz ölçülmedi**, iştah birincil sonlanımı yok. ⚠ Tat→hi"
+mek:fruktoz->iddia:2482,SUBSTANTIVE,"SUBST:**FRUKTOZ → HİPOTALAMİK OBESTATİN/GPR39 KANALI BOŞ:  || NEG[ölçümü yok]478), 42269609 (zaten ledger, fruktoz→hipotalamik yanıt), gut-brain (42525211) — **fruktoz"
+mek:fruktoz->iddia:2483,SUBSTANTIVE,"SUBST:H BİRİNCİLLERİ — AMA FRUKTOZ+MEMELİ HİPOTALAMUS+LEPTİN ÜÇLÜSÜ YOK (KAN || SUBST:17, 30586652) — **fruktoz yüklemeli memeli hipotalamik obestatin manip"
+mek:fruktoz->iddia:2485,CONFIRMED_ARTIFACT,"NEG[ölçülmedi]LAMI — HİPOTALAMUS ÖLÇÜLMEDİ, FRUKTOZ YOK (YENİ).** 2026, D2/E2, HFD fare, 30 gün: obestat || NEG[ölçülmedi]**hipotalamus ölçülmedi**, **fruktoz ölçülmedi** (HFD),periferik/enteroendokrin. ⚠Enteroen"
+mek:fruktoz->iddia:2487,SUBSTANTIVE,"SUBST:**FRUKTOZ → HİPOTALAMİK MİYO-İNOZİTOL/POLİOL-OZMOLİT || NEG[ölçümü yok]pathway"")` → 701 hit: AD fruktoz derlemesi (43043510), redox/GDM (42278286), karob (421239"
+mek:fruktoz->iddia:2488,SUBSTANTIVE,"SUBST:İM BİRİNCİLLERİ — FRUKTOZ/OZMOLİT-İNOZİTOL YOK (KANAL DOĞRULAMASI).**  || NEG[değil (k12] 35483188, 27558934) — **fruktoz yüklemeli hipotalamik miyo-inozitol/ozmolit manipülasyonu"
+mek:fruktoz->iddia:2490,SUBSTANTIVE,SUBST:**İNSAN FRUKTOZ + HİPOTALAMİK MİYO-İNOZİTOL + LEPTİN/İŞTAH  || SUBST:edi; hiçbir kayıt **fruktoz+hipotalamik miyo-inozitol/ozmolit+leptin/i
+mek:fruktoz->iddia:2493,CONFIRMED_ARTIFACT,"NEG[ölçülmedi]); hipotalamik etki karışıma ait, fruktoz ölçülmedi"
+mek:fruktoz->iddia:2494,SUBSTANTIVE,"SUBST:CP1↓ — HİPOTALAMUS/FRUKTOZ/LEPTİN/İŞTAH YOK (YENİ).** 2023, D2/E2: pri || NEG[ölçülmedi]*, hipotalamus ölçülmedi, fruktoz/leptin/iştah yok. ⚠ Adiposit→hipotalamus YASAK (K12e); i"
+mek:fruktoz->iddia:2495,SUBSTANTIVE,SUBST:**İNSAN FRUKTOZ + HİPOTALAMİK TİAMİN + LEPTİN/İŞTAH ÜÇLÜSÜ  || SUBST:etmedi; hiçbir kayıt **fruktoz+hipotalamik tiamin/transketolaz+leptin/
+mek:fruktoz->iddia:2497,SUBSTANTIVE,"SUBST:**FRUKTOZ → HİPOTALAMİK TETRAHİDROBİOPTERİN (BH4/GTP || NEG[değil (k12]biyosentezi (35087957) — **fruktoz+hipotalamus+BH4 ölçümü yok**. ⚠ **Boşluk**, olumsuz son"
+mek:fruktoz->iddia:2498,SUBSTANTIVE,"SUBST:PROPTERİN/ENDOKARİYAK/NO, FRUKTOZ+HİPOTALAMUS+LEPTİN/İŞTAH YOK (KANAL  || NEG[değil (k12]n, NO yaşam seyri (42072081) — **fruktoz yüklemeli hipotalamik BH4 manipülasyonu + leptin/"
+mek:fruktoz->iddia:2499,CONFIRMED_ARTIFACT,"NEG[ölçülmedi] konsantrasyonu ölçülmedi**, **fruktoz/leptin/iştah yok**, **tür dışı (kuş)**. ⚠ Hayvan→in"
+mek:fruktoz->iddia:2500,CONFIRMED_ARTIFACT,"NEG[ölçülmedi]İ MODÜLE EDİYOR — BH4 GEÇMİYOR, FRUKTOZ/LEPTİN ÖLÇÜLMEDİ, D3/E3 (YENİ).** 2026 karşılaştır || NEG[ölçülmedi]ofaktörü olmasına rağmen), **fruktoz/leptin ölçülmedi**, D3/E3 tavanı. ⚠ NOS aktivitesi ≠ "
+mek:fruktoz->iddia:2502,SUBSTANTIVE,"SUBST:**FRUKTOZ → HİPOTALAMİK KALLİKREİN-KİNİN/BRADİKİNİN  || NEG[değil (k12] RAAS derlemeleri — **fruktoz+hipotalamus+bradikinin ölçümü yok**. ⚠ **Boşluk**, olumsuz s"
+mek:fruktoz->iddia:2503,SUBSTANTIVE,"SUBST:HİT B1R KO/ENDOTEL/RAAS, FRUKTOZ+HİPOTALAMUS+LEPTİN/İŞTAH YOK (KANAL D || NEG[değil (k12]ksasyon, RAAS/hipertansiyon — **fruktoz yüklemeli hipotalamik kinin manipülasyonu + leptin"
+mek:fruktoz->iddia:2504,CONFIRMED_ARTIFACT,"NEG[ölçülmedi]i↔yem/glukoz homeostasis. ⚠ **Fruktoz ölçülmedi** (CAF), **hipotalamus ölçülmedi**, **lept"
+mek:fruktoz->iddia:2505,SUBSTANTIVE,"NEG[ölçülmedi]**KOMŞU BİRİNCİL FRUKTOZ VAR AMA KİNİN ÖLÇÜLMEDİ: 40717966 %10 FRUKTOZ 8 HAFTA → || NEG[ölçülmedi]AMA KİNİN ÖLÇÜLMEDİ: 40717966 %10 FRUKTOZ 8 HAFTA → İNSÜLİN DİRENCİ, RAMİPRİL+KETOJENİK Dİ"
+mek:fruktoz->iddia:2506,SUBSTANTIVE,"SUBST:**T626 SENTEZİ: FRUKTOZ→HİPOTALAMİK KALLİKREİN-KİNİN TEST EDİLMEDİ  || NEG[0 hit]ÇALIŞMALARDA (B1R↔YEM/GLUKOZ, FRUKTOZ↔RAMİPRİL/BİLİŞ), İNSAN KÖPRÜSÜ AÇIK.** Ö1/Ö2 boşluk,"
+mek:fruktoz->iddia:2507,SUBSTANTIVE,"SUBST:**FRUKTOZ → HİPOTALAMİK KSİLULÖZ-5-FOSFAT (X5P)/PPP- || SUBST:K 0 HİT, GENİŞ 115 HİT FRUKTOZ/PPP DERLEMESİ — X5P LEDGER'A YENİ (KANA"
+mek:fruktoz->iddia:2508,SUBSTANTIVE,"SUBST:İYOTEKNOLOJİ/MONDO/MASLD, FRUKTOZ+HİPOTALAMUS+LEPTİN/İŞTAH YOK (KANAL  || NEG[sonlanımı yok]625241)**, MASLD derlemeleri — **fruktoz yüklemeli hipotalamik X5P/ChREBP manipülasyonu + "
+mek:fruktoz->iddia:2509,CONFIRMED_ARTIFACT,"NEG[ölçülmedi]*X5P/ChREBP ölçülmedi**, **fruktoz maruziyeti yok**, **leptin ölçülmedi**; FGF21 ledger'da"
+mek:fruktoz->iddia:2512,SUBSTANTIVE,"SUBST:**FRUKTOZ → HİPOTALAMİK NÖROMEDİN U (NMU/NMUR2) KANA || NEG[değil (k12]ı iştah genleri (35853004) — **fruktoz+hipotalamus+NMU ölçümü yok**. ⚠ **Boşluk**, olumsuz"
+mek:fruktoz->iddia:2513,SUBSTANTIVE,SUBST:MUR2 AGONİSTİ KİLO↓ AMA FRUKTOZ+HİPOTALAMUS+LEPTİN YOK (KANAL DOĞRULAM || NEG[değil (k12]s kanseri glikoz (40630951) — **fruktoz yüklemeli hipotalamik NMU/NMUR2 + leptin/iştah son
+mek:fruktoz->iddia:2514,CONFIRMED_ARTIFACT,"NEG[ölçülmedi]rtman+reseptör+iştah/kilo. ⚠ **Fruktoz/leptin ölçülmedi**, insan değil. §A.4: intranazal p"
+mek:fruktoz->iddia:2515,SUBSTANTIVE,"SUBST:İN AKSİ — NMU GEÇMİYOR, FRUKTOZ YOK, D3/E3 (YENİ).** 2026 derleme: obe || NEG[ölçülmedi]eri. ⚠ **NMU/NMUR2 geçmiyor**, **fruktoz ölçülmedi**, derleme tavanı (D3/E3). ⚠ Leptin-mel"
+mek:fruktoz->iddia:2517,SUBSTANTIVE,"SUBST:**FRUKTOZ → HİPOTALAMİK PRRP/GPR10 KANALI BOŞ: BAŞLI || NEG[değil (k12]tah peptitleri (33324348) — **fruktoz+hipotalamus+PRRP ölçümü yok**. ⚠ **Boşluk**, olumsuz"
+mek:fruktoz->iddia:2518,SUBSTANTIVE,"SUBST:DAKLI 465) PRRP ANALOĞU/KO, FRUKTOZ+HİPOTALAMUS+LEPTİN YOK (KANAL DOĞR || NEG[değil (k12] (39755369, 41330374, 39440369) — **fruktoz yüklemeli hipotalamik PRRP + leptin/iştah sonl"
+mek:fruktoz->iddia:2519,CONFIRMED_ARTIFACT,"NEG[ölçülmedi]ILANMASI — HİPOTALAMUS ÖLÇÜLMEDİ, FRUKTOZ/LEPTİN YOK (YENİ).** 2025, D2/E2 fare: **NTS Prl || NEG[ölçülmedi]pı)**, hipotalamus ölçülmedi, **fruktoz/leptin yok**. ⚠ NTS→hipotalamus YASAK (K12e); NMU "
+mek:fruktoz->iddia:2520,SUBSTANTIVE,"SUBST:HİPOTALAMUS/FRUKTOZ/LEPTİN YOK (YENİ).** 41330374 (2026, D2/E2, fare): || NEG[ölçülmedi]amus ölçülmedi**, **fruktoz/leptin yok**, sistemik uygulama/dKO. §A.4: analog protokol **ö"
+mek:fruktoz->iddia:2522,SUBSTANTIVE,"SUBST:**FRUKTOZ → HİPOTALAMİK NÖROKİNİN B (TAC3)/KNDy KANA || NEG[değil (k12] (kaloristatik anahtar) — **fruktoz+hipotalamus+NKB ölçümü yok**. ⚠ Boşluk, olumsuz sonuç "
+mek:fruktoz->iddia:2523,SUBSTANTIVE,"SUBST:/OBEZİTE/PANAX DERLEMESİ, FRUKTOZ+HİPOTALAMUS+LEPTİN/İŞTAH YOK (KANAL  || NEG[değil (k12] iştah peptitleri (35818423) — **fruktoz yüklemeli hipotalamik NKB + leptin/iştah sonlanım"
+mek:fruktoz->iddia:2524,SUBSTANTIVE,"SUBST: NKB/KNDy GEÇMİYOR, FRUKTOZ/LEPTİN/İŞTAH YOK, D3/E3 (YENİ).** 2023 der || NEG[ölçülmedi]⚠ **NKB/KNDy geçmiyor**, **fruktoz/leptin/iştah ölçülmedi**, derleme tavanı (D3/E3); üreme"
+mek:fruktoz->iddia:2525,SUBSTANTIVE,"SUBST:NAZLARI — HİPOTALAMUS/NKB/FRUKTOZ/LEPTİN YOK, D3/E3 (YENİ).** 2024 der || NEG[ölçülmedi]miyor**, **NKB/KNDy geçmiyor**, **fruktoz/leptin/iştah ölçülmedi**, derleme tavanı (D3/E3)"
+mek:fruktoz->iddia:2527,SUBSTANTIVE,"SUBST:**FRUKTOZ → HİPOTALAMİK TİYOREDOKSİN/PEROKSİREDOKSİN || NEG[değil (k12]P⁺ yaşlanma/DR (40907840), fruktoz derlemesi (40549205) — **fruktoz+hipotalamus+TXN/PRDX ö"
+mek:fruktoz->iddia:2528,SUBSTANTIVE,"SUBST:MİKROBİYEL/KANSER/SELENO, FRUKTOZ+HİPOTALAMUS+LEPTİN/İŞTAH YOK (KANAL  || NEG[sonlanımı yok]011, 42574622, 42420622), yüksek fruktoz+selenomethionine (40543467) — **fruktoz yüklemeli"
+mek:fruktoz->iddia:2529,SUBSTANTIVE,"SUBST: 2014, D2/E2 sıçan: %10 fruktoz 10 hafta → hipotalamik insulin sinyali"
+mek:fruktoz->iddia:2530,CONFIRMED_ARTIFACT,"NEG[ölçülmedi]mus+leptin direnci. ⚠ **Fruktoz ölçülmedi** (HFD), **TXN/PRDX ölçülmedi** (SELENOF≠TXNRD a"
+mek:fruktoz->iddia:2532,SUBSTANTIVE,"SUBST:**FRUKTOZ → HİPOTALAMİK PANKREATİK POLİPEPTİT (PP)/N || NEG[değil (k12]93), GLP-1 RA (40191699) — **fruktoz+hipotalamus+PP/Y4 ölçümü yok**. ⚠ **Boşluk**, olumsuz"
+mek:fruktoz->iddia:2533,SUBSTANTIVE,"SUBST: 231) PP ANALOĞU/Y4 YAPISI, FRUKTOZ+HİPOTALAMUS+LEPTİN/İŞTAH YOK (KANA || NEG[değil (k12]4299), [P³]PP kilo↓ (39192525) — **fruktoz yüklemeli hipotalamik PP/Y4 + leptin/iştah sonl"
+mek:fruktoz->iddia:2534,CONFIRMED_ARTIFACT,"NEG[ölçülmedi]UKOZ↓/İNSÜLİN↑ — HİPOTALAMUS/FRUKTOZ/LEPTİN ÖLÇÜLMEDİ (YENİ).** 2024, D2/E2, HFF/STZ fare: || NEG[ölçülmedi]ipotalamus ölçülmedi**, **fruktoz/leptin yok**, sistemik/pankreas odaklı. §A.4: analog pro"
+mek:fruktoz->iddia:2535,SUBSTANTIVE,"SUBST:001) — HİPOTALAMUS/FRUKTOZ/LEPTİN/İŞTAH YOK (YENİ).** 2023, D2/E2 fare || NEG[ölçülmedi]periferik)**, hipotalamus/fruktoz/leptin/iştah ölçülmedi. ⚠ Adiposit→hipotalamus YASAK (K1"
+mek:fruktoz->iddia:2537,SUBSTANTIVE,SUBST:**FRUKTOZ → HİPOTALAMİK SARKOZİN/FOLAT-DÖNGÜSÜ NADPH || NEG[değil (k12]ary formaldehyde (40830331) — **fruktoz+hipotalamus+sarkozin/ALDH1L1 ölçümü yok**. ⚠ **Boş
+mek:fruktoz->iddia:2538,SUBSTANTIVE,"SUBST: KANSER/İMMÜN/ONE-CARBON, FRUKTOZ+HİPOTALAMUS+LEPTİN/İŞTAH YOK (KANAL  || NEG[sonlanımı yok]41088269), one-carbon/kanser — **fruktoz yüklemeli hipotalamik sarkozin/folat döngüsü + le"
+mek:fruktoz->iddia:2539,CONFIRMED_ARTIFACT,"NEG[ölçülmedi]D1L abstract'da geçmiyor**, **fruktoz açıkça ölçülmedi**, **leptin/iştah sonlanımı yok**. "
+mek:fruktoz->iddia:2540,SUBSTANTIVE,"SUBST:ne-carbon geçmiyor**, fruktoz/leptin/iştah yok. 40907840 (2025, D3/E3, || NEG[ölçülmedi]katabolizması — ⚠ **hipotalamus/fruktoz/leptin/iştah ölçülmedi**, derleme tavanı. ⚠ Bu iki"
+mek:fruktoz->iddia:2542,SUBSTANTIVE,"SUBST:**FRUKTOZ → HİPOTALAMİK GASTRİN-SALGISLAYAN PEPTİT ( || NEG[değil (k12] gürültü), GIP (40024571) — **fruktoz+hipotalamus+GRP ölçümü yok**. ⚠ **Boşluk**, olumsuz "
+mek:fruktoz->iddia:2543,SUBSTANTIVE,"SUBST:TALAMİK ANOREKSİ VAR AMA FRUKTOZ+LEPTİN/İŞTAH SONLANIMI YOK (KANAL DOĞ || NEG[değil (k12]P homolog KO→yem↓ (41932562) — **fruktoz maruziyeti/leptin ölçümü yok**. ⚠ **Boşluk**, olu"
+mek:fruktoz->iddia:2544,CONFIRMED_ARTIFACT,"NEG[ölçülmedi]man+anoreksijenik sonlanım. ⚠ **Fruktoz/leptin ölçülmedi**, insan değil; §A.4: infüzyon **"
+mek:fruktoz->iddia:2547,SUBSTANTIVE,"SUBST:**FRUKTOZ → HİPOTALAMİK CGRP/CALCRL-RAMP1 KANALI BOŞ || NEG[değil (k12]ptin sekresyonu (42509824) — **fruktoz+hipotalamus+CGRP ölçümü yok**. ⚠ **Boşluk**, olumsu"
+mek:fruktoz->iddia:2548,SUBSTANTIVE,"SUBST:3 HİT MİGREN/PBN/AMİLİN, FRUKTOZ+HİPOTALAMUS+LEPTİN/İŞTAH YOK (KANAL D || NEG[değil (k12]amilin derlemesi (42557048) — **fruktoz yüklemeli hipotalamik CGRP + leptin/iştah sonlanım"
+mek:fruktoz->iddia:2549,CONFIRMED_ARTIFACT,"NEG[ölçülmedi]n sapı)**, hipotalamus/fruktoz/leptin ölçülmedi. ⚠ GLP-1/GIP katmanları ayrı (K12g); parab"
+mek:fruktoz->iddia:2550,CONFIRMED_ARTIFACT,"NEG[ölçülmedi]LAMIK DISREGÜLASYON + CGRP SİNYALİ — FRUKTOZ/LEPTİN/İŞTAH ÖLÇÜLMEDİ, D3/E3 (YENİ).** 2026  || NEG[ölçülmedi]lamus+CGRP birlikte geçiyor. ⚠ **Fruktoz/leptin/iştah ölçülmedi**, derleme tavanı (D3/E3)."
+mek:fruktoz->iddia:2553,CONFIRMED_ARTIFACT,"NEG[ölçülmedi] yolu olarak geçiyor. ⚠ **Fruktoz ölçülmedi**, hayvan/in vitro, insan değil"
+mek:fruktoz->iddia:2555,SUBSTANTIVE,SUBST:**İNSAN FRUKTOZ + HİPOTALAMİK HCAR1 + LEPTİN/İŞTAH ÜÇLÜSÜ Y || SUBST:üretmedi; hiçbir kayıt **fruktoz+hipotalamik HCAR1/GPR81+leptin/iştah/
+mek:fruktoz->iddia:2557,SUBSTANTIVE,SUBST:**FRUKTOZ → HİPOTALAMİK LXR (NR1H2/NR1H3) KANALI: Ö1 || SUBST:K KEZ DOĞRU — 22836489 %10 FRUKTOZ 6 HAFTA → HİPOTALAMİK LXRα↑/LXRβ↓ Ö
+mek:fruktoz->iddia:2558,SUBSTANTIVE,"SUBST:ASLD/T0901317 DERLEMESİ, FRUKTOZ+HİPOTALAMIK LXR+LEPTİN/İŞTAH SONLANIM || NEG[değil (k12]XR→glikoFAsentez (37138531) — **fruktoz yüklemeli hipotalamik LXR manipülasyonu + leptin/i"
+mek:fruktoz->iddia:2559,CONFIRMED_ARTIFACT,"NEG[ölçülmedi]ontrol grubunda negatif, fruktoz grubunda pozitif korele. ✅ **doğru hipotalamik alt çekird"
+mek:fruktoz->iddia:2560,SUBSTANTIVE,SUBST:**İNSAN FRUKTOZ + HİPOTALAMİK LXR + LEPTİN/İŞTAH ÜÇLÜSÜ YOK
+mek:fruktoz->iddia:2562,SUBSTANTIVE,"SUBST:**FRUKTOZ → HİPOTALAMİK GLUT12/SLC2A12 KANALI BOŞ: B || NEG[değil (k12]ker taşıyıcıları (33008107) — **fruktoz+hipotalamus+GLUT12 ölçümü yok**. ⚠ **Boşluk**, olu"
+mek:fruktoz->iddia:2563,SUBSTANTIVE,"SUBST:OBEZİTE/KANSER DERLEMESİ, FRUKTOZ+HİPOTALAMUS+LEPTİN/İŞTAH YOK (KANAL  || NEG[sonlanımı yok]2 obezite/kanser (38727993), BAT fruktoz alımı (41408829), SLC-ome (41026912) — **fruktoz "
+mek:fruktoz->iddia:2564,SUBSTANTIVE,"SUBST:ĞI↑; HİPOTALAMUS/FRUKTOZ/LEPTİN YOK, D3/E3 (YENİ).** 2025 derleme: GLU || NEG[ölçülmedi]ipotalamus geçmiyor**, **fruktoz/leptin/iştah ölçülmedi**, derleme tavanı (D3/E3); perifer"
+mek:fruktoz->iddia:2565,SUBSTANTIVE,"NEG[ölçülmedi]LNIZCA HİPOTALAMUSTA, AMA GLUT12/FRUKTOZ/LEPTİN ÖLÇÜLMEDİ (YENİ).** 2025, D2/E2: Goto-Kaki || SUBST:ract'da geçmiyor**, fruktoz/leptin/iştah yok. ⚠ T637 LXR kısmi köprüsü"
+mek:fruktoz->iddia:2567,SUBSTANTIVE,"SUBST:**FRUKTOZ → HİPOTALAMİK IRS2 KANALI BOŞ: BAŞLIK 0 Hİ || NEG[değil (k12]977424), ghrelin (41303478) — **fruktoz+hipotalamus+IRS2 ölçümü yok**. ⚠ **Boşluk**, olums"
+mek:fruktoz->iddia:2568,SUBSTANTIVE,"SUBST:YEM AYNI ÇALIŞMADA VAR AMA FRUKTOZ YOK (KANAL DOĞRULAMASI).** `fructos || NEG[değil (k12]KO hipotalamik anti-inflamatuar) — **fruktoz yüklemeli IRS2 manipülasyonu yok**. ⚠ Boşluk,"
+mek:fruktoz->iddia:2569,CONFIRMED_ARTIFACT,"NEG[ölçülmedi]ynı çalışmada**. ⚠ **Fruktoz ölçülmedi**, insan değil; leptin infüzyonu öneri değil (§A.4)"
+mek:fruktoz->iddia:2570,CONFIRMED_ARTIFACT,NEG[ölçülmedi]i**. ✅ IRS2→FoxO1→enerji. ⚠ **Fruktoz ölçülmedi**; ARC = hipotalamik ama «hypothalamus» ke
+mek:fruktoz->iddia:2572,SUBSTANTIVE,"SUBST:**FRUKTOZ → HİPOTALAMİK NÖROMEDİN B (NMB)/NMBR (BB1) || NEG[ölçümü yok]2509824), çoklu-doku tek hücre fruktoz (40349341), RAAS beyni (41883437), ARC açlık transk"
+mek:fruktoz->iddia:2573,SUBSTANTIVE,SUBST:O/GLUKOZ DEĞİŞTİRMEDİ — FRUKTOZ+HİPOTALAMUS+LEPTİN/İŞTAH YOK (KANAL DO || NEG[değil (k12]lamik AgRP/POMC (42736279) — **fruktoz yüklemeli hipotalamik NMB + leptin/iştah sonlanımı 
+mek:fruktoz->iddia:2574,CONFIRMED_ARTIFACT,NEG[ölçülmedi]*. ✅ gerçek olumsuz sonuç. ⚠ **Fruktoz/leptin/hipotalamus ölçülmedi**; «etkiler» yalnızca  || NEG[ölçülmedi]model/koşullar için geçerli — «fruktoz→hipotalamik NMB etkisiz» anlamına gelmez (K12f)
+mek:fruktoz->iddia:2575,SUBSTANTIVE,"SUBST: — NMB/NMBR GEÇMİYOR, FRUKTOZ/İŞTAH YOK (YENİ).** 2010, D2/E2 fare: la || NEG[ölçülmedi]MBR abstract'da geçmiyor**, **fruktoz/iştah ölçülmedi**. ⚠ T639 IRS2/FoxO1 katmanı aktarıl"
+mek:fruktoz->iddia:2577,SUBSTANTIVE,"SUBST:**FRUKTOZ → HİPOTALAMİK CD36 KANALI BOŞ: BAŞLIK 0 Hİ || NEG[değil (k12]943), MASLD (42366306) — **fruktoz+hipotalamus+CD36 ölçümü yok**. ⚠ **Boşluk**, olumsuz so"
+mek:fruktoz->iddia:2578,SUBSTANTIVE,"SUBST:İĞER/ENDOTEL/REPRODUKTİF, FRUKTOZ+HİPOTALAMUS+LEPTİN/İŞTAH YOK (KANAL  || NEG[değil (k12] reproduktif CD36 (42463535) — **fruktoz yüklemeli hipotalamik CD36 + leptin/iştah sonlanı"
+mek:fruktoz->iddia:2579,SUBSTANTIVE,"SUBST:N KUPLET — HİPOTALAMUS/FRUKTOZ/LEPTİN/İŞTAH YOK, D3/E3 (YENİ).** 2026  || NEG[ölçülmedi]⚠ **Hipotalamus geçmiyor**, **fruktoz/leptin/iştah ölçülmedi**, derleme tavanı (D3/E3). ⚠ "
+mek:fruktoz->iddia:2580,CONFIRMED_ARTIFACT,"NEG[ölçülmedi]TON→AgRP↓/CART↑/YEM↓ (9 ATIF) — CD36/FRUKTOZ/HİPOTALAMUS ÖLÇÜLMEDİ (K12g).** 2026, D2/E2 b || NEG[ölçülmedi]. ⚠ **CD36 abstract'da geçmiyor**, fruktoz/leptin/hipotalamus ölçülmedi; **bu kayıt zaten "
+mek:fruktoz->iddia:2582,SUBSTANTIVE,"SUBST:**FRUKTOZ → HİPOTALAMİK FBP1/FBPase KANALI BOŞ: BAŞL || NEG[değil (k12]TO/zebra balığı (41266437) — **fruktoz+hipotalamus+FBP1 ölçümü yok**. ⚠ **Boşluk**, olumsu"
+mek:fruktoz->iddia:2583,SUBSTANTIVE,"SUBST:İNHİBİTÖR/KARACİĞER, FRUKTOZ+HİPOTALAMUS+LEPTİN/İŞTAH YOK (KANAL DOĞRU || NEG[değil (k12]G2 ürik asit (41350584) — **fruktoz yüklemeli hipotalamik FBP1 + leptin/iştah sonlanımı yo"
+mek:fruktoz->iddia:2584,SUBSTANTIVE,"SUBST:TİVİTESİ↑ — FBP1/FRUKTOZ/LEPTİN YOK (YENİ).** 2025, D2/E2 erkek fare:  || NEG[ölçülmedi] ⚠ **FBP1 ölçülmedi**, **fruktoz/leptin yok**. ⚠ FASN/DNL katmanı aktarılmaz (K12g); fare→"
+mek:fruktoz->iddia:2585,SUBSTANTIVE,"SUBST:N GEREKLİ — FBP1/FRUKTOZ/LEPTİN/İŞTAH YOK (YENİ).** 2025, D2/E2 fare:  || NEG[ölçülmedi]⚠ **FBP1 ölçülmedi**, **fruktoz/leptin/iştah yok**, metformin protokol öneri değil (§A.4)."
+mek:fruktoz->iddia:2587,SUBSTANTIVE,SUBST:**FRUKTOZ → HİPOTALAMİK GnIH/RFRP3 KANALI BOŞ: BAŞLI || SUBST:a yüksek-yağ+yüksek-fruktoz diyet + müdahale**; geniş 256 hit dim-ligh
+mek:fruktoz->iddia:2588,SUBSTANTIVE,"SUBST:I BOŞ: 536 HİT ÜREME/STRES, FRUKTOZ+HİPOTALAMUS+LEPTİN/İŞTAH YOK (KANA || SUBST:782176), GIP (40175127), fruktoz/CA1 spine (42082725), miRNA/leptin (3"
+mek:fruktoz->iddia:2590,CONFIRMED_ARTIFACT,"NEG[ölçülmedi]hipotalamik GnIH devresi. ⚠ **Fruktoz/leptin/iştah ölçülmedi**, üreme sonlanımı. ⚠ Üreme→m"
+mek:fruktoz->iddia:2592,SUBSTANTIVE,"SUBST:**FRUKTOZ → HİPOTALAMİK ASETİL-KoA KARBOKSİLAZ (ACC) || SUBST:: Ö1 DOĞRU — 29366380 %20 FRUKTOZ 8 HAFTA → HİPOTALAMİK ACC PROTEİNİ↑,"
+mek:fruktoz->iddia:2593,SUBSTANTIVE,SUBST:RİNCİL KANIT 29366380: %20 FRUKTOZ 8 HAFTA → HİPOTALAMİK ACC PROTEİNİ↑ || SUBST:: RT-PCR/Western; fruktoz grubunda hipotalamik **ACC proteini↑** ama *
+mek:fruktoz->iddia:2594,SUBSTANTIVE,SUBST:K↓→ACC↑→MALONİL-KoA↑→YEM↓; FRUKTOZ GLİKOLİZİN HIZ KISITLAYICISINI ATLA || SUBST:ptitler→yem↓; **fruktoz→yem↑ paradoksu** hızlı ATP ile açıklanıyor. ✅ 
+mek:fruktoz->iddia:2595,SUBSTANTIVE,"SUBST:ŞU: 22585831 (3 ATIF) ip/icv FRUKTOZ→HİPOTALAMİK AMPK+ACC FOSFORİLASYO || SUBST:12, D2/E2: ip/icv fruktoz → hipotalamik AMPK ve **ACC fosforilasyonu↑*"
+mek:fruktoz->iddia:2597,SUBSTANTIVE,"SUBST:**FRUKTOZ → HİPOTALAMİK FASN/FAS: Ö1 DOĞRU AMA KAYNA || SUBST:K PAYLAŞIMLI — 29366380 %20 FRUKTOZ → HİPOTALAMİK FAS↓ (85.9 vs 100), "
+mek:fruktoz->iddia:2598,SUBSTANTIVE,"SUBST:-lipoik asit + yavru %10 fruktoz; **hipotalamusta Npy/Agrp mRNA**, **k"
+mek:fruktoz->iddia:2600,SUBSTANTIVE,"SUBST:C KO → YEM↓/ADİPOZİTE↓ — FRUKTOZ/LEPTİN YOK, YENİ MEKANİZMA DEĞİL (K12 || NEG[ölçülmedi]4 atıf)** — tekrar edilmedi; **fruktoz/leptin ölçülmedi**; hayvan→insan YASAK (K12e)"
+mek:fruktoz->iddia:2602,SUBSTANTIVE,"SUBST:**FRUKTOZ → HİPOTALAMİK ENKEFALİN (PENK/Leu-Met-enke || NEG[değil (k12]POMC türevleri (38397916) — **fruktoz+hipotalamus+enkefalın ölçümü yok**. ⚠ **Boşluk**, ol"
+mek:fruktoz->iddia:2603,SUBSTANTIVE,"SUBST: OPIOID/İŞTAH DERLEMESİ, FRUKTOZ+HİPOTALAMUS+LEPTİN/İŞTAH YOK (KANAL D || NEG[değil (k12]gus reseptörleri (42941429) — **fruktoz yüklemeli hipotalamik enkefalın + leptin/iştah son"
+mek:fruktoz->iddia:2604,SUBSTANTIVE,"SUBST:AĞLI — HİPOTALAMUS/FRUKTOZ/LEPTİN YOK, D3/E3 (YENİ).** 2026 derleme: e || NEG[ölçülmedi]oid↔iştah. ⚠ **Hipotalamus/fruktoz/leptin ölçülmedi**, derleme tavanı (D3/E3). ⚠ β-endorfi"
+mek:fruktoz->iddia:2605,SUBSTANTIVE,"SUBST:SEPTÖRÜ — ENKEFALİN/FRUKTOZ GEÇMİYOR, D3/E3 (YENİ).** 2025 derleme: ob || NEG[ölçülmedi]⚠ **Enkefalin geçmiyor**, **fruktoz ölçülmedi**, derleme tavanı (D3/E3). ⚠ Mevcut POMC/AgR"
+mek:fruktoz->iddia:2607,SUBSTANTIVE,"SUBST:L↓, DAGL1α↓ (sukroz+fruktoz), DAGL1β↑ (fruktoz)**; kilo/adipozite↑ yok || SUBST:+fruktoz), DAGL1β↑ (fruktoz)**; kilo/adipozite↑ yok. ✅ DAG sentez enzi"
+mek:fruktoz->iddia:2608,SUBSTANTIVE,"SUBST:İT KARACİĞER/MASLD/İMMÜN, FRUKTOZ+HİPOTALAMUS+LEPTİN/İŞTAH YOK (KANAL  || NEG[sonlanımı yok]abinoid derlemesi (41096816) — **fruktoz yüklemeli hipotalamik DAG/PKC manipülasyonu + lep"
+mek:fruktoz->iddia:2610,SUBSTANTIVE,SUBST:**İNSAN FRUKTOZ + HİPOTALAMİK DAG/PKC + LEPTİN/İŞTAH ÜÇLÜSÜ
+mek:fruktoz->iddia:2612,SUBSTANTIVE,"SUBST:**FRUKTOZ → HİPOTALAMİK NOSİSEPTİN/PNOC (N/OFQ, NOP) || NEG[değil (k12]inaz nöronları (35303367) — **fruktoz+hipotalamus+PNOC ölçümü yok**. ⚠ **Boşluk**, olumsuz"
+mek:fruktoz->iddia:2613,SUBSTANTIVE,"SUBST:I 531) AĞRI/İMMÜN/DERLEME, FRUKTOZ+HİPOTALAMUS+LEPTİN ÜÇLÜSÜ YOK (KANA || NEG[değil (k12]5), ARC oreksijenik (40707058) — **fruktoz yüklemeli hipotalamik PNOC + leptin/iştah tam ü"
+mek:fruktoz->iddia:2614,CONFIRMED_ARTIFACT,"NEG[ölçülmedi]eptin×iştah aynı çalışmada**. ⚠ **Fruktoz ölçülmedi** (genel diyet), insan değil; hayvan→i"
+mek:fruktoz->iddia:2615,SUBSTANTIVE,"SUBST:C/NOSİSEPTİN GEÇMİYOR, FRUKTOZ/LEPTİN SONLANIMI YOK, D3/E3 (YENİ).** 2 || NEG[ölçülmedi]*PNOC/nociceptin geçmiyor**, **fruktoz/leptin ölçülmedi**, derleme tavanı (D3/E3). ⚠ Mevcu"
+mek:fruktoz->iddia:2617,SUBSTANTIVE,"SUBST:**FRUKTOZ → HİPOTALAMİK PNMT/COMT (KATEKOLAMİN SENTE || NEG[değil (k12]min/karaciğer (35326472) — **fruktoz+hipotalamus+PNMT/COMT ölçümü yok**. ⚠ **Boşluk**, olu"
+mek:fruktoz->iddia:2618,SUBSTANTIVE,"SUBST:AKLI 903) ADRENAL/RVLM/HPA, FRUKTOZ+HİPOTALAMUS+LEPTİN/İŞTAH YOK (KANA || NEG[değil (k12]4), GnRH/kisspeptin (40708701) — **fruktoz yüklemeli hipotalamik PNMT/COMT + leptin/iştah "
+mek:fruktoz->iddia:2619,SUBSTANTIVE,"SUBST:HPA AKSI PROGRAMLANMASI — FRUKTOZ/HİPOTALAMİK İŞTAH/LEPTİN YOK (YENİ). || NEG[ölçülmedi]ı. ✅ komşu (stres ekseni). ⚠ **Fruktoz ölçülmedi**, hipotalamik iştah/leptin sonlanımı yok"
+mek:fruktoz->iddia:2620,SUBSTANTIVE,"SUBST:TİK ÇIKIŞTA — HİPOTALAMUS/FRUKTOZ/LEPTİN/İŞTAH YOK, D3/E3 (YENİ).** 20 || NEG[ölçülmedi]Beyin sapı (RVLM)**, hipotalamus/fruktoz/leptin/iştah ölçülmedi, derleme tavanı (D3/E3). ⚠"
+mek:fruktoz->iddia:2622,SUBSTANTIVE,"SUBST:**FRUKTOZ → HİPOTALAMİK S1P/S1PR KANALI BOŞ: BAŞLIK  || NEG[değil (k12]/lipid mediatör (42534846) — **fruktoz+hipotalamus+S1P ölçümü yok**. ⚠ **Boşluk**, olumsuz"
+mek:fruktoz->iddia:2623,SUBSTANTIVE,"SUBST:74) ADİPOSİT SPHK2/SPNS2, FRUKTOZ+HİPOTALAMUS+LEPTİN/İŞTAH YOK (KANAL  || NEG[değil (k12]ukoz/S1P antiport (42009671) — **fruktoz yüklemeli hipotalamik S1P + leptin/iştah sonlanım"
+mek:fruktoz->iddia:2625,SUBSTANTIVE,"SUBST:İPORTER — HİPOTALAMUS/FRUKTOZ/LEPTİN/İŞTAH YOK (YENİ).** 2026, D2/E2 h || NEG[ölçülmedi]er kompartman**, hipotalamus/fruktoz/leptin/iştah ölçülmedi. ⚠ GLUT/SGLT1 katmanları aktar"
+mek:fruktoz->iddia:2627,SUBSTANTIVE,"SUBST:**FRUKTOZ → HİPOTALAMİK MUSKARİNİK ASETİLKOLİN RESEP || NEG[değil (k12]eptitleri (41479596) — **fruktoz+hipotalamus+mAChR ölçümü yok**. ⚠ **Boşluk**, olumsuz son"
+mek:fruktoz->iddia:2628,SUBSTANTIVE,SUBST:SU VAR AMA MUSKARİNİK/FRUKTOZ YOK (KANAL DOĞRULAMASI).** `fructose AND || NEG[değil (k12]alamik-karaciğer (42517598) — **fruktoz yüklemeli hipotalamik mAChR + leptin/iştah sonlanı
+mek:fruktoz->iddia:2629,CONFIRMED_ARTIFACT,"NEG[ölçülmedi]ör (muskarinik DEĞİL)**, **fruktoz ölçülmedi**; hayvan→insan YASAK (K12e); **α7nAChR zaten"
+mek:fruktoz->iddia:2632,SUBSTANTIVE,SUBST:**FRUKTOZ → HİPOTALAMİK KEMERIN/RARRES2/CMKLR1 KANAL || SUBST:OKİN/MASLD DERLEMESİ — FRUKTOZ KESİŞİMİ YOK (KANAL DOĞRULAMASI).** `TI
+mek:fruktoz->iddia:2633,CONFIRMED_ARTIFACT,"NEG[ölçülmedi]hipotalamus×yem/kilo. ⚠ **Fruktoz/leptin ölçülmedi**, sıçan→insan YASAK (K12e); kronik↑ vs"
+mek:fruktoz->iddia:2637,SUBSTANTIVE,"SUBST:**FRUKTOZ → HİPOTALAMİK PROKINETISIN 2 (PROK2/Bv8, P || NEG[değil (k12]tein yetersizliği (26861190) — **fruktoz+hipotalamus+PROK2 ölçümü yok**. ⚠ **Boşluk**, olu"
+mek:fruktoz->iddia:2638,SUBSTANTIVE,"SUBST:LI 389) TBI/FERTILITE/UYKU, FRUKTOZ+HİPOTALAMUS+LEPTİN/İŞTAH YOK (KANA || NEG[değil (k12]avaş dalga uyku/PROKR2 devresi — **fruktoz yüklemeli hipotalamik PROK2 + leptin/iştah sonl"
+mek:fruktoz->iddia:2639,CONFIRMED_ARTIFACT,"NEG[ölçülmedi]ı, hipotalamus upstream**, **fruktoz/leptin ölçülmedi**, **preprint (D3/E3)**; hayvan→insa"
+mek:fruktoz->iddia:2640,CONFIRMED_ARTIFACT,NEG[ölçülmedi]tman+iştah mekanizması. ⚠ **PROK2/fruktoz/leptin ölçülmedi**; uyku yoksunluğu modeli (fark
+mek:fruktoz->iddia:2642,SUBSTANTIVE,"SUBST:**FRUKTOZ → HİPOTALAMİK İNTERMEDİN/ADM2 KANALI BOŞ:  || NEG[değil (k12]-1/amilin (40706446)** — **fruktoz+hipotalamus+ADM2 ölçümü yok**. ⚠ **Boşluk**, olumsuz so"
+mek:fruktoz->iddia:2643,SUBSTANTIVE,"SUBST:ÜLER/DİYABETİK KARDİYAK, FRUKTOZ+HİPOTALAMUS+LEPTİN/İŞTAH YOK (KANAL D || NEG[değil (k12]6), amilin/CGRP derlemeleri — **fruktoz yüklemeli hipotalamik ADM2 + leptin/iştah sonlanım"
+mek:fruktoz->iddia:2644,SUBSTANTIVE,"SUBST: — HİPOTALAMUS/FRUKTOZ/LEPTİN YOK (YENİ).** 2023, D2/E2 hücre/sıçan da || NEG[ölçülmedi]partman**, hipotalamus/fruktoz/leptin/iştah ölçülmedi; hücre/hayvan→insan YASAK (K12e); SG"
+mek:fruktoz->iddia:2645,SUBSTANTIVE,"SUBST: HİPOTALAMUS/FRUKTOZ/LEPTİN YOK (YENİ).** 2024, D2/E2 fare kalp: inter || NEG[ölçülmedi]rtman**, hipotalamus/fruktoz/leptin/iştah ölçülmedi. ⚠ CPT1A/yağ oksidasyonu katmanı aktar"
+mek:fruktoz->iddia:2647,SUBSTANTIVE,"SUBST:**FRUKTOZ → HİPOTALAMİK OSTEOPONTIN/SPP1 KANALI BOŞ: || NEG[değil (k12]94471), ER stres (41197470) — **fruktoz+hipotalamus+SPP1 ölçümü yok**. ⚠ **Boşluk**, olums"
+mek:fruktoz->iddia:2648,SUBSTANTIVE,SUBST: IEC SPP1 KO/KI + YÜKSEK-FRUKTOZ DİYETİ → MASH — HİPOTALAMUS/LEPTİN/İŞ || NEG[değil (k12]endokrin kemik (42065237) — **fruktoz yüklemeli hipotalamik SPP1 + leptin/iştah sonlanımı 
+mek:fruktoz->iddia:2649,SUBSTANTIVE,"SUBST:YOR — YÜKSEK-YAĞ+YÜKSEK-FRUKTOZ+YÜKSEK-KOLESTEROL DİYETİ, SPP1 IEC KI/ || SUBST:safra asitleri↑. ✅ **fruktoz maruziyeti + SPP1 manipülasyonu + sonlanı"
+mek:fruktoz->iddia:2650,SUBSTANTIVE,"SUBST:İ: 42936480 (8 ATIF) YÜKSEK FRUKTOZ → 5xFAD HİPOTALAMUSunda C3↑ (EPEND || NEG[ölçülmedi]Dİ (K12g).** 2026, D2/E2: yüksek fruktoz C3↑/mikroglial genler; DHA/NR tersine çeviriyor; "
+mek:fruktoz->iddia:2652,SUBSTANTIVE,"SUBST:**FRUKTOZ → HİPOTALAMİK HMOX1/HO-1 KANALI BOŞ: BAŞLI || NEG[değil (k12]), galaninergik (39968178) — **fruktoz+hipotalamus+HO-1 ölçümü yok**. ⚠ **Boşluk**, olumsu"
+mek:fruktoz->iddia:2653,SUBSTANTIVE,"SUBST:OŞ: 5218 HİT (ODAKLI 1467), FRUKTOZ+HO-1 (SİSTEMİK) VE HO-1↔PPP (BÖBRE || NEG[değil (k12]lifenol derlemesi (41978126) — **fruktoz yüklemeli hipotalamik HO-1 + leptin/iştah sonlanı"
+mek:fruktoz->iddia:2654,SUBSTANTIVE,"SUBST:IN → HO-1↑, DEKSAMETAZON+FRUKTOZ GLIKOLİPID BOZUKLUĞUNDA METABOLİK İYİ || SUBST:**; deksametazon+fruktoz GLD modelinde glukoz/lipid, oksidatif durum, "
+mek:fruktoz->iddia:2655,SUBSTANTIVE,"SUBST:OZULMASI — HİPOTALAMUS/FRUKTOZ/LEPTİN YOK, T596 PPP AKTARILMAZ (K12g)  || NEG[ölçülmedi]ntı. ⚠ **Böbrek kompartmanı**, fruktoz/hipotalamus/leptin/iştah ölçülmedi. ⚠ T596 PPP/G6PD"
+mek:fruktoz->iddia:2657,SUBSTANTIVE,"SUBST:**FRUKTOZ → HİPOTALAMİK ALDEHIT OKSIDAZ (AOX1) KANAL || NEG[değil (k12]l (41214144 — zaten kayıtlı) — **fruktoz+hipotalamus+AOX1 ölçümü yok**. ⚠ **Boşluk**, olum"
+mek:fruktoz->iddia:2658,SUBSTANTIVE,"SUBST:0) KANSER/KSEMBİYOTIK/KHK, FRUKTOZ+HİPOTALAMUS+LEPTİN/İŞTAH YOK (KANAL || NEG[değil (k12], sirkadiyen ncRNA (43052496) — **fruktoz yüklemeli hipotalamik AOX1 + leptin/iştah sonlan"
+mek:fruktoz->iddia:2659,CONFIRMED_ARTIFACT,"NEG[ölçülmedi]. ✅ komşu. ⚠ **AOX1 ölçülmedi**, fruktoz/hipotalamus/leptin/iştah sonlanımı bu kayıtta yok"
+mek:fruktoz->iddia:2660,CONFIRMED_ARTIFACT,NEG[yok (k12]I↓/GLUKOZ KULLANIMI↓ (4 ATIF) — AOX1/FRUKTOZ/HİPOTALAMUS YOK (K12g).** 41214144: KHK-depen
+mek:fruktoz->iddia:2661,SUBSTANTIVE,SUBST:**T657 SENTEZİ: FRUKTOZ→HİPOTALAMİK AOX1 TEST EDİLMEDİ — KOMŞULAR H
+mek:fruktoz->iddia:2662,SUBSTANTIVE,"SUBST:**FRUKTOZ → HİPOTALAMİK SREBP2/HMGCR KANALI BOŞ: BAŞ || NEG[değil (k12]9949), astrosit (39201607) — **fruktoz+hipotalamus+SREBP2 ölçümü yok**. ⚠ **Boşluk**, olum"
+mek:fruktoz->iddia:2663,SUBSTANTIVE,"SUBST:KLI 311) KARACİĞER/KANSER, FRUKTOZ+HİPOTALAMUS+LEPTİN/İŞTAH YOK (KANAL || NEG[değil (k12]2415929), astrosit (39214743) — **fruktoz yüklemeli hipotalamik SREBP2 + leptin/iştah sonl"
+mek:fruktoz->iddia:2664,CONFIRMED_ARTIFACT,"NEG[ölçülmedi]YİLEŞTİRİYOR — SREBP2/HMGCR/FRUKTOZ ÖLÇÜLMEDİ (YENİ).** 2025, D2/E2: RSV 200 mg/kg → lepti || NEG[ölçülmedi]EBP2/HMGCR ölçülmedi**, **fruktoz ölçülmedi** (kafeteriya diyet); RSV takviye öneri değil "
+mek:fruktoz->iddia:2665,SUBSTANTIVE,"SUBST:OGENIK GENLER↓ — SREBP2/FRUKTOZ/LEPTİN YOK (YENİ).** 2026, D2/E2: dim  || NEG[ölçülmedi]partman+metabolik gen. ⚠ SREBP2/fruktoz/leptin/iştah yok, mevsimsel model; hayvan→insan YA"
+mek:fruktoz->iddia:2667,SUBSTANTIVE,"SUBST:**FRUKTOZ → HİPOTALAMİK SIRT6 KANALI BOŞ: BAŞLIK 0 H || NEG[değil (k12]utrigeroscience (39178854) — **fruktoz+hipotalamus+SIRT6 ölçümü yok**. ⚠ **Boşluk**, olums"
+mek:fruktoz->iddia:2668,SUBSTANTIVE,"SUBST:3) KARACİĞER/HCC/PANKREAS, FRUKTOZ+HİPOTALAMUS+LEPTİN/İŞTAH YOK (KANAL || NEG[değil (k12]ic asit/sirkadiyen (42384709) — **fruktoz yüklemeli hipotalamik SIRT6 + leptin/iştah sonla"
+mek:fruktoz->iddia:2669,SUBSTANTIVE,"SUBST:YOR — SIRT6 BİLE GEÇMİYOR, FRUKTOZ/HİPOTALAMUS/LEPTİN YOK (YENİ).** 20 || NEG[ölçülmedi]k** (başlık eşleşmesi yanıltıcı), fruktoz/hipotalamus/leptin/iştah ölçülmedi. ⚠ T650 S1P/S"
+mek:fruktoz->iddia:2670,CONFIRMED_ARTIFACT,"NEG[ölçülmedi]✅ kompartman. ⚠ **SIRT6 geçmiyor**, fruktoz/leptin/iştah ölçülmedi; mevcut kayıt korundu, "
+mek:fruktoz->iddia:2672,SUBSTANTIVE,SUBST:**FRUKTOZ → HİPOTALAMİK KALSINEURIN/PPP3CA KANALI BO || NEG[değil (k12] karaciğer-sinir (42169124) — **fruktoz+hipotalamus+kalsineurin ölçümü yok**. ⚠ **Boşluk**
+mek:fruktoz->iddia:2673,SUBSTANTIVE,"SUBST: İMMÜN/TRANSPLANT/BİTKİ, FRUKTOZ+HİPOTALAMUS+LEPTİN/İŞTAH YOK (KANAL D || NEG[değil (k12]res+western diet (42043687) — **fruktoz yüklemeli hipotalamik kalsineurin + leptin/iştah s"
+mek:fruktoz->iddia:2674,CONFIRMED_ARTIFACT,"NEG[ölçülmedi] ⚠ **Kalsineurin geçmiyor**, fruktoz/leptin/iştah ölçülmedi; mevcut kayıt korundu, kalsine"
+mek:fruktoz->iddia:2675,CONFIRMED_ARTIFACT,"NEG[ölçülmedi]alamus ölçülmedi** (FC/HPC), fruktoz/leptin/iştah yok; başlık eşleşmesi yanıltıcı"
+mek:fruktoz->iddia:2677,SUBSTANTIVE,"SUBST:**FRUKTOZ → HİPOTALAMİK mGluR5/GRM5 KANALI BOŞ: BAŞL || NEG[değil (k12]yağ+şeker diyet (41886211) — **fruktoz+hipotalamus+mGluR5 ölçümü yok**. ⚠ **Boşluk**, olum"
+mek:fruktoz->iddia:2678,SUBSTANTIVE,"SUBST:4) DEPRESYON/PFC/SAKKARİN, FRUKTOZ+HİPOTALAMUS+LEPTİN/İŞTAH YOK (KANAL || NEG[değil (k12]k-yağ nörobiyoloji (41154720) — **fruktoz yüklemeli hipotalamik mGluR5 + leptin/iştah sonl"
+mek:fruktoz->iddia:2679,CONFIRMED_ARTIFACT,"NEG[ölçülmedi]partman. ⚠ **mGluR5 geçmiyor**, fruktoz/leptin/iştah ölçülmedi, derleme tavanı (K12g)"
+mek:fruktoz->iddia:2680,SUBSTANTIVE,"NEG[ölçülmedi]medi**, **PFC kompartmanı**, fruktoz/hipotalamus/leptin/iştah yok; sakkarin fruktoz değil; || SUBST:ştah yok; sakkarin fruktoz değil; hayvan→insan YASAK (K12e)"
+mek:fruktoz->iddia:2682,SUBSTANTIVE,"SUBST:**FRUKTOZ → HİPOTALAMİK GABA-A RESEPTÖRÜ KANALI BOŞ: || NEG[0 hit]t: diyet/sinaptik (42193414), fruktoz+stress (39519293 — **zaten 3 atıf**), fruktoz/FTO/GL"
+mek:fruktoz->iddia:2683,SUBSTANTIVE,"SUBST:KLI 2396) OBEZİTE/DERLEME, FRUKTOZ+HİPOTALAMUS+LEPTİN/İŞTAH YOK (KANAL || NEG[değil (k12](42061509), opioid (42512515) — **fruktoz yüklemeli hipotalamik GABA-A + leptin/iştah sonl"
+mek:fruktoz->iddia:2684,SUBSTANTIVE,"SUBST:R EDİLMEDİ: 39519293 YÜKSEK-FRUKTOZ + KRONİK STRES → dişi sıçan mPFC'D || NEG[ölçülmedi] ÖLÇÜLMEDİ (K12g).** 2024, D2/E2: fruktoz+stress mPFC nörodavranış/sinaptik plastisite; ✅ "
+mek:fruktoz->iddia:2687,SUBSTANTIVE,"SUBST:**FRUKTOZ → HİPOTALAMİK KRIPTOKROM (CRY1/CRY2) KANAL || NEG[değil (k12]ğer saat genleri (41104881) — **fruktoz+hipotalamus+CRY ölçümü yok**. ⚠ **Boşluk**, olumsu"
+mek:fruktoz->iddia:2688,SUBSTANTIVE,"SUBST:857) DERLEME/JETLAG/BÖBREK, FRUKTOZ+HİPOTALAMUS+LEPTİN/İŞTAH YOK (KANA || NEG[değil (k12] zaman-kısıtlı yeme (41801605) — **fruktoz yüklemeli hipotalamik CRY + leptin/iştah sonlan"
+mek:fruktoz->iddia:2689,CONFIRMED_ARTIFACT,"NEG[ölçülmedi]YITLI KOMŞU TEKRAR EDİLMEDİ: 40311860 FRUKTOZ+ALAN → SCN'DE Per1 GÜN/GECE FARKI KAYBI + GA || NEG[ölçülmedi]** 2025, D2/E2 sıçan: ✅ kompartman+fruktoz. ⚠ **CRY1/CRY2 ölçülmedi** (abstract'de yok) — "
+mek:fruktoz->iddia:2690,SUBSTANTIVE,"SUBST:ASTALIKLARDA CRY HEDEFLEME — FRUKTOZ/HİPOTALAMUS/LEPTİN/İŞTAH YOK, D3/ || NEG[ölçülmedi]k moleküller. ✅ CRY mekanizma. ⚠ **Fruktoz ölçülmedi**, hipotalamus/leptin/iştah yok, derl"
+mek:fruktoz->iddia:2692,SUBSTANTIVE,"SUBST:**FRUKTOZ → HİPOTALAMİK C/EBPβ/CEBPB KANALI BOŞ: BAŞ || NEG[değil (k12](39506415), AMPK (42934234) — **fruktoz+hipotalamus+C/EBPβ ölçümü yok**. ⚠ **Boşluk**, olu"
+mek:fruktoz->iddia:2693,SUBSTANTIVE,"SUBST: KARACİĞER/MİDE KANSERİ, FRUKTOZ+HİPOTALAMUS+LEPTİN/İŞTAH YOK (KANAL D || NEG[değil (k12], kemerin/CMKLR1 (35711300) — **fruktoz yüklemeli hipotalamik C/EBPβ + leptin/iştah sonlan"
+mek:fruktoz->iddia:2694,CONFIRMED_ARTIFACT,"NEG[ölçülmedi]A + shRNA → yem↓/kilo↓) — C/EBPβ/FRUKTOZ YOK (YENİ).** 2022, D2/E2: ✅ kompartman+iştah. ⚠  || NEG[ölçülmedi]ştah. ⚠ **C/EBPβ ölçülmedi**, **fruktoz ölçülmedi**, leptin yok; kemerin/CMKLR1 ayrı katma"
+mek:fruktoz->iddia:2697,SUBSTANTIVE,"SUBST:**FRUKTOZ → HİPOTALAMİK SEIPIN/BSCL2 KANALI BOŞ: BAŞ || NEG[değil (k12]**), MASLD çocuk (40230708) — **fruktoz+hipotalamus+seipin ölçümü yok**. ⚠ **Boşluk**, olu"
+mek:fruktoz->iddia:2698,SUBSTANTIVE,SUBST:ITAZON KURTARIYOR — FRUKTOZ/LEPTİN YOK (YENİ).** `fructose AND (seipin || NEG[değil (k12]lipodistrofi (42840192) — **fruktoz yüklemeli hipotalamik seipin + leptin/iştah üçlüsü yok
+mek:fruktoz->iddia:2699,CONFIRMED_ARTIFACT,"NEG[ölçülmedi]t aynı çalışmada**. ⚠ **Fruktoz/leptin ölçülmedi**, fare→insan YASAK (K12e); rosiglitazon "
+mek:fruktoz->iddia:2700,CONFIRMED_ARTIFACT,"NEG[ölçülmedi]SLEME DEVRELERİ (1 ATIF) — SEIPIN/FRUKTOZ/LEPTİN ÖLÇÜLMEDİ (K12g).** 2022: talamus paraven || NEG[ölçülmedi]✅ komşu. ⚠ **Seipin geçmiyor**, fruktoz/leptin/iştah ölçülmedi; mevcut kayıt korundu, seip"
+mek:fruktoz->iddia:2702,SUBSTANTIVE,"SUBST:**FRUKTOZ → HİPOTALAMİK BCKDK/BCKDH KANALI BOŞ: BAŞL || NEG[değil (k12]aciğer glukozu (27422516) — **fruktoz+hipotalamus+BCKDK ölçümü yok**. ⚠ **Boşluk**, olumsu"
+mek:fruktoz->iddia:2703,SUBSTANTIVE,"SUBST:AKLI 51) KARACİĞER/KANSER, FRUKTOZ+HİPOTALAMUS+LEPTİN/İŞTAH YOK (KANAL || NEG[değil (k12]163964), BCAA/PCOS (40687583) — **fruktoz yüklemeli hipotalamik BCKDK + leptin/iştah sonla"
+mek:fruktoz->iddia:2704,SUBSTANTIVE,"SUBST:CİĞER GLUKOZ↓ — BCKDK/FRUKTOZ/LEPTİN YOK (YENİ).** 2016, D3/E3 derleme || NEG[ölçülmedi]. ⚠ **BCKDK/BCKDH geçmiyor**, fruktoz/leptin/iştah ölçülmedi, derleme tavanı (K12g)"
+mek:fruktoz->iddia:2707,SUBSTANTIVE,"SUBST:**FRUKTOZ → HİPOTALAMİK LAT1/SLC7A5 KANALI BOŞ: BAŞL || NEG[değil (k12]40151764), SLC-om (41026912) — **fruktoz+hipotalamus+LAT1 ölçümü yok**. ⚠ **Boşluk**, olum"
+mek:fruktoz->iddia:2708,SUBSTANTIVE,"SUBST:) TÜMÖR/BORON/İLAÇ TAŞIMA, FRUKTOZ+HİPOTALAMUS+LEPTİN/İŞTAH YOK (KANAL || NEG[değil (k12]4486), fenilalanin (41970989) — **fruktoz yüklemeli hipotalamik LAT1 + leptin/iştah sonlan"
+mek:fruktoz->iddia:2709,CONFIRMED_ARTIFACT,"NEG[ölçülmedi]METABOLİK/NÖRODEJENERATİF, LAT1/FRUKTOZ/HİPOTALAMUS/LEPTİN ÖLÇÜLMEDİ (YENİ).** 2026, D3/E3 || NEG[ölçülmedi]mşu. ⚠ **LAT1 geçmiyor**, **fruktoz/hipotalamus/leptin/iştah ölçülmedi**, derleme tavanı ("
+mek:fruktoz->iddia:2710,CONFIRMED_ARTIFACT,"NEG[ölçülmedi]İPOTALAMUS+LEPTİN GEÇİYOR — LAT1/FRUKTOZ/İŞTAH ÖLÇÜLMEDİ (YENİ).** 2026, D3/E3 derleme: ti || NEG[ölçülmedi]eptin. ⚠ **LAT1 geçmiyor**, **fruktoz/iştah ölçülmedi**, derleme tavanı (K12g); T... DIO2 "
+mek:fruktoz->iddia:2711,SUBSTANTIVE,"NEG[ölçülmedi]**T667 SENTEZİ: FRUKTOZ→HİPOTALAMİK LAT1 TEST EDİLMEDİ — KOMŞULAR KONSEPTUAL/ || SUBST:iroid/esneklik, LAT1/fruktoz yok (2710). MCT/GLUT/BCAA aktarılmaz (K12"
+mek:fruktoz->iddia:2712,SUBSTANTIVE,"SUBST:**FRUKTOZ → HİPOTALAMİK TMAO KANALI BOŞ: BAŞLIK 0 Hİ || NEG[değil (k12], gut-lung/brain (42769929) — **fruktoz+hipotalamus+TMAO ölçümü yok**. ⚠ **Boşluk**, olums"
+mek:fruktoz->iddia:2713,SUBSTANTIVE,"SUBST:) KARDİYOBÖBREK/GUT-BRAIN, FRUKTOZ+HİPOTALAMUS+LEPTİN/İŞTAH YOK (KANAL || NEG[değil (k12]eart-brain/obezite (42930873) — **fruktoz yüklemeli hipotalamik TMAO + leptin/iştah sonlan"
+mek:fruktoz->iddia:2714,SUBSTANTIVE,"SUBST:ES/BİLİŞ — HİPOTALAMUS/FRUKTOZ/LEPTİN/İŞTAH YOK, D3/E3 (YENİ).** 2026  || NEG[ölçülmedi]⚠ **Hipotalamus geçmiyor**, **fruktoz/leptin/iştah ölçülmedi**, derleme tavanı (K12g)"
+mek:fruktoz->iddia:2715,CONFIRMED_ARTIFACT,"NEG[ölçülmedi] — BU KAYITTA TMAO/HİPOTALAMUS/FRUKTOZ ÖLÇÜLMEDİ (K12g).** ✅ komşu. ⚠ TMAO ölçümü/hipotala || NEG[ölçülmedi]şu. ⚠ TMAO ölçümü/hipotalamus/fruktoz bu kaydın kapsamı dışında; mevcut kayıt korundu, TMA"
+mek:fruktoz->iddia:2717,SUBSTANTIVE,"SUBST:**FRUKTOZ → HİPOTALAMİK ACOT KANALI BOŞ: BAŞLIK 0 Hİ || NEG[değil (k12]nöronal ACOT7 (23459938) — **fruktoz+hipotalamus+ACOT ölçümü yok**. ⚠ **Boşluk**, olumsuz "
+mek:fruktoz->iddia:2718,SUBSTANTIVE,SUBST:ASINI DEĞİŞTİRİYOR — FRUKTOZ+HİPOTALAMUS+LEPTİN/İŞTAH YOK (KANAL DOĞRU || NEG[değil (k12]etabolizması (38183680) — **fruktoz yüklemeli hipotalamik ACOT + leptin/iştah sonlanımı yo
+mek:fruktoz->iddia:2719,CONFIRMED_ARTIFACT,"NEG[ölçülmedi]nı çalışmada**. ⚠ **Fruktoz/hipotalamus/leptin/iştah ölçülmedi**, hayvan→insan YASAK (K12e"
+mek:fruktoz->iddia:2720,SUBSTANTIVE,"SUBST:ansına direnç. ✅ **fruktoz-duyarlı ChREBP↔ACOT11 bağlantısı** (ChREBP  || NEG[yok (k12]T kompartmanı**, hipotalamus/fruktoz/leptin/iştah yok (K12e/K12g)"
+mek:fruktoz->iddia:2722,SUBSTANTIVE,"SUBST:**FRUKTOZ → HİPOTALAMİK LDHA KANALI BOŞ: BAŞLIK 1 Hİ || NEG[değil (k12]p mekanizmaları (42936480) — **fruktoz+hipotalamus+LDHA ölçümü yok**. ⚠ **Boşluk**, olumsu"
+mek:fruktoz->iddia:2723,SUBSTANTIVE,SUBST:485 TÜMÖR HÜCRESİNDE — FRUKTOZ+HİPOTALAMUS+LEPTİN/İŞTAH YOK (KANAL DOĞ || NEG[sonlanımı yok]rbitol/fruktöz/poliyol)** — **fruktoz yüklemeli hipotalamik LDHA + leptin/iştah sonlanımı 
+mek:fruktoz->iddia:2724,SUBSTANTIVE,"SUBST:TEKRAR ÜRETİLMEDİ: 19523445 FRUKTOZ BBB'Yİ GEÇİP 10 DK'DA HİPOTALAMİK  || NEG[ölçülmedi]ÖLÇÜLMEDİ (K12g).** 2009: IP fruktoz hipotalamik laktat↑; laktat AMPK'yi inaktive, ACC→mal"
+mek:fruktoz->iddia:2725,SUBSTANTIVE,"SUBST:8485 (2026) LDHA SORBITOL/FRUKTOZ KATALİTİK AKTİVİTESİ GÖSTERİYOR, POL || SUBST:ol oksidasyonu + fruktoz reduksiyonu katalizliyor (37°C'de ölçülebilir"
+mek:fruktoz->iddia:2727,SUBSTANTIVE,"SUBST:**FRUKTOZ → HİPOTALAMİK XO/XDH KANALI BOŞ: BAŞLIK 0  || NEG[0 hit]tarma (38960035), endojen fruktoz/Alzheimer (43043510), serum ürik asit/ADHD (41770751) — "
+mek:fruktoz->iddia:2728,SUBSTANTIVE,"SUBST:PURİNOL/FEBUXOSTAT/KO, AMA FRUKTOZ+HİPOTALAMUS+XO+LEPTİN/İŞTAH YOK (KA || NEG[değil (k12]ellüler piruvat/XO (40768486) — **fruktoz yüklemeli hipotalamik XO + leptin/iştah sonlanım"
+mek:fruktoz->iddia:2729,SUBSTANTIVE,"SUBST:LU KILIÇ» — HİPOTALAMUS/FRUKTOZ/LEPTİN/İŞTAH YOK, D3/E3 (YENİ).** 2025 || NEG[ölçülmedi]komşu (nöral). ⚠ **Hipotalamus/fruktoz/leptin/iştah ölçülmedi**, derleme tavanı (K12g)"
+mek:fruktoz->iddia:2731,SUBSTANTIVE,SUBST:**T671 SENTEZİ: FRUKTOZ→HİPOTALAMİK XO TEST EDİLMEDİ — EN GÜÇLÜ FEN || SUBST: (K12e); MSG→fruktoz aktarımı YASAK (K12g). H03/Z4 değişmedi. §A.4: ön
+mek:fruktoz->iddia:2732,SUBSTANTIVE,"SUBST:**FRUKTOZ → HİPOTALAMİK GLS KANALI BOŞ: BAŞLIK 0 HİT || NEG[değil (k12]0473 — **zaten kayıtlı**) — **fruktoz+hipotalamus+GLS ölçümü yok**. ⚠ **Boşluk**, olumsuz "
+mek:fruktoz->iddia:2733,SUBSTANTIVE,SUBST:TEYİ ETKİLİYOR — FRUKTOZ+HİPOTALAMUS+LEPTİN/İŞTAH YOK (KANAL DOĞRULAMA || NEG[sonlanımı yok]trofil GLS/obezite) — **fruktoz yüklemeli hipotalamik GLS + leptin/iştah sonlanımı yok**. 
+mek:fruktoz->iddia:2737,SUBSTANTIVE,"SUBST:**FRUKTOZ → HİPOTALAMİK AKR1B10 KANALI BOŞ: BAŞLIK 0 || NEG[değil (k12]*), kanser lipit (22937213) — **fruktoz+hipotalamus+AKR1B10 ölçümü yok**. ⚠ **Boşluk**, ol"
+mek:fruktoz->iddia:2738,SUBSTANTIVE,"SUBST:AKLI 27) KANSER/METABOLİK, FRUKTOZ+HİPOTALAMUS+LEPTİN/İŞTAH YOK (KANAL || NEG[değil (k12]9), NAFLD sekretom (36441472) — **fruktoz yüklemeli hipotalamik AKR1B10 + leptin/iştah son"
+mek:fruktoz->iddia:2739,CONFIRMED_ARTIFACT,"NEG[ölçülmedi]e. ⚠ **AKR1B10 geçmiyor**, **fruktoz/leptin/iştah ölçülmedi** (K12g)"
+mek:fruktoz->iddia:2740,CONFIRMED_ARTIFACT,"NEG[yok (k12]partmanı**, hipotalamus/fruktoz/leptin/iştah yok (K12e/K12g); sorbinil/rutin öneri değil ("
+mek:fruktoz->iddia:2742,SUBSTANTIVE,"SUBST:**FRUKTOZ → HİPOTALAMİK DGAT1/DGAT2 KANALI BOŞ: BAŞL || SUBST:), çok-doku tek-hücre fruktoz/HFHS (40349341 — **zaten kayıtlı**), koy"
+mek:fruktoz->iddia:2743,SUBSTANTIVE,"SUBST:534) KARACİĞER/YAĞ/KANSER, FRUKTOZ+HİPOTALAMUS+LEPTİN/İŞTAH YOK; TITLE || NEG[değil (k12]in/karaciğer (41424854) — **fruktoz yüklemeli hipotalamik DGAT + leptin/iştah sonlanımı yo"
+mek:fruktoz->iddia:2744,SUBSTANTIVE,"NEG[ölçülmedi]KU TEK-HÜCRE — HİPOTALAMİK NÖRONLAR FRUKTOZA DUYARLI, SINAPTİK REMODEL; DGAT ÖLÇÜLMEDİ (9  || SUBST: **hipotalamik nöronlar fruktoza duyarlı**, HFHS adiposit/makrofaj yan"
+mek:fruktoz->iddia:2745,CONFIRMED_ARTIFACT,"NEG[ölçülmedi]te. ⚠ **DGAT geçmiyor**, fruktoz/leptin/iştah ölçülmedi (K12g); AMPK katmanı zaten kapsanm"
+mek:fruktoz->iddia:2747,SUBSTANTIVE,"SUBST:**FRUKTOZ → HİPOTALAMİK PANX1 KANALI BOŞ: BAŞLIK 0 H || NEG[değil (k12]t reseptör/beyin (28672790) — **fruktoz+hipotalamus+PANX1 ölçümü yok**. ⚠ **Boşluk**, olum"
+mek:fruktoz->iddia:2748,SUBSTANTIVE,SUBST:OZ — HİPOTALAMUS/FRUKTOZ/LEPTİN/İŞTAH YOK (KANAL DOĞRULAMASI).** `fruc || NEG[sonlanımı yok](Panx1 KO/obezite)** — **fruktoz yüklemeli hipotalamik PANX1 + leptin/iştah sonlanımı yok*
+mek:fruktoz->iddia:2749,CONFIRMED_ARTIFACT,"NEG[yok (k12]n**, hipotalamus/fruktoz/leptin/iştah yok (K12e/K12g)"
+mek:fruktoz->iddia:2751,SUBSTANTIVE,SUBST:**T675 SENTEZİ: FRUKTOZ→HİPOTALAMİK PANX1 TEST EDİLMEDİ — PANX1↔OBE
+mek:fruktoz->iddia:2752,SUBSTANTIVE,"SUBST:**FRUKTOZ → HİPOTALAMİK ADORA1 KANALI BOŞ: BAŞLIK 0  || NEG[değil (k12]CR hepatosit (33076386) — **fruktoz+hipotalamus+ADORA1 ölçümü yok**. ⚠ **Boşluk**, olumsuz"
+mek:fruktoz->iddia:2753,SUBSTANTIVE,"SUBST:HİPOTERMİ/HİBERNASYON, FRUKTOZ+HİPOTALAMUS+LEPTİN/İŞTAH YOK (KANAL DOĞ || NEG[değil (k12]60457 (pankreas ADORA1)** — **fruktoz yüklemeli hipotalamik ADORA1 + leptin/iştah sonlanım"
+mek:fruktoz->iddia:2754,CONFIRMED_ARTIFACT,"NEG[ölçülmedi]lmedi/manipüle edilmedi**, fruktoz/leptin yok; mevcut kayıt korundu, ADORA1 katmanına akta"
+mek:fruktoz->iddia:2755,SUBSTANTIVE,"NEG[yok (k12]reas/periferik**, hipotalamus/fruktoz/iştah yok (K12e/K12g). 40452923 (D3/E3): hipotalamus || SUBST:k derlemesi, ADORA1/fruktoz/leptin yok. 41836163 (D2/E2): enerji içece"
+mek:fruktoz->iddia:2756,SUBSTANTIVE,SUBST:**T676 SENTEZİ: FRUKTOZ→HİPOTALAMİK ADORA1 TEST EDİLMEDİ — A1R KAYI
+mek:fruktoz->iddia:2757,SUBSTANTIVE,"SUBST:**FRUKTOZ → HİPOTALAMİK PER2 KANALI BOŞ: BAŞLIK 0 Hİ || NEG[değil (k12]vitamin D/saat (41977424) — **fruktoz+hipotalamus+PER2 ölçümü yok**. ⚠ **Boşluk**, olumsuz"
+mek:fruktoz->iddia:2758,SUBSTANTIVE,NEG[sonlanımı yok] derlemesi (42842099) — **fruktoz yüklemeli hipotalamik PER2 + leptin/iştah sonlanımı yok* || SUBST:OĞRULAMASI).** `fructose AND PER2 AND (knockout OR mutant OR leptin OR
+mek:fruktoz->iddia:2762,SUBSTANTIVE,"SUBST:**FRUKTOZ → HİPOTALAMİK MSTN/GDF8 KANALI BOŞ: BAŞLIK || NEG[değil (k12]ASLD interorgan (42792691) — **fruktoz+hipotalamus+MSTN ölçümü yok**. ⚠ **Boşluk**, olumsu"
+mek:fruktoz->iddia:2763,SUBSTANTIVE,"SUBST: 750) KAS/GDF8-BİMAGRUMAB, FRUKTOZ+HİPOTALAMUS+LEPTİN/İŞTAH YOK (KANAL || NEG[değil (k12]onksiyon derlemesi (40452923) — **fruktoz yüklemeli hipotalamik MSTN + leptin/iştah sonlan"
+mek:fruktoz->iddia:2764,SUBSTANTIVE,"SUBST:SEKRETE FAKTÖRLER — MSTN/FRUKTOZ/HİPOTALAMUS/LEPTİN YOK, D3/E3 (YENİ). || NEG[ölçülmedi](miyokin). ⚠ **MSTN geçmiyor**, fruktoz/hipotalamus/leptin/iştah ölçülmedi, derleme tavanı"
+mek:fruktoz->iddia:2765,CONFIRMED_ARTIFACT,"NEG[ölçülmedi] HORMONAL/NEURONAL GİRDİLER — MSTN/FRUKTOZ/LEPTİN ÖLÇÜLMEDİ, D3/E3 (YENİ).** 2026 derleme: || NEG[ölçülmedi]ompartman. ⚠ **MSTN geçmiyor**, fruktoz/leptin/iştah ölçülmedi, derleme tavanı (K12g)"
+mek:fruktoz->iddia:2767,SUBSTANTIVE,SUBST:**FRUKTOZ → HİPOTALAMİK FXR KANALI BOŞ: BAŞLIK 0 HİT || NEG[değil (k12]obiyota/insülin (42688768) — **fruktoz+hipotalamus+FXR ölçümü yok**. ⚠ **Boşluk** (fruktoz
+mek:fruktoz->iddia:2768,SUBSTANTIVE,SUBST: HİPOTALAMİK FXR KO — FRUKTOZ+LEPTİN/İŞTAH YOK (KANAL DOĞRULAMASI).**  || NEG[değil (k12]93 (hipotalamik FXR KO)** — **fruktoz yüklemeli hipotalamik FXR + leptin/iştah sonlanımı y
+mek:fruktoz->iddia:2769,CONFIRMED_ARTIFACT,"NEG[ölçülmedi]mada**. ⚠ **Fruktoz ölçülmedi**, **leptin/iştah ölçülmedi**; hayvan→insan YASAK (K12e); **"
+mek:fruktoz->iddia:2772,SUBSTANTIVE,"SUBST:**FRUKTOZ → HİPOTALAMİK FOXA2 KANALI BOŞ: BAŞLIK 0 H || NEG[değil (k12]MASLD hedefleri (42535799) — **fruktoz+hipotalamus+FOXA2 ölçümü yok**. ⚠ **Boşluk**, olums"
+mek:fruktoz->iddia:2773,SUBSTANTIVE,"SUBST:KARACİĞER/PANKREAS/KANSER, FRUKTOZ+HİPOTALAMUS+LEPTİN/İŞTAH YOK (KANAL || NEG[değil (k12]929), maternal DHA (41798834) — **fruktoz yüklemeli hipotalamik FOXA2 + leptin/iştah sonla"
+mek:fruktoz->iddia:2774,CONFIRMED_ARTIFACT,"NEG[yok (k12]/hava yolu), hipotalamus/fruktoz/leptin/iştah yok (K12e/K12g); zencefil/imipramin öneri de"
+mek:fruktoz->iddia:2775,CONFIRMED_ARTIFACT,"NEG[ölçülmedi]RİYONİK YENİDEN KABLOLAMA — FOXA2/FRUKTOZ/LEPTİN/İŞTAH ÖLÇÜLMEDİ, D3/E3 (YENİ).** 2026 der || NEG[ölçülmedi] komşu. ⚠ **FOXA2 geçmiyor**, fruktoz/leptin/iştah ölçülmedi, derleme tavanı (K12g)"
+mek:fruktoz->iddia:2777,SUBSTANTIVE,"SUBST:**FRUKTOZ → HİPOTALAMİK NR4A1 KANALI BOŞ: BAŞLIK 0 H || NEG[değil (k12] homeostasis (33328994) — **fruktoz+hipotalamus+NR4A1 ölçümü yok**. ⚠ **Boşluk**, olumsuz "
+mek:fruktoz->iddia:2778,SUBSTANTIVE,"SUBST:OFAJ/GRANULOZA/MİKROGLİA, FRUKTOZ+HİPOTALAMUS+LEPTİN/İŞTAH YOK (KANAL  || NEG[değil (k12]oglia inflamasyon (41948460) — **fruktoz yüklemeli hipotalamik NR4A1 + leptin/iştah sonlan"
+mek:fruktoz->iddia:2779,SUBSTANTIVE,"SUBST:OBEZİTE — HİPOTALAMUS/FRUKTOZ/LEPTİN/İŞTAH YOK, D3/E3 (YENİ).** 2020 d || NEG[ölçülmedi]ptual komşu. ⚠ **Hipotalamus/fruktoz/leptin/iştah ölçülmedi**, derleme tavanı (K12g)"
+mek:fruktoz->iddia:2780,CONFIRMED_ARTIFACT,"NEG[yok (k12]tman**, hipotalamus/fruktoz/leptin/iştah yok (K12e/K12g); **41714323** (D2/E2) mediobazal "
+mek:fruktoz->iddia:2782,SUBSTANTIVE,"SUBST:**FRUKTOZ → HİPOTALAMİK TFE3 KANALI BOŞ: BAŞLIK 0 Hİ || NEG[değil (k12]m/aralıklı açlık (30215867) — **fruktoz+hipotalamus+TFE3 ölçümü yok**. ⚠ **Boşluk**, olums"
+mek:fruktoz->iddia:2783,SUBSTANTIVE,"SUBST:) HEPATİK/KANSER/LİZOZOM, FRUKTOZ+HİPOTALAMUS+LEPTİN/İŞTAH YOK (KANAL  || NEG[değil (k12]15), **43052329 (TFE3-NDD)** — **fruktoz yüklemeli hipotalamik TFE3 + leptin/iştah sonlanı"
+mek:fruktoz->iddia:2784,SUBSTANTIVE,"SUBST:POTALAMUS/FRUKTOZ/LEPTİN YOK (YENİ).** 2026, D2/E2 insan kaynaklı fibr || NEG[yok (k12]nı**, hipotalamus/fruktoz/leptin/iştah yok (K12e/K12g); nörogelişimsel bağlam hipotalamus "
+mek:fruktoz->iddia:2785,SUBSTANTIVE,"SUBST: — HİPOTALAMUS/FRUKTOZ/LEPTİN YOK (YENİ).** 2026, D2/E2: hepatik safra || NEG[yok (k12]artmanı**, hipotalamus/fruktoz/leptin/iştah yok (K12e/K12g)"
+mek:fruktoz->iddia:2787,SUBSTANTIVE,SUBST:**FRUKTOZ → HİPOTALAMİK EGR1 KANALI BOŞ: BAŞLIK 0 Hİ || SUBST:8 HİT SİRKADİYEN/MASLD/FRUKTOZ-NÖRODAVRANIŞ DERLEMESİ — IMMEDIATE-EARL
+mek:fruktoz->iddia:2788,SUBSTANTIVE,"SUBST:T (ODAKLI 758), 39519293 FRUKTOZ→mPFC EGR1↑ ÖLÇTÜ — AMA YANLIŞ KOMPART || NEG[sonlanımı yok]gılama bozukluğu (42811021) — **fruktoz yüklemeli hipotalamik EGR1 + leptin/iştah sonlanım"
+mek:fruktoz->iddia:2789,SUBSTANTIVE,SUBST:**KRİTİK KALİBRASYON — FRUKTOZ+EGR1 BİRİNCİLDE ÖLÇÜLDÜ AMA ZATEN KAYIT || SUBST: 39519293 (2024) YÜKSEK-FRUKTOZ ± KRONİK STRES → DİŞI SIÇAN mPFC'DE Eg
+mek:fruktoz->iddia:2790,CONFIRMED_ARTIFACT,"NEG[ölçülmedi]yor** (CtBP2 katmanı, ayrı), fruktoz/leptin ölçülmedi (K12g)"
+mek:fruktoz->iddia:2792,SUBSTANTIVE,"SUBST:**FRUKTOZ → HİPOTALAMİK HMGB1 KANALI BOŞ: BAŞLIK 0 H || NEG[değil (k12]FT/hipokampus (42971434) — **fruktoz+hipotalamus+HMGB1 ölçümü yok**. ⚠ **Boşluk**, olumsuz"
+mek:fruktoz->iddia:2793,SUBSTANTIVE,SUBST:MetS HİPOKAMPUSU) — FRUKTOZ+HİPOTALAMUS+LEPTİN/İŞTAH YOK (KANAL DOĞRUL || NEG[sonlanımı yok]s-karaciğer (42517598) — **fruktoz yüklemeli hipotalamik HMGB1 + leptin/iştah sonlanımı yo
+mek:fruktoz->iddia:2795,CONFIRMED_ARTIFACT,"NEG[ölçülmedi]MUS ÇİFT YÖNLÜ HOMEOSTAZ — HMGB1/FRUKTOZ/LEPTİN/İŞTAH ÖLÇÜLMEDİ, D3/E3 (YENİ).** 2025 derl || NEG[ölçülmedi]tman). ⚠ **HMGB1 geçmiyor**, fruktoz/leptin/iştah ölçülmedi, derleme tavanı (K12g)"
+mek:hipotalamus->iddia:2108,SUBSTANTIVE,SUBST:); karaciğer/**hipotalamus**/vWAT'ta leptın sinyali. **Her iki şeker d || SUBST:karaciğer ve **hipotalamusta leptın direnci** indükledi; **yalnızca fr
+mek:hipotalamus->iddia:2109,SUBSTANTIVE,SUBST:yüksek fruktoz → hipotalamusta **19 farklı protein**; ↓mitokondriyal s
+mek:hipotalamus->iddia:2114,NO_KEYWORD,
+mek:hipotalamus->iddia:2115,NO_KEYWORD,
+mek:hipotalamus->iddia:2118,SUBSTANTIVE,SUBST:tin OR appetite OR hypothalamus)` → **0 çalışma**; `leptin AND obesity
+mek:hipotalamus->iddia:2119,SUBSTANTIVE,SUBST:and degradation of hypothalamic endocannabinoids»*: sıçanlara 1 hafta 
+mek:hipotalamus->iddia:2122,SUBSTANTIVE,"SUBST:nkreas = periferik, hipotalamus/eCB değil"
+mek:hipotalamus->iddia:2139,SUBSTANTIVE,SUBST:r aktivitede hafif ↑; **hipotalamus + beyin sapında orexin A ve dopami
+mek:hipotalamus->iddia:2145,SUBSTANTIVE,"SUBST:zla AMPK-P **lateral hipotalamus, PVN ve arkuat çekirdekte**; **nedens"
+mek:hipotalamus->iddia:2151,CONFIRMED_ARTIFACT,"NEG[yok (k12]zu. ⚠ **Serum + striatum**, hipotalamus **değil**; davranış sonlanımı iştah/kilo değil; ke"
+mek:hipotalamus->iddia:2152,SUBSTANTIVE,"SUBST:. ⚠ **Hipokampus**, hipotalamus değil → T544'teki «BDNF yükseltme yoll"
+mek:hipotalamus->iddia:2164,SUBSTANTIVE,"SUBST: **Hipokampus**, hipotalamus değil; sonlanım **nöbet duyarlılığı**, iş"
+mek:hipotalamus->iddia:2173,CONFIRMED_ARTIFACT,NEG[yok (k12]luyla komşu ama farklı kompartman; hipotalamusa aktarım yok (K12e)
+mek:hipotalamus->iddia:2177,SUBSTANTIVE,SUBST:ngini diyet ± ceviz; hipotalamus/hipokampusta GLUT1/2/3 proteinleri. F || SUBST:erently regulate rat hypothalamic and hippocampal glucose transporters
+mek:hipotalamus->iddia:2182,SUBSTANTIVE,"SUBST:tüketen kemirici, **hipotalamus + hipokampus transkriptom + epigenom d || SUBST:ruktoz içenlerde**, hipotalamusta fruktoz koşulunda **metabolik yollar"
+mek:hipotalamus->iddia:2183,SUBSTANTIVE,SUBST: *«Betaine recovers hypothalamic neural injury by inhibiting astroglio
+mek:hipotalamus->iddia:2187,SUBSTANTIVE,"SUBST:permeability)` → 3 ama hipotalamus-spesifik birincil çalışma yok; `fru || NEG[değil (k12]155 protein. ⚠ **Beyin geneli**, hipotalamus ayrımı yok; **karma diyet** → fruktoz izole e"
+mek:hipotalamus->iddia:2189,CONFIRMED_ARTIFACT,"NEG[yok (k12]iyileştirdi. ⚠ **Hipokampus**, hipotalamus değil → aktarım yok (K12e); 35565849'ta kronik "
+mek:hipotalamus->iddia:2194,SUBSTANTIVE,SUBST:SI.** `fructose + hypothalamus + (neurogenesis/DCX/BrdU/neural stem ce || SUBST: `high fructose + hypothalamus + (neuronal survival/damage/degeneratio
+mek:hipotalamus->iddia:2198,SUBSTANTIVE,"NEG[değil (k12]i **beyin sapı + hepatovagal**, hipotalamus **değil** → K12e ile aktarılmaz; boşluk kaydı, || SUBST: 1994).** `fructose + hypothalamus + (α7nAChR/CHRNA7/acetylcholine rec"
+mek:hipotalamus->iddia:2203,SUBSTANTIVE,"SUBST:s»*: inkübe sıçan hipotalamusu; ortamdan glukoz çıkarılması → SRIF **7 || NEG[ölçülmedi]rdü (maks 14 mM). ⚠ İnkübe hipotalamus, in vitro, 1989; iştah/kilo ölçülmedi (K12f); T561 "
+mek:hipotalamus->iddia:2204,CONFIRMED_ARTIFACT,NEG[yok (k12]*değil** → periferik/karaciğer → hipotalamus aktarımı yok (K12e) || NEG[0 hit]ANAL DOĞRULAMASI).** `fructose + hypothalamus + (neurotensin OR NTSR)` → **0 hit**; `fruct
+mek:hipotalamus->iddia:2207,SUBSTANTIVE,"SUBST:enleme entegrasyonu → **hipotalamus, karaciğer ve beyaz adipoz dokuda  || NEG[ölçülmedi]— ağ tahmini düzeyinde; hepatosit→hipotalamus aktarımı yok (K12e); insan zenginleşmesi gen"
+mek:hipotalamus->iddia:2210,SUBSTANTIVE,SUBST:AMASI).** `fructose + hypothalamus + (AdipoR1/AdipoR2/IGF1R/IGF-1 rece
+mek:hipotalamus->iddia:2212,SUBSTANTIVE,"SUBST:ling defect in the hypothalamus of high fructose-fed rats»*: sıçan, %1"
+mek:hipotalamus->iddia:2214,CONFIRMED_ARTIFACT,"NEG[yok (k12]letti. ⚠ **Böbrek/karaciğer**, hipotalamus **değil** → T548 ürik asit koluyla komşu, hipot || NEG[yok (k12] T548 ürik asit koluyla komşu, hipotalamusa aktarım yok (K12e); §A.4: GW0742 öneri değil"
+mek:hipotalamus->iddia:2217,SUBSTANTIVE,SUBST:ULAMASI).** `fructose + hypothalamus + (ferroptosis OR GPX4 OR SLC7A11 || SUBST:ması yok**; `fructose + hypothalamus + (pyroptosis OR GSDMD OR gasderm
+mek:hipotalamus->iddia:2218,CONFIRMED_ARTIFACT,"NEG[değil (k12]belirteçleri**. ⚠ Hipokampus, hipotalamus değil (K12e); T555 hipokampal nörojenez (2152) i"
+mek:hipotalamus->iddia:2223,SUBSTANTIVE,SUBST:intake via the hypothalamic AMP kinase/malonyl-CoA signaling pathway»*
+mek:hipotalamus->iddia:2227,SUBSTANTIVE,"SUBST:RULAMASI).** `fructose + hypothalamus + (glycogen OR glycogen synthase || SUBST:ODY:""fructose"" AND BODY:""hypothalamic glycogen""` → 2 (32525610 ilaç mo"
+mek:hipotalamus->iddia:2233,SUBSTANTIVE,"SUBST:enler: `fructose AND hypothalamus AND PINK1` → 115 hit (derleme/nörode || NEG[0 hit]serebral/MASLD), `fructose AND hypothalamus AND lysosome` → 330 hit (içinde **zaten kayıtl"
+mek:hipotalamus->iddia:2236,CONFIRMED_ARTIFACT,"NEG[0 hit]boşluk, Ö3 doğru. (i) fruktoz+hipotalamus+DRP1/füzyon → 0 hit, başarılı sorgu (2232); (ii)"
+mek:hipotalamus->iddia:2239,CONFIRMED_ARTIFACT,"NEG[yok (k12]*, fruktoz **değil**, hipotalamus **değil** → T570 laktat eksenine komşu, aktarım yok (K12"
+mek:hipotalamus->iddia:2241,CONFIRMED_ARTIFACT,"NEG[0 hit]bilite kortekste var, fruktoz/hipotalamus değil; BBB derlemesi D3/E3 (2239); (iv) insan RK"
+mek:hipotalamus->iddia:2242,SUBSTANTIVE,NEG[değil (k12]lmadı** (K12g); doğrudan fruktoz+hipotalamus+GDF15/GFRAL birincil çalışması **yok** → boşl || SUBST:LAMASI).** `fructose + hypothalamus + (GDF15/GFRAL)` ilk sorgular **HT
+mek:hipotalamus->iddia:2243,CONFIRMED_ARTIFACT,"NEG[test edilmedi]. ⚠ Kemirici, GFRAL hindbrain/AP → hipotalamusa aktarım yok (K12e); karbonhidrat bu yolu t"
+mek:hipotalamus->iddia:2244,CONFIRMED_ARTIFACT,"NEG[yok (k12]l; fruktoz değil; GFRAL hindbrain, hipotalamus değil → T554 HPA ve T559 anksiyete modeller"
+mek:hipotalamus->iddia:2246,SUBSTANTIVE,SUBST:3 doğru. (i) fruktoz+hipotalamus+GDF15/GFRAL 503/500 → 0/dolaylı; GDF1
+mek:hipotalamus->iddia:2247,SUBSTANTIVE,"SUBST:relin/zebra balığı** — hipotalamus değil. ⚠ **Boşluk kaydı**, olumsuz  || NEG[yok (k12]nuç değil: fruktozun bu makineyi hipotalamusta değiştirdiğine dair kanıt yok (K12f); sekre"
+mek:hipotalamus->iddia:2248,SUBSTANTIVE,"SUBST:9, 2026).** *«Attenuated hypothalamic response to fructose via a dedic"
+mek:hipotalamus->iddia:2249,CONFIRMED_ARTIFACT,"NEG[yok (k12]⚠ **Hipokampus/frontal korteks**, hipotalamus değil; T549 TGR5 KO ve T560 gut-brain ekseni"
+mek:hipotalamus->iddia:2250,CONFIRMED_ARTIFACT,"NEG[yok (k12]IS bozuldu. ⚠ **Pankreas β-hücre**, hipotalamus değil; aldolaz B fruktoz F1P yoluyla dolay"
+mek:hipotalamus->iddia:2274,SUBSTANTIVE,SUBST:s/preprint) **hiçbiri hipotalamus + leptin + iştah/kilo sonlanımını bi
+mek:hipotalamus->iddia:2277,SUBSTANTIVE,"SUBST:ctose AND TITLE_ABS:hypothalamus AND TITLE_ABS:(ceramide OR sphingolip || SUBST:geniş `fructose AND hypothalamus AND ceramide` → 329 hit, hepsi derlem"
+mek:hipotalamus->iddia:2278,SUBSTANTIVE,SUBST:tose AND TITLE_ABS:hypothalamus AND TITLE_ABS:(lipid droplet OR perili || SUBST:eniş `fructose AND hypothalamus AND lipid droplet` → 375 hit (mikrogli
+mek:hipotalamus->iddia:2282,SUBSTANTIVE,SUBST:LAMASI).** `fructose + hypothalamus + (AGE/RAGE/advanced glycation/CML
+mek:hipotalamus->iddia:2287,SUBSTANTIVE,"NEG[ölçülmedi]ta-gut-brain — **BHB/HCAR2 veya hipotalamus ölçülmedi**; diğerleri 1978-2001 temel metabol || SUBST:ğlamlarında — fruktoz+hipotalamus kesişimi yok, aktarım/birleştirme YA"
+mek:hipotalamus->iddia:2288,CONFIRMED_ARTIFACT,"NEG[sonlanımı yok]eriferik/karaciğer veya derleme**, hipotalamus+iştah/leptin sonlanımı yok; `high fructose  || NEG[değil (k12]D (BHB/HCAR2) AND (appetite/leptin/hypothalamus)` → 186 hit, hepsi derleme (MASLD, gut-bra"
+mek:hipotalamus->iddia:2289,CONFIRMED_ARTIFACT,NEG[değil (k12]K12f); hipokampus/karaciğer→insan hipotalamus aktarımı YASAK (K12e)
+mek:hipotalamus->iddia:2292,SUBSTANTIVE,"SUBST:farklı bağlam — fruktoz+hipotalamus kesişimi yok, aktarım/birleştirme  || NEG[0 hit]`TITLE_ABS:fructose AND TITLE_ABS:hypothalamus AND TITLE_ABS:(mTOR OR S6K1 OR ""ribosomal p"
+mek:hipotalamus->iddia:2293,SUBSTANTIVE,"SUBST:ibitor"") AND (hypothalamus OR leptin OR appetite OR obesity)` → **3517 || NEG[değil (k12] AND mTOR AND (brain OR hypothalamus OR obesity)` → 1166 hit derleme. ⚠ **Boşluk**, olumsu"
+mek:hipotalamus->iddia:2294,CONFIRMED_ARTIFACT,NEG[değil (k12]12f); derleme/genel yolaq→insan hipotalamus aktarımı YASAK (K12e)
+mek:hipotalamus->iddia:2302,SUBSTANTIVE,"SUBST:I).** `fructose AND hypothalamus AND (GlcNAc/OGT/OGA/hexosamine)` → 18 || SUBST:-GlcNAcylation"" AND hypothalamus` → 404 hit; başlıklar sirkadiyen (419"
+mek:hipotalamus->iddia:2307,SUBSTANTIVE,"SUBST:LAMASI).** `""human hypothalamus"" AND single-cell AND (GLUT5 OR KHK OR  || SUBST:iz); `TITLE:""human hypothalamus"" AND (single-cell OR snRNA OR scRNA)` "
+mek:hipotalamus->iddia:2308,SUBSTANTIVE,"SUBST:, başlıklar derleme; hipotalamus scRNA çalışmalarında (40349341 fare,  || SUBST:NAL DOĞRULAMASI).** `hypothalamus AND single-cell AND (SLC2A5 OR GLUT5"
+mek:hipotalamus->iddia:2310,NO_KEYWORD,
+mek:hipotalamus->iddia:2313,SUBSTANTIVE,"SUBST:karşı tatlı içecek, **hipotalamus BOLD sinyali**; `hasResults: False`. || SUBST: **glukoz-only, n=25, hipotalamus geçmiyor → bu kaydın yayını DEĞİL**;"
+mek:hipotalamus->iddia:2314,CONFIRMED_ARTIFACT,"NEG[değil (k12]r** ama ** observational FFQ**, hipotalamus/iştah ölçümü yok ve sonuç erişilebilir değil ("
+mek:hipotalamus->iddia:2315,SUBSTANTIVE,"SUBST:z phMRI → **hipotalamus**, medulla, midbrain, bazal gangliyon, insula,"
+mek:hipotalamus->iddia:2316,SUBSTANTIVE,SUBST:+leptin/iştah/hipotalamus kayıtları VAR (2312); (ii) hipotalamik fMRI 
+mek:hipotalamus->iddia:2322,CONFIRMED_ARTIFACT,NEG[0 hit] `TITLE_ABS:fructose AND TITLE_ABS:hypothalamus AND TITLE_ABS:(TRPM5 OR TRPV1 OR TRPA1)` → || NEG[0 hit]0 hit**; `TITLE:TRPV1 AND ABSTRACT:hypothalamus AND ABSTRACT:fructose` → **0 hit**; `TITLE
+mek:hipotalamus->iddia:2323,CONFIRMED_ARTIFACT,"NEG[değil (k12]asyon (42620423) — **fruktoz+hipotalamus+TRP blokajı/iştah sonlanımı yok**. ⚠ **Boşluk**, "
+mek:hipotalamus->iddia:2324,SUBSTANTIVE,"SUBST:oloğu NMU — **fruktoz yok, hipotalamus yok**. ⚠ ⛔ Kompartman (tat tomu || SUBST:Kompartman (tat tomurcuğu)→hipotalamus ve Drosophila→insan aktarımı YA"
+mek:hipotalamus->iddia:2327,CONFIRMED_ARTIFACT,"NEG[değil (k12]derlemesi (39062559) — **fruktoz+hipotalamus+GLUT8 birincil ölçümü yok**. ⚠ **Boşluk**, ol || NEG[0 hit]TITLE_ABS:fructose AND TITLE_ABS:hypothalamus AND TITLE_ABS:(GLUT8 OR SLC2A8)` → **0 hit**"
+mek:hipotalamus->iddia:2328,CONFIRMED_ARTIFACT,"NEG[ölçülmedi]*Karaciğer kompartmanı** — hipotalamus, leptin, iştah ölçülmedi; §A.4: inhibitör adı yalnı || NEG[ölçülmedi]kdown — **GLUT8 ölçülmedi, hipotalamus yok** (T580 komşusu)"
+mek:hipotalamus->iddia:2329,CONFIRMED_ARTIFACT,NEG[değil (k12]112/2118 → 2312-2321); T587 insan hipotalamus atlaslarında SLC2A8 raporu yoktu. ⚠ 0-hit = 
+mek:hipotalamus->iddia:2332,SUBSTANTIVE,SUBST:ctose AND TITLE_ABS:hypothalamus AND TITLE_ABS:(ChREBP OR SREBP1c OR S
+mek:hipotalamus->iddia:2333,SUBSTANTIVE,"NEG[değil (k12] hepatik enhancer (42626966) — **hipotalamus+iştah/leptin sonlanımı yok**. ⚠ **Boşluk**, o || SUBST: leptin OR appetite OR hypothalamus)` → **1923 hit**; başlıklar **«Sug"
+mek:hipotalamus->iddia:2337,CONFIRMED_ARTIFACT,"NEG[değil (k12]iyotik (42552917) — **fruktoz+hipotalamus+kinurenin ölçümü yok**. ⚠ **Boşluk**, olumsuz so || NEG[0 hit]LE_ABS:fructose AND TITLE_ABS:hypothalamus AND TITLE_ABS:(kynurenine OR IDO OR ""tryptophan"
+mek:hipotalamus->iddia:2338,SUBSTANTIVE,SUBST:eptin OR appetite OR hypothalamus)` → **1902 hit**; başlıklar **Target
+mek:hipotalamus->iddia:2339,SUBSTANTIVE,"SUBST:unger: Obesity, Hypothalamic Circuits, and the Role of Tryptophan: A P"
+mek:hipotalamus->iddia:2340,CONFIRMED_ARTIFACT,NEG[değil (k12]l (K12f); hipotez/tümör→insan hipotalamus aktarımı YASAK (K12e)
+mek:hipotalamus->iddia:2342,CONFIRMED_ARTIFACT,"NEG[değil (k12]n/obezite (41097254) — **fruktoz+hipotalamus+spexin birincil ölçümü yok**. ⚠ **Boşluk**, o || NEG[0 hit]TITLE_ABS:fructose AND TITLE_ABS:hypothalamus AND TITLE_ABS:(spexin OR GALR2 OR GALR3)` → "
+mek:hipotalamus->iddia:2344,CONFIRMED_ARTIFACT,"NEG[ölçülmedi]z maruziyeti ölçülmedi**, **hipotalamus ölçülmedi**, kesitsel → korelasyon≠nedensellik, pl"
+mek:hipotalamus->iddia:2352,SUBSTANTIVE,"SUBST:uctose AND TITLE_ABS:hypothalamus AND TITLE_ABS:(G6PD OR ""pentose phos"
+mek:hipotalamus->iddia:2353,CONFIRMED_ARTIFACT,NEG[değil (k12]anser G6PD/PFKFB3 — **fruktoz+hipotalamus+G6PD manipülasyonu + iştah/leptin yok**. ⚠ **Boş || NEG[0 hit]kout OR leptin OR appetite OR hypothalamus)` → **HTTP 500** (T586 kuralı gereği 0 hit deği
+mek:hipotalamus->iddia:2354,CONFIRMED_ARTIFACT,"NEG[ölçülmedi]** metabolomik imzası; ⚠ hipotalamus-spesifik değil, G6PD ölçülmedi, leptin/iştah yok. 426 || NEG[ölçülmedi]benzer ATP koruması; ⚠ **hipotalamus yok, PPP/G6PD ölçülmedi**. ⚠ Hayvan/in vitro→insan ak"
+mek:hipotalamus->iddia:2357,CONFIRMED_ARTIFACT,NEG[0 hit]_ABS:fructose AND TITLE_ABS:hypothalamus AND TITLE_ABS:(PARP OR PARP1 OR PARylation)` → ** || NEG[0 hit]; `TITLE:PARP1 AND ABSTRACT:hypothalamus` → **0 hit** (başarılı sorgular); geniş `fructose
+mek:hipotalamus->iddia:2358,SUBSTANTIVE,SUBST:eptin OR appetite OR hypothalamus)` → **2403 hit**; başlıklar **O-GlcN
+mek:hipotalamus->iddia:2359,CONFIRMED_ARTIFACT,"NEG[sonlanımı yok]fruktoz maruziyeti yok**, **hipotalamus ölçümü yok**, **leptin/iştah sonlanımı yok** — D3/"
+mek:hipotalamus->iddia:2362,CONFIRMED_ARTIFACT,"NEG[değil (k12]rlemesi (39620338) — **fruktoz+hipotalamus+CD38 ölçümü yok**. ⚠ **Boşluk**, olumsuz sonuç  || NEG[0 hit]TLE_ABS:fructose AND TITLE_ABS:hypothalamus AND TITLE_ABS:(CD38 OR cADPR)` → **0 hit** (ba"
+mek:hipotalamus->iddia:2363,SUBSTANTIVE,SUBST:OR leptin OR appetite OR hypothalamus)` → **618 hit**; başlıklar NAD⁺-
+mek:hipotalamus->iddia:2364,CONFIRMED_ARTIFACT,NEG[sonlanımı yok]ı yok** — kompartman (hipotalamus) eşleşti ama maruziyet/enzim eşleşmedi; K12e/K12g aktarı
+mek:hipotalamus->iddia:2367,CONFIRMED_ARTIFACT,"NEG[0 hit]ITLE_ABS:fructose AND TITLE_ABS:hypothalamus AND TITLE_ABS:(EAAT2 OR ""glutamate transporte || NEG[0 hit]ılı sorgu); geniş `fructose AND hypothalamus AND (EAAT1 OR EAAT2 OR SLC1A3 OR SLC1A2 OR ""g"
+mek:hipotalamus->iddia:2368,SUBSTANTIVE,SUBST:leptin OR appetite OR hypothalamus)` → **2282 hit**; başlıklar glutami
+mek:hipotalamus->iddia:2369,CONFIRMED_ARTIFACT,"NEG[sonlanımı yok]du. ⚠ **Kompartman PFC**, **hipotalamus yok, leptin/iştah sonlanımı yok**, D2/E2 — T598'in || NEG[sonlanımı yok]oğru süreç, yanlış yer; PFC→hipotalamus aktarımı YASAK (K12e)"
+mek:hipotalamus->iddia:2370,SUBSTANTIVE,"SUBST:re, yüksek fruktoz → hipotalamus+hipokampus hücre-tipi transkriptomik)"
+mek:hipotalamus->iddia:2372,CONFIRMED_ARTIFACT,"NEG[değil (k12]pid (40696355) — **fruktoz+hipotalamus+kaveola ölçümü yok**. ⚠ **Boşluk**, olumsuz sonuç d || NEG[0 hit]ABS:fructose AND TITLE_ABS:hypothalamus AND TITLE_ABS:(caveolin OR ""lipid raft"" OR caveola"
+mek:hipotalamus->iddia:2373,SUBSTANTIVE,"NEG[değil (k12]PUFA JCR:LA-cp) — **fruktoz/hipotalamus/iştah yok**. ⚠ **Boşluk**, olumsuz sonuç değil (K1 || SUBST:in OR appetite OR hypothalamus)` → **1508 hit**; `TITLE:caveolin AND A"
+mek:hipotalamus->iddia:2375,CONFIRMED_ARTIFACT,NEG[değil (k12]2f); spinal kord/osteoblast→insan hipotalamus YASAK (K12e)
+mek:hipotalamus->iddia:2377,SUBSTANTIVE,"SUBST:uctose AND TITLE_ABS:hypothalamus AND TITLE_ABS:(""mineralocorticoid re"
+mek:hipotalamus->iddia:2378,SUBSTANTIVE,"SUBST:ası (⚠ **fruktoz yok, hipotalamus yok**); **42171670** (2026) MRA'ları || SUBST:esi (⚠ D3/E3, fruktoz/hipotalamus/leptin yok); 41579728 finerenon kard"
+mek:hipotalamus->iddia:2380,CONFIRMED_ARTIFACT,NEG[değil (k12]il (K12f); zebra balığı/TBI→insan hipotalamus aktarımı YASAK (K12e)
+mek:hipotalamus->iddia:2382,CONFIRMED_ARTIFACT,"NEG[değil (k12]bezite derlemeleri — **fruktoz+hipotalamus+VDR ölçümü yok**. ⚠ **Boşluk**, olumsuz sonuç d || NEG[değil (k12]umsuz sonuç değil (K12f); VDR, hipotalamusta ifade edilir ama bu kombinasyonda ölçülmemiş"
+mek:hipotalamus->iddia:2383,SUBSTANTIVE,SUBST:R leptin OR appetite OR hypothalamus)` → **743 hit**; başlıklar SARS-C
+mek:hipotalamus->iddia:2384,CONFIRMED_ARTIFACT,"NEG[ölçülmedi]/H9c2/HepG2 in vitro. ⚠ **Hipotalamus ölçülmedi, leptin/iştah sonlanımı yok**, fruktoz tek"
+mek:hipotalamus->iddia:2387,SUBSTANTIVE,SUBST:ructose AND TITLE_ABS:hypothalamus AND TITLE_ABS:(aromatase OR CYP19A1
+mek:hipotalamus->iddia:2388,SUBSTANTIVE,SUBST:OR leptin OR appetite OR hypothalamus)` → **874 hit**; başlıklar letro
+mek:hipotalamus->iddia:2392,CONFIRMED_ARTIFACT,"NEG[değil (k12]oupling (42332783) — **fruktoz+hipotalamus+GLO1 ölçümü yok**. ⚠ **Boşluk**, olumsuz sonuç  || NEG[0 hit]TLE_ABS:fructose AND TITLE_ABS:hypothalamus AND TITLE_ABS:(GLO1 OR glyoxalase OR methylgly"
+mek:hipotalamus->iddia:2397,CONFIRMED_ARTIFACT,"NEG[değil (k12]rface (42502483) — **fruktoz+hipotalamus+ODC/poliamin ölçümü yok**. ⚠ **Boşluk**, olumsuz  || NEG[0 hit]E_ABS:fructose AND TITLE_ABS:hypothalamus AND TITLE_ABS:(ODC1 OR ""ornithine decarboxylase"""
+mek:hipotalamus->iddia:2398,SUBSTANTIVE,SUBST:leptin OR appetite OR hypothalamus)` → **2748 hit**; başlıklar MYCN/nö
+mek:hipotalamus->iddia:2400,CONFIRMED_ARTIFACT,NEG[değil (k12] yok» değil (K12f); periferik→hipotalamus YASAK (K12e); T572 otofaji/spermidine bu katmana
+mek:hipotalamus->iddia:2402,CONFIRMED_ARTIFACT,"NEG[değil (k12]esi (42588113) — **fruktoz+hipotalamus+kreatin/CKB ölçümü yok**. ⚠ **Boşluk**, olumsuz son || NEG[0 hit]ABS:fructose AND TITLE_ABS:hypothalamus AND TITLE_ABS:(creatine OR ""creatine kinase"" OR SL"
+mek:hipotalamus->iddia:2403,SUBSTANTIVE,SUBST: leptin OR appetite OR hypothalamus)` → **2626 hit**; başlıklar kreati
+mek:hipotalamus->iddia:2405,CONFIRMED_ARTIFACT,NEG[değil (k12]ok» değil (K12f); kas/periferik→hipotalamus YASAK (K12e)
+mek:hipotalamus->iddia:2407,SUBSTANTIVE,"NEG[değil (k12]ğer (39699315) — **fruktoz+hipotalamus+PDH/PDK ölçümü yok**. ⚠ **Boşluk**, olumsuz sonuç d || SUBST:se AND TITLE_ABS:hypothalamus AND TITLE_ABS:(""pyruvate dehydrogenase"" "
+mek:hipotalamus->iddia:2408,SUBSTANTIVE,SUBST:ptin OR appetite OR hypothalamus)` → **6694 hit**; başlıklar PDK4/akut
+mek:hipotalamus->iddia:2410,CONFIRMED_ARTIFACT,NEG[değil (k12](K12f); hayvan/kardiyak/kas→insan hipotalamus YASAK (K12e)
+mek:hipotalamus->iddia:2412,SUBSTANTIVE,"NEG[ölçülmedi] ölçülmedi**), 35354085 (keçi hipotalamus fosfoproteomik → cAMP sinyali zenginleşme, **fru || NEG[değil (k12]AMP-PKA/EPAC (41503874), SCFA/hipotalamus (41897931) — **fruktoz+hipotalamus+PDE ölçümü yo"
+mek:hipotalamus->iddia:2413,SUBSTANTIVE,SUBST:eptin OR appetite OR hypothalamus)` → **2718 hit**; başlıklar **PDE3B 
+mek:hipotalamus->iddia:2415,CONFIRMED_ARTIFACT,NEG[değil (k12]k» değil (K12f); hayvan/HPG→insan hipotalamus YASAK (K12e); T561 orexin/T590 TRP GPCR bulg
+mek:hipotalamus->iddia:2417,CONFIRMED_ARTIFACT,"NEG[değil (k12]nomik (42444650) — **fruktoz+hipotalamus+TH ölçümü yok**. ⚠ **Boşluk**, olumsuz sonuç deği || NEG[0 hit]E_ABS:fructose AND TITLE_ABS:hypothalamus AND TITLE_ABS:(""tyrosine hydroxylase"" OR catecho"
+mek:hipotalamus->iddia:2418,SUBSTANTIVE,SUBST:leptin OR appetite OR hypothalamus)` → **712 hit**; başlıklar polifeno
+mek:hipotalamus->iddia:2422,CONFIRMED_ARTIFACT,"NEG[değil (k12]nyalleri (42738852) — **fruktoz+hipotalamus+TAAR1 ölçümü yok**. ⚠ **Boşluk**, olumsuz sonu || NEG[0 hit]ITLE_ABS:fructose AND TITLE_ABS:hypothalamus AND TITLE_ABS:(TAAR1 OR ""trace amine"")` → **0"
+mek:hipotalamus->iddia:2423,SUBSTANTIVE,"NEG[ölçülmedi]releri** (whole-brain/hipotalamus); ⚠ **fruktoz yok, leptin ölçülmedi**. 41155326 (2025, D || SUBST:rsine); ⚠ **hipotalamus/leptin/iştah yok**. ⚠ İki çalışma **birleştiri"
+mek:hipotalamus->iddia:2424,CONFIRMED_ARTIFACT,"NEG[sonlanımı yok]enliyor, MetS ile ilişkili; ⚠ **hipotalamus ölçümü yok**, **fruktoz maruziyeti yok**, **le"
+mek:hipotalamus->iddia:2425,CONFIRMED_ARTIFACT,NEG[değil (k12]ayvan/zebra balığı/pankreas→insan hipotalamus YASAK (K12e)
+mek:hipotalamus->iddia:2427,SUBSTANTIVE,"NEG[değil (k12]e (36465655) — **fruktoz+hipotalamus+kisspeptin ölçümü yok**. ⚠ **Boşluk**, olumsuz sonuç  || SUBST: AND TITLE_ABS:hypothalamus AND TITLE_ABS:(kisspeptin OR KISS1 OR KISS"
+mek:hipotalamus->iddia:2428,SUBSTANTIVE,SUBST:eptin OR appetite OR hypothalamus)` → **173 hit**; başlıklar Kp10/iske
+mek:hipotalamus->iddia:2429,SUBSTANTIVE,"SUBST:oid erkek sıçan → hipotalamusta **Pdyn↑, Kiss1r↑, Gnrh1↓**; kisspeptin"
+mek:hipotalamus->iddia:2430,CONFIRMED_ARTIFACT,"NEG[ölçümü yok]**Karaciğer kompartmanı**, **hipotalamus/fruktoz/leptin/iştah ölçümü yok**. ⚠ Hayvan→insan"
+mek:hipotalamus->iddia:2432,CONFIRMED_ARTIFACT,"NEG[değil (k12]otropizm (36359843) — **fruktoz+hipotalamus+PRLR ölçümü yok**. ⚠ **Boşluk**, olumsuz sonuç || NEG[0 hit]ITLE_ABS:fructose AND TITLE_ABS:hypothalamus AND TITLE_ABS:(prolactin OR PRLR)` → **0 hit*"
+mek:hipotalamus->iddia:2433,SUBSTANTIVE,SUBST: leptin OR appetite OR hypothalamus)` → **825 hit**; başlıklar prolakt
+mek:hipotalamus->iddia:2435,CONFIRMED_ARTIFACT,"NEG[ölçülmedi]ropin↓, otofaji bozukluğu — ⚠ hipotalamus ölçülmedi, PRLR **over/hipofiz**, leptin/iştah y"
+mek:hipotalamus->iddia:2437,CONFIRMED_ARTIFACT,"NEG[değil (k12]n/saat (41977424) — **fruktoz+hipotalamus+NAMPT ölçümü yok**. ⚠ **Boşluk**, olumsuz sonuç  || NEG[0 hit]LE_ABS:fructose AND TITLE_ABS:hypothalamus AND TITLE_ABS:(visfatin OR NAMPT OR PBEF)` → **"
+mek:hipotalamus->iddia:2438,SUBSTANTIVE,SUBST:OR leptin OR appetite OR hypothalamus)` → **1055 hit**; başlıklar NAD⁺
+mek:hipotalamus->iddia:2442,CONFIRMED_ARTIFACT,"NEG[ölçülmedi] ledger, 10 atıf) ergen sıçan hipotalamus **fruktoz proteomik** — ⚠ **sortilin ölçülmedi** || NEG[0 hit]LE_ABS:fructose AND TITLE_ABS:hypothalamus AND TITLE_ABS:(sortilin OR SORT1)` → **0 hit** "
+mek:hipotalamus->iddia:2443,SUBSTANTIVE,SUBST: OR appetite OR hypothalamus)` → **235 hit**; başlıklar **39232011** s
+mek:hipotalamus->iddia:2444,CONFIRMED_ARTIFACT,"NEG[değil (k12]**Adipoz kompartmanı**, **hipotalamus/fruktoz/leptin/iştah ölçümü yok**. ⚠ Hayvan→insan YA"
+mek:hipotalamus->iddia:2447,CONFIRMED_ARTIFACT,"NEG[değil (k12]berin (43027341) — **fruktoz+hipotalamus+omentin ölçümü yok**. ⚠ **Boşluk**, olumsuz sonuç || NEG[0 hit]E_ABS:fructose AND TITLE_ABS:hypothalamus AND TITLE_ABS:(omentin OR ITLN1 OR intelectin)` "
+mek:hipotalamus->iddia:2448,SUBSTANTIVE,SUBST:leptin OR appetite OR hypothalamus)` → **213 hit**; başlıklar IL-33/sS
+mek:hipotalamus->iddia:2449,CONFIRMED_ARTIFACT,"NEG[ölçülmedi]olik parametrelerle ilişki; ⚠ **hipotalamus ölçülmedi**, **fruktoz maruziyeti yok**, **lep"
+mek:hipotalamus->iddia:2450,CONFIRMED_ARTIFACT,NEG[değil (k12]» değil (K12f); serum/periferik→hipotalamus YASAK (K12e)
+mek:hipotalamus->iddia:2452,SUBSTANTIVE,"NEG[ölçülmedi]um, endotelin bağlamında, **hipotalamus ölçülmedi**). Geniş `fructose AND hypothalamus AND || NEG[değil (k12]ukoz (39822067) — **fruktoz+hipotalamus+endotelin ölçümü yok**. ⚠ **Boşluk**, olumsuz sonu"
+mek:hipotalamus->iddia:2453,SUBSTANTIVE,SUBST:eptin OR appetite OR hypothalamus)` → **1416 hit**; başlıklar MASLD he
+mek:hipotalamus->iddia:2454,SUBSTANTIVE,"SUBST:n astrosit rolü, hipotalamus/beyinsapı otonom devrelerinde glutamat/iy || SUBST: — ⚠ **endotelin/hipotalamus/fruktoz/leptin/iştah yok**. ⚠ Hayvan/kard"
+mek:hipotalamus->iddia:2455,CONFIRMED_ARTIFACT,NEG[değil (k12]f); kardiyovasküler/renal→insan hipotalamus YASAK (K12e)
+mek:hipotalamus->iddia:2457,CONFIRMED_ARTIFACT,"NEG[değil (k12]C/T2D (38397916) — **fruktoz+hipotalamus+trombin/PAR-1 ölçümü yok**. ⚠ **Boşluk**, olumsuz || NEG[0 hit]E_ABS:fructose AND TITLE_ABS:hypothalamus AND TITLE_ABS:(thrombin OR PAR1 OR F2R)` → **0 h"
+mek:hipotalamus->iddia:2458,SUBSTANTIVE,SUBST:leptin OR appetite OR hypothalamus)` → **1661 hit**; başlıklar hirudin
+mek:hipotalamus->iddia:2459,SUBSTANTIVE,SUBST:ler — ⚠ trombin/hipotalamus/fruktoz/leptin/iştah yok. ⚠ Hayvan/iskemi→ || SUBST:an/iskemi→insan hipotalamus YASAK (K12e); derleme≠birincil (K12g)
+mek:hipotalamus->iddia:2460,CONFIRMED_ARTIFACT,NEG[değil (k12]2f); iskemi/kardiyovasküler→insan hipotalamus YASAK (K12e)
+mek:hipotalamus->iddia:2462,CONFIRMED_ARTIFACT,"NEG[değil (k12]sinir (42169124) — **memeli hipotalamusunda substans P/TACR1 ölçümü yok**. ⚠ **Boşluk**, o || NEG[0 hit]_ABS:fructose AND TITLE_ABS:hypothalamus AND TITLE_ABS:(""substance P"" OR TACR1 OR neurokin"
+mek:hipotalamus->iddia:2463,SUBSTANTIVE,SUBST:R leptin OR appetite OR hypothalamus)` → **491 hit**; başlıklar ghreli
+mek:hipotalamus->iddia:2467,SUBSTANTIVE,"NEG[değil (k12]stphal (36561364) — **fruktoz+hipotalamus+urokortin ölçümü yok**. ⚠ **Boşluk**, olumsuz so || SUBST:ctose AND TITLE_ABS:hypothalamus AND TITLE_ABS:(urocortin OR UCN3 OR C"
+mek:hipotalamus->iddia:2468,CONFIRMED_ARTIFACT,NEG[0 hit]ration OR leptin OR appetite OR hypothalamus)` → **140 hit**; başlıklar Ucn3/PTSD (3959597
+mek:hipotalamus->iddia:2471,SUBSTANTIVE,SUBST:rlemesi ama fruktoz/hipotalamus yok (2470). T598–T618 serisi: doğru ko
+mek:hipotalamus->iddia:2472,CONFIRMED_ARTIFACT,"NEG[değil (k12]tin (33803183) — **fruktoz+hipotalamus+kortistatin ölçümü yok**. ⚠ **Boşluk**, olumsuz son || NEG[0 hit]ABS:fructose AND TITLE_ABS:hypothalamus AND TITLE_ABS:(cortistatin OR SSTR)` → **0 hit** ("
+mek:hipotalamus->iddia:2473,SUBSTANTIVE,SUBST: leptin OR appetite OR hypothalamus)` → **73 hit**; başlıklar ülser gl
+mek:hipotalamus->iddia:2477,CONFIRMED_ARTIFACT,"NEG[değil (k12]einler (41465308) — **fruktoz+hipotalamus+ADM ölçümü yok**. ⚠ **Boşluk**, olumsuz sonuç de || NEG[0 hit]LE_ABS:fructose AND TITLE_ABS:hypothalamus AND TITLE_ABS:(adrenomedullin OR ADM OR CALCRL)"
+mek:hipotalamus->iddia:2478,SUBSTANTIVE,"SUBST:tin OR appetite OR hypothalamus)` → **575 hit**; `TITLE:adrenomedullin || SUBST:ullin AND ABSTRACT:hypothalamus` → **41 hit** (24929231, 38772088, 302"
+mek:hipotalamus->iddia:2480,CONFIRMED_ARTIFACT,"NEG[ölçülmedi]odülatörü olarak bağlamda. ⚠ **Hipotalamus değil (tat tomurcuğu)**, **fruktoz ölçülmedi**, || NEG[ölçülmedi] birincil sonlanımı yok. ⚠ Tat→hipotalamus ve fare→insan YASAK (K12e); T585 T1R2/T1R3 ayrı"
+mek:hipotalamus->iddia:2482,CONFIRMED_ARTIFACT,"NEG[değil (k12]-brain (42525211) — **fruktoz+hipotalamus+obestatin ölçümü yok**. ⚠ **Boşluk**, olumsuz so || NEG[0 hit]LE_ABS:fructose AND TITLE_ABS:hypothalamus AND TITLE_ABS:(obestatin OR GPR39)` → **0 hit**"
+mek:hipotalamus->iddia:2483,SUBSTANTIVE,"SUBST:in OR appetite OR hypothalamus)` → **1066 hit**; `TITLE:obestatin AND  || SUBST:atin AND ABSTRACT:hypothalamus` → **16 hit** (29464782, 20553917, 3058"
+mek:hipotalamus->iddia:2485,CONFIRMED_ARTIFACT,"NEG[ölçülmedi]mında tokluk peptidleri; ⚠ **hipotalamus ölçülmedi**, **fruktoz ölçülmedi** (HFD),periferi || NEG[ölçülmedi]eroendokrin. ⚠Enteroendokrin→hipotalamus ve hayvan→insan YASAK (K12e); ghrelin ayrı (K12g)"
+mek:hipotalamus->iddia:2487,CONFIRMED_ARTIFACT,"NEG[değil (k12]b (42123959) — **fruktoz+hipotalamus+miyo-inozitol ölçümü yok**. ⚠ **Boşluk**, olumsuz son || NEG[0 hit]S:fructose AND TITLE_ABS:hypothalamus AND TITLE_ABS:(""myo-inositol"" OR inositol OR osmolyt"
+mek:hipotalamus->iddia:2488,SUBSTANTIVE,SUBST:OR appetite OR hypothalamus)` → **4729 hit** (bitki/fish-feed/PCOS ağı || SUBST:l AND ABSTRACT:hypothalamus AND ABSTRACT:(food OR intake OR leptin)` →
+mek:hipotalamus->iddia:2494,CONFIRMED_ARTIFACT,"NEG[ölçülmedi]**Periferik (adiposit)**, hipotalamus ölçülmedi, fruktoz/leptin/iştah yok. ⚠ Adiposit→hipo || NEG[ölçülmedi]tin/iştah yok. ⚠ Adiposit→hipotalamus YASAK (K12e); iddia 1890 BAT UCP1 ekseniyle karıştır"
+mek:hipotalamus->iddia:2495,CONFIRMED_ARTIFACT,NEG[değil (k12]eğil (K12f); adiposit/fare→insan hipotalamus YASAK (K12e)
+mek:hipotalamus->iddia:2497,CONFIRMED_ARTIFACT,"NEG[değil (k12]ezi (35087957) — **fruktoz+hipotalamus+BH4 ölçümü yok**. ⚠ **Boşluk**, olumsuz sonuç değil || NEG[0 hit]ABS:fructose AND TITLE_ABS:hypothalamus AND TITLE_ABS:(tetrahydrobiopterin OR BH4 OR GTPCH"
+mek:hipotalamus->iddia:2498,SUBSTANTIVE,SUBST: leptin OR appetite OR hypothalamus)` → **555 hit**; başlıklar PKU yük
+mek:hipotalamus->iddia:2502,CONFIRMED_ARTIFACT,"NEG[değil (k12]rlemeleri — **fruktoz+hipotalamus+bradikinin ölçümü yok**. ⚠ **Boşluk**, olumsuz sonuç değ || NEG[0 hit]ructose AND TITLE_ABS:hypothalamus AND TITLE_ABS:(bradykinin OR kallikrein OR kininogen)` "
+mek:hipotalamus->iddia:2503,SUBSTANTIVE,SUBST:leptin OR appetite OR hypothalamus)` → **827 hit**; başlıklar B1R KO g
+mek:hipotalamus->iddia:2504,CONFIRMED_ARTIFACT,"NEG[ölçülmedi]*Fruktoz ölçülmedi** (CAF), **hipotalamus ölçülmedi**, **leptin/iştah sonlanımı yok**, per"
+mek:hipotalamus->iddia:2505,CONFIRMED_ARTIFACT,"NEG[ölçülmedi](ACE↔kinin dolaylı), **hipotalamus/leptin/iştah yok**, biliş sonlanımı. ⚠ Dolaylı ACE yola"
+mek:hipotalamus->iddia:2506,CONFIRMED_ARTIFACT,NEG[ölçülmedi]O glukoz/yem ama fruktoz/hipotalamus/leptin yok (2504); (iv) komşu 40717966 fruktoz var am
+mek:hipotalamus->iddia:2507,CONFIRMED_ARTIFACT,"NEG[değil (k12]rlemesi (37049617) — **fruktoz+hipotalamus+X5P ölçümü yok**. ⚠ **Boşluk**, olumsuz sonuç d || NEG[0 hit]TLE_ABS:fructose AND TITLE_ABS:hypothalamus AND TITLE_ABS:(""xylulose-5-phosphate"" OR xylul"
+mek:hipotalamus->iddia:2508,SUBSTANTIVE,SUBST: leptin OR appetite OR hypothalamus)` → **966 hit**; başlıklar Chlamyd
+mek:hipotalamus->iddia:2512,CONFIRMED_ARTIFACT,"NEG[değil (k12]genleri (35853004) — **fruktoz+hipotalamus+NMU ölçümü yok**. ⚠ **Boşluk**, olumsuz sonuç d || NEG[0 hit]TLE_ABS:fructose AND TITLE_ABS:hypothalamus AND TITLE_ABS:(neuromedin OR NMU OR NMUR2)` → "
+mek:hipotalamus->iddia:2513,SUBSTANTIVE,SUBST:leptin OR appetite OR hypothalamus)` → **109 hit**; başlıklar intranaz
+mek:hipotalamus->iddia:2514,SUBSTANTIVE,"SUBST:tı; **NMUR2 yalnızca hipotalamusta ifade edilir**, iştah baskılanması/"
+mek:hipotalamus->iddia:2517,CONFIRMED_ARTIFACT,"NEG[değil (k12]itleri (33324348) — **fruktoz+hipotalamus+PRRP ölçümü yok**. ⚠ **Boşluk**, olumsuz sonuç d || NEG[0 hit]LE_ABS:fructose AND TITLE_ABS:hypothalamus AND TITLE_ABS:(PRRP OR ""prolactin-releasing pep"
+mek:hipotalamus->iddia:2518,SUBSTANTIVE,"SUBST: OR leptin OR appetite OR hypothalamus)` → **59 hit**; odaklı `""prolac"
+mek:hipotalamus->iddia:2519,CONFIRMED_ARTIFACT,"NEG[ölçülmedi]*Kompartman NTS (beyin sapı)**, hipotalamus ölçülmedi, **fruktoz/leptin yok**. ⚠ NTS→hipot || NEG[ölçülmedi], **fruktoz/leptin yok**. ⚠ NTS→hipotalamus YASAK (K12e); NMU (T628)/PRLR aktarılmaz (K12g"
+mek:hipotalamus->iddia:2520,CONFIRMED_ARTIFACT,"NEG[ölçülmedi]ngıçlı obezite. ⚠ **Hipotalamus ölçülmedi**, **fruktoz/leptin yok**, sistemik uygulama/dKO"
+mek:hipotalamus->iddia:2522,SUBSTANTIVE,"NEG[değil (k12]statik anahtar) — **fruktoz+hipotalamus+NKB ölçümü yok**. ⚠ Boşluk, olumsuz sonuç değil (K || NEG[0 hit]_ABS:fructose AND TITLE_ABS:hypothalamus AND TITLE_ABS:(""neurokinin B"" OR TAC3 OR KNDy)` →"
+mek:hipotalamus->iddia:2523,SUBSTANTIVE,SUBST: leptin OR appetite OR hypothalamus)` → **44 hit**; başlıklar TAC3/KND
+mek:hipotalamus->iddia:2525,CONFIRMED_ARTIFACT,"NEG[ölçülmedi]-AMP → energetik homeostasis. ⚠ **Hipotalamus geçmiyor**, **NKB/KNDy geçmiyor**, **fruktoz"
+mek:hipotalamus->iddia:2527,SUBSTANTIVE,"NEG[değil (k12]esi (40549205) — **fruktoz+hipotalamus+TXN/PRDX ölçümü yok**. ⚠ Boşluk, olumsuz sonuç deği || SUBST:se AND TITLE_ABS:hypothalamus AND TITLE_ABS:(thioredoxin OR peroxiredo"
+mek:hipotalamus->iddia:2528,SUBSTANTIVE,SUBST: leptin OR appetite OR hypothalamus)` → **8184 hit**; başlıklar Tricho
+mek:hipotalamus->iddia:2530,CONFIRMED_ARTIFACT,"NEG[ölçülmedi]p-STAT3↓, IKK/NF-κB↑. ✅ hipotalamus+leptin direnci. ⚠ **Fruktoz ölçülmedi** (HFD), **TXN/P"
+mek:hipotalamus->iddia:2532,CONFIRMED_ARTIFACT,"NEG[değil (k12]-1 RA (40191699) — **fruktoz+hipotalamus+PP/Y4 ölçümü yok**. ⚠ **Boşluk**, olumsuz sonuç d || NEG[0 hit]E_ABS:fructose AND TITLE_ABS:hypothalamus AND TITLE_ABS:(""pancreatic polypeptide"" OR NPY4R"
+mek:hipotalamus->iddia:2533,SUBSTANTIVE,"SUBST:OR leptin OR appetite OR hypothalamus)` → **278 hit**; odaklı `TITLE:"" || SUBST:od intake"" OR obesity OR hypothalamus)` → 231 hit: PP analogları/pankr"
+mek:hipotalamus->iddia:2534,CONFIRMED_ARTIFACT,"NEG[ölçülmedi]nerji/kilo sonlanımı. ⚠ **Hipotalamus ölçülmedi**, **fruktoz/leptin yok**, sistemik/pankre"
+mek:hipotalamus->iddia:2535,CONFIRMED_ARTIFACT,"NEG[ölçülmedi]n adiposit (periferik)**, hipotalamus/fruktoz/leptin/iştah ölçülmedi. ⚠ Adiposit→hipotalam || NEG[ölçülmedi]tah ölçülmedi. ⚠ Adiposit→hipotalamus YASAK (K12e); PYY/Y2-AgRP katmanı aktarılmaz (K12g)"
+mek:hipotalamus->iddia:2537,CONFIRMED_ARTIFACT,"NEG[değil (k12]aldehyde (40830331) — **fruktoz+hipotalamus+sarkozin/ALDH1L1 ölçümü yok**. ⚠ **Boşluk**, o || NEG[0 hit]ITLE_ABS:fructose AND TITLE_ABS:hypothalamus AND TITLE_ABS:(sarcosine OR ALDH1L1 OR MTHFD1"
+mek:hipotalamus->iddia:2538,SUBSTANTIVE,SUBST: leptin OR appetite OR hypothalamus)` → **738 hit**; başlıklar ALDH1L1
+mek:hipotalamus->iddia:2539,CONFIRMED_ARTIFACT,NEG[ölçülmedi]yumlu; FDR'da 17 protein. ✅ **hipotalamus+proteom**. ⚠ **ALDH1L1/sarkozin/MTHFD1L abstract
+mek:hipotalamus->iddia:2540,CONFIRMED_ARTIFACT,"NEG[ölçülmedi]L1/sarkozin katabolizması — ⚠ **hipotalamus/fruktoz/leptin/iştah ölçülmedi**, derleme tava"
+mek:hipotalamus->iddia:2542,CONFIRMED_ARTIFACT,"NEG[değil (k12]), GIP (40024571) — **fruktoz+hipotalamus+GRP ölçümü yok**. ⚠ **Boşluk**, olumsuz sonuç de || NEG[0 hit]LE_ABS:fructose AND TITLE_ABS:hypothalamus AND TITLE_ABS:(""gastrin-releasing peptide"" OR b"
+mek:hipotalamus->iddia:2543,SUBSTANTIVE,"SUBST: leptin OR appetite OR hypothalamus)` → **197 hit**; odaklı `TITLE:""ga || SUBST: intake"" OR obesity OR hypothalamus)` → 413: **PVN/NAc GRP→chow↓ (4298"
+mek:hipotalamus->iddia:2544,SUBSTANTIVE,SUBST:P reseptörleri **PVN (hipotalamus)** ve NAc'de; bilateral GRP infüzyon
+mek:hipotalamus->iddia:2547,CONFIRMED_ARTIFACT,"NEG[değil (k12]resyonu (42509824) — **fruktoz+hipotalamus+CGRP ölçümü yok**. ⚠ **Boşluk**, olumsuz sonuç  || NEG[0 hit]TLE_ABS:fructose AND TITLE_ABS:hypothalamus AND TITLE_ABS:(CGRP OR ""calcitonin gene-relate"
+mek:hipotalamus->iddia:2548,SUBSTANTIVE,SUBST:leptin OR appetite OR hypothalamus)` → **403 hit**; başlıklar migren p
+mek:hipotalamus->iddia:2549,CONFIRMED_ARTIFACT,"NEG[ölçülmedi]rakial (beyin sapı)**, hipotalamus/fruktoz/leptin ölçülmedi. ⚠ GLP-1/GIP katmanları ayrı ( || NEG[ölçülmedi]rı (K12g); parabrakial→hipotalamus YASAK (K12e)"
+mek:hipotalamus->iddia:2550,CONFIRMED_ARTIFACT,NEG[ölçülmedi] trigeminovasküler aktivasyon. ✅ hipotalamus+CGRP birlikte geçiyor. ⚠ **Fruktoz/leptin/işt
+mek:hipotalamus->iddia:2557,SUBSTANTIVE,"SUBST:fructose AND TITLE_ABS:hypothalamus AND TITLE_ABS:(LXR OR ""liver X rec"
+mek:hipotalamus->iddia:2558,SUBSTANTIVE,SUBST:leptin OR appetite OR hypothalamus)` → **1498 hit**; başlıklar karaciğ
+mek:hipotalamus->iddia:2562,CONFIRMED_ARTIFACT,"NEG[değil (k12]yıcıları (33008107) — **fruktoz+hipotalamus+GLUT12 ölçümü yok**. ⚠ **Boşluk**, olumsuz son || NEG[0 hit]ITLE_ABS:fructose AND TITLE_ABS:hypothalamus AND TITLE_ABS:(GLUT12 OR SLC2A12)` → **0 hit*"
+mek:hipotalamus->iddia:2563,SUBSTANTIVE,SUBST: leptin OR appetite OR hypothalamus)` → **191 hit**; başlıklar GLUT12 
+mek:hipotalamus->iddia:2564,CONFIRMED_ARTIFACT,"NEG[ölçülmedi]; obezitede GLUT12↓. ⚠ **Hipotalamus geçmiyor**, **fruktoz/leptin/iştah ölçülmedi**, derle || NEG[ölçülmedi]avanı (D3/E3); periferik→hipotalamus YASAK (K12e)"
+mek:hipotalamus->iddia:2565,SUBSTANTIVE,"NEG[ölçülmedi], D2/E2: Goto-Kakizaki sıçan, hipotalamus/hipokampus/beyin sapı/striatum RNA-seq; >19.000  || SUBST:lge-spesifik ifade (hipotalamus n=477); VSG vs sham farklı ifade **yal"
+mek:hipotalamus->iddia:2567,CONFIRMED_ARTIFACT,"NEG[değil (k12] ghrelin (41303478) — **fruktoz+hipotalamus+IRS2 ölçümü yok**. ⚠ **Boşluk**, olumsuz sonuç || NEG[0 hit]ITLE_ABS:fructose AND TITLE_ABS:hypothalamus AND TITLE_ABS:(IRS2 OR ""insulin receptor subs"
+mek:hipotalamus->iddia:2568,SUBSTANTIVE,SUBST:n OR leptin OR appetite OR hypothalamus)` → **771 hit**; odaklı `TITLE || SUBST:*; odaklı `TITLE:IRS2 AND (hypothalamus OR POMC OR AgRP OR obesity OR 
+mek:hipotalamus->iddia:2570,CONFIRMED_ARTIFACT,NEG[ölçülmedi]edi**; ARC = hipotalamik ama «hypothalamus» kelimesi abstract'ta yok; fare→insan YASAK (K1
+mek:hipotalamus->iddia:2572,CONFIRMED_ARTIFACT,"NEG[değil (k12]kriptom (20553370) — **fruktoz+hipotalamus+NMB ölçümü yok**. ⚠ **Boşluk**, olumsuz sonuç d || NEG[0 hit]TLE_ABS:fructose AND TITLE_ABS:hypothalamus AND TITLE_ABS:(NMB OR NMBR OR ""neuromedin B"")`"
+mek:hipotalamus->iddia:2573,SUBSTANTIVE,"SUBST:eptin OR appetite OR hypothalamus)` → **105 hit**; odaklı `""neuromedin || SUBST: `""neuromedin B"" AND hypothalamus AND (leptin OR appetite OR obesity O"
+mek:hipotalamus->iddia:2574,CONFIRMED_ARTIFACT,NEG[ölçülmedi]msuz sonuç. ⚠ **Fruktoz/leptin/hipotalamus ölçülmedi**; «etkiler» yalnızca bu model/koşull
+mek:hipotalamus->iddia:2575,CONFIRMED_ARTIFACT,"NEG[ölçülmedi]naptik/nörogenez genleri. ✅ **hipotalamus+leptin**. ⚠ **NMB/NMBR abstract'da geçmiyor**, *"
+mek:hipotalamus->iddia:2577,CONFIRMED_ARTIFACT,"NEG[değil (k12]SLD (42366306) — **fruktoz+hipotalamus+CD36 ölçümü yok**. ⚠ **Boşluk**, olumsuz sonuç deği || NEG[0 hit]ABS:fructose AND TITLE_ABS:hypothalamus AND TITLE_ABS:CD36` → **0 hit** (başarılı sorgu); "
+mek:hipotalamus->iddia:2578,SUBSTANTIVE,"SUBST: leptin OR appetite OR hypothalamus)` → **2544 hit**; odaklı `TITLE:CD || SUBST:daklı `TITLE:CD36 AND (hypothalamus OR brain OR feeding OR ""food intak"
+mek:hipotalamus->iddia:2579,CONFIRMED_ARTIFACT,"NEG[ölçülmedi]✅ CD36↔metabolizma/immün. ⚠ **Hipotalamus geçmiyor**, **fruktoz/leptin/iştah ölçülmedi**,  || NEG[ölçülmedi]/E3). ⚠ Reproduktif→metabolik hipotalamus YASAK (K12e); periferik kayıtlar aktarılmaz (K12"
+mek:hipotalamus->iddia:2580,CONFIRMED_ARTIFACT,"NEG[ölçülmedi]ract'da geçmiyor**, fruktoz/leptin/hipotalamus ölçülmedi; **bu kayıt zaten mevcut (9 atıf)"
+mek:hipotalamus->iddia:2582,SUBSTANTIVE,"NEG[değil (k12] balığı (41266437) — **fruktoz+hipotalamus+FBP1 ölçümü yok**. ⚠ **Boşluk**, olumsuz sonuç  || SUBST:uctose AND TITLE_ABS:hypothalamus AND TITLE_ABS:(FBP1 OR ""fructose-1,6"
+mek:hipotalamus->iddia:2583,SUBSTANTIVE,SUBST:in OR appetite OR hypothalamus)` → **5078 hit**; başlıklar FBP1 T2D he
+mek:hipotalamus->iddia:2587,SUBSTANTIVE,"NEG[değil (k12]derlemeleri — **temiz fruktoz+hipotalamus+GnIH birincili yok**. ⚠ **Boşluk**, olumsuz sonu || SUBST:ctose AND TITLE_ABS:hypothalamus AND TITLE_ABS:(GnIH OR RFRP3 OR ""RFam"
+mek:hipotalamus->iddia:2588,SUBSTANTIVE,SUBST:OR leptin OR appetite OR hypothalamus)` → **536 hit**; başlıklar ısı s
+mek:hipotalamus->iddia:2592,SUBSTANTIVE,"NEG[ölçülmedi]ille karşılandı — **fruktoz+hipotalamus+ACC aynı çalışmada**. ⚠ **Leptin ölçülmedi**, hayv || SUBST:ose AND TITLE_ABS:hypothalamus AND TITLE_ABS:(""acetyl-CoA carboxylase"""
+mek:hipotalamus->iddia:2597,SUBSTANTIVE,"SUBST:llanıldı). ✅ fruktoz+hipotalamus+FASN ölçümü var. ⚠ **Aynı temiz çalış || SUBST:uctose AND TITLE_ABS:hypothalamus AND TITLE_ABS:(FASN OR ""fatty acid s"
+mek:hipotalamus->iddia:2598,SUBSTANTIVE,"SUBST:t + yavru %10 fruktoz; **hipotalamusta Npy/Agrp mRNA**, **karaciğerde "
+mek:hipotalamus->iddia:2602,CONFIRMED_ARTIFACT,"NEG[değil (k12]evleri (38397916) — **fruktoz+hipotalamus+enkefalın ölçümü yok**. ⚠ **Boşluk**, olumsuz so || NEG[0 hit]LE_ABS:fructose AND TITLE_ABS:hypothalamus AND TITLE_ABS:(enkephalin OR PENK)` → **0 hit**"
+mek:hipotalamus->iddia:2603,SUBSTANTIVE,SUBST:leptin OR appetite OR hypothalamus)` → **496 hit**; odaklı `enkephalin || SUBST:daklı `enkephalin AND hypothalamus AND (leptin OR appetite OR obesity 
+mek:hipotalamus->iddia:2604,CONFIRMED_ARTIFACT,"NEG[ölçülmedi]rcihi. ✅ opioid↔iştah. ⚠ **Hipotalamus/fruktoz/leptin ölçülmedi**, derleme tavanı (D3/E3)."
+mek:hipotalamus->iddia:2605,CONFIRMED_ARTIFACT,"NEG[ölçülmedi]enmesi, kalıtsal etkiler. ✅ hipotalamus+leptin+epigenetik. ⚠ **Enkefalin geçmiyor**, **fru"
+mek:hipotalamus->iddia:2607,SUBSTANTIVE,SUBST:ctose AND TITLE_ABS:hypothalamus AND TITLE_ABS:diacylglycerol` → **1 h
+mek:hipotalamus->iddia:2608,SUBSTANTIVE,SUBST: leptin OR appetite OR hypothalamus)` → **3596 hit**; başlıklar karaci
+mek:hipotalamus->iddia:2612,CONFIRMED_ARTIFACT,"NEG[değil (k12]onları (35303367) — **fruktoz+hipotalamus+PNOC ölçümü yok**. ⚠ **Boşluk**, olumsuz sonuç d || NEG[0 hit]LE_ABS:fructose AND TITLE_ABS:hypothalamus AND TITLE_ABS:(nociceptin OR ""orphanin FQ"" OR O"
+mek:hipotalamus->iddia:2613,SUBSTANTIVE,SUBST:OR leptin OR appetite OR hypothalamus)` → **41 hit**; odaklı `nocicept || SUBST:; odaklı `nociceptin AND hypothalamus AND (leptin OR appetite OR obesi
+mek:hipotalamus->iddia:2614,CONFIRMED_ARTIFACT,NEG[ölçülmedi]adesi hiperfaji/obezite. ✅ **PNOC×hipotalamus×leptin×iştah aynı çalışmada**. ⚠ **Fruktoz ö
+mek:hipotalamus->iddia:2617,CONFIRMED_ARTIFACT,"NEG[değil (k12]ciğer (35326472) — **fruktoz+hipotalamus+PNMT/COMT ölçümü yok**. ⚠ **Boşluk**, olumsuz son || NEG[0 hit]E_ABS:fructose AND TITLE_ABS:hypothalamus AND TITLE_ABS:(PNMT OR COMT)` → **0 hit** (başar"
+mek:hipotalamus->iddia:2618,CONFIRMED_ARTIFACT,"NEG[0 hit]inhibitor OR leptin OR appetite OR hypothalamus)` → **510 hit**; odaklı `PNMT AND (hypotha || NEG[0 hit]` → **510 hit**; odaklı `PNMT AND (hypothalamus OR obesity OR ""food intake"" OR appetite)` "
+mek:hipotalamus->iddia:2619,CONFIRMED_ARTIFACT,NEG[ölçülmedi]ı yok. ⚠ HPA/adrenal→metabolik hipotalamus YASAK (K12e); TH/MAO aktarılmaz (K12g)
+mek:hipotalamus->iddia:2620,CONFIRMED_ARTIFACT,"NEG[ölçülmedi]omşusu. ⚠ **Beyin sapı (RVLM)**, hipotalamus/fruktoz/leptin/iştah ölçülmedi, derleme tavan || NEG[ölçülmedi], derleme tavanı (D3/E3). ⚠ RVLM→hipotalamus YASAK (K12e)"
+mek:hipotalamus->iddia:2622,CONFIRMED_ARTIFACT,"NEG[değil (k12]ediatör (42534846) — **fruktoz+hipotalamus+S1P ölçümü yok**. ⚠ **Boşluk**, olumsuz sonuç d || NEG[0 hit]TLE_ABS:fructose AND TITLE_ABS:hypothalamus AND TITLE_ABS:(""sphingosine-1-phosphate"" OR S1"
+mek:hipotalamus->iddia:2623,SUBSTANTIVE,"SUBST: leptin OR appetite OR hypothalamus)` → **927 hit**; odaklı `""sphingos || SUBST:osine-1-phosphate"" AND hypothalamus AND (leptin OR appetite OR obesity"
+mek:hipotalamus->iddia:2625,CONFIRMED_ARTIFACT,"NEG[ölçülmedi]esel/moleküler kompartman**, hipotalamus/fruktoz/leptin/iştah ölçülmedi. ⚠ GLUT/SGLT1 katm"
+mek:hipotalamus->iddia:2627,CONFIRMED_ARTIFACT,"NEG[değil (k12]i (41479596) — **fruktoz+hipotalamus+mAChR ölçümü yok**. ⚠ **Boşluk**, olumsuz sonuç değil || NEG[0 hit]S:fructose AND TITLE_ABS:hypothalamus AND TITLE_ABS:(muscarinic OR mAChR OR CHRM)` → **0 h"
+mek:hipotalamus->iddia:2628,SUBSTANTIVE,SUBST:leptin OR appetite OR hypothalamus)` → **699 hit**; odaklı `muscarinic || SUBST:daklı `muscarinic AND hypothalamus AND (leptin OR appetite OR obesity 
+mek:hipotalamus->iddia:2632,CONFIRMED_ARTIFACT,"NEG[değil (k12]rebral (34684432) — **fruktoz+hipotalamus+kemerin ölçümü yok**. ⚠ **Boşluk**, olumsuz sonu || NEG[0 hit]LE_ABS:fructose AND TITLE_ABS:hypothalamus AND TITLE_ABS:(chemerin OR RARRES2 OR CMKLR1)` "
+mek:hipotalamus->iddia:2633,CONFIRMED_ARTIFACT,"NEG[ölçülmedi]eptit değişimi. ✅ kemerin×hipotalamus×yem/kilo. ⚠ **Fruktoz/leptin ölçülmedi**, sıçan→insa"
+mek:hipotalamus->iddia:2637,CONFIRMED_ARTIFACT,"NEG[değil (k12]ersizliği (26861190) — **fruktoz+hipotalamus+PROK2 ölçümü yok**. ⚠ **Boşluk**, olumsuz son || NEG[0 hit]TITLE_ABS:fructose AND TITLE_ABS:hypothalamus AND TITLE_ABS:(prokineticin OR PROK2 OR PROK"
+mek:hipotalamus->iddia:2638,SUBSTANTIVE,SUBST:OR leptin OR appetite OR hypothalamus)` → **66 hit**; odaklı `prokinet || SUBST:odaklı `prokineticin AND hypothalamus AND (leptin OR appetite OR obesi
+mek:hipotalamus->iddia:2639,SUBSTANTIVE,"SUBST:de (beyin sapı)**, hipotalamus LPO NPY2R nöronlardan direkt projeksiyo || NEG[ölçülmedi]×obezite. ⚠ **PBN ağırlıklı, hipotalamus upstream**, **fruktoz/leptin ölçülmedi**, **prepr"
+mek:hipotalamus->iddia:2642,CONFIRMED_ARTIFACT,"NEG[değil (k12]n (40706446)** — **fruktoz+hipotalamus+ADM2 ölçümü yok**. ⚠ **Boşluk**, olumsuz sonuç deği || NEG[0 hit]ABS:fructose AND TITLE_ABS:hypothalamus AND TITLE_ABS:(intermedin OR ""adrenomedullin-2"" OR"
+mek:hipotalamus->iddia:2643,SUBSTANTIVE,SUBST:leptin OR appetite OR hypothalamus)` → **62 hit**: intermedin→diyabeti
+mek:hipotalamus->iddia:2644,CONFIRMED_ARTIFACT,"NEG[ölçülmedi]Vasküler kompartman**, hipotalamus/fruktoz/leptin/iştah ölçülmedi; hücre/hayvan→insan YASA"
+mek:hipotalamus->iddia:2645,CONFIRMED_ARTIFACT,"NEG[ölçülmedi]rdiyak kompartman**, hipotalamus/fruktoz/leptin/iştah ölçülmedi. ⚠ CPT1A/yağ oksidasyonu k"
+mek:hipotalamus->iddia:2647,CONFIRMED_ARTIFACT,"NEG[değil (k12]ER stres (41197470) — **fruktoz+hipotalamus+SPP1 ölçümü yok**. ⚠ **Boşluk**, olumsuz sonuç || NEG[0 hit]ITLE_ABS:fructose AND TITLE_ABS:hypothalamus AND TITLE_ABS:(osteopontin OR SPP1)` → **0 hi"
+mek:hipotalamus->iddia:2648,SUBSTANTIVE,SUBST:ptin OR appetite OR hypothalamus)` → **995 hit**; odaklı `osteopontin  || SUBST:lı `osteopontin AND hypothalamus AND (leptin OR appetite OR obesity OR
+mek:hipotalamus->iddia:2649,CONFIRMED_ARTIFACT,"NEG[ölçülmedi]sak-karaciğer kompartmanı**, **hipotalamus ölçülmedi**, **leptin/iştah yok**; insan verisi"
+mek:hipotalamus->iddia:2652,CONFIRMED_ARTIFACT,"NEG[değil (k12]inergik (39968178) — **fruktoz+hipotalamus+HO-1 ölçümü yok**. ⚠ **Boşluk**, olumsuz sonuç  || NEG[0 hit]TLE_ABS:fructose AND TITLE_ABS:hypothalamus AND TITLE_ABS:(heme oxygenase OR HMOX1 OR HO-1"
+mek:hipotalamus->iddia:2653,SUBSTANTIVE,"SUBST:5128), prekoks puberte/hipotalamus (42794587), polifenol derlemesi (41 || SUBST: leptin OR appetite OR hypothalamus)` → **5218 hit**; odaklı `""heme ox"
+mek:hipotalamus->iddia:2654,CONFIRMED_ARTIFACT,"NEG[ölçülmedi]⚠ **Sistemik kompartman**, hipotalamus ölçülmedi, leptin/iştah yok; bitki ekstresi öneri d"
+mek:hipotalamus->iddia:2655,CONFIRMED_ARTIFACT,"NEG[ölçülmedi]*Böbrek kompartmanı**, fruktoz/hipotalamus/leptin/iştah ölçülmedi. ⚠ T596 PPP/G6PD katmanı"
+mek:hipotalamus->iddia:2657,CONFIRMED_ARTIFACT,"NEG[değil (k12]144 — zaten kayıtlı) — **fruktoz+hipotalamus+AOX1 ölçümü yok**. ⚠ **Boşluk**, olumsuz sonu || NEG[0 hit]TITLE_ABS:fructose AND TITLE_ABS:hypothalamus AND TITLE_ABS:(aldehyde oxidase OR AOX1)` → "
+mek:hipotalamus->iddia:2658,SUBSTANTIVE,SUBST:R leptin OR appetite OR hypothalamus)` → **6754 hit**; odaklı `AOX1 AN || SUBST:hit**; odaklı `AOX1 AND hypothalamus AND (leptin OR appetite OR obesit
+mek:hipotalamus->iddia:2659,CONFIRMED_ARTIFACT,"NEG[ölçülmedi]u. ⚠ **AOX1 ölçülmedi**, fruktoz/hipotalamus/leptin/iştah sonlanımı bu kayıtta yok; mevcut"
+mek:hipotalamus->iddia:2660,CONFIRMED_ARTIFACT,"NEG[ölçülmedi]O1 katmanları. ⚠ **AOX1 geçmiyor**, hipotalamus/leptin/iştah ölçülmedi; mevcut kayıtlar ko"
+mek:hipotalamus->iddia:2661,SUBSTANTIVE,SUBST: (K12g); periferik→hipotalamus YASAK (K12e). H03/Z4 değişmedi. §A.4: ö
+mek:hipotalamus->iddia:2662,CONFIRMED_ARTIFACT,"NEG[değil (k12]strosit (39201607) — **fruktoz+hipotalamus+SREBP2 ölçümü yok**. ⚠ **Boşluk**, olumsuz sonu || NEG[0 hit]TLE_ABS:fructose AND TITLE_ABS:hypothalamus AND TITLE_ABS:(SREBP2 OR HMGCR)` → **0 hit** ("
+mek:hipotalamus->iddia:2663,CONFIRMED_ARTIFACT,NEG[0 hit]nhibitor OR leptin OR appetite OR hypothalamus)` → **1420 hit**; odaklı `SREBP2 AND hypoth || NEG[0 hit] **1420 hit**; odaklı `SREBP2 AND hypothalamus AND (leptin OR appetite OR obesity OR gluco
+mek:hipotalamus->iddia:2667,CONFIRMED_ARTIFACT,"NEG[değil (k12]science (39178854) — **fruktoz+hipotalamus+SIRT6 ölçümü yok**. ⚠ **Boşluk**, olumsuz sonuç || NEG[0 hit]TLE_ABS:fructose AND TITLE_ABS:hypothalamus AND TITLE_ABS:SIRT6` → **0 hit** (başarılı sor"
+mek:hipotalamus->iddia:2668,SUBSTANTIVE,"SUBST:obezite/prekoks puberte/hipotalamus (42794587 — **zaten 1 atıf**), pac || SUBST:R leptin OR appetite OR hypothalamus)` → **662 hit**; odaklı `SIRT6 AN"
+mek:hipotalamus->iddia:2669,CONFIRMED_ARTIFACT,"NEG[ölçülmedi]lık eşleşmesi yanıltıcı), fruktoz/hipotalamus/leptin/iştah ölçülmedi. ⚠ T650 S1P/S1PR ayrı"
+mek:hipotalamus->iddia:2670,CONFIRMED_ARTIFACT,"NEG[ölçülmedi]EZITE/OKSIDATIF STRES/PREKOKS PUBERTE/HIPOTALAMUS DERLEMESİ (1 ATIF) — SIRT6 ÖLÇÜLMEDİ, AK"
+mek:hipotalamus->iddia:2672,CONFIRMED_ARTIFACT,"NEG[değil (k12]er-sinir (42169124) — **fruktoz+hipotalamus+kalsineurin ölçümü yok**. ⚠ **Boşluk**, olumsu || NEG[0 hit]ITLE_ABS:fructose AND TITLE_ABS:hypothalamus AND TITLE_ABS:(calcineurin OR PPP3CA)` → **0 "
+mek:hipotalamus->iddia:2673,CONFIRMED_ARTIFACT,NEG[0 hit]ibitor OR leptin OR appetite OR hypothalamus)` → **1340 hit**; odaklı `calcineurin AND hyp || NEG[0 hit] hit**; odaklı `calcineurin AND hypothalamus AND (leptin OR appetite OR obesity OR glucose
+mek:hipotalamus->iddia:2675,CONFIRMED_ARTIFACT,"NEG[ölçülmedi]lsineurin/NFAT geçmiyor**, **hipotalamus ölçülmedi** (FC/HPC), fruktoz/leptin/iştah yok; b"
+mek:hipotalamus->iddia:2677,CONFIRMED_ARTIFACT,"NEG[değil (k12]r diyet (41886211) — **fruktoz+hipotalamus+mGluR5 ölçümü yok**. ⚠ **Boşluk**, olumsuz sonu || NEG[0 hit]TLE_ABS:fructose AND TITLE_ABS:hypothalamus AND TITLE_ABS:(mGluR5 OR GRM5)` → **0 hit** (b"
+mek:hipotalamus->iddia:2678,SUBSTANTIVE,SUBST:R leptin OR appetite OR hypothalamus)` → **117 hit**; odaklı `mGluR5 A || SUBST:t**; odaklı `mGluR5 AND hypothalamus AND (leptin OR appetite OR obesit
+mek:hipotalamus->iddia:2680,CONFIRMED_ARTIFACT,"NEG[ölçülmedi]**PFC kompartmanı**, fruktoz/hipotalamus/leptin/iştah yok; sakkarin fruktoz değil; hayvan→"
+mek:hipotalamus->iddia:2682,CONFIRMED_ARTIFACT,"NEG[değil (k12]lluloz (41754224) — **fruktoz+hipotalamus+GABA-A ölçümü yok**. ⚠ **Boşluk**, olumsuz sonuç || NEG[0 hit]LE_ABS:fructose AND TITLE_ABS:hypothalamus AND TITLE_ABS:(""GABA-A receptor"" OR GABRA1)` → "
+mek:hipotalamus->iddia:2683,SUBSTANTIVE,"SUBST:R leptin OR appetite OR hypothalamus)` → **405 hit**; odaklı `""GABA-A  || SUBST: `""GABA-A receptor"" AND hypothalamus AND (leptin OR appetite OR obesit"
+mek:hipotalamus->iddia:2684,CONFIRMED_ARTIFACT,"NEG[ölçülmedi]komşu (fruktoz+GABA sistemi). ⚠ **Hipotalamus ölçülmedi (mPFC)**, **GABA-A reseptör alt bi"
+mek:hipotalamus->iddia:2687,CONFIRMED_ARTIFACT,"NEG[değil (k12] genleri (41104881) — **fruktoz+hipotalamus+CRY ölçümü yok**. ⚠ **Boşluk**, olumsuz sonuç  || NEG[0 hit]ITLE_ABS:fructose AND TITLE_ABS:hypothalamus AND TITLE_ABS:(CRY1 OR CRY2 OR cryptochrome)`"
+mek:hipotalamus->iddia:2688,SUBSTANTIVE,SUBST:OR leptin OR appetite OR hypothalamus)` → **383 hit**; odaklı `cryptoc || SUBST:odaklı `cryptochrome AND hypothalamus AND (leptin OR appetite OR obesi
+mek:hipotalamus->iddia:2690,CONFIRMED_ARTIFACT,"NEG[ölçülmedi]ekanizma. ⚠ **Fruktoz ölçülmedi**, hipotalamus/leptin/iştah yok, derleme tavanı (D3/E3); C"
+mek:hipotalamus->iddia:2692,CONFIRMED_ARTIFACT,"NEG[değil (k12]5), AMPK (42934234) — **fruktoz+hipotalamus+C/EBPβ ölçümü yok**. ⚠ **Boşluk**, olumsuz son || NEG[0 hit]ITLE_ABS:fructose AND TITLE_ABS:hypothalamus AND TITLE_ABS:(CEBPB OR ""C/EBP beta"")` → **0 "
+mek:hipotalamus->iddia:2693,SUBSTANTIVE,SUBST:leptin OR appetite OR hypothalamus)` → **221 hit**; odaklı `CEBPB AND  || SUBST:**; odaklı `CEBPB AND hypothalamus AND (leptin OR appetite OR obesity 
+mek:hipotalamus->iddia:2695,CONFIRMED_ARTIFACT,"NEG[ölçülmedi]ü). ⚠ **C/EBPβ ölçülmedi**, **hipotalamus ölçülmedi** (karaciğer/omental yağ/kas), leptin "
+mek:hipotalamus->iddia:2697,CONFIRMED_ARTIFACT,"NEG[değil (k12]LD çocuk (40230708) — **fruktoz+hipotalamus+seipin ölçümü yok**. ⚠ **Boşluk**, olumsuz son || NEG[0 hit]ITLE_ABS:fructose AND TITLE_ABS:hypothalamus AND TITLE_ABS:(seipin OR BSCL2)` → **0 hit** "
+mek:hipotalamus->iddia:2698,SUBSTANTIVE,SUBST:in OR appetite OR hypothalamus)` → **74 hit**; odaklı `seipin AND hypo || SUBST:daklı `seipin AND hypothalamus AND (leptin OR appetite OR obesity OR g
+mek:hipotalamus->iddia:2699,CONFIRMED_ARTIFACT,NEG[ölçülmedi]tore ediyor. ✅ **seipin×hipotalamus×iştah/nöropeptit aynı çalışmada**. ⚠ **Fruktoz/leptin 
+mek:hipotalamus->iddia:2702,CONFIRMED_ARTIFACT,"NEG[değil (k12]lukozu (27422516) — **fruktoz+hipotalamus+BCKDK ölçümü yok**. ⚠ **Boşluk**, olumsuz sonuç  || NEG[0 hit]LE_ABS:fructose AND TITLE_ABS:hypothalamus AND TITLE_ABS:(BCKDK OR BCKDH)` → **0 hit** (ba"
+mek:hipotalamus->iddia:2703,SUBSTANTIVE,SUBST:R leptin OR appetite OR hypothalamus)` → **221 hit**; odaklı `BCKDK AN || SUBST:it**; odaklı `BCKDK AND hypothalamus AND (leptin OR appetite OR obesit
+mek:hipotalamus->iddia:2704,SUBSTANTIVE,"SUBST:derleme: sirküle AA→hipotalamus→karaciğer glukoz regülasyonu, astrosit"
+mek:hipotalamus->iddia:2707,CONFIRMED_ARTIFACT,"NEG[değil (k12]), SLC-om (41026912) — **fruktoz+hipotalamus+LAT1 ölçümü yok**. ⚠ **Boşluk**, olumsuz sonu || NEG[0 hit]TITLE_ABS:fructose AND TITLE_ABS:hypothalamus AND TITLE_ABS:(LAT1 OR SLC7A5)` → **0 hit** "
+mek:hipotalamus->iddia:2708,SUBSTANTIVE,SUBST:R leptin OR appetite OR hypothalamus)` → **779 hit**; odaklı `LAT1 AND || SUBST:hit**; odaklı `LAT1 AND hypothalamus AND (leptin OR appetite OR obesit
+mek:hipotalamus->iddia:2709,CONFIRMED_ARTIFACT,"NEG[ölçülmedi]*LAT1 geçmiyor**, **fruktoz/hipotalamus/leptin/iştah ölçülmedi**, derleme tavanı (K12g)"
+mek:hipotalamus->iddia:2712,CONFIRMED_ARTIFACT,"NEG[değil (k12]ng/brain (42769929) — **fruktoz+hipotalamus+TMAO ölçümü yok**. ⚠ **Boşluk**, olumsuz sonuç || NEG[0 hit]ITLE_ABS:fructose AND TITLE_ABS:hypothalamus AND TITLE_ABS:(TMAO OR ""trimethylamine N-oxid"
+mek:hipotalamus->iddia:2713,SUBSTANTIVE,SUBST:R leptin OR appetite OR hypothalamus)` → **1234 hit**; odaklı `TMAO AN || SUBST:hit**; odaklı `TMAO AND hypothalamus AND (leptin OR appetite OR obesit
+mek:hipotalamus->iddia:2714,CONFIRMED_ARTIFACT,"NEG[ölçülmedi]jeneratif hedef. ✅ komşu. ⚠ **Hipotalamus geçmiyor**, **fruktoz/leptin/iştah ölçülmedi**, "
+mek:hipotalamus->iddia:2715,CONFIRMED_ARTIFACT,NEG[ölçülmedi]2g).** ✅ komşu. ⚠ TMAO ölçümü/hipotalamus/fruktoz bu kaydın kapsamı dışında; mevcut kayıt 
+mek:hipotalamus->iddia:2717,CONFIRMED_ARTIFACT,"NEG[değil (k12]ACOT7 (23459938) — **fruktoz+hipotalamus+ACOT ölçümü yok**. ⚠ **Boşluk**, olumsuz sonuç de || NEG[0 hit]E_ABS:fructose AND TITLE_ABS:hypothalamus AND TITLE_ABS:(ACOT OR ""acyl-CoA thioesterase"")`"
+mek:hipotalamus->iddia:2718,CONFIRMED_ARTIFACT,NEG[0 hit]or OR leptin OR appetite OR hypothalamus)` → **280 hit**; odaklı `ACOT AND hypothalamus AN || NEG[0 hit]280 hit**; odaklı `ACOT AND hypothalamus AND (leptin OR appetite OR obesity OR glucose OR 
+mek:hipotalamus->iddia:2719,CONFIRMED_ARTIFACT,"NEG[ölçülmedi]mada**. ⚠ **Fruktoz/hipotalamus/leptin/iştah ölçülmedi**, hayvan→insan YASAK (K12e)"
+mek:hipotalamus->iddia:2720,CONFIRMED_ARTIFACT,"NEG[yok (k12] ⚠ **BAT/BeAT kompartmanı**, hipotalamus/fruktoz/leptin/iştah yok (K12e/K12g)"
+mek:hipotalamus->iddia:2722,SUBSTANTIVE,"NEG[değil (k12]zmaları (42936480) — **fruktoz+hipotalamus+LDHA ölçümü yok**. ⚠ **Boşluk**, olumsuz sonuç  || SUBST:uctose AND TITLE_ABS:hypothalamus AND TITLE_ABS:(LDHA OR ""lactate dehy"
+mek:hipotalamus->iddia:2723,CONFIRMED_ARTIFACT,"NEG[değil (k12] yok**. ⚠ **Boşluk** (fruktoz+hipotalamus için), olumsuz sonuç değil (K12f); derleme≠birin || NEG[0 hit]itor OR leptin OR appetite OR hypothalamus)` → **9300 hit**; odaklı `LDHA AND hypothalamus"
+mek:hipotalamus->iddia:2725,CONFIRMED_ARTIFACT,"NEG[yok (k12]. ⚠ **Tümör kompartmanı**, hipotalamus/diyet fruktozu/leptin/iştah yok (K12e/K12g)"
+mek:hipotalamus->iddia:2727,CONFIRMED_ARTIFACT,"NEG[değil (k12]HD (41770751) — **fruktoz+hipotalamus+XO ölçümü yok**. ⚠ **Boşluk**, olumsuz sonuç değil ( || NEG[0 hit]BS:fructose AND TITLE_ABS:hypothalamus AND TITLE_ABS:(""xanthine oxidase"" OR XDH OR ""xanthi"
+mek:hipotalamus->iddia:2728,SUBSTANTIVE,SUBST:R leptin OR appetite OR hypothalamus)` → **3228 hit**; odaklı `xanthin || SUBST:ı `xanthine oxidase AND hypothalamus AND (leptin OR appetite OR obesit
+mek:hipotalamus->iddia:2729,CONFIRMED_ARTIFACT,"NEG[ölçülmedi]rik asit. ✅ komşu (nöral). ⚠ **Hipotalamus/fruktoz/leptin/iştah ölçülmedi**, derleme tavan"
+mek:hipotalamus->iddia:2731,SUBSTANTIVE,SUBST:er/tüm-beyin→hipotalamus YASAK (K12e); MSG→fruktoz aktarımı YASAK (K12
+mek:hipotalamus->iddia:2732,CONFIRMED_ARTIFACT,"NEG[değil (k12]*zaten kayıtlı**) — **fruktoz+hipotalamus+GLS ölçümü yok**. ⚠ **Boşluk**, olumsuz sonuç de || NEG[0 hit]LE_ABS:fructose AND TITLE_ABS:hypothalamus AND TITLE_ABS:(glutaminase OR GLS)` → **0 hit**"
+mek:hipotalamus->iddia:2733,SUBSTANTIVE,"NEG[değil (k12]. ⚠ **Boşluk** (fruktoz+hipotalamus için), olumsuz sonuç değil (K12f); derleme≠birincil (K || SUBST:R appetite OR hypothalamus)` → **2606 hit**; odaklı `glutaminase AND h"
+mek:hipotalamus->iddia:2737,CONFIRMED_ARTIFACT,"NEG[değil (k12]er lipit (22937213) — **fruktoz+hipotalamus+AKR1B10 ölçümü yok**. ⚠ **Boşluk**, olumsuz so || NEG[0 hit]ITLE_ABS:fructose AND TITLE_ABS:hypothalamus AND TITLE_ABS:(AKR1B10 OR ""aldose reductase-l"
+mek:hipotalamus->iddia:2738,SUBSTANTIVE,SUBST:R leptin OR appetite OR hypothalamus)` → **202 hit**; odaklı `AKR1B10  || SUBST:**; odaklı `AKR1B10 AND hypothalamus AND (leptin OR appetite OR obesit
+mek:hipotalamus->iddia:2740,CONFIRMED_ARTIFACT,"NEG[yok (k12]**kanser kompartmanı**, hipotalamus/fruktoz/leptin/iştah yok (K12e/K12g); sorbinil/rutin ö"
+mek:hipotalamus->iddia:2742,CONFIRMED_ARTIFACT,"NEG[değil (k12]araciğer (41197470) — **fruktoz+hipotalamus+DGAT ölçümü yok**. ⚠ **Boşluk**, olumsuz sonuç || NEG[0 hit]ITLE_ABS:fructose AND TITLE_ABS:hypothalamus AND TITLE_ABS:(DGAT1 OR DGAT2 OR ""diacylglyce"
+mek:hipotalamus->iddia:2743,SUBSTANTIVE,SUBST:in OR appetite OR hypothalamus)` → **997 hit**; odaklı `(DGAT1 OR DGAT || SUBST:AT1 OR DGAT2) AND hypothalamus AND (leptin OR appetite OR obesity OR g
+mek:hipotalamus->iddia:2744,CONFIRMED_ARTIFACT,"NEG[ölçülmedi]g).** 2025, D2/E2 fare: scRNA-seq hipotalamus/karaciğer/yağ/bağırsak; **hipotalamik nöronl"
+mek:hipotalamus->iddia:2747,CONFIRMED_ARTIFACT,"NEG[değil (k12]ör/beyin (28672790) — **fruktoz+hipotalamus+PANX1 ölçümü yok**. ⚠ **Boşluk**, olumsuz sonu || NEG[0 hit]ITLE_ABS:fructose AND TITLE_ABS:hypothalamus AND TITLE_ABS:(PANX1 OR pannexin)` → **0 hit*"
+mek:hipotalamus->iddia:2748,SUBSTANTIVE,"NEG[değil (k12]*. ⚠ **Boşluk** (fruktoz+hipotalamus için), olumsuz sonuç değil (K12f); derleme≠birincil ( || SUBST:OR appetite OR hypothalamus)` → **209 hit**; odaklı `PANX1 AND hypotha"
+mek:hipotalamus->iddia:2749,CONFIRMED_ARTIFACT,"NEG[yok (k12]oz kompartman**, hipotalamus/fruktoz/leptin/iştah yok (K12e/K12g)"
+mek:hipotalamus->iddia:2751,SUBSTANTIVE,SUBST: (K12g); adipoz→hipotalamus YASAK (K12e). H03/Z4 değişmedi. §A.4: öner
+mek:hipotalamus->iddia:2752,CONFIRMED_ARTIFACT,"NEG[değil (k12]osit (33076386) — **fruktoz+hipotalamus+ADORA1 ölçümü yok**. ⚠ **Boşluk**, olumsuz sonuç d || NEG[0 hit]_ABS:fructose AND TITLE_ABS:hypothalamus AND TITLE_ABS:(""adenosine A1 receptor"" OR ADORA1 "
+mek:hipotalamus->iddia:2753,SUBSTANTIVE,SUBST:ptin OR appetite OR hypothalamus)` → **128 hit**; odaklı `ADORA1 AND h || SUBST: odaklı `ADORA1 AND hypothalamus AND (leptin OR appetite OR obesity OR
+mek:hipotalamus->iddia:2755,SUBSTANTIVE,"NEG[yok (k12]dü, ⚠ **pankreas/periferik**, hipotalamus/fruktoz/iştah yok (K12e/K12g). 40452923 (D3/E3): || NEG[yok (k12]K12e/K12g). 40452923 (D3/E3): hipotalamus/metabolik hastalık derlemesi, ADORA1/fruktoz/lep"
+mek:hipotalamus->iddia:2756,SUBSTANTIVE,SUBST:(K12g); pankreas→hipotalamus YASAK (K12e). H03/Z4 değişmedi. §A.4: öne
+mek:hipotalamus->iddia:2757,CONFIRMED_ARTIFACT,"NEG[değil (k12]D/saat (41977424) — **fruktoz+hipotalamus+PER2 ölçümü yok**. ⚠ **Boşluk**, olumsuz sonuç d || NEG[0 hit]LE_ABS:fructose AND TITLE_ABS:hypothalamus AND TITLE_ABS:(PER2 OR ""period 2"")` → **0 hit**"
+mek:hipotalamus->iddia:2758,SUBSTANTIVE,"NEG[değil (k12]nımı yok**. ⚠ **Boşluk** (hipotalamus için), olumsuz sonuç değil (K12f); derleme≠birincil  || SUBST: OR appetite OR hypothalamus)` → **361 hit**; odaklı `PER2 AND hypotha"
+mek:hipotalamus->iddia:2762,CONFIRMED_ARTIFACT,"NEG[değil (k12]erorgan (42792691) — **fruktoz+hipotalamus+MSTN ölçümü yok**. ⚠ **Boşluk**, olumsuz sonuç  || NEG[0 hit]TLE_ABS:fructose AND TITLE_ABS:hypothalamus AND TITLE_ABS:(myostatin OR GDF8 OR MSTN)` → *"
+mek:hipotalamus->iddia:2763,SUBSTANTIVE,"SUBST:rsiz/hormon (42978784), hipotalamus-periferer çapraz konuşma (42613859 || SUBST:R leptin OR appetite OR hypothalamus)` → **379 hit**; odaklı `myostati"
+mek:hipotalamus->iddia:2764,CONFIRMED_ARTIFACT,"NEG[ölçülmedi]). ⚠ **MSTN geçmiyor**, fruktoz/hipotalamus/leptin/iştah ölçülmedi, derleme tavanı (K12g)"
+mek:hipotalamus->iddia:2765,CONFIRMED_ARTIFACT,"NEG[ölçülmedi], D3/E3 (YENİ).** 2026 derleme: hipotalamus-periferer organ çift yönlü düzenleme ağı. ✅ ko"
+mek:hipotalamus->iddia:2767,CONFIRMED_ARTIFACT,"NEG[değil (k12]insülin (42688768) — **fruktoz+hipotalamus+FXR ölçümü yok**. ⚠ **Boşluk** (fruktoz için),  || NEG[0 hit]TLE_ABS:fructose AND TITLE_ABS:hypothalamus AND TITLE_ABS:(FXR OR NR1H4 OR ""farnesoid X re"
+mek:hipotalamus->iddia:2768,SUBSTANTIVE,SUBST:ptin OR appetite OR hypothalamus)` → **2066 hit**; odaklı `FXR AND hyp || SUBST:**; odaklı `FXR AND hypothalamus AND (leptin OR appetite OR obesity OR
+mek:hipotalamus->iddia:2769,SUBSTANTIVE,"SUBST:l hipotalamus — **doğru kompartman**, genetik KO. ✅ **hipotalamik FXR↔"
+mek:hipotalamus->iddia:2772,CONFIRMED_ARTIFACT,"NEG[değil (k12]defleri (42535799) — **fruktoz+hipotalamus+FOXA2 ölçümü yok**. ⚠ **Boşluk**, olumsuz sonuç || NEG[0 hit]TLE_ABS:fructose AND TITLE_ABS:hypothalamus AND TITLE_ABS:(FOXA2 OR ""forkhead box A2"")` → "
+mek:hipotalamus->iddia:2773,SUBSTANTIVE,SUBST:R leptin OR appetite OR hypothalamus)` → **252 hit**; odaklı `FOXA2 AN || SUBST:it**; odaklı `FOXA2 AND hypothalamus AND (leptin OR appetite OR obesit
+mek:hipotalamus->iddia:2774,CONFIRMED_ARTIFACT,"NEG[yok (k12]kreas/kanser/hava yolu), hipotalamus/fruktoz/leptin/iştah yok (K12e/K12g); zencefil/imipra"
+mek:hipotalamus->iddia:2775,CONFIRMED_ARTIFACT,"NEG[ölçülmedi]embriyonik feeding devreleri, hipotalamus ötesi. ✅ konseptual komşu. ⚠ **FOXA2 geçmiyor**,"
+mek:hipotalamus->iddia:2777,CONFIRMED_ARTIFACT,"NEG[değil (k12]asis (33328994) — **fruktoz+hipotalamus+NR4A1 ölçümü yok**. ⚠ **Boşluk**, olumsuz sonuç de || NEG[0 hit]_ABS:fructose AND TITLE_ABS:hypothalamus AND TITLE_ABS:(NR4A1 OR Nurr1)` → **0 hit** (başa"
+mek:hipotalamus->iddia:2778,SUBSTANTIVE,SUBST: leptin OR appetite OR hypothalamus)` → **256 hit**; odaklı `NR4A1 AND || SUBST:t**; odaklı `NR4A1 AND hypothalamus AND (leptin OR appetite OR obesity
+mek:hipotalamus->iddia:2779,CONFIRMED_ARTIFACT,"NEG[ölçülmedi]def. ✅ konseptual komşu. ⚠ **Hipotalamus/fruktoz/leptin/iştah ölçülmedi**, derleme tavanı "
+mek:hipotalamus->iddia:2780,CONFIRMED_ARTIFACT,"NEG[yok (k12]ferik kompartman**, hipotalamus/fruktoz/leptin/iştah yok (K12e/K12g); **41714323** (D2/E2) || NEG[yok (k12] (D2/E2) mediobazal hipotalamus besin-durumu doğru kompartman ama **NR4A1 ölçmedi**"
+mek:hipotalamus->iddia:2782,CONFIRMED_ARTIFACT,"NEG[değil (k12]lı açlık (30215867) — **fruktoz+hipotalamus+TFE3 ölçümü yok**. ⚠ **Boşluk**, olumsuz sonuç || NEG[0 hit]ITLE_ABS:fructose AND TITLE_ABS:hypothalamus AND TITLE_ABS:TFE3` → **0 hit** (başarılı sor"
+mek:hipotalamus->iddia:2783,SUBSTANTIVE,SUBST: leptin OR appetite OR hypothalamus)` → **131 hit**; odaklı `TFE3 AND  || SUBST:it**; odaklı `TFE3 AND hypothalamus AND (leptin OR appetite OR obesity
+mek:hipotalamus->iddia:2784,CONFIRMED_ARTIFACT,"NEG[yok (k12]st kompartmanı**, hipotalamus/fruktoz/leptin/iştah yok (K12e/K12g); nörogelişimsel bağlam  || NEG[yok (k12]gelişimsel bağlam hipotalamus sanılmadı"
+mek:hipotalamus->iddia:2785,CONFIRMED_ARTIFACT,"NEG[yok (k12]ankreas kompartmanı**, hipotalamus/fruktoz/leptin/iştah yok (K12e/K12g)"
+mek:hipotalamus->iddia:2787,CONFIRMED_ARTIFACT,"NEG[değil (k12]**zaten kayıtlı**) — **fruktoz+hipotalamus+EGR1 ölçümü yok**. ⚠ **Boşluk**, olumsuz sonuç  || NEG[0 hit]TLE_ABS:fructose AND TITLE_ABS:hypothalamus AND TITLE_ABS:(EGR1 OR Krox24 OR Zif268)` → **"
+mek:hipotalamus->iddia:2788,SUBSTANTIVE,"NEG[değil (k12] sonlanımı yok**. ⚠ **Boşluk** (hipotalamus için), olumsuz sonuç değil (K12f); derleme≠bir || SUBST:leptin OR appetite OR hypothalamus)` → **394 hit**; odaklı `EGR1 AND h"
+mek:hipotalamus->iddia:2789,SUBSTANTIVE,"NEG[ölçülmedi]dü**. ⚠ **mPFC kompartmanı** (hipotalamus değil), **leptin/iştah ölçülmedi**; zaten GABA-A || SUBST:medi** (K12g); mPFC→hipotalamus YASAK (K12e)"
+mek:hipotalamus->iddia:2792,CONFIRMED_ARTIFACT,"NEG[değil (k12]ampus (42971434) — **fruktoz+hipotalamus+HMGB1 ölçümü yok**. ⚠ **Boşluk**, olumsuz sonuç d || NEG[0 hit]E_ABS:fructose AND TITLE_ABS:hypothalamus AND TITLE_ABS:HMGB1` → **0 hit** (başarılı sorgu"
+mek:hipotalamus->iddia:2793,SUBSTANTIVE,"NEG[sonlanımı yok]mik mikrogliya (41294833), hipotalamus-karaciğer (42517598) — **fruktoz yüklemeli hipotala || NEG[değil (k12]anımı yok**. ⚠ **Boşluk** (hipotalamus için), olumsuz sonuç değil (K12f); derleme≠birincil"
+mek:hipotalamus->iddia:849,SUBSTANTIVE,"SUBST:diet-induced hypothalamic and peripheral inflammation""* (Bordeaux grub"
+mek:hipotalamus->iddia:854,SUBSTANTIVE,SUBST:aşa karşılaştırma ve hipotalamusa özgü hiçbir penetrasyon değeri bulun
+mek:inflamasyon->iddia:2108,SUBSTANTIVE,SUBST:nektin/lipoliz/inflamasyon artışı (genişleyemeyen yağ fenotipi). ⚠ Kri
+mek:inflamasyon->iddia:2109,SUBSTANTIVE,"SUBST:sin, hipotalamik inflamasyon; 3 hafta kontrol diyetinde kısmi geri dön || NEG[ölçülmedi]* (anoreksijenik) bozulma, inflamasyon/oksidatif stres. ⚠ Kemirici; iştah/kilo sonlanımı d"
+mek:inflamasyon->iddia:2113,SUBSTANTIVE,"SUBST:, proteomik/inflamasyon (2109), berberinle inflamasyon geri çevirme (2 || SUBST: berberinle inflamasyon geri çevirme (2110) — **AR/KHK→leptın/STAT3 do"
+mek:inflamasyon->iddia:2114,SUBSTANTIVE,SUBST:te + **hipotalamik inflamasyon + santral leptın direnci** indükledi; A
+mek:inflamasyon->iddia:2115,SUBSTANTIVE,"SUBST:ü, adipoz RAS/inflamasyonu ve obezite-hipertansiyonu **önledi**; 6 haf"
+mek:inflamasyon->iddia:2173,NO_KEYWORD,
+mek:inflamasyon->iddia:2182,SUBSTANTIVE,SUBST:etabolizma/iletişim/inflamasyon/nöronal sinyal genleri; ağ modellemesi
+mek:inflamasyon->iddia:2183,SUBSTANTIVE,SUBST:düzenleyerek uzamış inflamasyonu korudu; betain **TLR4/NF-κB ve HDAC3' || SUBST:ng astrogliosis and inflammation in fructose-fed rats»*: sıçan/astrosi
+mek:inflamasyon->iddia:2218,CONFIRMED_ARTIFACT,"NEG[ölçülmedi]d metabolizması), karaciğerde inflamasyon/lipid peroksidasyonu ↑. ⚠ **TBI modeli**, tek fr"
+mek:inflamasyon->iddia:2249,SUBSTANTIVE,"SUBST:undu, periferik/merkezi inflamasyon modüle edildi. ⚠ **Hipokampus/fron"
+mek:inflamasyon->iddia:2292,SUBSTANTIVE,SUBST:RB/sirkadiyen/MASLD/nöroinflamasyon derlemeleri**; `fructose AND hypot
+mek:inflamasyon->iddia:2337,SUBSTANTIVE,"SUBST:immunometabolik nöroinflamasyon (42614928), gut-brain depresyon (40843"
+mek:inflamasyon->iddia:2338,SUBSTANTIVE,"SUBST:3429), mikroglia nöroinflamasyon/depresyon (42123561), egzersiz→kinure"
+mek:inflamasyon->iddia:2362,SUBSTANTIVE,"SUBST: immünometabolik nöroinflamasyon (42614928), NADPH/NADP⁺ yaşlanma (409"
+mek:inflamasyon->iddia:2370,CONFIRMED_ARTIFACT,"NEG[ölçülmedi]): **ependimal C3↑, mikroglial inflamasyon genleri↑**, DHA+NR normalize etti — **EAAT1/2, "
+mek:inflamasyon->iddia:2384,CONFIRMED_ARTIFACT,"NEG[ölçülmedi]ktivasyonu, lipotoksisite/inflamasyon/fibrozis↓; VDR mRNA **yağ dokusu, karaciğer, kalpte*"
+mek:inflamasyon->iddia:2454,CONFIRMED_ARTIFACT,NEG[ölçülmedi]devrelerinde glutamat/iyon/inflamasyon/BBB/nörovasküler coupling — ⚠ **endotelin geçmiyor*
+mek:inflamasyon->iddia:2550,SUBSTANTIVE,SUBST:istemik düşük dereceli inflamasyon/adipokinet/metabolik disfonksiyon/i
+mek:inflamasyon->iddia:2649,SUBSTANTIVE,"SUBST:PN koruyucu; hepatik inflamasyon↑, bariyer bozulması, konjuge safra as"
+mek:inflamasyon->iddia:2670,CONFIRMED_ARTIFACT,NEG[ölçülmedi](K12g).** 2026 derleme: hipotalamik inflamasyon/oksidatif stres ve prekoks puberte; ✅ komp
+mek:inflamasyon->iddia:2690,CONFIRMED_ARTIFACT,"NEG[ölçülmedi]askılayıcı, bozulması diyabet/uyku/inflamasyon/kanser, CRY-hedef küçük moleküller. ✅ CRY m"
+mek:inflamasyon->iddia:2699,SUBSTANTIVE,"SUBST:→ hipotalamik inflamasyon, anoreksijenik POMC↓, oreksijenik AgRP↑**, e || SUBST:i kurtarıyor, inflamasyonu baskılıyor, homeostazı restore ediyor. ✅ **"
+mek:inflamasyon->iddia:2714,SUBSTANTIVE,"SUBST:derleme: TMAO → nöroinflamasyon, oksidatif stres, inflamatuar yollar, "
+mek:inflamasyon->iddia:2731,CONFIRMED_ARTIFACT,"NEG[ölçülmedi]→ürik asit→hipotalamik inflamasyon+leptin direnci, allopurinol bloke — zaten kayıtlı, XO ö"
+mek:inflamasyon->iddia:2738,SUBSTANTIVE,"SUBST:glial IRE1α/hipotalamik inflamasyon (40120978), m6A kahverengi yağ (39"
+mek:inflamasyon->iddia:2739,SUBSTANTIVE,"SUBST:ansı/**hipotalamik inflamasyondan koruma** (erkek, dişi yok), hipotala || NEG[ölçülmedi]rogramlanması. ✅ hipotalamik inflamasyon+obezite. ⚠ **AKR1B10 geçmiyor**, **fruktoz/leptin"
+mek:inflamasyon->iddia:2778,CONFIRMED_ARTIFACT,"NEG[sonlanımı yok]is/obezite (42789330), mikroglia inflamasyon (41948460) — **fruktoz yüklemeli hipotalamik "
+mek:inflamasyon->iddia:2780,CONFIRMED_ARTIFACT,"NEG[yok (k12]: NR4A1↔metabolizma/inflamasyon gerçek. ✅ komşular. ⚠ **Periferik kompartman**, hipotalamu"
+mek:inflamasyon->iddia:849,SUBSTANTIVE,"SUBST: hipotalamik inflamasyonu baskılama yeteneği""* olduğu sonucuna varıyor || SUBST:nım** (glioz/inflamasyon belirteci + kilo), ve ⛔ **hiçbiri 821/826 sav"
+mek:inflamasyon->iddia:854,SUBSTANTIVE,SUBST:eriler **genel** nöroinflamasyon düzeyinde: ① tetrasiklinler mikroglia
+mek:otofaji->iddia:2364,NO_KEYWORD,
+mek:otofaji->iddia:2400,CONFIRMED_ARTIFACT,NEG[değil (k12]ipotalamus YASAK (K12e); T572 otofaji/spermidine bu katmana aktarılmaz (K12g)
+mek:otofaji->iddia:2435,CONFIRMED_ARTIFACT,"NEG[ölçülmedi]/overda PRLR↑, gonadotropin↓, otofaji bozukluğu — ⚠ hipotalamus ölçülmedi, PRLR **over/hip"
+mek:otofaji->iddia:2445,NO_KEYWORD,
+mek:otofaji->iddia:2697,SUBSTANTIVE,"SUBST:ŞLIK 0 HİT, GENİŞ 18 HİT OTOFAJİ/MASLD DERLEMESİ — KATMAN LEDGER'A YEN || NEG[0 hit](başarılı sorgu); geniş 18 hit: otofaji/lipid damlası/karaciğer (33794741), monogenik NAFL"
+mek:otofaji->iddia:2782,SUBSTANTIVE,"SUBST:ŞLIK 0 HİT, GENİŞ 13 HİT OTOFAJİ/AMPK/DERLEME — MiT-AİLE TF KATMANI LE || NEG[ölçümü yok]12), AMPK derlemesi (42934234), otofaji/lipid damlası/karaciğer (33794741), lizozom/aralık"
+mek:otofaji->iddia:2783,SUBSTANTIVE,"SUBST:mesi (42934234), açlık/otofaji (42865256), hepatik mTORC1-TFEB/TFE3 sa"
+mek:otofaji->iddia:2784,NO_KEYWORD,
+mek:otofaji->iddia:456,NO_KEYWORD,

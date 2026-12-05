@@ -1,0 +1,31 @@
+metric,value
+rule,source concentration (application 163)
+target,mek:MRS_BRAIN_FRUCTOZ
+distinct_sources_before,33
+distinct_sources_after,36
+genuinely_new_sources,PMID:40273422;PMID:41712132;PMID:41934329
+predicate_clearable,1
+verified_records,3
+null_results,41934329 unchanged glucose uptake despite oxidative failure; 41712132 only modest regional glucose differences while glutamatergic turnover varied
+counter_direction,40273422 brain glucose AUC was 3.4-fold lower than interstitial glucose AUC
+bridges,41712132 -> PET brain metabolism; dynamic acquisitions encoded as TEMPORAL_CONTEXT
+already_in_graph,"41873554, 41762352, 42216701, 41863390, 42712815, 40820229, 41893947, 42978998 present; reviews excluded"
+retries,EPMC fetch timed out; core abstracts retrieved via curl.exe against the same REST endpoints
+human_triad,human brain deuterium/glucose MRS only; no hypothalamic fructose + appetite/leptin measurement in one protocol
+components,1
+largest,972
+edges_added,10
+edges,2147
+nodes,972
+new_human_triads,0
+triad_cell,FILLED — PMID 25941364 + fulltext 27207544
+top_bet_1,mek:fruktoz=177028.406
+top_bet_2,mek:istah_davranis=110354.157
+top_bet_3,mek:hipotalamus=83153.004
+top_bet_4,mek:leptin=47428.741
+top_bet_5,mek:inflamasyon=37837.964
+top_bet_6,mek:POMC-AgRP=29877.881
+top_bet_7,mek:CBF=29693.931
+top_bet_8,mek:FGF21=27044.762
+top_bet_9,mek:DNL=26294.056
+top_bet_10,mek:poliyol_yolu=25434.258

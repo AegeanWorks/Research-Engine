@@ -1,0 +1,30 @@
+metric,value
+rule,source concentration (application 446)
+target,mek:MRS_BRAIN_FRUCTOZ
+distinct_sources_before,84
+distinct_sources_after,87
+genuinely_new_sources,PMID:40619573;PMID:42218273;PMID:42929357
+predicate_clearable,1
+verified_records,3
+counter_direction,40619573 fuel signals fall with injury; 42218273 acute abstinence drop versus heavy drinking rise
+null_result,no fructose signal in any; MEASUREMENT_ABSENT
+bridges,42929357 -> PET partial modality analogy
+subagent_workflow,ses_dd663ce14ffe7zs1Qe5dfaTH2B re-verified in main session
+human_triad,human and mouse MRS; no hypothalamic fructose plus MRS plus leptin measurement
+components,1
+largest,1818
+edges_added,11
+edges,5787
+nodes,1818
+new_human_triads,0
+triad_cell,FILLED — PMID 25941364 + fulltext 27207544
+top_bet_1,mek:fruktoz=527717.03
+top_bet_2,mek:istah_davranis=420505.015
+top_bet_3,mek:hipotalamus=335209.803
+top_bet_4,mek:inflamasyon=143452.755
+top_bet_5,mek:CBF=121666.04
+top_bet_6,mek:DNL=118968.036
+top_bet_7,mek:leptin=114176.181
+top_bet_8,mek:FGF21=108829.137
+top_bet_9,mek:MRS_BRAIN_FRUCTOZ=90921.902
+top_bet_10,mek:PET_beyin_metabolizma=90612.69

@@ -1,0 +1,8 @@
+pmid,title,edges,detail
+41476944,The unanticipated role of the glial-associated glucose-6-phosphatase system in brain homeostasis,3,mek:G6PC:REVIEW_LINK;mek:tanycit:REVIEW_LINK;mek:astrosit:REVIEW_LINK
+36949050,Bitter taste cells in the ventricular walls of the murine brain regulate glucose homeostasis,3,mek:tanycit:ANIMAL_MECHANISM;mek:CVO:ANIMAL_MECHANISM;mek:leptin:ANIMAL_MECHANISM
+35198055,GKRP-dependent modulation of feeding behavior by tanycyte-released monocarboxylates,3,mek:tanycit:ANIMAL_MECHANISM;mek:POMC-AgRP:ANIMAL_MECHANISM;mek:istah_davranis:ANIMAL_MECHANISM
+34063911,Deficient Leptin Cellular Signaling and Brain Ultrastructural Remodeling,2,mek:leptin:ANIMAL_MECHANISM;mek:hipotalamus:ANIMAL_MECHANISM
+30983961,GKRP determines GK subcellular localization in tanycytes,1,mek:tanycit:ANIMAL_MECHANISM
+28623340,Adenovirus-mediated suppression of hypothalamic glucokinase affects feeding behavior,3,mek:tanycit:ANIMAL_MECHANISM;mek:POMC-AgRP:ANIMAL_MECHANISM;mek:istah_davranis:ANIMAL_MECHANISM
+25859240,Role of non-neuronal cells in body weight and appetite control,2,mek:tanycit:REVIEW_LINK;mek:istah_davranis:REVIEW_LINK

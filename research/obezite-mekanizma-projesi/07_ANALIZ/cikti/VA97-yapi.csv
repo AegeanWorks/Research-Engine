@@ -1,0 +1,20 @@
+metric,value
+fulltext_verified,"PMID 26035307, 18971329"
+new_ledger_missing_studies,"PMID 18971329, 18032600"
+key_convergence,fructose depletes / leptin raises hypothalamic malonyl-CoA
+new_mechanism_node,mek:malonyl-CoA
+new_human_triads,0
+edges_added,10
+canonical_edges,225
+map_nodes,176
+triad_cell,FILLED — PMID 25941364
+top_bet_1,mek:fruktoz=4371.179
+top_bet_2,mek:leptin=3644.355
+top_bet_3,mek:POMC-AgRP=3527.729
+top_bet_4,iddia:2263=2689.302
+top_bet_5,mek:hipotalamus=2274.264
+top_bet_6,PMID:18971329=1297.238
+top_bet_7,PMID:30572328=737.972
+top_bet_8,iddia:152=737.972
+top_bet_9,iddia:2632=725.833
+top_bet_10,iddia:2719=710.0

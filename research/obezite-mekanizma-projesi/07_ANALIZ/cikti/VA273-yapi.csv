@@ -1,0 +1,30 @@
+metric,value
+rule,source concentration (application 106)
+target,mek:RS_fMRI
+distinct_sources_before,23
+distinct_sources_after,26
+genuinely_new_sources,PMID:41443331;PMID:42129352;PMID:42415272
+predicate_clearable,1
+verified_records,3
+method_limit,42415272 low limbic/subcortical reliability and diurnal drift in ALFF/fALFF; MEASUREMENT_ABSENT
+temporal,42129352 baseline connectivity predicts 1-year eating behaviour
+bridges,"42129352 -> appetite; 41443331 -> CVO, hypothalamus and appetite"
+already_in_graph,29593582 (rs-fMRI+fructose) present; not re-counted
+human_triad,no human hypothalamic rs-fMRI + fructose + appetite/leptin measurement
+components,1
+largest,801
+edges_added,10
+edges,1538
+nodes,801
+new_human_triads,0
+triad_cell,FILLED — PMID 25941364 + fulltext 27207544
+top_bet_1,mek:fruktoz=135103.159
+top_bet_2,mek:istah_davranis=69661.536
+top_bet_3,mek:hipotalamus=57791.791
+top_bet_4,mek:leptin=37047.413
+top_bet_5,mek:POMC-AgRP=24753.007
+top_bet_6,mek:inflamasyon=22992.567
+top_bet_7,mek:CBF=19027.875
+top_bet_8,mek:DNL=18730.516
+top_bet_9,mek:KHK=18286.116
+top_bet_10,mek:FGF21=16457.37

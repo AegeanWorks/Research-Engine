@@ -1,0 +1,30 @@
+metric,value
+rule,source concentration (application 352)
+target,mek:CB1
+distinct_sources_before,68
+distinct_sources_after,71
+genuinely_new_sources,PMID:39296275;PMID:40660358;PMID:40707031
+predicate_clearable,1
+verified_records,3
+counter_direction,39296275 no anhedonia unlike first generation; 40660358 differential oil effects
+null_result,39296275 central CB1 engagement unmeasured; MEASUREMENT_ABSENT
+bridges,40660358 -> fructose/DNL
+subagent_workflow,ses_dd727c32bffeIMaGD6eF7EkokB re-verified in main session
+human_triad,mouse and rat work; no human hypothalamic CB1 plus fructose plus leptin measurement
+components,1
+largest,1539
+edges_added,11
+edges,4673
+nodes,1539
+new_human_triads,0
+triad_cell,FILLED — PMID 25941364 + fulltext 27207544
+top_bet_1,mek:fruktoz=378719.686
+top_bet_2,mek:istah_davranis=304449.349
+top_bet_3,mek:hipotalamus=225550.43
+top_bet_4,mek:inflamasyon=100407.954
+top_bet_5,mek:DNL=89338.87
+top_bet_6,mek:leptin=87824.269
+top_bet_7,mek:CBF=80983.577
+top_bet_8,mek:FGF21=69031.187
+top_bet_9,mek:PET_beyin_metabolizma=68932.854
+top_bet_10,mek:NG2_glia=57437.806

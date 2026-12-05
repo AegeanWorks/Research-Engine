@@ -1,0 +1,8 @@
+metric,value
+SS_PMIDs,77
+EPMC_PMIDs,75
+intersection,74
+EPMC_only,34182019
+SS_only,"29772560,30576726,42269609"
+EPMC_preprint,PPR1155779
+new_human_triads_in_difference,0

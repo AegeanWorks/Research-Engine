@@ -1,0 +1,20 @@
+metric,value
+edges_fully_verified,904
+sampling,NONE (exhaustive)
+verdict_SUBSTANTIVE,315
+verdict_NEGATED_ONLY_ARTIFACT,485
+verdict_NO_OCCURRENCE,13
+verdict_QUERY_ONLY_ARTIFACT,91
+prior_disagreements,212
+canonical_overlap,0
+canonical_edges_unchanged,113
+top_bet_1,mek:POMC-AgRP=1931.0
+top_bet_2,mek:leptin=1760.5
+top_bet_3,iddia:2263=1704.5
+top_bet_4,iddia:152=1493.5
+top_bet_5,mek:fruktoz=1423.5
+top_bet_6,mek:hipotalamus=853.0
+top_bet_7,iddia:2632=595.0
+top_bet_8,iddia:2250=508.0
+top_bet_9,iddia:2091=484.0
+top_bet_10,iddia:2719=425.0

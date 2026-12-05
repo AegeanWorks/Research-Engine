@@ -1,0 +1,30 @@
+metric,value
+rule,source concentration (application 311)
+target,mek:fNIRS
+distinct_sources_before,59
+distinct_sources_after,62
+genuinely_new_sources,PMID:37014456;PMID:37333536;PMID:41350316
+predicate_clearable,1
+verified_records,3
+counter_direction,37333536 oxygenation rose without cognitive gain; 41350316 behaviour improved without fNIRS coupling
+null_result,41350316 no fNIRS-behaviour association; 37333536 aerobic cognitive null; MEASUREMENT_ABSENT
+bridges,all three -> CBF (cortical haemodynamic proxy)
+subagent_workflow,ses_dd78886b7ffeVwZRYt90SPHoKA re-verified in main session
+human_triad,human prefrontal fNIRS cohorts; no hypothalamic fructose plus leptin/appetite measurement
+components,1
+largest,1416
+edges_added,11
+edges,4089
+nodes,1416
+new_human_triads,0
+triad_cell,FILLED — PMID 25941364 + fulltext 27207544
+top_bet_1,mek:fruktoz=330591.499
+top_bet_2,mek:istah_davranis=260164.445
+top_bet_3,mek:hipotalamus=179539.377
+top_bet_4,mek:inflamasyon=85062.073
+top_bet_5,mek:leptin=74233.788
+top_bet_6,mek:DNL=72566.491
+top_bet_7,mek:CBF=69112.56
+top_bet_8,mek:PET_beyin_metabolizma=62247.716
+top_bet_9,mek:FGF21=58327.201
+top_bet_10,mek:NG2_glia=49745.099

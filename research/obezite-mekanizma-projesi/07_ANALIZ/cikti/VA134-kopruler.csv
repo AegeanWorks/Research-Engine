@@ -1,0 +1,3 @@
+source,target,edge_type,evidence
+mek:fruktoz,mek:inflamasyon,EVIDENCE_LINK,28752053: dietary sugars (not fructose-specific) drive hypothalamic inflammation
+mek:astrosit,mek:leptin,EVIDENCE_LINK,36131679: astrocytes possess transporters/machinery for leptin and ghrelin

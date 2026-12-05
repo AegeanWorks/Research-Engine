@@ -1,0 +1,30 @@
+metric,value
+rule,source concentration (application 554)
+target,mek:NG2_glia
+distinct_sources_before,104
+distinct_sources_after,107
+genuinely_new_sources,PMID:36732069;PMID:39251890;PMID:42578521
+predicate_clearable,1
+verified_records,3
+counter_direction,39251890 reserve protects conduction but not high frequency; 42578521 new versus stable myelin; 36732069 supplementation reverses
+null_result,39251890 NG2/OPC identity not resolved; MEASUREMENT_ABSENT
+bridges,36732069 -> AMPK only
+human_triad,mouse work; no human hypothalamic NG2 plus fructose plus leptin measurement
+subagent_workflow,ses_dd3875c33ffeLgLjn8OeEEHqgH re-verified in main session
+components,1
+largest,2142
+edges_added,8
+edges,7032
+nodes,2142
+new_human_triads,0
+triad_cell,FILLED — PMID 25941364 + fulltext 27207544
+top_bet_1,mek:fruktoz=726967.902
+top_bet_2,mek:istah_davranis=581938.963
+top_bet_3,mek:hipotalamus=493592.938
+top_bet_4,mek:inflamasyon=201695.336
+top_bet_5,mek:CBF=176186.74
+top_bet_6,mek:DNL=168949.86
+top_bet_7,mek:FGF21=155526.023
+top_bet_8,mek:leptin=143656.5
+top_bet_9,mek:MRS_BRAIN_FRUCTOZ=130535.668
+top_bet_10,mek:NG2_glia=124258.6

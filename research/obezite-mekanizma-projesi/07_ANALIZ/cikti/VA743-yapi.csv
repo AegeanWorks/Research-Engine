@@ -1,0 +1,30 @@
+metric,value
+rule,source concentration (application 569)
+target,mek:RS_fMRI
+distinct_sources_before,108
+distinct_sources_after,111
+genuinely_new_sources,PMID:26145769;PMID:28855582;PMID:28944718
+predicate_clearable,1
+verified_records,3
+counter_direction,28944718 opposite hunger connectivity directions; 26145769 resting versus task differences
+null_result,26145769 no supported bridge in abstract; MEASUREMENT_ABSENT
+bridges,28855582 -> hypothalamus; 28944718 -> appetite
+human_triad,human cohorts; no hypothalamic resting state plus fructose plus leptin measurement
+subagent_workflow,ses_dd32bf922ffeJBDq2N9HcwnnXN re-verified in main session
+components,1
+largest,2211
+edges_added,6
+edges,7291
+nodes,2211
+new_human_triads,0
+triad_cell,FILLED — PMID 25941364 + fulltext 27207544
+top_bet_1,mek:fruktoz=773087.2
+top_bet_2,mek:istah_davranis=623806.37
+top_bet_3,mek:hipotalamus=538261.356
+top_bet_4,mek:inflamasyon=214354.442
+top_bet_5,mek:CBF=188183.936
+top_bet_6,mek:DNL=178269.779
+top_bet_7,mek:FGF21=166397.468
+top_bet_8,mek:leptin=146731.125
+top_bet_9,mek:MRS_BRAIN_FRUCTOZ=135674.371
+top_bet_10,mek:NG2_glia=132920.487

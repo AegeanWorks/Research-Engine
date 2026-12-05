@@ -1,0 +1,6 @@
+pmid,species,result,finding
+43042492,RAT,NULL,43042492: high-fructose/galactose Western diet did NOT induce overt liver or intestinal inflammation in rats (8 weeks)
+42662784,REVIEW,POSITIVE_MECHANISM,fructose->KHK->ATP depletion->uric acid/ROS->NLRP3/NF-kB->DNL; butyrate-depleting dysbiosis
+42903485,REVIEW,MECHANISM,"intestinal permeability/zonulin pathway, tight junctions, dietary modulators"
+43041658,HUMAN (48),ASSOCIATION,gut microbiome associated with structural/functional brain alterations in adolescents
+42525211,SYNTHESIS,MECHANISM,gut microbial disruption + hypothalamic inflammation + adipose dysfunction as one system

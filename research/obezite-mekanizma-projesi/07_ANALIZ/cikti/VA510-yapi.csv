@@ -1,0 +1,30 @@
+metric,value
+rule,source concentration (application 343)
+target,mek:MRS_BRAIN_FRUCTOZ
+distinct_sources_before,66
+distinct_sources_after,69
+genuinely_new_sources,PMID:12149510;PMID:16987249;PMID:31001674
+predicate_clearable,1
+verified_records,3
+counter_direction,12149510 ketone rises while glucose low; 16987249 brain glucose rises as systemic glucose falls
+null_result,No new fructose-specific brain MRS primary exists; none measures fructose; MEASUREMENT_ABSENT
+bridges,no supported PET/CBF/fructose bridge in these records
+subagent_workflow,ses_dd7357a6cffe8DuQySX6Mqm1Sx re-verified in main session
+human_triad,human and rat spectroscopy; no hypothalamic fructose plus MRS plus leptin/appetite co-measurement
+components,1
+largest,1512
+edges_added,10
+edges,4548
+nodes,1512
+new_human_triads,0
+triad_cell,FILLED — PMID 25941364 + fulltext 27207544
+top_bet_1,mek:fruktoz=364778.113
+top_bet_2,mek:istah_davranis=295531.113
+top_bet_3,mek:hipotalamus=215373.216
+top_bet_4,mek:inflamasyon=96365.623
+top_bet_5,mek:DNL=85703.131
+top_bet_6,mek:leptin=83396.242
+top_bet_7,mek:CBF=79426.455
+top_bet_8,mek:FGF21=67755.612
+top_bet_9,mek:PET_beyin_metabolizma=67590.603
+top_bet_10,mek:NG2_glia=56454.103

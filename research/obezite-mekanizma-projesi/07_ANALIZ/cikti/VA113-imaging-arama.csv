@@ -1,0 +1,7 @@
+query,hits,pmids,titles
+"fructose,leptin,fMRI",2,26376619;33535094,"Sugar consumption, metabolic disease and obesity: The state of the controversy | Low-Calorie Sweeteners with Carbohydrate Do Not Impair Insulin Sensitivity in Humans: Re-analysis Highlighting the Importance of the Comparator"
+"fructose,leptin,neuroimaging",0,,
+"fructose,leptin,cerebral blood flow",1,33535094,Low-Calorie Sweeteners with Carbohydrate Do Not Impair Insulin Sensitivity in Humans: Re-analysis Highlighting the Importance of the Comparator
+"fructose,leptin,brain imaging",2,26376619;32002264,"Sugar consumption, metabolic disease and obesity: The state of the controversy | The use of zebrafish (Danio rerio) as biomedical models"
+UNIQUE,3,26376619;32002264;33535094,
+NEW_TO_GRAPH,2,32002264;33535094,

@@ -1,0 +1,30 @@
+metric,value
+rule,source concentration (application 415)
+target,mek:bagirsak_beyin_ekseni
+distinct_sources_before,79
+distinct_sources_after,82
+genuinely_new_sources,PMID:35146951;PMID:38594069;PMID:39277023
+predicate_clearable,1
+verified_records,3
+counter_direction,38594069 antagonist null in gut CB1R deficient mice; 39277023 antibiotics diminished protection; 35146951 sex-specific receptor nulls
+null_result,35146951 sex-specific hypothalamic receptor nulls; MEASUREMENT_ABSENT
+bridges,38594069 -> CB1/appetite; 39277023 -> fructose/inflammation; 35146951 -> hypothalamus/appetite
+subagent_workflow,ses_dd69b23a5ffexwlQPIQ974BrXA re-verified in main session
+human_triad,rodent work; no human hypothalamic gut-brain plus fructose plus leptin measurement
+components,1
+largest,1725
+edges_added,16
+edges,5431
+nodes,1725
+new_human_triads,0
+triad_cell,FILLED — PMID 25941364 + fulltext 27207544
+top_bet_1,mek:fruktoz=477862.864
+top_bet_2,mek:istah_davranis=379617.373
+top_bet_3,mek:hipotalamus=297220.456
+top_bet_4,mek:inflamasyon=128383.823
+top_bet_5,mek:DNL=107125.577
+top_bet_6,mek:CBF=106678.196
+top_bet_7,mek:leptin=105530.722
+top_bet_8,mek:FGF21=92989.305
+top_bet_9,mek:PET_beyin_metabolizma=84403.947
+top_bet_10,mek:MRS_BRAIN_FRUCTOZ=77453.109

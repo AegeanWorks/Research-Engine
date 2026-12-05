@@ -1,0 +1,3 @@
+source,target,edge_type,evidence
+mek:MRS_BRAIN_FRUCTOZ,mek:PET_beyin_metabolizma,EVIDENCE_LINK,both non-invasive brain metabolic imaging methods (DMI/MRS and PET)
+mek:NG2_glia,mek:hipotalamus,EVIDENCE_LINK,40603647: oligodendrocyte lineage cells among hypothalamic glia

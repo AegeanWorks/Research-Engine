@@ -1,0 +1,30 @@
+metric,value
+rule,source concentration (application 488)
+target,mek:FGF21
+distinct_sources_before,92
+distinct_sources_after,95
+genuinely_new_sources,PMID:35363898;PMID:38750219;PMID:39542224
+predicate_clearable,1
+verified_records,3
+counter_direction,39542224 neutralisation partial and DNL null
+null_result,39542224 DNL FAO and respiration unchanged; MEASUREMENT_ABSENT
+bridges,38750219/35363898 -> fructose; 35363898/39542224 -> DNL
+subagent_workflow,ses_dd512d45cffe5j6u3Lxvt8EIXa re-verified in main session
+human_triad,human and mouse work; no hypothalamic FGF21 plus fructose plus leptin measurement
+components,1
+largest,1944
+edges_added,12
+edges,6298
+nodes,1944
+new_human_triads,0
+triad_cell,FILLED — PMID 25941364 + fulltext 27207544
+top_bet_1,mek:fruktoz=606219.287
+top_bet_2,mek:istah_davranis=479030.79
+top_bet_3,mek:hipotalamus=392588.463
+top_bet_4,mek:inflamasyon=161040.848
+top_bet_5,mek:DNL=140191.944
+top_bet_6,mek:CBF=138552.118
+top_bet_7,mek:leptin=126777.789
+top_bet_8,mek:FGF21=124732.489
+top_bet_9,mek:MRS_BRAIN_FRUCTOZ=105348.6
+top_bet_10,mek:PET_beyin_metabolizma=98950.433

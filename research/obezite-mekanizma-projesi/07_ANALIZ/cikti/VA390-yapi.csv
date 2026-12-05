@@ -1,0 +1,31 @@
+metric,value
+rule,source concentration (application 223)
+target,mek:AMPK
+distinct_sources_before,43
+distinct_sources_after,46
+genuinely_new_sources,PMID:42417559;PMID:42504684;PMID:42944621
+predicate_clearable,1
+verified_records,3
+counter_direction,42417559 muscle glucose uptake persists without AKT via AMPK; 42944621 and 42504684 interventions activate AMPK to improve fructose-fed liver disease
+null_result,42417559 AKT2/AKT1 deletion dispensable for skeletal-muscle glucose uptake; MEASUREMENT_ABSENT
+bridges,42944621 and 42504684 -> DNL/fructose via high-fat/high-fructose models
+already_in_graph,"43103266, 42653692, 43024104, 42954343, 42555357, 42810392 present; reviews excluded"
+retries,EPMC fetch timed out; core abstracts retrieved via curl.exe against the same REST endpoints
+human_triad,mouse tissue-specific knockouts and liver models; no hypothalamic AMPK + fructose + appetite/leptin measurement
+components,1
+largest,1152
+edges_added,14
+edges,2886
+nodes,1152
+new_human_triads,0
+triad_cell,FILLED — PMID 25941364 + fulltext 27207544
+top_bet_1,mek:fruktoz=238673.879
+top_bet_2,mek:istah_davranis=158941.621
+top_bet_3,mek:hipotalamus=112416.355
+top_bet_4,mek:inflamasyon=57931.44
+top_bet_5,mek:leptin=54951.998
+top_bet_6,mek:CBF=44026.184
+top_bet_7,mek:DNL=39406.988
+top_bet_8,mek:PET_beyin_metabolizma=39136.773
+top_bet_9,mek:FGF21=38439.317
+top_bet_10,mek:poliyol_yolu=36094.635

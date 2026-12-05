@@ -1,0 +1,30 @@
+metric,value
+rule,source concentration (application 551)
+target,mek:CVO
+distinct_sources_before,103
+distinct_sources_after,106
+genuinely_new_sources,PMID:39764696;PMID:40222363;PMID:40983715
+predicate_clearable,1
+verified_records,3
+counter_direction,40222363 V1a route negative and PVN-dependent; 39764696 AP non-portal and no prior portal-bed evidence
+null_result,39764696 no prior evidence of SFO/AP portal beds; MEASUREMENT_ABSENT
+bridges,40222363/39764696 -> hypothalamus; 40983715 -> drinking behaviour; 39764696 -> BBB
+human_triad,rat and mouse work; no human hypothalamic CVO plus fructose plus leptin measurement
+subagent_workflow,ses_dd397e66dffe0FUfTBe86kTmju re-verified in main session
+components,1
+largest,2133
+edges_added,12
+edges,7003
+nodes,2133
+new_human_triads,0
+triad_cell,FILLED — PMID 25941364 + fulltext 27207544
+top_bet_1,mek:fruktoz=719674.172
+top_bet_2,mek:istah_davranis=578474.104
+top_bet_3,mek:hipotalamus=489371.712
+top_bet_4,mek:inflamasyon=200705.093
+top_bet_5,mek:CBF=175322.738
+top_bet_6,mek:DNL=167055.885
+top_bet_7,mek:FGF21=151969.026
+top_bet_8,mek:leptin=143128.722
+top_bet_9,mek:MRS_BRAIN_FRUCTOZ=130014.693
+top_bet_10,mek:CB1=120926.091

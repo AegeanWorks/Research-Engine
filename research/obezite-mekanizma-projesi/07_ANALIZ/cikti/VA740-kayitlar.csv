@@ -1,0 +1,4 @@
+pmid,species,finding,attached
+39362071,RAT maternal obesity with sex specific hypothalamic CB1R 2024 (Hormones and Behavior),maternal high fat raised hypothalamic CB1R in male neonates but not females while adolescent females showed anxiety with dorsal hippocampal CB1R,yes - EVIDENCE + ANIMAL_MECHANISM + PARTIAL + ABSENT + hypothalamus bridge
+40330886,RAT edible cannabinoid CP55940 with meal structure and food impulsivity 2025 (Journal of Eating Disorders),CP55940 raised chow intake through meal size and increased impulsive responding for sucrose without changing motivation,yes - EVIDENCE + ANIMAL_MECHANISM + PARTIAL + ABSENT + appetite bridge
+42736367,MOUSE VTA GABAergic endocannabinoid CRISPR with social and food reward 2026 (Neuropsychopharmacology),blocking 2-AG degradation promoted social but not food maintained operant responding,yes - EVIDENCE + ANIMAL_MECHANISM + ABSENT + counter

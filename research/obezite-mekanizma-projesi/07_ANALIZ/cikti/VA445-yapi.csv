@@ -1,0 +1,30 @@
+metric,value
+rule,source concentration (application 278)
+target,mek:FGF21
+distinct_sources_before,53
+distinct_sources_after,56
+genuinely_new_sources,PMID:41665252;PMID:42632431;PMID:43077167
+predicate_clearable,1
+verified_records,3
+counter_direction,42632431 FGF21-sucrose link attenuated by depression; 43077167 FGF21 silencing protective
+null_result,"41665252 no association with HOMA-IR, leptin or adiponectin; MEASUREMENT_ABSENT"
+bridges,42632431 -> fructose/hypothalamus; 41665252/43077167 -> DNL
+subagent_workflow,ses_dd7de6037ffebEheHBAXAdG59O; all 3 PMIDs re-verified via EPMC core EXT_ID
+human_triad,human cohorts and mouse/cell models; no hypothalamic fructose plus FGF21 plus leptin/appetite measurement
+components,1
+largest,1317
+edges_added,12
+edges,3632
+nodes,1317
+new_human_triads,0
+triad_cell,FILLED — PMID 25941364 + fulltext 27207544
+top_bet_1,mek:fruktoz=296949.339
+top_bet_2,mek:istah_davranis=220487.696
+top_bet_3,mek:hipotalamus=148017.051
+top_bet_4,mek:inflamasyon=73656.463
+top_bet_5,mek:leptin=66812.901
+top_bet_6,mek:DNL=59849.551
+top_bet_7,mek:CBF=56099.553
+top_bet_8,mek:PET_beyin_metabolizma=54944.378
+top_bet_9,mek:FGF21=51103.42
+top_bet_10,mek:poliyol_yolu=45627.25

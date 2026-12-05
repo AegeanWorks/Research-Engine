@@ -1,0 +1,30 @@
+metric,value
+rule,source concentration (application 309)
+target,mek:FGF21
+distinct_sources_before,59
+distinct_sources_after,62
+genuinely_new_sources,PMID:24733293;PMID:25685689;PMID:35303074
+predicate_clearable,1
+verified_records,3
+counter_direction,25685689 glucose negative while fructose positive; 35303074 anticipated benefit absent
+null_result,35303074 no change in glucose homeostasis or lipolysis; MEASUREMENT_ABSENT
+bridges,25685689 -> fructose; 24733293 -> AMPK; 35303074 -> DNL null
+subagent_workflow,ses_dd788d3e7ffejuGqO6V6D6tMD7 re-verified in main session
+human_triad,"human challenge, rat cells and mouse knockout; no hypothalamic fructose plus FGF21 plus leptin measurement"
+components,1
+largest,1410
+edges_added,10
+edges,4066
+nodes,1410
+new_human_triads,0
+triad_cell,FILLED — PMID 25941364 + fulltext 27207544
+top_bet_1,mek:fruktoz=329629.164
+top_bet_2,mek:istah_davranis=258703.657
+top_bet_3,mek:hipotalamus=177063.192
+top_bet_4,mek:inflamasyon=84805.579
+top_bet_5,mek:leptin=73384.159
+top_bet_6,mek:DNL=72291.654
+top_bet_7,mek:CBF=66042.426
+top_bet_8,mek:PET_beyin_metabolizma=62020.223
+top_bet_9,mek:FGF21=57788.091
+top_bet_10,mek:poliyol_yolu=48801.583

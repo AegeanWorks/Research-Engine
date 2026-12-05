@@ -1,0 +1,29 @@
+metric,value
+rule,source concentration (application 62)
+target,mek:NG2_glia
+distinct_sources_before,17
+distinct_sources_after,20
+genuinely_new_sources,PMID:38802591;PMID:39043444;PMID:42773558
+predicate_clearable,1
+verified_records,3
+cross_node,39043444 writes to NG2-glia and BBB - MMP-9 mediated barrier disruption
+temporal,42773558 - developmental progenitor timing E12 to P0
+protective_direction,"38802591 - NG2 glia protect by suppressing microglial PGE2; depletion worsens disease, PARTIAL"
+scope_note,"38802591 is a prion model, not obesity/fructose — context difference"
+components,1
+largest,669
+edges_added,6
+edges,1213
+nodes,669
+new_human_triads,0
+triad_cell,FILLED — PMID 25941364 + fulltext 27207544
+top_bet_1,mek:fruktoz=103686.229
+top_bet_2,mek:istah_davranis=46358.542
+top_bet_3,mek:hipotalamus=39240.093
+top_bet_4,mek:leptin=28378.755
+top_bet_5,mek:POMC-AgRP=19064.479
+top_bet_6,mek:inflamasyon=17005.377
+top_bet_7,mek:CBF=11591.466
+top_bet_8,mek:DNL=11275.35
+top_bet_9,mek:KHK=11132.885
+top_bet_10,iddia:2263=11037.369

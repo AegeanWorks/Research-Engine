@@ -1,0 +1,31 @@
+metric,value
+rule,source concentration (application 222)
+target,mek:tanycit
+distinct_sources_before,42
+distinct_sources_after,45
+genuinely_new_sources,PMID:34360816;PMID:38965316;PMID:43043089
+predicate_clearable,1
+verified_records,3
+counter_direction,43043089 tanycyte gene therapy improved neurological parameters without normalising the hypothalamic-pituitary-thyroid axis
+null_result,43043089 overactive HPT axis remained uncorrected despite restored tanycyte Mct8 function; MEASUREMENT_ABSENT
+bridges,34360816 -> circumventricular/barrier/lipid; 43043089 and 38965316 -> hypothalamus
+already_in_graph,"42441404, 42323316, 41807678, 40316705, 42259293, 40507093 present; preprints/reviews excluded"
+retries,EPMC fetch timed out; core abstracts retrieved via curl.exe against the same REST endpoints
+human_triad,mouse metabolic/gene-therapy models and human embryonic tissue; no hypothalamic tanycyte + fructose + appetite/leptin measurement
+components,1
+largest,1149
+edges_added,14
+edges,2872
+nodes,1149
+new_human_triads,0
+triad_cell,FILLED — PMID 25941364 + fulltext 27207544
+top_bet_1,mek:fruktoz=236296.615
+top_bet_2,mek:istah_davranis=158485.431
+top_bet_3,mek:hipotalamus=112238.229
+top_bet_4,mek:inflamasyon=57761.631
+top_bet_5,mek:leptin=54878.908
+top_bet_6,mek:CBF=43931.46
+top_bet_7,mek:DNL=39139.784
+top_bet_8,mek:PET_beyin_metabolizma=39006.287
+top_bet_9,mek:FGF21=38353.428
+top_bet_10,mek:poliyol_yolu=36004.648

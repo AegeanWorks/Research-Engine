@@ -1,0 +1,30 @@
+metric,value
+rule,source concentration (application 418)
+target,mek:CB1
+distinct_sources_before,81
+distinct_sources_after,84
+genuinely_new_sources,PMID:39050819;PMID:39547267;PMID:40368157
+predicate_clearable,1
+verified_records,3
+counter_direction,39547267 CB1 absent with CB2 dominant effects; 40368157 dual inhibitor confounds attribution
+null_result,39547267 CB1 not measured; MEASUREMENT_ABSENT
+bridges,40368157 -> appetite partial; 39547267 -> gut-brain
+subagent_workflow,ses_dd69ad8dcffeAREzGaUzJpi0nd re-verified in main session
+human_triad,"human cells, mice and rats; no hypothalamic CB1 plus fructose plus leptin measurement"
+components,1
+largest,1734
+edges_added,11
+edges,5470
+nodes,1734
+new_human_triads,0
+triad_cell,FILLED — PMID 25941364 + fulltext 27207544
+top_bet_1,mek:fruktoz=482807.437
+top_bet_2,mek:istah_davranis=382466.685
+top_bet_3,mek:hipotalamus=301169.065
+top_bet_4,mek:inflamasyon=129002.841
+top_bet_5,mek:DNL=108762.461
+top_bet_6,mek:CBF=107267.752
+top_bet_7,mek:leptin=106081.667
+top_bet_8,mek:FGF21=93405.774
+top_bet_9,mek:PET_beyin_metabolizma=84868.608
+top_bet_10,mek:MRS_BRAIN_FRUCTOZ=77819.928

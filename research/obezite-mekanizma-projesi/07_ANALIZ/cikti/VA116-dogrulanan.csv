@@ -1,0 +1,15 @@
+pmid,pmcid,title,year,cites,edges,detail
+28592611,,Fructose replacement of glucose or sucrose in food or beverages lowers postprandial glucose and insulin without raising triglycerides: a systematic review and meta-analysis,2017,115,1,mek:fruktoz:REVIEW_LINK
+28911135,,Is It Me or My Hormones? Neuroendocrine Activation Profiles to Visual Food Stimuli Across the Menstrual Cycle,2017,49,3,mek:fMRI_food_cue:EVIDENCE_LINK;mek:hipotalamus:EVIDENCE_LINK;mek:istah_davranis:EVIDENCE_LINK
+29723574,,"Influences of Hunger, Satiety and Oral Glucose on Functional Brain Connectivity: A Multimethod Resting-State fMRI Study",2018,32,2,mek:RS_fMRI:EVIDENCE_LINK;mek:istah_davranis:EVIDENCE_LINK
+34225957,,Resting-state functional connectivity of the human hypothalamus,2021,26,2,mek:RS_fMRI:REVIEW_LINK;mek:hipotalamus:REVIEW_LINK
+28880516,,The Use of Functional Magnetic Resonance Imaging in the Study of Appetite and Obesity,2017,31,1,mek:fMRI_food_cue:REVIEW_LINK
+33484819,,Task- and Rest-based Functional Brain Connectivity in Food-related Reward Processes among Healthy Adolescents,2021,7,3,mek:fMRI_food_cue:EVIDENCE_LINK;mek:RS_fMRI:EVIDENCE_LINK;mek:istah_davranis:EVIDENCE_LINK
+26653329,,Good appearance of food gives an appetizing impression and increases cerebral blood flow of frontal pole in healthy subjects,2015,6,2,mek:CBF:EVIDENCE_LINK;mek:istah_davranis:EVIDENCE_LINK
+33499690,,Fructose and high fructose corn syrup: are they a two-edged sword?,2021,57,1,mek:fruktoz:REVIEW_LINK
+28383298,,Fructose use in clinical nutrition: metabolic effects and potential consequences,2017,6,1,mek:fruktoz:REVIEW_LINK
+31540873,,U.S. obesity as delayed effect of excess sugar,2019,64,2,mek:fruktoz:HYPOTHESIS_LINK;mek:istah_davranis:HYPOTHESIS_LINK
+29452266,,"Healthy brain aging: Interplay between reactive species, inflammation and energy supply",2018,97,1,mek:inflamasyon:REVIEW_LINK
+33212947,7698421,"Fructose, Omega 3 Fatty Acids, and Vitamin E: Involvement in Pediatric Non-Alcoholic Fatty Liver Disease",2020,21,1,mek:fruktoz:REVIEW_LINK
+37442219,,Long-term high fructose intake promotes lacrimal gland dysfunction by inducing gut dysbiosis in mice,2023,17,2,mek:fruktoz:ANIMAL_MECHANISM;mek:inflamasyon:ANIMAL_MECHANISM
+30987278,6521269,"Appetite and Protein Intake Strata of Older Adults in the European Union: Socio-Demographic and Health Characteristics, Diet-Related and Physical Activity Behaviours",2019,78,1,mek:istah_davranis:EVIDENCE_LINK

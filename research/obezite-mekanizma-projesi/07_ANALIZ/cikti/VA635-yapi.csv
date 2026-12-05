@@ -1,0 +1,30 @@
+metric,value
+rule,source concentration (application 469)
+target,mek:FGF21
+distinct_sources_before,89
+distinct_sources_after,92
+genuinely_new_sources,PMID:31687174;PMID:34141985;PMID:37022664
+predicate_clearable,1
+verified_records,3
+counter_direction,31687174 chronic fructose lowered baseline despite acute rise; 37022664/34141985 protection absent without FGF21
+null_result,31687174 metabolic endpoints null; MEASUREMENT_ABSENT
+bridges,31687174/34141985 -> fructose; 37022664/34141985 -> DNL
+subagent_workflow,ses_dd6362865ffeSN0E7zrFL0WQyI re-verified in main session
+human_triad,human and mouse work; no hypothalamic FGF21 plus fructose plus leptin measurement
+components,1
+largest,1887
+edges_added,13
+edges,6058
+nodes,1887
+new_human_triads,0
+triad_cell,FILLED — PMID 25941364 + fulltext 27207544
+top_bet_1,mek:fruktoz=566899.601
+top_bet_2,mek:istah_davranis=455975.888
+top_bet_3,mek:hipotalamus=365419.45
+top_bet_4,mek:inflamasyon=152119.357
+top_bet_5,mek:DNL=132556.426
+top_bet_6,mek:CBF=131524.55
+top_bet_7,mek:leptin=120301.518
+top_bet_8,mek:FGF21=119229.537
+top_bet_9,mek:MRS_BRAIN_FRUCTOZ=98410.389
+top_bet_10,mek:PET_beyin_metabolizma=96021.229

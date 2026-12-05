@@ -1,0 +1,31 @@
+metric,value
+rule,source concentration (application 170)
+target,mek:GLUT5
+distinct_sources_before,34
+distinct_sources_after,37
+genuinely_new_sources,PMID:39106294;PMID:42787161;PMID:43085589
+predicate_clearable,1
+verified_records,3
+null_result,39106294 body-mass loss occurred without altered food intake; MEASUREMENT_ABSENT
+counter_direction,43085589 GLUT5 deletion or inhibition reduced renal tumour growth; 42787161 dapagliflozin reversed fibrosis by downregulating GLUT5
+bridges,"43085589, 39106294 and 42787161 -> fructose; 42787161 -> AMPK"
+already_in_graph,"41224716, 41408829, 42675041, 40089786, 40500435, 41783576, 42360090, 41619507 present; reviews excluded"
+retries,EPMC fetch timed out; core abstracts retrieved via curl.exe against the same REST endpoints
+human_triad,human RCC cells/mouse xenografts and rodent intestine/testis; no hypothalamic GLUT5 + fructose + appetite/leptin measurement
+components,1
+largest,993
+edges_added,14
+edges,2240
+nodes,993
+new_human_triads,0
+triad_cell,FILLED — PMID 25941364 + fulltext 27207544
+top_bet_1,mek:fruktoz=185392.277
+top_bet_2,mek:istah_davranis=115710.665
+top_bet_3,mek:hipotalamus=87525.506
+top_bet_4,mek:leptin=48188.743
+top_bet_5,mek:inflamasyon=39967.277
+top_bet_6,mek:POMC-AgRP=30519.252
+top_bet_7,mek:CBF=30341.697
+top_bet_8,mek:FGF21=27873.274
+top_bet_9,mek:DNL=27754.311
+top_bet_10,mek:poliyol_yolu=25999.11

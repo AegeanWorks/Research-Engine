@@ -1,0 +1,30 @@
+metric,value
+rule,source concentration (application 288)
+target,mek:CVO
+distinct_sources_before,55
+distinct_sources_after,58
+genuinely_new_sources,PMID:32005766;PMID:38064571;PMID:40059655
+predicate_clearable,1
+verified_records,3
+counter_direction,32005766 thirst driven but salt appetite absent and hypovolaemic thirst unaffected; 38064571 glucose benefit without intake or weight change
+null_result,"38064571 no intake, weight or insulin change; 32005766 no salt appetite; 40059655 renal denervation null; MEASUREMENT_ABSENT"
+bridges,all three -> BBB; 32005766/40059655 -> hypothalamus/appetite
+subagent_workflow,ses_dd7b65dc7ffe8ORWUbyNKNM4qI; all 3 PMIDs re-verified via EPMC core EXT_ID
+human_triad,rat CVO studies; no human hypothalamic fructose plus leptin/appetite measurement
+components,1
+largest,1347
+edges_added,20
+edges,3764
+nodes,1347
+new_human_triads,0
+triad_cell,FILLED — PMID 25941364 + fulltext 27207544
+top_bet_1,mek:fruktoz=306573.911
+top_bet_2,mek:istah_davranis=234578.837
+top_bet_3,mek:hipotalamus=156879.14
+top_bet_4,mek:inflamasyon=78415.106
+top_bet_5,mek:leptin=68639.324
+top_bet_6,mek:DNL=62630.124
+top_bet_7,mek:CBF=60006.774
+top_bet_8,mek:PET_beyin_metabolizma=57878.868
+top_bet_9,mek:FGF21=52840.819
+top_bet_10,mek:poliyol_yolu=46736.596

@@ -1,0 +1,30 @@
+metric,value
+rule,source concentration (application 162)
+target,mek:KHK
+distinct_sources_before,33
+distinct_sources_after,36
+genuinely_new_sources,PMID:27465991;PMID:29533924;PMID:41781320
+predicate_clearable,1
+verified_records,3
+counter_direction,29533924 protection is specific to KHK-C and not KHK-A; 27465991 knockout protects even on a low-fructose normal diet during ageing
+bridges,"27465991, 29533924 and 41781320 -> fructose; ageing and fed/fasted encoded as TEMPORAL_CONTEXT"
+already_in_graph,"42910225, 43016920, 41555787, 42336330, 41214144, 42178306, 41408829, 40186919, 40358849 present; reviews excluded"
+retries,EPMC fetch timed out; core abstracts retrieved via curl.exe against the same REST endpoints
+human_triad,mouse kidney/liver and in-vivo MRS; no hypothalamic KHK + fructose + appetite/leptin measurement
+components,1
+largest,969
+edges_added,13
+edges,2137
+nodes,969
+new_human_triads,0
+triad_cell,FILLED — PMID 25941364 + fulltext 27207544
+top_bet_1,mek:fruktoz=176110.088
+top_bet_2,mek:istah_davranis=109931.991
+top_bet_3,mek:hipotalamus=82826.913
+top_bet_4,mek:leptin=47263.147
+top_bet_5,mek:inflamasyon=37663.562
+top_bet_6,mek:POMC-AgRP=29798.594
+top_bet_7,mek:CBF=29595.206
+top_bet_8,mek:FGF21=26982.58
+top_bet_9,mek:DNL=26208.49
+top_bet_10,mek:poliyol_yolu=25357.264

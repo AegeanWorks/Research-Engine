@@ -1,0 +1,30 @@
+metric,value
+rule,source concentration (application 308)
+target,mek:CB1
+distinct_sources_before,59
+distinct_sources_after,62
+genuinely_new_sources,PMID:29031713;PMID:38994954;PMID:39318720
+predicate_clearable,1
+verified_records,3
+counter_direction,38994954 CB1 blockade worsened liver injury; 39318720 THC independent of CB1
+null_result,38994954 no preventive benefit; 39318720 CB1-independent THC arm; 29031713 MC4R-null arm; MEASUREMENT_ABSENT
+bridges,39318720 -> gut-brain/appetite; 29031713 -> hypothalamus/leptin/POMC
+subagent_workflow,ses_dd788fac7ffervf5sTxj5Y47BZ re-verified in main session
+human_triad,mouse models; no hypothalamic CB1 plus fructose plus leptin/appetite measurement
+components,1
+largest,1407
+edges_added,17
+edges,4056
+nodes,1407
+new_human_triads,0
+triad_cell,FILLED — PMID 25941364 + fulltext 27207544
+top_bet_1,mek:fruktoz=327756.583
+top_bet_2,mek:istah_davranis=257844.494
+top_bet_3,mek:hipotalamus=176896.137
+top_bet_4,mek:inflamasyon=84620.59
+top_bet_5,mek:leptin=73281.182
+top_bet_6,mek:DNL=71573.613
+top_bet_7,mek:CBF=65808.022
+top_bet_8,mek:PET_beyin_metabolizma=61869.114
+top_bet_9,mek:FGF21=55615.414
+top_bet_10,mek:poliyol_yolu=48702.892

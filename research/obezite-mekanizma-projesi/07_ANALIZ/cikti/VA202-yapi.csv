@@ -1,0 +1,28 @@
+metric,value
+rule,source concentration (application 35)
+target,mek:GLUT5
+distinct_sources_before,13
+distinct_sources_after,16
+genuinely_new_sources,PMID:35387598;PMID:40765040;PMID:41394425
+predicate_clearable,1
+verified_records,3
+human_records,41394425 organoids; 35387598 n=494 genetics (null)
+partial,35387598 - GLUT5 variants do not explain acquired fructose malabsorption
+temporal,40765040 - gestational day and intestinal region dependence
+components,1
+largest,588
+edges_added,4
+edges,1097
+nodes,588
+new_human_triads,0
+triad_cell,FILLED — PMID 25941364 + fulltext 27207544
+top_bet_1,mek:fruktoz=81427.53
+top_bet_2,mek:istah_davranis=36290.679
+top_bet_3,mek:hipotalamus=31137.713
+top_bet_4,mek:leptin=23678.495
+top_bet_5,mek:POMC-AgRP=16712.859
+top_bet_6,mek:inflamasyon=13871.84
+top_bet_7,iddia:2263=9714.48
+top_bet_8,mek:CBF=7956.472
+top_bet_9,mek:DNL=7849.353
+top_bet_10,mek:bagirsak_beyin_ekseni=7506.745

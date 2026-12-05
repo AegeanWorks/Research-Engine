@@ -1,0 +1,27 @@
+metric,value
+rule,source concentration (application 9 - final degree>=10 target)
+target,mek:PET_beyin_metabolizma
+distinct_sources_before,10
+distinct_sources_after,15
+genuinely_new_sources,PMID:41882925;PMID:41908279;PMID:41927952;PMID:42816435;PMID:43019186
+predicate_clearable,1
+verified_records,5
+human_records,41908279;41927952;42816435;43019186 - all human PET
+null_interaction,"41908279 - cortisol*sex interaction p=0.157, stored as PARTIAL_MEASUREMENT"
+components,1
+largest,497
+edges_added,7
+edges,980
+nodes,497
+new_human_triads,0
+triad_cell,FILLED — PMID 25941364 + fulltext 27207544
+top_bet_1,mek:fruktoz=58040.816
+top_bet_2,mek:istah_davranis=27659.647
+top_bet_3,mek:hipotalamus=21018.45
+top_bet_4,mek:leptin=19604.899
+top_bet_5,mek:POMC-AgRP=14030.642
+top_bet_6,mek:inflamasyon=11033.787
+top_bet_7,iddia:2263=8234.208
+top_bet_8,mek:bagirsak_beyin_ekseni=6294.669
+top_bet_9,mek:tanycit=5806.177
+top_bet_10,mek:PET_beyin_metabolizma=5472.735

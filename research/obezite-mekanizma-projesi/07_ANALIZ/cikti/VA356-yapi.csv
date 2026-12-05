@@ -1,0 +1,32 @@
+metric,value
+rule,source concentration (application 189)
+target,mek:PET_beyin_metabolizma
+distinct_sources_before,37
+distinct_sources_after,40
+genuinely_new_sources,PMID:42209120;PMID:42667923;PMID:42757935
+predicate_clearable,1
+verified_records,3
+null_result,42757935 no differences in cognition or neuronal-injury biomarkers; metabolic findings only at uncorrected thresholds
+counter_direction,42667923 tau spatial extent predicted FDG hypometabolism better than tau load
+scope_note,"42209120 is a first-in-human scanner performance report, not a metabolic finding; recorded as methodological evidence"
+bridges,none - human FDG-PET without hypothalamic fructose or appetite/leptin measurement
+already_in_graph,"43041367, 42945313, 42978998, 42395251, 42981159, 43019186, 41908279 present; meta-analysis excluded"
+retries,EPMC fetch timed out; core abstracts retrieved via curl.exe against the same REST endpoints
+human_triad,human FDG-PET cohorts; no hypothalamic PET + fructose + appetite/leptin measurement
+components,1
+largest,1050
+edges_added,7
+edges,2468
+nodes,1050
+new_human_triads,0
+triad_cell,FILLED — PMID 25941364 + fulltext 27207544
+top_bet_1,mek:fruktoz=205094.71
+top_bet_2,mek:istah_davranis=129191.123
+top_bet_3,mek:hipotalamus=98775.065
+top_bet_4,mek:leptin=50770.351
+top_bet_5,mek:inflamasyon=47324.719
+top_bet_6,mek:CBF=34441.752
+top_bet_7,mek:POMC-AgRP=32521.529
+top_bet_8,mek:FGF21=31880.384
+top_bet_9,mek:DNL=31625.957
+top_bet_10,mek:PET_beyin_metabolizma=31007.51

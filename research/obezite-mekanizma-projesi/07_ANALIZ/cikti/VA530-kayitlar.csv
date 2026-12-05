@@ -1,0 +1,4 @@
+pmid,species,finding,attached
+38782732,MOUSE ChREBP and HNF4alpha transactivation of Tkfc fructolysis promoter 2024 (Bioscience Biotechnology and Biochemistry),refeeding induced hepatic Tkfc and ChREBP with HNF4alpha synergistically transactivated the promoter while knockout reduced Tkfc,yes - EVIDENCE + MEASUREMENT_ABSENT + fructose bridge
+39501326,RAT fructose diet with vitamin D3 and high intensity interval training 2024 (Lipids in Health and Disease),HIIT and vitamin D raised AMPK and lowered ChREBP beta SREBP1c ACC1 FASN and hepatic lipid,yes - EVIDENCE + PARTIAL + fructose/DNL/AMPK bridges
+40548862,MOUSE and HUMAN noncanonical ChREBPalpha in liver fibrosis 2025 (Advanced Science),ChREBPalpha loss worsened fibrosis without changing liver lipid and overexpression suppressed stellate cells through THBS1 CTGF,yes - ANIMAL_MECHANISM + EVIDENCE + counter-direction + DNL-null bridge

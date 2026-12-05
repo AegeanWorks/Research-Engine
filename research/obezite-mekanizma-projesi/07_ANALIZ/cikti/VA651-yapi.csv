@@ -1,0 +1,30 @@
+metric,value
+rule,source concentration (application 485)
+target,mek:RS_fMRI
+distinct_sources_before,91
+distinct_sources_after,94
+genuinely_new_sources,PMID:36585494;PMID:39935840;PMID:40634469
+predicate_clearable,1
+verified_records,3
+counter_direction,36585494 hypothalamic up with DMN down; 39935840 selective rises; 40634469 region divergent
+null_result,36585494 no appetite measure; MEASUREMENT_ABSENT
+bridges,36585494 -> hypothalamus
+subagent_workflow,ses_dd52d23d9ffeFwCxMXDyoNxFyc re-verified in main session
+human_triad,human cohorts; no hypothalamic fructose plus RS-fMRI plus leptin measurement
+components,1
+largest,1935
+edges_added,8
+edges,6263
+nodes,1935
+new_human_triads,0
+triad_cell,FILLED — PMID 25941364 + fulltext 27207544
+top_bet_1,mek:fruktoz=601394.031
+top_bet_2,mek:istah_davranis=475663.986
+top_bet_3,mek:hipotalamus=387767.353
+top_bet_4,mek:inflamasyon=159587.478
+top_bet_5,mek:DNL=138565.882
+top_bet_6,mek:CBF=137652.12
+top_bet_7,mek:leptin=124539.434
+top_bet_8,mek:FGF21=122517.846
+top_bet_9,mek:MRS_BRAIN_FRUCTOZ=104858.086
+top_bet_10,mek:PET_beyin_metabolizma=98557.509

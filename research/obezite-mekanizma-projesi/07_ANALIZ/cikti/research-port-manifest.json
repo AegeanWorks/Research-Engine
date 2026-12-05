@@ -1,0 +1,39 @@
+{
+ "port": "obezite-defter -> research-engine (CLI mechanics only)",
+ "tarih": "2026-12-05",
+ "kaynak_proje": "obezite-mekanizma-projesi",
+ "kaynak_head": "deb4f9d69be7847533beda61dc6fedd3f240d0f0",
+ "hedef_db": "projects/research-engine/research.db",
+ "yedek": "projects/research-engine/research.db.pre-port-2026-12-05.bak (engine db backup) + Temp kopya",
+ "research": {
+  "id": "r_000002",
+  "slug": "obezite-mekanizma-projesi"
+ },
+ "source": {
+  "id": "s_000049",
+  "title": "Obezite Mekanizma Projesi iddia defteri"
+ },
+ "claim_sayisi": 3049,
+ "durum_dagilimi": {
+  "PROVEN": 1317,
+  "UNKNOWN": 651,
+  "RETRACTED": 17,
+  "UNVERIFIED": 1064
+ },
+ "verdict_uygulanan": 1985,
+ "esleme": "kanitli->PROVEN/0.8 empirical; olasi->speculation/UNVERIFIED/0.5; celiskili->UNKNOWN/0.3; curutuldu->RETRACTED/0.1; diger->UNKNOWN/0.4; backfill->UNVERIFIED/0.2; quote=defter ilk cumlesi (yalniz empirical), locator=defter satiri",
+ "dogrulama": "engine CLI claim list sayimlari + db integrity ok + spot show (c_000197)",
+ "not": "Port anlik goruntudur (defter 3049 satir); sonraki defter satirlari surucuyle artimli eklenebilir (state: 07_ANALIZ/cikti/research-port-state.json). research-engine deposuna bu oturumda commit atilmadi (kullanicinin refactor calismasi suruyor); DB degisikligi calisma agacinda birakildi.",
+ "katman2_hipotez_soru": {
+  "tarih": "2026-12-05",
+  "surucu": "08_ARACLAR/port_hypothesis_question.py",
+  "yedek": "research.db.pre-hq-2026-12-05.bak (engine db backup)",
+  "hipotez": 37,
+  "hipotez_aralik": "H01-H37 (H08 ELENDI -> REFUTED outcome)",
+  "soru": 73,
+  "soru_kapali": 57,
+  "state": "07_ANALIZ/cikti/research-port-hq-state.json",
+  "dogrulama": "kopya + gercek DB uzerinde engine CLI sayimlari (soru 73, hipotez 37) + db integrity ok",
+  "not": "Hipotez-soru baglantilari (hypothesis --question) bu partide kurulmadi; envanterler birebir metin tasir."
+ }
+}

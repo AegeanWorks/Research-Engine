@@ -1,0 +1,4 @@
+pmid,species,finding,attached
+42893482,MOUSE hepatocyte CBX2 with CaMKK2 AMPK and MASLD 2026 (Advanced Science),CBX2 loss exacerbated steatosis while overexpression raised CaMKK2 AMPK and suppressed DNL with genetic and drug epistasis,yes - ANIMAL_MECHANISM + EVIDENCE + PARTIAL + DNL bridge
+42952933,MOUSE hepatic NNMT deficiency with thiamethoxam steatosis and AMPK 2026 (Phenomics),NNMT knockout restored AMPK activation and reduced DNL and oxidative stress,yes - ANIMAL_MECHANISM + PARTIAL + DNL bridge
+41294864,CELL AICAR with AMPK independent glucose uptake in adipocytes 2025 (Cells),AICAR inhibited uptake via ZMP while AMPK depletion had no effect,yes - MEASUREMENT_ABSENT + EVIDENCE + counter-direction

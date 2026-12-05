@@ -1,0 +1,30 @@
+metric,value
+rule,source concentration (application 494)
+target,mek:CBF
+distinct_sources_before,93
+distinct_sources_after,96
+genuinely_new_sources,PMID:36072887;PMID:36973931;PMID:37340286
+predicate_clearable,1
+verified_records,3
+counter_direction,36072887 regional rise opposite predicted frontal drop
+null_result,36973931 six of eight indices null; 36072887 no genotype interaction; MEASUREMENT_ABSENT
+bridges,37340286 -> RS-fMRI
+subagent_workflow,ses_dd4f6e66effens8RBYrezrCYPO re-verified in main session
+human_triad,human cohorts; no hypothalamic fructose plus CBF plus leptin measurement
+components,1
+largest,1962
+edges_added,7
+edges,6355
+nodes,1962
+new_human_triads,0
+triad_cell,FILLED — PMID 25941364 + fulltext 27207544
+top_bet_1,mek:fruktoz=613485.502
+top_bet_2,mek:istah_davranis=487114.89
+top_bet_3,mek:hipotalamus=403213.195
+top_bet_4,mek:inflamasyon=166167.774
+top_bet_5,mek:CBF=145417.79
+top_bet_6,mek:DNL=142343.456
+top_bet_7,mek:leptin=128364.317
+top_bet_8,mek:FGF21=126379.169
+top_bet_9,mek:MRS_BRAIN_FRUCTOZ=106346.9
+top_bet_10,mek:ürik_asit=100455.079

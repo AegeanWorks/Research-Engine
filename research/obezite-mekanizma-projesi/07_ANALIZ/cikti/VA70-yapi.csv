@@ -1,0 +1,17 @@
+metric,value
+communities_attached_this_turn,12
+total_communities_in_map,50
+triad_evidence_integrated,PMID 25941364 / iddia 2091
+triad_cell,"FILLED (VA69) — leptin AUC null, brain/appetite favor fructose"
+map_nodes,87
+map_edges,74
+top_bet_1,mek:leptin=1035.0
+top_bet_2,iddia:152=887.0
+top_bet_3,iddia:2263=846.0
+top_bet_4,mek:POMC-AgRP=756.0
+top_bet_5,mek:hipotalamus=315.0
+top_bet_6,mek:fruktoz=265.0
+top_bet_7,iddia:2719=255.0
+top_bet_8,katman:ACOT=214.0
+top_bet_9,iddia:929=109.0
+top_bet_10,iddia:1046=55.0

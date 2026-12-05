@@ -1,0 +1,30 @@
+metric,value
+rule,source concentration (application 301)
+target,mek:POMC-AgRP
+distinct_sources_before,57
+distinct_sources_after,60
+genuinely_new_sources,PMID:42589617;PMID:42950984;PMID:43085358
+predicate_clearable,1
+verified_records,3
+counter_direction,42950984 channel loss worsens obesity; 42589617 no effect in KK-Ay
+null_result,42950984 no chow phenotype; 42589617 absent effect in agouti mice; MEASUREMENT_ABSENT
+bridges,all three -> hypothalamus; 43085358 -> appetite; 42589617 -> gut-brain/leptin
+subagent_workflow,ses_dd798a2daffeu1txtwhjyyN8yf re-verified in main session
+human_triad,mouse with human correlation; no hypothalamic fructose plus POMC plus leptin measurement
+components,1
+largest,1386
+edges_added,16
+edges,3959
+nodes,1386
+new_human_triads,0
+triad_cell,FILLED — PMID 25941364 + fulltext 27207544
+top_bet_1,mek:fruktoz=318823.098
+top_bet_2,mek:istah_davranis=246328.122
+top_bet_3,mek:hipotalamus=173238.914
+top_bet_4,mek:inflamasyon=82303.348
+top_bet_5,mek:leptin=71736.241
+top_bet_6,mek:DNL=69232.735
+top_bet_7,mek:CBF=63797.621
+top_bet_8,mek:PET_beyin_metabolizma=61074.23
+top_bet_9,mek:FGF21=54587.118
+top_bet_10,mek:poliyol_yolu=47957.291

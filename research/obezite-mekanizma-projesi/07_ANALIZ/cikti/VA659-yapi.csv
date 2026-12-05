@@ -1,0 +1,30 @@
+metric,value
+rule,source concentration (application 493)
+target,mek:CB1
+distinct_sources_before,93
+distinct_sources_after,96
+genuinely_new_sources,PMID:37368516;PMID:37866428;PMID:40353878
+predicate_clearable,1
+verified_records,3
+counter_direction,40353878 agonist for obesity; 37368516 CB1 lower in overweight
+null_result,40353878 no valid metabolic endpoint; MEASUREMENT_ABSENT
+bridges,37866428 -> DNL
+subagent_workflow,ses_dd4f71b5dffeiVNiPFq5AfV1Oj re-verified in main session
+human_triad,human and mouse work; no hypothalamic CB1 plus fructose plus leptin measurement
+components,1
+largest,1959
+edges_added,6
+edges,6348
+nodes,1959
+new_human_triads,0
+triad_cell,FILLED — PMID 25941364 + fulltext 27207544
+top_bet_1,mek:fruktoz=612660.855
+top_bet_2,mek:istah_davranis=486609.149
+top_bet_3,mek:hipotalamus=401187.185
+top_bet_4,mek:inflamasyon=165954.414
+top_bet_5,mek:DNL=142246.718
+top_bet_6,mek:CBF=139797.955
+top_bet_7,mek:leptin=128210.128
+top_bet_8,mek:FGF21=125538.505
+top_bet_9,mek:MRS_BRAIN_FRUCTOZ=106159.142
+top_bet_10,mek:ürik_asit=100318.351

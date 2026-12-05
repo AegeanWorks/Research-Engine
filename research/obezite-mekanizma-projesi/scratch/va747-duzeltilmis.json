@@ -1,0 +1,97 @@
+{
+  "turn": "VA747",
+  "app": 573,
+  "node": "mek:ürik_asit",
+  "label": "ürik_asit",
+  "prevTurn": "VA746",
+  "inputCanon": "VA746-kanonik-v671.csv",
+  "outCanon": "VA747-kanonik-v672.csv",
+  "recordsFile": "VA747-kayitlar.csv",
+  "inputMatrix": "VA746-matris-v682.csv",
+  "outMatrix": "VA747-matris-v683.csv",
+  "yapiFile": "VA747-yapi.csv",
+  "edges": [
+    [
+      "PMID:16234313",
+      "mek:ürik_asit",
+      "ANIMAL_MECHANISM"
+    ],
+    [
+      "PMID:16234313",
+      "mek:ürik_asit",
+      "EVIDENCE_LINK"
+    ],
+    [
+      "PMID:16234313",
+      "mek:fruktoz",
+      "EVIDENCE_LINK"
+    ],
+    [
+      "PMID:26639394",
+      "mek:ürik_asit",
+      "ANIMAL_MECHANISM"
+    ],
+    [
+      "PMID:26639394",
+      "mek:ürik_asit",
+      "EVIDENCE_LINK"
+    ],
+    [
+      "PMID:26639394",
+      "mek:inflamasyon",
+      "EVIDENCE_LINK"
+    ],
+    [
+      "PMID:23872500",
+      "mek:ürik_asit",
+      "PARTIAL_MEASUREMENT"
+    ],
+    [
+      "PMID:23872500",
+      "mek:fruktoz",
+      "EVIDENCE_LINK"
+    ]
+  ],
+  "records": [
+    [
+      "16234313",
+      "RAT fructose metabolic syndrome with allopurinol and benzbromarone 2006 (American Journal of Physiology Renal Physiology)",
+      "rat pair feeding: fructose raised urate; prophylactic allopurinol prevented measured metabolic changes including weight gain; reversal of weight gain not established by abstract",
+      "yes - ANIMAL_MECHANISM + EVIDENCE + fructose bridge"
+    ],
+    [
+      "26639394",
+      "MOUSE and HUMAN CELL LINES uric acid, NLRP3, hepatic steatosis and insulin signaling 2016 (Journal of Hepatology)",
+      "abstract: allopurinol inhibited NLRP3 activation in high-fat-diet mice; NLRP3 knockdown attenuated fat accumulation and rescued insulin signaling in HepG2 and L02 cells",
+      "yes - ANIMAL_MECHANISM + EVIDENCE + inflammation bridge"
+    ],
+    [
+      "23872500",
+      "HUMAN overweight men randomized high fructose versus high glucose diet 2013 (Gastroenterology)",
+      "32 overweight men; isocaloric fructose versus glucose: serum urate change +22 ± 52 vs -23 ± 25 µmol/L and HOMA-IR +0.8 ± 0.9 vs +0.1 ± 0.7; hypercaloric liver TAG difference not statistically significant (P=0.73), not proof of equivalence",
+      "yes - PARTIAL + fructose bridge; urate was measured"
+    ]
+  ],
+  "notes": {
+    "counter_direction": "23872500 urate rose without a statistically significant between-group difference in hepatic TAG; 16234313 fructose-specific urate",
+    "null_result": "23872500 hypercaloric liver TAG between-group difference not statistically significant (P=0.73); urate was measured; equivalence not established",
+    "bridges": "16234313/23872500 -> fructose; 26639394 -> inflammation",
+    "human_triad": "rat, mouse and human RCT; abstract does not report hypothalamic uric acid plus fructose plus leptin measurement",
+    "subagent_workflow": "ses_dd32b2081ffebr48PqiI9i512L re-verified in main session"
+  },
+  "matrixText": "VA746->VA747: ürik_asit kaynak sayisi 108->111; uc PMID EPMC core dogruluandi; beşli acik korundu",
+  "title": "TRIAD_EVIDENCE; rule 7 application 573: ürik_asit 108 -> 111 sources; 23872500 urate rose without fructose specific hepatic fat; 16234313 fructose specific urate - VA747 (subagent research re-verified in main session)",
+  "rule": "VA747 - ürik_asit kaynakca cesitlendi (419. tur); matris v683",
+  "audit": "Denetim VA746-kanonik-v671.csv'den sifirdan hesaplandi. ürik_asit 108-kaynak katmanindaydi (en dusuk). K13: scratch/k13-va747.md.",
+  "table": [
+    "16234313 (2006, AJP Renal)|Allopurinol|Fruktoz özgü **urat**.",
+    "26639394 (2016, J Hepatol)|NLRP3|Yağ ve insülin **düzeldi**.",
+    "23872500 (2013, Gastroenterology)|RCT|Karaciger yağı **ayni**."
+  ],
+  "k5": "Alt-ajan (ses_dd32b2081ffebr48PqiI9i512L) EPMC core taramasi; uc PMID yeniden dogrulandi; yakin kacamaklar grafige karsi elendi.",
+  "bridge": "Iki fruktoz, bir iltihap koprusu; DNL/KHK koprusu kurulmadi.",
+  "k13": "O1 TUTTU, O2 TUTTU (karsi-yon/null), O3 TUTTU, O4 TUTTU (ilgili kompartman).",
+  "limit": "Hayvan ve RCT deneyseldir, oneri degildir; 16234313 grafige yeni eklendi. Ledger'a yazilmadi.",
+  "insight": "Alt-ajan raporu ana oturumda EPMC core EXT_ID ile yeniden dogrulandi; 16234313/23872500 -> fructose; 26639394 -> inflammation",
+  "chain": "VA44-VA746 -> VA747: ürik_asit kaynaga cikarildi; 108-kaynak katmaninda 1 dugum kaldi."
+}

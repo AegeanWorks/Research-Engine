@@ -1,0 +1,30 @@
+metric,value
+rule,source concentration (application 300)
+target,mek:MRS_BRAIN_FRUCTOZ
+distinct_sources_before,57
+distinct_sources_after,60
+genuinely_new_sources,PMID:34484102;PMID:35995971;PMID:37727922
+predicate_clearable,1
+verified_records,3
+counter_direction,35995971 glucose null and ketone lowered neurotransmitters; 37727922 agmatine raised lactate despite null
+null_result,No fructose-specific brain MRS primary exists; all three lack fructose readout; MEASUREMENT_ABSENT
+bridges,all three -> PET_beyin_metabolizma; 34484102 -> hypothalamus; 37727922 -> CBF
+subagent_workflow,ses_dd798d417ffeG6tIozU6uDo6XJ; all 3 PMIDs re-verified in main session
+human_triad,human and mouse spectroscopy; no hypothalamic fructose plus leptin/appetite measurement
+components,1
+largest,1383
+edges_added,15
+edges,3943
+nodes,1383
+new_human_triads,0
+triad_cell,FILLED — PMID 25941364 + fulltext 27207544
+top_bet_1,mek:fruktoz=318405.291
+top_bet_2,mek:istah_davranis=245431.879
+top_bet_3,mek:hipotalamus=170773.619
+top_bet_4,mek:inflamasyon=82136.773
+top_bet_5,mek:leptin=71353.715
+top_bet_6,mek:DNL=69101.29
+top_bet_7,mek:CBF=63596.594
+top_bet_8,mek:PET_beyin_metabolizma=60979.226
+top_bet_9,mek:FGF21=54478.299
+top_bet_10,mek:poliyol_yolu=47855.795

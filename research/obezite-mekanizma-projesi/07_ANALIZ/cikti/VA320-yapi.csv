@@ -1,0 +1,31 @@
+metric,value
+rule,source concentration (application 153)
+target,mek:fMRI_food_cue
+distinct_sources_before,31
+distinct_sources_after,34
+genuinely_new_sources,PMID:42431322;PMID:42657320;PMID:42949946
+predicate_clearable,1
+verified_records,3
+null_result,42949946 video vs image food cues did not significantly modulate reward/appetite-region activation; MEASUREMENT_ABSENT
+counter_direction,42657320 ex-smokers showed greater food-cue BOLD than the obesity group; 42431322 HypoMDD and HyperMDD showed opposing food-vs-money connectivity
+bridges,42657320 and 42431322 -> appetite behaviour; anticipation/outcome phases encoded as TEMPORAL_CONTEXT
+already_in_graph,"43051149, 43030110, 42762879, 42912392, 42477311, 42723978, 42258747, 42776350 present; reviews excluded"
+retries,EPMC fetch timed out; core abstracts retrieved via curl.exe against the same REST endpoints
+human_triad,"all three human fMRI; reward/striatal/OFC regions only, no hypothalamic + fructose + leptin measurement in one protocol"
+components,1
+largest,942
+edges_added,10
+edges,2034
+nodes,942
+new_human_triads,0
+triad_cell,FILLED — PMID 25941364 + fulltext 27207544
+top_bet_1,mek:fruktoz=168549.764
+top_bet_2,mek:istah_davranis=102494.057
+top_bet_3,mek:hipotalamus=78416.236
+top_bet_4,mek:leptin=45068.895
+top_bet_5,mek:inflamasyon=36243.255
+top_bet_6,mek:POMC-AgRP=28617.526
+top_bet_7,mek:CBF=28569.062
+top_bet_8,mek:DNL=23623.974
+top_bet_9,mek:FGF21=23522.816
+top_bet_10,mek:KHK=22814.05

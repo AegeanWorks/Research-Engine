@@ -1,0 +1,4 @@
+route,result,verdict,note
+api.openalex.org/works?filter=cites:W1854089373,HTTP 429,RATE_LIMIT,
+...&mailto=research@example.org (polite pool),HTTP 429,RATE_LIMIT,
+r.jina.ai reader cache of the same URL,HTTP 429 + explicit message,BLOCKED_ON_CREDENTIAL,"keyless daily budget exhausted, resets midnight UTC; free API key required (user-provided)"

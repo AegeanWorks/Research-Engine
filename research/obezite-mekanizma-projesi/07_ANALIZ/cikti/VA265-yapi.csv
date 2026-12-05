@@ -1,0 +1,30 @@
+metric,value
+rule,source concentration (application 98)
+target,mek:fMRI_food_cue
+distinct_sources_before,22
+distinct_sources_after,25
+genuinely_new_sources,PMID:34687826;PMID:40806034;PMID:40877587
+predicate_clearable,1
+verified_records,3
+null_result,34687826 no effect of uncontrolled eating or food consumption on food-cue reactivity; MEASUREMENT_ABSENT
+temporal,40806034 appetite neural states predicted 6-month BMI trajectory
+bridges,40806034 -> appetite; 40877587 -> PET (same subjects measured with both modalities)
+already_in_graph,"40101866, 41495379, 40770924 present; not re-counted"
+human_triad,all human but no hypothalamic fructose + appetite/leptin measurement
+components,1
+largest,777
+edges_added,7
+edges,1464
+nodes,777
+new_human_triads,0
+triad_cell,FILLED — PMID 25941364 + fulltext 27207544
+top_bet_1,mek:fruktoz=130742.109
+top_bet_2,mek:istah_davranis=64504.19
+top_bet_3,mek:hipotalamus=54489.695
+top_bet_4,mek:leptin=36122.154
+top_bet_5,mek:POMC-AgRP=23794.451
+top_bet_6,mek:inflamasyon=20927.452
+top_bet_7,mek:CBF=18513.081
+top_bet_8,mek:KHK=16825.949
+top_bet_9,mek:DNL=16476.211
+top_bet_10,mek:FGF21=15622.095

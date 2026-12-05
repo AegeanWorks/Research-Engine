@@ -1,0 +1,31 @@
+metric,value
+rule,source concentration (application 154)
+target,mek:hipotalamik_gliosis
+distinct_sources_before,31
+distinct_sources_after,34
+genuinely_new_sources,PMID:40418155;PMID:41818388;PMID:43026953
+predicate_clearable,1
+verified_records,3
+null_result,40418155 VMH leptin-receptor loss changed only the initial 3-day hyperphagia; no later intake/expenditure/adiposity/glucose-clearance change
+counter_direction,43026953 lower-weight-gain Q1 rats were farther from controls than higher-weight-gain Q4 rats on hypothalamic proteomics
+bridges,40418155 -> leptin/appetite; 43026953 -> hypothalamus; 41818388 -> microglia/hypothalamus
+already_in_graph,"40240914, 42997298, 42722379, 41065953, 41748769, 42392258, 42942979, 43024513, 42936480 present; reviews excluded"
+retries,EPMC fetch timed out; core abstracts retrieved via curl.exe against the same REST endpoints
+human_triad,rat VMH/proteomics and human RANK genetics in reproductive hypogonadism; no hypothalamic gliosis + fructose + appetite/leptin in one protocol
+components,1
+largest,945
+edges_added,12
+edges,2046
+nodes,945
+new_human_triads,0
+triad_cell,FILLED — PMID 25941364 + fulltext 27207544
+top_bet_1,mek:fruktoz=168820.098
+top_bet_2,mek:istah_davranis=103250.029
+top_bet_3,mek:hipotalamus=79864.94
+top_bet_4,mek:leptin=45480.574
+top_bet_5,mek:inflamasyon=36218.936
+top_bet_6,mek:CBF=28687.025
+top_bet_7,mek:POMC-AgRP=28678.447
+top_bet_8,mek:DNL=23684.575
+top_bet_9,mek:FGF21=23594.93
+top_bet_10,mek:KHK=22881.797

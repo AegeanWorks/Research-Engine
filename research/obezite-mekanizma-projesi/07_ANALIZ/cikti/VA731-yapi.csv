@@ -1,0 +1,30 @@
+metric,value
+rule,source concentration (application 565)
+target,mek:hipotalamik_gliosis
+distinct_sources_before,105
+distinct_sources_after,108
+genuinely_new_sources,PMID:35742824;PMID:35784876;PMID:39724960
+predicate_clearable,1
+verified_records,3
+counter_direction,35784876 PVN positive with arcuate null; 35742824 SHU9119 abolishes benefit; 39724960 intervention reversal
+null_result,35784876 arcuate nucleus and central amygdala null; MEASUREMENT_ABSENT
+bridges,all -> hypothalamus/microglia/inflammation; 35742824 -> POMC-AgRP
+human_triad,mouse work; no human hypothalamic gliosis plus fructose plus leptin measurement
+subagent_workflow,ses_dd36b69e5ffeTLHsvQIu9R47Bk re-verified in main session
+components,1
+largest,2175
+edges_added,20
+edges,7173
+nodes,2175
+new_human_triads,0
+triad_cell,FILLED — PMID 25941364 + fulltext 27207544
+top_bet_1,mek:fruktoz=750033.007
+top_bet_2,mek:istah_davranis=602562.362
+top_bet_3,mek:hipotalamus=513800.755
+top_bet_4,mek:inflamasyon=207430.62
+top_bet_5,mek:CBF=184883.043
+top_bet_6,mek:DNL=172482.37
+top_bet_7,mek:FGF21=158495.617
+top_bet_8,mek:leptin=145081.425
+top_bet_9,mek:MRS_BRAIN_FRUCTOZ=133096.561
+top_bet_10,mek:CB1=127089.374

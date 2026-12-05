@@ -1,0 +1,30 @@
+metric,value
+rule,source concentration (application 400)
+target,mek:CB1
+distinct_sources_before,77
+distinct_sources_after,80
+genuinely_new_sources,PMID:40738463;PMID:40806101;PMID:42306226
+predicate_clearable,1
+verified_records,3
+counter_direction,40738463 antagonist increased intake in AgRP ablated mice; 42306226 CB1R fell under MAGL inhibition despite HFD
+null_result,40806101 2-AG null and CB1 receptor unmeasured; MEASUREMENT_ABSENT
+bridges,40738463 -> hypothalamus/appetite
+subagent_workflow,ses_dd6b86794ffeV5xX3gidaUlgbk re-verified in main session
+human_triad,mouse and human plasma work; no human hypothalamic CB1 plus fructose plus leptin measurement
+components,1
+largest,1683
+edges_added,11
+edges,5257
+nodes,1683
+new_human_triads,0
+triad_cell,FILLED — PMID 25941364 + fulltext 27207544
+top_bet_1,mek:fruktoz=452028.459
+top_bet_2,mek:istah_davranis=362420.75
+top_bet_3,mek:hipotalamus=282919.675
+top_bet_4,mek:inflamasyon=119851.469
+top_bet_5,mek:DNL=103269.541
+top_bet_6,mek:leptin=102065.182
+top_bet_7,mek:CBF=97814.863
+top_bet_8,mek:FGF21=87150.385
+top_bet_9,mek:PET_beyin_metabolizma=82566.967
+top_bet_10,mek:MRS_BRAIN_FRUCTOZ=72111.28

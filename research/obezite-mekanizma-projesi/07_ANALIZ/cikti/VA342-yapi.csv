@@ -1,0 +1,31 @@
+metric,value
+rule,source concentration (application 175)
+target,mek:CBF
+distinct_sources_before,35
+distinct_sources_after,38
+genuinely_new_sources,PMID:42295834;PMID:42462266;PMID:42631391
+predicate_clearable,1
+verified_records,3
+null_results,42462266 no significant CBF change despite reduced conductance; 42631391 no sex difference in CO2 cerebrovascular reactivity despite higher resting CBF in females
+counter_direction,42295834 acute exercise increased hypothalamic and brainstem CBF while blunting the intranasal-insulin blood-pressure rise
+bridges,42295834 -> hypothalamus via pCASL-measured hypothalamic perfusion
+already_in_graph,"42755846, 42554911, 42978998, 41596611, 42642765, 42323164, 42196588 present; reviews excluded"
+retries,EPMC fetch timed out; core abstracts retrieved via curl.exe against the same REST endpoints
+human_triad,human pcASL cohorts; no hypothalamic CBF + fructose + appetite/leptin measurement in one protocol
+components,1
+largest,1008
+edges_added,9
+edges,2294
+nodes,1008
+new_human_triads,0
+triad_cell,FILLED — PMID 25941364 + fulltext 27207544
+top_bet_1,mek:fruktoz=190499.745
+top_bet_2,mek:istah_davranis=117429.666
+top_bet_3,mek:hipotalamus=90603.113
+top_bet_4,mek:leptin=49236.332
+top_bet_5,mek:inflamasyon=42905.461
+top_bet_6,mek:CBF=32855.18
+top_bet_7,mek:POMC-AgRP=30935.849
+top_bet_8,mek:FGF21=28478.291
+top_bet_9,mek:DNL=28174.184
+top_bet_10,mek:PET_beyin_metabolizma=26478.994

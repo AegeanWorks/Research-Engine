@@ -1,0 +1,30 @@
+metric,value
+rule,source concentration (application 285)
+target,mek:POMC-AgRP
+distinct_sources_before,54
+distinct_sources_after,57
+genuinely_new_sources,PMID:40664708;PMID:41951597;PMID:42829179
+predicate_clearable,1
+verified_records,3
+counter_direction,40664708 AgRP Lepr deletion null while POMC deletion abolished response; 41951597 VMH cilia disruption null
+null_result,40664708 no rise in ARC AgRP immunoreactivity or PVN CRF; MEASUREMENT_ABSENT
+bridges,42829179/40664708/41951597 -> hypothalamus; 42829179/41951597 -> appetite; 40664708 -> leptin; 41951597 -> gut-brain
+subagent_workflow,ses_dd7d0723cffey6LbIdlvZhOUXs; all 3 PMIDs re-verified via EPMC core EXT_ID
+human_triad,mouse POMC/AgRP studies; no human hypothalamic fructose plus leptin/appetite measurement
+components,1
+largest,1338
+edges_added,17
+edges,3718
+nodes,1338
+new_human_triads,0
+triad_cell,FILLED — PMID 25941364 + fulltext 27207544
+top_bet_1,mek:fruktoz=304882.564
+top_bet_2,mek:istah_davranis=228062.575
+top_bet_3,mek:hipotalamus=153605.7
+top_bet_4,mek:inflamasyon=76933.276
+top_bet_5,mek:leptin=67978.968
+top_bet_6,mek:DNL=62296.662
+top_bet_7,mek:CBF=59609.806
+top_bet_8,mek:PET_beyin_metabolizma=57701.471
+top_bet_9,mek:FGF21=52421.882
+top_bet_10,mek:poliyol_yolu=46379.741

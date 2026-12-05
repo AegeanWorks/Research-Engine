@@ -1,0 +1,31 @@
+metric,value
+rule,source concentration (application 214)
+target,mek:fNIRS
+distinct_sources_before,41
+distinct_sources_after,44
+genuinely_new_sources,PMID:42869198;PMID:42939307;PMID:43090839
+predicate_clearable,1
+verified_records,3
+null_result,43090839 no difference in acetazolamide cerebrovascular reactivity or reserve between COPD and controls; 42939307 no firm exercise-mode or mediation conclusion; MEASUREMENT_ABSENT/PARTIAL
+counter_direction,42869198 HbR-fMRI coupling strengthened at higher flow-metabolism coupling rather than staying constant
+bridges,42869198 and 43090839 -> CBF; 42869198 -> brain metabolic imaging
+already_in_graph,"42545988, 39277924, 38779512, 42189484, 37982958, 42449279 present; reviews/protocols excluded"
+retries,EPMC fetch timed out; core abstracts retrieved via curl.exe against the same REST endpoints
+human_triad,human cortical spectroscopy studies; no hypothalamic fNIRS + fructose + appetite/leptin measurement
+components,1
+largest,1125
+edges_added,10
+edges,2780
+nodes,1125
+new_human_triads,0
+triad_cell,FILLED — PMID 25941364 + fulltext 27207544
+top_bet_1,mek:fruktoz=230256.314
+top_bet_2,mek:istah_davranis=150388.593
+top_bet_3,mek:hipotalamus=108673.406
+top_bet_4,mek:inflamasyon=56124.844
+top_bet_5,mek:leptin=53929.286
+top_bet_6,mek:CBF=41990.074
+top_bet_7,mek:FGF21=37530.94
+top_bet_8,mek:DNL=36761.921
+top_bet_9,mek:PET_beyin_metabolizma=36728.974
+top_bet_10,mek:POMC-AgRP=35085.402

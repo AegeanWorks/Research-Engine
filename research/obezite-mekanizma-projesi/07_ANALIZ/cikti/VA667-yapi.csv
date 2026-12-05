@@ -1,0 +1,30 @@
+metric,value
+rule,source concentration (application 501)
+target,mek:AMPK
+distinct_sources_before,94
+distinct_sources_after,97
+genuinely_new_sources,PMID:40454488;PMID:41250912;PMID:42532442
+predicate_clearable,1
+verified_records,3
+counter_direction,40454488 glycogen directionality; 41250912 interaction not detectable
+null_result,41250912 endogenous interaction null; MEASUREMENT_ABSENT
+bridges,42532442 -> FGF21
+subagent_workflow,ses_dd4c8ae2effeW1szf0gE0iOw77 re-verified in main session
+human_triad,"mouse, human and mouse work; no hypothalamic AMPK plus fructose plus leptin measurement"
+components,1
+largest,1983
+edges_added,8
+edges,6439
+nodes,1983
+new_human_triads,0
+triad_cell,FILLED — PMID 25941364 + fulltext 27207544
+top_bet_1,mek:fruktoz=624589.83
+top_bet_2,mek:istah_davranis=496465.275
+top_bet_3,mek:hipotalamus=414256.188
+top_bet_4,mek:inflamasyon=171232.506
+top_bet_5,mek:CBF=150162.914
+top_bet_6,mek:DNL=143717.208
+top_bet_7,mek:leptin=129741.2
+top_bet_8,mek:FGF21=129494.063
+top_bet_9,mek:MRS_BRAIN_FRUCTOZ=113280.632
+top_bet_10,mek:CB1=101521.0

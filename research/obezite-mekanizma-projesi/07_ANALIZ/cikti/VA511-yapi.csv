@@ -1,0 +1,30 @@
+metric,value
+rule,source concentration (application 344)
+target,mek:hipotalamik_gliosis
+distinct_sources_before,66
+distinct_sources_after,69
+genuinely_new_sources,PMID:32152264;PMID:32228320;PMID:40287809
+predicate_clearable,1
+verified_records,3
+counter_direction,32152264 opposite gliosis directions by compartment and genotype
+null_result,40287809 causal link unproven and LPS responses normal; 32228320 intake and weight unchanged; MEASUREMENT_ABSENT
+bridges,all three -> hypothalamus/astrocyte; 40287809/32152264 -> leptin; 40287809 -> inflammation; 32152264 -> microglia
+subagent_workflow,ses_dd7352040ffe5PQIDwZeYk1QJU re-verified in main session
+human_triad,mouse and rat work; no human hypothalamic gliosis plus fructose plus leptin measurement
+components,1
+largest,1515
+edges_added,20
+edges,4568
+nodes,1515
+new_human_triads,0
+triad_cell,FILLED — PMID 25941364 + fulltext 27207544
+top_bet_1,mek:fruktoz=365301.656
+top_bet_2,mek:istah_davranis=295926.858
+top_bet_3,mek:hipotalamus=217399.536
+top_bet_4,mek:inflamasyon=97185.389
+top_bet_5,mek:DNL=85838.973
+top_bet_6,mek:leptin=84042.74
+top_bet_7,mek:CBF=79662.488
+top_bet_8,mek:FGF21=67835.961
+top_bet_9,mek:PET_beyin_metabolizma=67680.761
+top_bet_10,mek:NG2_glia=56558.654

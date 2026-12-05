@@ -1,0 +1,30 @@
+metric,value
+rule,source concentration (application 572)
+target,mek:hipotalamik_gliosis
+distinct_sources_before,108
+distinct_sources_after,111
+genuinely_new_sources,PMID:27903745;PMID:28542876;PMID:35050175
+predicate_clearable,1
+verified_records,3
+counter_direction,35050175 signaling altered without metabolic phenotype and initial weight artifact
+null_result,35050175 no significant body weight or glucose phenotype; MEASUREMENT_ABSENT
+bridges,all -> hypothalamus/microglia; 28542876 -> astrocyte/inflammation; 35050175 -> POMC-AgRP
+human_triad,mouse work; no human hypothalamic gliosis plus fructose plus leptin measurement
+subagent_workflow,ses_dd32b37a4ffeqLndF7ZEC1E45H re-verified in main session
+components,1
+largest,2220
+edges_added,16
+edges,7325
+nodes,2220
+new_human_triads,0
+triad_cell,FILLED — PMID 25941364 + fulltext 27207544
+top_bet_1,mek:fruktoz=776003.253
+top_bet_2,mek:istah_davranis=630266.847
+top_bet_3,mek:hipotalamus=544854.995
+top_bet_4,mek:inflamasyon=217343.906
+top_bet_5,mek:CBF=190252.616
+top_bet_6,mek:DNL=178868.77
+top_bet_7,mek:FGF21=167100.184
+top_bet_8,mek:leptin=147116.932
+top_bet_9,mek:MRS_BRAIN_FRUCTOZ=136220.693
+top_bet_10,mek:NG2_glia=133453.632

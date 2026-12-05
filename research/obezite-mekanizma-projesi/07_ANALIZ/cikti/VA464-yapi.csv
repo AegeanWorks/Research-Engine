@@ -1,0 +1,30 @@
+metric,value
+rule,source concentration (application 297)
+target,mek:fNIRS
+distinct_sources_before,56
+distinct_sources_after,59
+genuinely_new_sources,PMID:35738424;PMID:42118778;PMID:42533283
+predicate_clearable,1
+verified_records,3
+counter_direction,42533283 lower prefrontal oxygenation with better subjective state
+null_result,42118778 peripheral metabolic null; 42533283 DLPFC and lactate null; MEASUREMENT_ABSENT
+bridges,35738424 -> food-cue/appetite; 42118778/42533283 -> CBF
+subagent_workflow,ses_dd7a62c79ffeJoRwk3Pu5cfsvk; all 3 PMIDs re-verified via EPMC core EXT_ID
+human_triad,human prefrontal fNIRS cohorts; no hypothalamic fructose plus leptin/appetite measurement
+components,1
+largest,1374
+edges_added,13
+edges,3896
+nodes,1374
+new_human_triads,0
+triad_cell,FILLED — PMID 25941364 + fulltext 27207544
+top_bet_1,mek:fruktoz=312375.346
+top_bet_2,mek:istah_davranis=244084.896
+top_bet_3,mek:hipotalamus=168424.741
+top_bet_4,mek:inflamasyon=81666.452
+top_bet_5,mek:leptin=71119.916
+top_bet_6,mek:DNL=67929.635
+top_bet_7,mek:CBF=62483.246
+top_bet_8,mek:PET_beyin_metabolizma=58794.811
+top_bet_9,mek:FGF21=54154.434
+top_bet_10,mek:poliyol_yolu=47569.464

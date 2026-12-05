@@ -1,0 +1,30 @@
+metric,value
+rule,source concentration (application 474)
+target,mek:ürik_asit
+distinct_sources_before,89
+distinct_sources_after,92
+genuinely_new_sources,PMID:42478475;PMID:42941763;PMID:42944606
+predicate_clearable,1
+verified_records,3
+counter_direction,42478475 steatosis positive with fibrosis null
+null_result,42478475 no fibrosis association; DNL and endogenous-fructose bridges unsupported; MEASUREMENT_ABSENT
+bridges,42944606/42941763 -> fructose; 42941763 -> inflammation
+subagent_workflow,ses_dd635440fffekSdYG24tEkony9 re-verified in main session
+human_triad,mouse and human cohort work; no hypothalamic urate plus fructose plus leptin measurement
+components,1
+largest,1902
+edges_added,10
+edges,6127
+nodes,1902
+new_human_triads,0
+triad_cell,FILLED — PMID 25941364 + fulltext 27207544
+top_bet_1,mek:fruktoz=578268.632
+top_bet_2,mek:istah_davranis=462856.62
+top_bet_3,mek:hipotalamus=372230.324
+top_bet_4,mek:inflamasyon=154993.542
+top_bet_5,mek:DNL=133767.52
+top_bet_6,mek:CBF=132664.612
+top_bet_7,mek:leptin=122173.633
+top_bet_8,mek:FGF21=120160.826
+top_bet_9,mek:MRS_BRAIN_FRUCTOZ=99199.157
+top_bet_10,mek:PET_beyin_metabolizma=96743.299

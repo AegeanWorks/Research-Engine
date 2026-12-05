@@ -1,0 +1,29 @@
+metric,value
+rule,source concentration (application 8)
+target,mek:RS_fMRI
+distinct_sources_before,9
+distinct_sources_after,14
+genuinely_new_sources,PMID:40893427;PMID:41906407;PMID:42104858;PMID:42762879;PMID:42787490
+predicate_clearable,1
+verified_records,5
+human_primary,41906407 and 42104858 - human rs-fMRI; 40893427 - human NULL result
+contrary_result,"40893427 - no SCFA/mesolimbic connectivity association, PARTIAL_MEASUREMENT"
+temporal_dynamics,"42787490 - rat interoception network, fed vs fasted states"
+reused_source,"42762879 - already in graph via other nodes, new RS_fMRI edge"
+components,1
+largest,492
+edges_added,7
+edges,973
+nodes,492
+new_human_triads,0
+triad_cell,FILLED — PMID 25941364 + fulltext 27207544
+top_bet_1,mek:fruktoz=56195.336
+top_bet_2,mek:istah_davranis=27389.898
+top_bet_3,mek:hipotalamus=20887.745
+top_bet_4,mek:leptin=19472.974
+top_bet_5,mek:POMC-AgRP=13894.399
+top_bet_6,mek:inflamasyon=10900.663
+top_bet_7,iddia:2263=8145.949
+top_bet_8,mek:bagirsak_beyin_ekseni=6230.073
+top_bet_9,mek:tanycit=5702.46
+top_bet_10,PMID:25941364=5218.773

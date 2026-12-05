@@ -1,0 +1,31 @@
+metric,value
+rule,source concentration (application 191)
+target,mek:ürik_asit
+distinct_sources_before,37
+distinct_sources_after,40
+genuinely_new_sources,PMID:42574488;PMID:42801228;PMID:43058476
+predicate_clearable,1
+verified_records,3
+counter_direction,42574488 previous schistosome infection associated with 11% lower hyperuricaemia risk; 42801228 threshold rather than linear urate-stroke relation
+null_result,"43058476 mortality association with urate attenuated and no longer significant after adjustment for NT-proBNP, CRP, creatinine and LVEF; MEASUREMENT_ABSENT"
+bridges,43058476 -> inflammation via CRP and cardiorenal-inflammatory profile
+already_in_graph,"43016920, 42336330, 43092846, 42717509, 42991583, 42499222, 42736555 present; reviews excluded"
+retries,EPMC fetch timed out; core abstracts retrieved via curl.exe against the same REST endpoints
+human_triad,human observational cohorts; no hypothalamic uric-acid + fructose + appetite/leptin measurement
+components,1
+largest,1056
+edges_added,8
+edges,2490
+nodes,1056
+new_human_triads,0
+triad_cell,FILLED — PMID 25941364 + fulltext 27207544
+top_bet_1,mek:fruktoz=206891.242
+top_bet_2,mek:istah_davranis=129886.328
+top_bet_3,mek:hipotalamus=100821.422
+top_bet_4,mek:leptin=51469.081
+top_bet_5,mek:inflamasyon=48979.687
+top_bet_6,mek:CBF=34655.111
+top_bet_7,mek:POMC-AgRP=32669.208
+top_bet_8,mek:FGF21=32026.557
+top_bet_9,mek:DNL=31799.713
+top_bet_10,mek:PET_beyin_metabolizma=31180.731

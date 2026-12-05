@@ -1,0 +1,31 @@
+metric,value
+rule,source concentration (application 108)
+target,mek:fNIRS
+distinct_sources_before,23
+distinct_sources_after,26
+genuinely_new_sources,PMID:37633356;PMID:38779512;PMID:41386336
+predicate_clearable,1
+verified_records,3
+method_limit,"38779512 exploratory n=15 with r=0.995 after 10-feature PCA/KNN selection; PARTIAL_MEASUREMENT, not standalone validation"
+counter_direction,37633356 slow-release palatinose gave shorter reaction times than glucose; not a simple glucose-bolus benefit
+bridges,37633356 -> CBF (cerebral blood flow measured); 41386336 -> appetite (food-valence ingestion)
+rejected,42068457 systematic review excluded; 42435898 protocol has no outcomes; preprint (doi 10.64898) excluded
+already_in_graph,"42545988, 42189484, 40770924, 36995567, 33375315 present; not re-counted"
+human_triad,all cortical fNIRS; no human hypothalamic fNIRS + fructose + appetite/leptin measurement
+components,1
+largest,807
+edges_added,8
+edges,1554
+nodes,807
+new_human_triads,0
+triad_cell,FILLED — PMID 25941364 + fulltext 27207544
+top_bet_1,mek:fruktoz=136930.405
+top_bet_2,mek:istah_davranis=71436.737
+top_bet_3,mek:hipotalamus=58317.577
+top_bet_4,mek:leptin=37532.351
+top_bet_5,mek:POMC-AgRP=24957.527
+top_bet_6,mek:inflamasyon=23119.618
+top_bet_7,mek:CBF=19788.745
+top_bet_8,mek:DNL=18871.166
+top_bet_9,mek:KHK=18448.752
+top_bet_10,mek:FGF21=16657.979

@@ -1,0 +1,6 @@
+criterion,met,evidence
+1. fruktoz maruziyeti,1,NCT01808846 SECONDARY outcome: 'measure of cerebral blood flow response to fructose ingestion'; 27207544 confirmed glucose+fructose
+2. CNS olcumu,1,"PRIMARY outcome: cerebral blood flow response to glucose ingestion; fMRI perfusion, hypothalamic region"
+3. leptin,1,Registry brief: 'relative low leptin levels'; DERIVED 25139883 is a leptin-centered fMRI analysis
+4. istah/davranis,1,Registry brief: 'food seeking behaviors'; 25139883 food-image reward/craving
+CAVEAT,,"Leptin is a rationale/stratification variable and the subject of a derived publication, not a listed outcome measure; results were published in journals, not posted to CTG. Therefore a registry-level 4/4 CANDIDATE, not a clean single-session proof."

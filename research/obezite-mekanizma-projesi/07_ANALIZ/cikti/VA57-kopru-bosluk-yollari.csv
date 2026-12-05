@@ -1,0 +1,6 @@
+bridge,gap_target,hops,path
+iddia:2258,iddia:2263,2,iddia:2258 -> mek:fruktoz -> iddia:2263
+iddia:929,mek:hipotalamus,3,iddia:929 -> mek:POMC-AgRP -> iddia:152 -> mek:hipotalamus
+iddia:1046,mek:hipotalamus,3,iddia:1046 -> mek:POMC-AgRP -> iddia:152 -> mek:hipotalamus
+katman:ACOT,mek:leptin,2,katman:ACOT -> iddia:2719 -> mek:leptin
+iddia:2718,mek:leptin,3,iddia:2718 -> katman:ACOT -> iddia:2719 -> mek:leptin

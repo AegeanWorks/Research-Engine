@@ -1,0 +1,4 @@
+pmid,species,finding,attached
+31518022,MOUSE NG2 glia depletion with microglia homeostatic signature 2020 (Glia),NG2 glia loss abolished the homeostatic microglia signature while leaving disease associated microglia unchanged,yes - ANIMAL_MECHANISM + EVIDENCE + MEASUREMENT_ABSENT + counter-direction + microglia bridge
+38804500,MOUSE cuprizone long term demyelination and aging with senescent O4 positive precursors 2024 (Aging Cell),demyelination and aging raised senescent late OPCs with mitochondrial dysfunction while myelin ultrastructure stayed relatively similar,yes - ANIMAL_MECHANISM + EVIDENCE + PARTIAL + MEASUREMENT_ABSENT + counter-direction + inflammation bridge
+41420072,HUMAN stem cell derived oligodendrocyte precursors with MCL1 inhibition 2026 (Glia),MCL1 was required for oligodendrocyte morphogenesis through ACSL1 linked long chain fatty acid oxidation in a human model,yes - EVIDENCE + PARTIAL + MEASUREMENT_ABSENT

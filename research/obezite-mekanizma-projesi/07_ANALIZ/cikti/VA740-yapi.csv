@@ -1,0 +1,30 @@
+metric,value
+rule,source concentration (application 566)
+target,mek:CB1
+distinct_sources_before,108
+distinct_sources_after,111
+genuinely_new_sources,PMID:39362071;PMID:40330886;PMID:42736367
+predicate_clearable,1
+verified_records,3
+counter_direction,39362071 female hypothalamic CB1R null; 42736367 social reward positive but food reward null
+null_result,39362071 female hypothalamic null; 40330886 meal number and motivation null; MEASUREMENT_ABSENT
+bridges,39362071 -> hypothalamus; 40330886 -> appetite
+human_triad,rat and mouse work; no human hypothalamic CB1 plus fructose plus leptin measurement
+subagent_workflow,ses_dd32c4714ffeY80CxTbPGYgyQb re-verified in main session
+components,1
+largest,2202
+edges_added,13
+edges,7268
+nodes,2202
+new_human_triads,0
+triad_cell,FILLED — PMID 25941364 + fulltext 27207544
+top_bet_1,mek:fruktoz=759409.003
+top_bet_2,mek:istah_davranis=618551.032
+top_bet_3,mek:hipotalamus=535065.596
+top_bet_4,mek:inflamasyon=213346.401
+top_bet_5,mek:CBF=187556.519
+top_bet_6,mek:DNL=177339.946
+top_bet_7,mek:FGF21=165639.996
+top_bet_8,mek:leptin=146328.916
+top_bet_9,mek:MRS_BRAIN_FRUCTOZ=134696.778
+top_bet_10,mek:NG2_glia=132450.228

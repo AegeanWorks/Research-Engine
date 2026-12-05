@@ -1,0 +1,30 @@
+metric,value
+rule,source concentration (application 468)
+target,mek:ChREBP
+distinct_sources_before,88
+distinct_sources_after,91
+genuinely_new_sources,PMID:42051137;PMID:42196216;PMID:42476283
+predicate_clearable,1
+verified_records,3
+counter_direction,42196216 steatosis with reduced ChREBP and lipogenic mRNA
+null_result,42051137 some but not all targets rescued; MEASUREMENT_ABSENT
+bridges,42196216 -> fructose/DNL; 42476283 -> DNL
+subagent_workflow,ses_dd63eb083ffeaE684731JwFpSg re-verified in main session
+human_triad,"mouse, rat and cell work; no hypothalamic ChREBP plus fructose plus leptin measurement"
+components,1
+largest,1884
+edges_added,13
+edges,6045
+nodes,1884
+new_human_triads,0
+triad_cell,FILLED — PMID 25941364 + fulltext 27207544
+top_bet_1,mek:fruktoz=563686.837
+top_bet_2,mek:istah_davranis=454897.678
+top_bet_3,mek:hipotalamus=365194.318
+top_bet_4,mek:inflamasyon=151832.373
+top_bet_5,mek:DNL=131387.822
+top_bet_6,mek:CBF=131214.711
+top_bet_7,mek:leptin=120187.769
+top_bet_8,mek:FGF21=117377.959
+top_bet_9,mek:MRS_BRAIN_FRUCTOZ=98277.734
+top_bet_10,mek:PET_beyin_metabolizma=95826.82

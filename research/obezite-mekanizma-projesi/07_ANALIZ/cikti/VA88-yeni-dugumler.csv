@@ -1,0 +1,3 @@
+pmid,kind,claim,result,missing,ledger,edge,targets
+40186919,"MOUSE PRIMARY, core abstract (BBRC 2025)",LepR-Cre;Khk(fl/fl) fare: KHK knockdown i LepR-nöronlarinda; 2-sise fruktoz tercihi + enerji metabolizmasi,"NEGATIF: kilo, glukoz, fruktoz tercihi, enerji harcamasi degismedi -> KHK LepR-nöronlarinda gerekli DEGIL",insan yok; leptin konsantrasyonu olculmedi (reseptr-genetik model),YOK,ANIMAL_MECHANISM,mek:leptin;mek:fruktoz
+37846155,HYPOTHESIS REVIEW (2023),Fructose survival hypothesis unifying obesity hypotheses,derleme/hipotez,birincil olcum yok,YOK,REVIEW_LINK,mek:fruktoz

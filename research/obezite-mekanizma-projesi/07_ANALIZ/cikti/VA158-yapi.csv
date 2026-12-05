@@ -1,0 +1,23 @@
+metric,value
+rule,weak-evidence hub (application 8)
+target,mek:RS_fMRI
+verified_records,4
+all_human,4
+cycles_context,menstrual phase as temporal context (41495379)
+components,1
+largest,442
+edges_added,10
+edges,871
+nodes,442
+new_human_triads,0
+triad_cell,FILLED — PMID 25941364 + fulltext 27207544
+top_bet_1,mek:fruktoz=43497.678
+top_bet_2,mek:istah_davranis=20651.058
+top_bet_3,mek:hipotalamus=18012.877
+top_bet_4,mek:leptin=17354.876
+top_bet_5,mek:POMC-AgRP=12328.528
+top_bet_6,mek:inflamasyon=8269.29
+top_bet_7,iddia:2263=7688.366
+top_bet_8,mek:tanycit=5419.467
+top_bet_9,PMID:25941364=5347.063
+top_bet_10,mek:bagirsak_beyin_ekseni=4143.466

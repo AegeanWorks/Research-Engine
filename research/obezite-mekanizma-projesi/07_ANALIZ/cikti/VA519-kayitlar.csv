@@ -1,0 +1,4 @@
+pmid,species,finding,attached
+39296275,MOUSE peripherally selective CB1 neutral antagonist RTI-348 in MASH 2024 (ACS Pharmacology and Translational Science),RTI-348 reduced steatosis liver enzymes and fibrosis without anhedonia unlike rimonabant,yes - ANIMAL_MECHANISM + EVIDENCE + MEASUREMENT_ABSENT + counter-direction
+40660358,RAT cannabis oils with differing CBD THC ratios on sucrose diet liver and CB1 2025 (Journal of Cannabis Research),sucrose raised hepatic CB1 with steatosis and dyslipidaemia and oils normalised CB1 with CBD rich antihypertensive and THC rich best for steatosis,yes - ANIMAL_MECHANISM + EVIDENCE + PARTIAL + fructose/DNL bridges
+40707031,MOUSE CB1 inverse agonist in obese asthma 2025 (AJP Lung Cellular and Molecular Physiology),INV-202 induced weight loss and reduced airway hyperresponsiveness with surfactant changes,yes - ANIMAL_MECHANISM + EVIDENCE + PARTIAL

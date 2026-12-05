@@ -1,0 +1,30 @@
+metric,value
+rule,source concentration (application 388)
+target,mek:NG2_glia
+distinct_sources_before,74
+distinct_sources_after,77
+genuinely_new_sources,PMID:31816440;PMID:37194589;PMID:39438481
+predicate_clearable,1
+verified_records,3
+counter_direction,37194589 catabolic fatty acid oxidation drives OPC proliferation; 31816440 obesity depletes rather than expands OPCs; 39438481 senescent persistence with regional depletion
+null_result,37194589 no fate or myelin readout; all lack fructose DNL and hypothalamic metabolism; MEASUREMENT_ABSENT
+bridges,37194589 -> hypothalamus; 39438481 -> microglia/inflammation
+subagent_workflow,ses_dd6cd0947ffejic6qQBtpIWSrq re-verified in main session
+human_triad,mouse work only; no human hypothalamic NG2 plus fructose plus leptin measurement
+components,1
+largest,1644
+edges_added,15
+edges,5099
+nodes,1644
+new_human_triads,0
+triad_cell,FILLED — PMID 25941364 + fulltext 27207544
+top_bet_1,mek:fruktoz=438954.253
+top_bet_2,mek:istah_davranis=343043.894
+top_bet_3,mek:hipotalamus=263392.085
+top_bet_4,mek:inflamasyon=113919.702
+top_bet_5,mek:DNL=97892.041
+top_bet_6,mek:leptin=96318.196
+top_bet_7,mek:CBF=94589.475
+top_bet_8,mek:FGF21=84969.152
+top_bet_9,mek:PET_beyin_metabolizma=80845.362
+top_bet_10,mek:MRS_BRAIN_FRUCTOZ=66889.596

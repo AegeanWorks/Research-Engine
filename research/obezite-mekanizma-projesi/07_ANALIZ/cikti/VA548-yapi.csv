@@ -1,0 +1,30 @@
+metric,value
+rule,source concentration (application 382)
+target,mek:bagirsak_beyin_ekseni
+distinct_sources_before,73
+distinct_sources_after,76
+genuinely_new_sources,PMID:21849636;PMID:26470787;PMID:29101261
+predicate_clearable,1
+verified_records,3
+counter_direction,21849636 common hepatic branch not required; 26470787 meal size rose without long-term imbalance
+null_result,21849636 hepatic-branch null; 26470787 no hypothalamic measure; MEASUREMENT_ABSENT
+bridges,all -> appetite; 29101261 -> hypothalamus
+subagent_workflow,ses_dd6d67ec2ffecLYQTkVY7QwNLp re-verified in main session
+human_triad,rodent work only; no human hypothalamic gut-brain plus fructose plus leptin measurement
+components,1
+largest,1626
+edges_added,11
+edges,5034
+nodes,1626
+new_human_triads,0
+triad_cell,FILLED — PMID 25941364 + fulltext 27207544
+top_bet_1,mek:fruktoz=426687.695
+top_bet_2,mek:istah_davranis=338258.312
+top_bet_3,mek:hipotalamus=256685.907
+top_bet_4,mek:inflamasyon=111570.848
+top_bet_5,mek:DNL=96158.023
+top_bet_6,mek:leptin=94708.597
+top_bet_7,mek:CBF=89404.75
+top_bet_8,mek:FGF21=79681.39
+top_bet_9,mek:PET_beyin_metabolizma=79138.394
+top_bet_10,mek:MRS_BRAIN_FRUCTOZ=66135.874

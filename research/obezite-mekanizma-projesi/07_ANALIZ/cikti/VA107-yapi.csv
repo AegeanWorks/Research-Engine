@@ -1,0 +1,20 @@
+metric,value
+layers_attached,7
+absence_edges_added,14
+components_before,13
+components_after,6
+largest_component,171
+edges,277
+nodes,185
+new_human_triads,0
+triad_cell,FILLED — PMID 25941364
+top_bet_1,mek:fruktoz=6134.966
+top_bet_2,mek:leptin=4287.043
+top_bet_3,mek:POMC-AgRP=4143.279
+top_bet_4,mek:hipotalamus=3480.545
+top_bet_5,iddia:2263=2907.09
+top_bet_6,PMID:18627777=1208.059
+top_bet_7,PMID:18971329=1024.016
+top_bet_8,iddia:2632=841.7
+top_bet_9,iddia:2719=825.0
+top_bet_10,iddia:1943=670.0

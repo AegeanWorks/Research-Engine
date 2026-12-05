@@ -1,0 +1,4 @@
+pmid,species,finding,attached
+42352567,HUMAN 24 adults with jogging versus game based exercise and prefrontal fNIRS 2026 (Brain Sciences),prefrontal oxygenation predicted flanker improvement and game based exercise raised oxygenation more while condition differences in improvement were null,yes - EVIDENCE + MEASUREMENT_ABSENT + counter-direction
+43088297,HUMAN 48 adults with long term activity patterns and fNIRS connectivity 2026 (Brain Sciences),high exercise time tracked better Stroop accuracy without connectivity differences while high step count tracked faster responses and higher connectivity,yes - EVIDENCE + PARTIAL + MEASUREMENT_ABSENT + counter-direction
+42559056,HUMAN 24 adults in very slow running trial with fNIRS prefrontal hemodynamics 2026 (Imaging Neuroscience),slow running improved mood and reduced Stroop interference with left lateral prefrontal activation,yes - EVIDENCE + PARTIAL + MEASUREMENT_ABSENT

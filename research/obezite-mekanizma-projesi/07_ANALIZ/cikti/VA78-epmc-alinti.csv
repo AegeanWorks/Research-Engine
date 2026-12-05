@@ -1,0 +1,7 @@
+id,kind,title,species,components,missing,verdict,target
+PPR1155779,preprint,The KHK-Polyol Axis as a Convergent Energetic Bottleneck in Chronic Disease Persistence,THEORY,KHK + poliyol ekseni (derleme/preprint),birincil olcum yok; insan uculusu yok,PREPRINT_MECHANISM,mek:fruktoz
+32224933,article,Dietary Fructose Intake and Hippocampal Structure and Connectivity during Childhood,HUMAN (103 child),fruktoz + hipokampus hacmi/baglanim + MRI,leptin YOK; hipotalamus YOK,NEAR_MISS_PROTOCOL,iddia:2263
+29193741,article,Energy Expenditure and Hormone Responses in Humans After Overeating HFCS vs Whole-Wheat,HUMAN (17),HFCS + enerji harcama + insulin/ghrelin/kortizol + acilik VAS,CNS YOK; leptin YOK,PARTIAL_MEASUREMENT,mek:fruktoz
+28239653,article,The human brain produces fructose from glucose,HUMAN,insan beyninde glukozdan fruktoz uretimi (MRS),leptin YOK; istah YOK,PARTIAL_MEASUREMENT,mek:fruktoz
+28551112,article,Resting state hypothalamic response to glucose predicts striatal food-cue attenuation,HUMAN,istirahat hipotalamik yanit + striatum + yem ipucu,fruktoz YOK (glukoz); leptin YOK,PARTIAL_MEASUREMENT,mek:hipotalamus
+SUMMARY,endpoint,Europe PMC /MED/25941364/citations -> hitCount=76,,yeni insan fruktoz+CNS+leptin uculusu: 0,OpenAlex 136 / SS 105 / EPMC 76 — uc indeksin kapsami farkli; kume farki hesaplanamadi,NO_NEW_HUMAN_TRIAD,

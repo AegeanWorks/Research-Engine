@@ -1,0 +1,30 @@
+metric,value
+rule,source concentration (application 116)
+target,mek:ChREBP
+distinct_sources_before,25
+distinct_sources_after,28
+genuinely_new_sources,PMID:29069585;PMID:38740087;PMID:38972375
+predicate_clearable,1
+verified_records,3
+null_result,38972375 ChREBP knockdown normalised DNL but did not reduce intrahepatic triglyceride; MEASUREMENT_ABSENT
+protective_direction,38740087 hepatocyte ChREBP-alpha and 29069585 adipose ChREBP both protect; loss aggravates steatosis or insulin resistance
+bridges,38972375 -> DNL and fructose (F1P); 38740087 and 29069585 -> inflammation
+already_in_graph,"42653001, 41196673, 29107286, 40076869, 41373582 present; not re-counted"
+human_triad,mouse liver/adipose; no human hypothalamic ChREBP + fructose + appetite/leptin measurement
+components,1
+largest,831
+edges_added,11
+edges,1635
+nodes,831
+new_human_triads,0
+triad_cell,FILLED — PMID 25941364 + fulltext 27207544
+top_bet_1,mek:fruktoz=142010.113
+top_bet_2,mek:istah_davranis=74313.147
+top_bet_3,mek:hipotalamus=61239.134
+top_bet_4,mek:leptin=39434.061
+top_bet_5,mek:POMC-AgRP=25727.486
+top_bet_6,mek:inflamasyon=25719.439
+top_bet_7,mek:CBF=22162.946
+top_bet_8,mek:DNL=19452.978
+top_bet_9,mek:FGF21=18873.173
+top_bet_10,mek:KHK=18173.802

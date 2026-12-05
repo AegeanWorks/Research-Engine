@@ -1,0 +1,30 @@
+metric,value
+rule,source concentration (application 114)
+target,mek:BBB
+distinct_sources_before,25
+distinct_sources_after,28
+genuinely_new_sources,PMID:40790693;PMID:42248472;PMID:42322577
+predicate_clearable,1
+verified_records,3
+null_result,42322577 BBB permeability rose without ZO-1/occludin changes; 40790693 TNFalpha/palmitate did not alter MFSD2a; both MEASUREMENT_ABSENT
+protective_direction,42248472 OEA prevented permeability via claudin-5/PPAR-alpha; antagonist blocked the effect
+bridges,42322577 -> hippocampus (Abeta); 40790693 -> hypothalamus (MFSD2a); 42248472 -> astrocyte and microglia co-culture
+already_in_graph,"40418654, 40186867, 40904345 present; not re-counted"
+human_triad,animal and in-vitro; no human hypothalamic BBB + fructose + appetite/leptin measurement
+components,1
+largest,825
+edges_added,12
+edges,1614
+nodes,825
+new_human_triads,0
+triad_cell,FILLED — PMID 25941364 + fulltext 27207544
+top_bet_1,mek:fruktoz=142061.562
+top_bet_2,mek:istah_davranis=74388.151
+top_bet_3,mek:hipotalamus=60115.471
+top_bet_4,mek:leptin=39332.248
+top_bet_5,mek:POMC-AgRP=25629.918
+top_bet_6,mek:inflamasyon=24643.494
+top_bet_7,mek:CBF=19863.429
+top_bet_8,mek:DNL=19279.972
+top_bet_9,mek:FGF21=18641.225
+top_bet_10,mek:KHK=18092.249

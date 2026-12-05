@@ -1,0 +1,30 @@
+metric,value
+rule,source concentration (application 477)
+target,mek:POMC-AgRP
+distinct_sources_before,90
+distinct_sources_after,93
+genuinely_new_sources,PMID:39180950;PMID:40296822;PMID:41850420
+predicate_clearable,1
+verified_records,3
+counter_direction,39180950 ER stress factor improves leptin sensitivity; 40296822 POMC loss protective; 41850420 AgRP dispensable for adiposity
+null_result,41850420 no effect on obesity or drug induced weight loss; MEASUREMENT_ABSENT
+bridges,all -> hypothalamus; 39180950 -> leptin; 40296822/41850420 -> appetite
+subagent_workflow,ses_dd54606f7ffe6cMrS0JIdja8VG re-verified in main session
+human_triad,mouse work; no human hypothalamic POMC plus fructose plus leptin measurement
+components,1
+largest,1911
+edges_added,15
+edges,6161
+nodes,1911
+new_human_triads,0
+triad_cell,FILLED — PMID 25941364 + fulltext 27207544
+top_bet_1,mek:fruktoz=583545.007
+top_bet_2,mek:istah_davranis=466283.049
+top_bet_3,mek:hipotalamus=378340.3
+top_bet_4,mek:inflamasyon=155809.396
+top_bet_5,mek:DNL=134405.541
+top_bet_6,mek:CBF=133413.369
+top_bet_7,mek:leptin=123029.592
+top_bet_8,mek:FGF21=120646.719
+top_bet_9,mek:MRS_BRAIN_FRUCTOZ=103520.815
+top_bet_10,mek:PET_beyin_metabolizma=97139.138

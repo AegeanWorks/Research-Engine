@@ -1,0 +1,20 @@
+metric,value
+brain_study_citations_ss,89
+brain_study_citations_epmc,82
+leptin_mentions,3
+new_human_triads,0
+negative_animal_mechanism,PMID 40186919 LepR-KHK knockout null
+edges_added,3
+canonical_edges,174
+map_nodes,158
+triad_cell,FILLED — PMID 25941364
+top_bet_1,mek:fruktoz=3288.617
+top_bet_2,iddia:2263=3221.571
+top_bet_3,mek:POMC-AgRP=3023.167
+top_bet_4,mek:leptin=2719.529
+top_bet_5,mek:hipotalamus=1855.088
+top_bet_6,iddia:152=1526.533
+top_bet_7,PMID:42269609=1323.0
+top_bet_8,PMID:25449399=693.609
+top_bet_9,iddia:2632=648.5
+top_bet_10,iddia:2719=620.0

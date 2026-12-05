@@ -1,0 +1,29 @@
+metric,value
+rule,source concentration (application 70)
+target,mek:hipokampus
+distinct_sources_before,18
+distinct_sources_after,21
+genuinely_new_sources,PMID:33269659;PMID:37886000;PMID:41331761
+predicate_clearable,1
+verified_records,3
+null_result,37886000 - GLP-1R mRNA/protein and plasma insulin/GLP-1 unchanged; MEASUREMENT_ABSENT
+partial,41331761 - short-term memory impaired but spatial memory intact; depressive-like but no anxiety-like behaviour
+temporal,33269659 - changes NOT reversed 4 weeks after fructose withdrawal; counter to reversibility narrative
+human_evidence,none - all three animal studies; human hippocampus/fructose/appetite triad remains open
+components,1
+largest,693
+edges_added,7
+edges,1261
+nodes,693
+new_human_triads,0
+triad_cell,FILLED — PMID 25941364 + fulltext 27207544
+top_bet_1,mek:fruktoz=110213.592
+top_bet_2,mek:istah_davranis=50270.981
+top_bet_3,mek:hipotalamus=41407.099
+top_bet_4,mek:leptin=30195.422
+top_bet_5,mek:POMC-AgRP=19954.697
+top_bet_6,mek:inflamasyon=18075.416
+top_bet_7,mek:CBF=14130.846
+top_bet_8,mek:DNL=12686.275
+top_bet_9,mek:KHK=11554.764
+top_bet_10,mek:FGF21=11483.292

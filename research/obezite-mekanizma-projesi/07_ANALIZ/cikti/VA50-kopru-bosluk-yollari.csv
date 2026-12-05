@@ -1,0 +1,7 @@
+bridge,gap_target,hops,n_paths,path,core_nodes,link_quality
+iddia:929,mek:leptin,3,50,iddia:929 -> mek:POMC-AgRP -> iddia:1044 -> mek:leptin,mek:POMC-AgRP;mek:leptin,substantive
+iddia:1943,mek:leptin,1,1,iddia:1943 -> mek:leptin,mek:leptin,KEYWORD_ARTIFACT
+iddia:2258,mek:leptin,1,1,iddia:2258 -> mek:leptin,mek:leptin,KEYWORD_ARTIFACT
+iddia:1046,mek:leptin,3,50,iddia:1046 -> mek:POMC-AgRP -> iddia:1044 -> mek:leptin,mek:POMC-AgRP;mek:leptin,substantive
+iddia:2718,mek:leptin,1,1,iddia:2718 -> mek:leptin,mek:leptin,KEYWORD_ARTIFACT
+iddia:961,iddia:2274,2,1,iddia:961 -> mek:hipotalamus -> iddia:2274,mek:hipotalamus,substantive

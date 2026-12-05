@@ -1,0 +1,4 @@
+pmid,species,finding,attached
+42196494,MOUSE cuprizone demyelination with APLNR and NG2 cells 2026 (International Journal of Molecular Sciences),cuprizone raised NG2+ cells and APLNR colocalized during remyelination while NG2-APLNR correlated negatively in demyelination,yes - EVIDENCE + PARTIAL + counter-direction
+41927490,RHESUS macaque aging with myelin markers and OPC density 2026 (eNeuro),myelin metrics peaked at 15 years then declined while OPC-marker density followed a nonlinear age pattern and microglia held myelin fragments,yes - EVIDENCE + PARTIAL + counter-direction + mikroglia bridge
+42580340,MOUSE senescent microglia with shortened telomeres secreting sDLK1 2026 (Neuron),"sDLK1 rose with age, vanished after microglial depletion, blocked oligodendrocyte lineage progression, and human iPSC microglia impaired maturation",yes - ANIMAL_MECHANISM + EVIDENCE + MEASUREMENT_ABSENT + mikroglia/inflammation bridges

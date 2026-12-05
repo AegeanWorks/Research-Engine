@@ -1,0 +1,13 @@
+distinct_sources,degree,node,selected
+6,10,mek:hipokampus,1
+6,11,mek:hipotalamik_gliosis,0
+6,12,mek:mikroglia,0
+7,10,mek:GLUT5,0
+7,11,mek:KHK,0
+8,11,mek:astrosit,0
+9,10,mek:RS_fMRI,0
+9,11,mek:PET_beyin_metabolizma,0
+11,15,mek:fNIRS,0
+12,14,mek:BBB,0
+13,17,mek:ürik_asit,0
+14,16,mek:MRS_BRAIN_FRUCTOZ,0

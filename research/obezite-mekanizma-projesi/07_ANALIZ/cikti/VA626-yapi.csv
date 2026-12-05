@@ -1,0 +1,30 @@
+metric,value
+rule,source concentration (application 460)
+target,mek:CVO
+distinct_sources_before,89
+distinct_sources_after,92
+genuinely_new_sources,PMID:40089597;PMID:40830598;PMID:41055205
+predicate_clearable,1
+verified_records,3
+counter_direction,40830598 brain penetration excluded; 40089597 sodium intake up with blood pressure null
+null_result,40830598 no beyond-CVO penetration; 40089597 hypertension null; MEASUREMENT_ABSENT
+bridges,40830598 -> BBB/appetite; 40089597 -> hypothalamus/appetite; 41055205 -> leptin/appetite
+subagent_workflow,ses_dd64abdadffesdpkWS2atI73A5 re-verified in main session
+human_triad,"human, rat and multi-species atlas; no human hypothalamic CVO plus fructose plus leptin measurement"
+components,1
+largest,1860
+edges_added,15
+edges,5951
+nodes,1860
+new_human_triads,0
+triad_cell,FILLED — PMID 25941364 + fulltext 27207544
+top_bet_1,mek:fruktoz=554074.717
+top_bet_2,mek:istah_davranis=444756.968
+top_bet_3,mek:hipotalamus=350595.585
+top_bet_4,mek:inflamasyon=148326.635
+top_bet_5,mek:DNL=126271.046
+top_bet_6,mek:CBF=126250.23
+top_bet_7,mek:leptin=117504.962
+top_bet_8,mek:FGF21=115358.348
+top_bet_9,mek:MRS_BRAIN_FRUCTOZ=93002.548
+top_bet_10,mek:PET_beyin_metabolizma=92926.781

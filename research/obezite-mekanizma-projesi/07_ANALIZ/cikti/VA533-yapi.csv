@@ -1,0 +1,30 @@
+metric,value
+rule,source concentration (application 366)
+target,mek:fMRI_food_cue
+distinct_sources_before,70
+distinct_sources_after,73
+genuinely_new_sources,PMID:27569684;PMID:29381374;PMID:30388597
+predicate_clearable,1
+verified_records,3
+counter_direction,29381374 obesity reverses the normal hyperglycaemic suppression; 27569684 insulin fails to attenuate cue reactivity
+null_result,27569684 no insulin attenuation; fructose unmeasured in all; MEASUREMENT_ABSENT
+bridges,29381374/27569684 -> hypothalamus/appetite; 30388597 -> leptin/appetite
+subagent_workflow,ses_dd6f0ceb7ffeEf3afyyjiB3mdP re-verified in main session
+human_triad,human food-cue fMRI; no hypothalamic fructose plus cue plus leptin co-measurement
+components,1
+largest,1581
+edges_added,13
+edges,4844
+nodes,1581
+new_human_triads,0
+triad_cell,FILLED — PMID 25941364 + fulltext 27207544
+top_bet_1,mek:fruktoz=401266.009
+top_bet_2,mek:istah_davranis=319117.175
+top_bet_3,mek:hipotalamus=240662.65
+top_bet_4,mek:inflamasyon=105530.038
+top_bet_5,mek:DNL=92655.021
+top_bet_6,mek:leptin=91698.389
+top_bet_7,mek:CBF=85400.102
+top_bet_8,mek:PET_beyin_metabolizma=76593.144
+top_bet_9,mek:FGF21=73401.789
+top_bet_10,mek:NG2_glia=61157.444

@@ -1,0 +1,30 @@
+metric,value
+rule,source concentration (application 331)
+target,mek:AMPK
+distinct_sources_before,64
+distinct_sources_after,67
+genuinely_new_sources,PMID:41601974;PMID:42097399;PMID:42320628
+predicate_clearable,1
+verified_records,3
+counter_direction,42320628 AMPK suppression rather than activation drives DNL
+null_result,41601974 AMPK measured by immunoblot not directly manipulated; MEASUREMENT_ABSENT
+bridges,42097399/42320628 -> DNL; 41601974 -> hypothalamus/appetite
+subagent_workflow,ses_dd750251affenedFwmmdafyyb5 re-verified in main session
+human_triad,"mouse, cell and rat work; no human hypothalamic AMPK plus fructose plus leptin measurement"
+components,1
+largest,1476
+edges_added,12
+edges,4390
+nodes,1476
+new_human_triads,0
+triad_cell,FILLED — PMID 25941364 + fulltext 27207544
+top_bet_1,mek:fruktoz=350511.167
+top_bet_2,mek:istah_davranis=282172.909
+top_bet_3,mek:hipotalamus=204057.833
+top_bet_4,mek:inflamasyon=92109.183
+top_bet_5,mek:DNL=81327.661
+top_bet_6,mek:leptin=78138.198
+top_bet_7,mek:CBF=76612.761
+top_bet_8,mek:PET_beyin_metabolizma=66175.479
+top_bet_9,mek:FGF21=63718.443
+top_bet_10,mek:NG2_glia=53376.765

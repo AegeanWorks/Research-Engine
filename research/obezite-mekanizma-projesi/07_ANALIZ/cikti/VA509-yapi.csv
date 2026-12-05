@@ -1,0 +1,30 @@
+metric,value
+rule,source concentration (application 342)
+target,mek:ürik_asit
+distinct_sources_before,65
+distinct_sources_after,68
+genuinely_new_sources,PMID:41122154;PMID:42194775;PMID:42975827
+predicate_clearable,1
+verified_records,3
+counter_direction,42194775 inflammation fell while urate unchanged
+null_result,42194775 no urate change; 41122154 no discrete urate result; MEASUREMENT_ABSENT
+bridges,41122154 -> fructose/inflammation; 42194775 -> inflammation null
+subagent_workflow,ses_dd735f42affeZ9T4ayTQyjxtdV re-verified in main session
+human_triad,human cohorts and rat model; no hypothalamic urate plus fructose plus leptin measurement
+components,1
+largest,1509
+edges_added,11
+edges,4538
+nodes,1509
+new_human_triads,0
+triad_cell,FILLED — PMID 25941364 + fulltext 27207544
+top_bet_1,mek:fruktoz=363891.203
+top_bet_2,mek:istah_davranis=294861.529
+top_bet_3,mek:hipotalamus=214587.916
+top_bet_4,mek:inflamasyon=96076.034
+top_bet_5,mek:DNL=85531.437
+top_bet_6,mek:leptin=83202.828
+top_bet_7,mek:CBF=79200.652
+top_bet_8,mek:FGF21=67667.067
+top_bet_9,mek:PET_beyin_metabolizma=67219.783
+top_bet_10,mek:NG2_glia=56348.892

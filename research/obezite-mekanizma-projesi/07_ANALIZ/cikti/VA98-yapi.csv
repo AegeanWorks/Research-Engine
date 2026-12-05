@@ -1,0 +1,20 @@
+metric,value
+fulltext_verified,PMID 17956983 (PMC2077261)
+new_ledger_missing_study,PMID 17956983
+convergence,leptin AMPK down/malonyl-CoA up vs fructose AMPK up/malonyl-CoA down
+new_mechanism_node,mek:AMPK
+new_human_triads,0
+edges_added,4
+canonical_edges,229
+map_nodes,178
+triad_cell,FILLED — PMID 25941364
+top_bet_1,mek:fruktoz=4439.968
+top_bet_2,mek:leptin=3816.289
+top_bet_3,mek:POMC-AgRP=3583.519
+top_bet_4,iddia:2263=2727.999
+top_bet_5,mek:hipotalamus=2313.205
+top_bet_6,PMID:18971329=1413.994
+top_bet_7,PMID:30572328=746.404
+top_bet_8,iddia:152=746.404
+top_bet_9,iddia:2632=735.833
+top_bet_10,iddia:2719=720.0

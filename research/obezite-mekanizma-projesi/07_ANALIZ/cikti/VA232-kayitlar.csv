@@ -1,0 +1,4 @@
+pmid,species,finding,attached
+42243132,MOUSE FMT,fructose-induced hyperuricemia transferred via gut microbiota N-acetyl-L-leucine / P300-UR pathway,"yes - gut mechanism noted, no microbiota node"
+42983278,RAT 3 months,10% fructose for 3 months disrupts ATP-pyrophosphate homeostasis and promotes vascular calcification,yes + TEMPORAL
+42995395,HUMAN n=10217,serum uric acid and uric-acid-to-creatinine ratio both indicate metabolic syndrome,yes - EVIDENCE + PARTIAL (measure choice)

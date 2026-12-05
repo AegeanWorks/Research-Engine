@@ -1,0 +1,30 @@
+metric,value
+rule,source concentration (application 359)
+target,mek:ürik_asit
+distinct_sources_before,68
+distinct_sources_after,71
+genuinely_new_sources,PMID:41301808;PMID:42096265;PMID:42217136
+predicate_clearable,1
+verified_records,3
+counter_direction,42096265 no kidney benefit; 41301808 no transaminase fibrosis lipid or glycaemic change
+null_result,42096265 no fructose or inflammation assay; 41301808 multi-analyte null; MEASUREMENT_ABSENT
+bridges,42217136 -> inflammation (measured)
+subagent_workflow,ses_dd718d304ffeApdYXxhfp6ttCD re-verified in main session
+human_triad,human cohorts and RCT; no hypothalamic urate plus fructose plus leptin measurement
+components,1
+largest,1560
+edges_added,9
+edges,4759
+nodes,1560
+new_human_triads,0
+triad_cell,FILLED — PMID 25941364 + fulltext 27207544
+top_bet_1,mek:fruktoz=389407.192
+top_bet_2,mek:istah_davranis=311075.054
+top_bet_3,mek:hipotalamus=233352.479
+top_bet_4,mek:inflamasyon=104613.933
+top_bet_5,mek:DNL=90482.267
+top_bet_6,mek:leptin=89795.881
+top_bet_7,mek:CBF=83792.79
+top_bet_8,mek:FGF21=72457.457
+top_bet_9,mek:PET_beyin_metabolizma=69842.297
+top_bet_10,mek:NG2_glia=60390.606

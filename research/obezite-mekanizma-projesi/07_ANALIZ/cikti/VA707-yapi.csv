@@ -1,0 +1,30 @@
+metric,value
+rule,source concentration (application 541)
+target,mek:AMPK
+distinct_sources_before,102
+distinct_sources_after,105
+genuinely_new_sources,PMID:11724780;PMID:23152807;PMID:28355557
+predicate_clearable,1
+verified_records,3
+counter_direction,23152807 fructose and uric acid suppress AMPK; 28355557 protection without oxidation change
+null_result,23152807 no hypothalamic/appetite/leptin endpoint; MEASUREMENT_ABSENT
+bridges,28355557/11724780 -> DNL; 11724780 -> ChREBP
+human_triad,mouse/human hepatocyte work; no human hypothalamic AMPK plus fructose plus leptin measurement
+subagent_workflow,ses_dd3b330f7ffeYTy6szeoo0NEuj re-verified in main session
+components,1
+largest,2103
+edges_added,10
+edges,6897
+nodes,2103
+new_human_triads,0
+triad_cell,FILLED — PMID 25941364 + fulltext 27207544
+top_bet_1,mek:fruktoz=695864.503
+top_bet_2,mek:istah_davranis=558446.246
+top_bet_3,mek:hipotalamus=476505.426
+top_bet_4,mek:inflamasyon=193733.788
+top_bet_5,mek:CBF=166624.243
+top_bet_6,mek:DNL=164812.522
+top_bet_7,mek:FGF21=148969.39
+top_bet_8,mek:leptin=141747.889
+top_bet_9,mek:MRS_BRAIN_FRUCTOZ=127670.165
+top_bet_10,mek:NG2_glia=116989.257

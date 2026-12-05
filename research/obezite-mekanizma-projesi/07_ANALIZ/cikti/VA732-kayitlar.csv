@@ -1,0 +1,4 @@
+pmid,species,finding,attached
+41706741,MOUSE human apoE3/apoE4 with endothelial apoER2 deletion and insulin BBB transport 2026 (PLoS One),apoER2 loss left insulin BBB transport largely unchanged with a region-restricted decrease only in apoE3 frontal cortex and pons,yes - EVIDENCE + MEASUREMENT_ABSENT + counter
+39681485,RAT high fat obese with electroacupuncture and Evans blue BBB leakage 2024 (Acupuncture Research),obesity raised BBB leakage and hypothalamic TNF-alpha IL-6 iNOS and Iba-1 while electroacupuncture reversed both and non-acupoints did not,yes - EVIDENCE + ANIMAL_MECHANISM + PARTIAL + hypothalamus/inflammation bridges
+39992249,HUMAN non-diabetic Alzheimer patients withTyG insulin resistance and APOE BBB integrity 2025 (Alzheimers and Dementia),albumin ratio and free light chains tracked insulin resistance strata with APOE epsilon 4 homozygotes showing higher permeability,yes - EVIDENCE + PARTIAL + MEASUREMENT_ABSENT + counter

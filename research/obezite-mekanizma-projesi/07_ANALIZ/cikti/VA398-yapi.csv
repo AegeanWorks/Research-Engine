@@ -1,0 +1,32 @@
+metric,value
+rule,source concentration (application 231)
+target,mek:NG2_glia
+distinct_sources_before,44
+distinct_sources_after,47
+genuinely_new_sources,PMID:40747870;PMID:42381008;PMID:42636022
+predicate_clearable,1
+verified_records,3
+counter_direction,42381008 CTSS inhibition worsened white-matter repair; 40747870 ageing reduced OPC-to-oligodendrocyte output
+null_result,"42636022 and 40747870 had no diet, fructose or hypothalamic measurement; MEASUREMENT_ABSENT"
+bridges,42636022 -> AMPK; 42381008 -> microglia
+subagent_workflow,candidate discovery by explore subagent ses_dd85ebfacffeitbxECIdWIDjOy; all 3 PMIDs re-verified via EPMC core EXT_ID in main session
+already_in_graph,"40110018, 41957643, 41508773, 42522778 present; reviews and reserves excluded"
+retries,EPMC fetch timed out; core abstracts retrieved via curl.exe against the same REST endpoints
+human_triad,mouse injury and ageing models; no hypothalamic NG2 + fructose + appetite/leptin measurement
+components,1
+largest,1176
+edges_added,13
+edges,2994
+nodes,1176
+new_human_triads,0
+triad_cell,FILLED — PMID 25941364 + fulltext 27207544
+top_bet_1,mek:fruktoz=248780.753
+top_bet_2,mek:istah_davranis=164706.569
+top_bet_3,mek:hipotalamus=117504.302
+top_bet_4,mek:inflamasyon=60921.144
+top_bet_5,mek:leptin=56028.008
+top_bet_6,mek:CBF=45081.513
+top_bet_7,mek:DNL=42103.731
+top_bet_8,mek:FGF21=41102.399
+top_bet_9,mek:PET_beyin_metabolizma=39914.825
+top_bet_10,mek:poliyol_yolu=36839.343

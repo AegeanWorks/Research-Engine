@@ -1,0 +1,23 @@
+metric,value
+audit_target,"NOX4(1), FGF21(2), SREBP-1c(2), ACC(3)"
+verified_records,5
+new_bridges,"FGF21->istah, FGF21->fruktoz, AMPK->purinergic"
+fgf21_degree_before,2
+fgf21_degree_after,6
+components,1
+largest,356
+edges_added,14
+edges,687
+nodes,356
+new_human_triads,0
+triad_cell,FILLED — PMID 25941364 + fulltext 27207544
+top_bet_1,mek:fruktoz=30668.029
+top_bet_2,mek:hipotalamus=12876.161
+top_bet_3,mek:leptin=12833.103
+top_bet_4,mek:POMC-AgRP=9503.362
+top_bet_5,mek:istah_davranis=8154.72
+top_bet_6,iddia:2263=6258.735
+top_bet_7,mek:tanycit=4690.667
+top_bet_8,PMID:25941364=4160.69
+top_bet_9,mek:inflamasyon=3742.337
+top_bet_10,PMID:18971329=1951.671

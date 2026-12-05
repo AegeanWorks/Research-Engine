@@ -1,0 +1,30 @@
+metric,value
+rule,source concentration (application 413)
+target,mek:BBB
+distinct_sources_before,79
+distinct_sources_after,82
+genuinely_new_sources,PMID:40600293;PMID:41352005;PMID:42746205
+predicate_clearable,1
+verified_records,3
+counter_direction,41352005 cell-type dissociation of oxysterol effects; 42746205 lipid lowering without barrier repair
+null_result,42746205 APOC3 siRNA null on extravasation; no fructose hypothalamic or leptin readout; MEASUREMENT_ABSENT
+bridges,all -> inflammation
+subagent_workflow,ses_dd6a4ae99ffe33Xi6JyGKijkNl re-verified in main session
+human_triad,human cells and mice; no human hypothalamic BBB plus fructose plus leptin measurement
+components,1
+largest,1719
+edges_added,11
+edges,5404
+nodes,1719
+new_human_triads,0
+triad_cell,FILLED — PMID 25941364 + fulltext 27207544
+top_bet_1,mek:fruktoz=473172.467
+top_bet_2,mek:istah_davranis=376819.543
+top_bet_3,mek:hipotalamus=295870.804
+top_bet_4,mek:inflamasyon=127605.079
+top_bet_5,mek:CBF=106336.495
+top_bet_6,mek:DNL=105614.953
+top_bet_7,mek:leptin=105344.755
+top_bet_8,mek:FGF21=92290.974
+top_bet_9,mek:PET_beyin_metabolizma=84057.461
+top_bet_10,mek:MRS_BRAIN_FRUCTOZ=77213.104

@@ -1,0 +1,30 @@
+metric,value
+rule,source concentration (application 303)
+target,mek:CVO
+distinct_sources_before,58
+distinct_sources_after,61
+genuinely_new_sources,PMID:12684481;PMID:16943565;PMID:24506870
+predicate_clearable,1
+verified_records,3
+counter_direction,12684481 ICV route failed where IV succeeded
+null_result,"16943565 no glucose, insulin, leptin or body-weight endpoint; MEASUREMENT_ABSENT"
+bridges,24506870 -> tanycyte/hypothalamus/leptin; all -> BBB; 16943565 -> appetite
+subagent_workflow,ses_dd7984250ffeAnFMd3DqvmUUCg re-verified in main session
+human_triad,mouse and rat CVO studies; no human hypothalamic fructose plus leptin/appetite measurement
+components,1
+largest,1392
+edges_added,17
+edges,3987
+nodes,1392
+new_human_triads,0
+triad_cell,FILLED — PMID 25941364 + fulltext 27207544
+top_bet_1,mek:fruktoz=320350.449
+top_bet_2,mek:istah_davranis=250339.084
+top_bet_3,mek:hipotalamus=174645.291
+top_bet_4,mek:inflamasyon=82521.427
+top_bet_5,mek:leptin=72333.577
+top_bet_6,mek:DNL=69478.961
+top_bet_7,mek:CBF=65241.594
+top_bet_8,mek:PET_beyin_metabolizma=61191.946
+top_bet_9,mek:FGF21=55004.441
+top_bet_10,mek:poliyol_yolu=48188.988

@@ -1,0 +1,30 @@
+metric,value
+rule,source concentration (application 536)
+target,mek:POMC-AgRP
+distinct_sources_before,100
+distinct_sources_after,103
+genuinely_new_sources,PMID:39643082;PMID:42736279;PMID:42902516
+predicate_clearable,1
+verified_records,3
+counter_direction,39643082 feeding dissociated from glucose; 42902516 state dependent suppression
+null_result,42736279 no intake or leptin endpoint; MEASUREMENT_ABSENT
+bridges,all -> hypothalamus; 39643082/42902516 -> appetite
+subagent_workflow,ses_dd3f145c3ffe1eNMevilstxDdT re-verified in main session
+human_triad,human transcriptome and mouse work; no human hypothalamic POMC plus fructose plus leptin measurement
+components,1
+largest,2088
+edges_added,12
+edges,6843
+nodes,2088
+new_human_triads,0
+triad_cell,FILLED — PMID 25941364 + fulltext 27207544
+top_bet_1,mek:fruktoz=689294.64
+top_bet_2,mek:istah_davranis=552114.082
+top_bet_3,mek:hipotalamus=467856.899
+top_bet_4,mek:inflamasyon=189391.387
+top_bet_5,mek:CBF=165223.625
+top_bet_6,mek:DNL=161401.043
+top_bet_7,mek:FGF21=147936.876
+top_bet_8,mek:leptin=139801.282
+top_bet_9,mek:MRS_BRAIN_FRUCTOZ=126783.446
+top_bet_10,mek:CB1=116116.799

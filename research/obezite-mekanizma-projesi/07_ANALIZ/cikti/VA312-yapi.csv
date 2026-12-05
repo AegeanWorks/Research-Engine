@@ -1,0 +1,30 @@
+metric,value
+rule,source concentration (application 145)
+target,mek:MRS_BRAIN_FRUCTOZ
+distinct_sources_before,30
+distinct_sources_after,33
+genuinely_new_sources,PMID:42380768;PMID:42903583;PMID:42922952
+predicate_clearable,1
+verified_records,3
+null_results,42903583 high absolute but poor-to-good relative reliability; 42922952 no acute Glx/GABA change despite strong BOLD; MEASUREMENT_ABSENT
+bridges,42380768 -> hypothalamus/inflammation; 42903583 -> hippocampus; 42922952 -> CBF
+already_in_graph,42445753 present; numerous reviews and method papers excluded
+retries,EPMC fetch timed out and one query returned HTTP 000; core abstracts retrieved via curl.exe against the same REST endpoints
+human_triad,human reliability and rat chemogenetics; no hypothalamic fructose + appetite/leptin MRS measurement
+components,1
+largest,918
+edges_added,12
+edges,1956
+nodes,918
+new_human_triads,0
+triad_cell,FILLED — PMID 25941364 + fulltext 27207544
+top_bet_1,mek:fruktoz=161322.26
+top_bet_2,mek:istah_davranis=95842.353
+top_bet_3,mek:hipotalamus=74751.485
+top_bet_4,mek:leptin=44534.947
+top_bet_5,mek:inflamasyon=34043.809
+top_bet_6,mek:POMC-AgRP=27971.145
+top_bet_7,mek:CBF=27879.031
+top_bet_8,mek:DNL=22860.927
+top_bet_9,mek:FGF21=22742.827
+top_bet_10,mek:KHK=22365.149

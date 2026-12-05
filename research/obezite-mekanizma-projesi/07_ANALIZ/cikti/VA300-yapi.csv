@@ -1,0 +1,31 @@
+metric,value
+rule,source concentration (application 133)
+target,mek:GLUT5
+distinct_sources_before,28
+distinct_sources_after,31
+genuinely_new_sources,PMID:40947002;PMID:41606929;PMID:42604929
+predicate_clearable,1
+verified_records,3
+null_results,41606929 fructose absorption rose 170% without GLUT5 expression change; 40947002 mitochondrial activity unchanged; both MEASUREMENT_ABSENT
+counter_direction,curcuminoids inhibit glucose but enhance fructose absorption; GLUT5 inhibition raises androgens; fructose harms mitochondria independently of its metabolism
+bridges,41606929 and 42604929 -> fructose (absorption and direct TOM22 binding)
+already_in_graph,"41224716, 42509861, 41408829, 41205649, 42360090, 40500435 present; 43093680 review excluded"
+retries,EPMC fetch timed out and one multi-ID query returned HTTP 500; core abstracts retrieved via curl.exe against the same REST endpoint with EXT_ID and shorter queries
+human_triad,Caco-2/Leydig/podocyte compartments; no human hypothalamic GLUT5 + fructose + appetite/leptin measurement
+components,1
+largest,882
+edges_added,10
+edges,1816
+nodes,882
+new_human_triads,0
+triad_cell,FILLED — PMID 25941364 + fulltext 27207544
+top_bet_1,mek:fruktoz=153907.093
+top_bet_2,mek:istah_davranis=87402.435
+top_bet_3,mek:hipotalamus=70459.718
+top_bet_4,mek:leptin=42807.377
+top_bet_5,mek:inflamasyon=29874.284
+top_bet_6,mek:POMC-AgRP=27112.695
+top_bet_7,mek:CBF=24820.423
+top_bet_8,mek:DNL=21617.368
+top_bet_9,mek:KHK=20690.933
+top_bet_10,mek:FGF21=20640.398

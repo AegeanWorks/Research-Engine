@@ -1,0 +1,30 @@
+metric,value
+rule,source concentration (application 142)
+target,mek:fNIRS
+distinct_sources_before,29
+distinct_sources_after,32
+genuinely_new_sources,PMID:37982958;PMID:39271707;PMID:42454307
+predicate_clearable,1
+verified_records,3
+null_results,37982958 blunted suppression in overweight/obesity; 39271707 no working-memory intervention effect; both MEASUREMENT_ABSENT
+bridges,37982958 -> appetite; 39271707 and 42454307 -> CBF (prefrontal haemodynamics)
+already_in_graph,"42545988, 42189484, 42018158, 41498449, 41407205, 41386336, 43027547, 40770924, 42483644, 42631037 present; protocols/reviews excluded"
+retries,EPMC fetch timed out; core abstracts retrieved via curl.exe against the same REST endpoints
+human_triad,human PFC fNIRS; no hypothalamic fructose + appetite/leptin measurement
+components,1
+largest,909
+edges_added,11
+edges,1923
+nodes,909
+new_human_triads,0
+triad_cell,FILLED — PMID 25941364 + fulltext 27207544
+top_bet_1,mek:fruktoz=158060.76
+top_bet_2,mek:istah_davranis=94999.034
+top_bet_3,mek:hipotalamus=73795.869
+top_bet_4,mek:leptin=44324.771
+top_bet_5,mek:inflamasyon=32838.036
+top_bet_6,mek:POMC-AgRP=27722.824
+top_bet_7,mek:CBF=26818.471
+top_bet_8,mek:DNL=22637.532
+top_bet_9,mek:FGF21=22503.096
+top_bet_10,mek:KHK=21173.244

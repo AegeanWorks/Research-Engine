@@ -1,0 +1,30 @@
+metric,value
+rule,source concentration (application 489)
+target,mek:NG2_glia
+distinct_sources_before,92
+distinct_sources_after,95
+genuinely_new_sources,PMID:41695634;PMID:42415673;PMID:42962775
+predicate_clearable,1
+verified_records,3
+counter_direction,42962775 composition hypothesis null; 42415673 vimentin mRNA up with protein down
+null_result,42962775 no diet or obesity variable; MEASUREMENT_ABSENT
+bridges,41695634 -> mikroglia/astrosit/inflammation
+subagent_workflow,ses_dd5129d4bffeO0j3SBbacb3G90 re-verified in main session
+human_triad,human and mouse work; no hypothalamic NG2 plus fructose plus leptin measurement
+components,1
+largest,1947
+edges_added,11
+edges,6309
+nodes,1947
+new_human_triads,0
+triad_cell,FILLED — PMID 25941364 + fulltext 27207544
+top_bet_1,mek:fruktoz=606887.526
+top_bet_2,mek:istah_davranis=479596.207
+top_bet_3,mek:hipotalamus=394452.244
+top_bet_4,mek:inflamasyon=162254.388
+top_bet_5,mek:DNL=140589.822
+top_bet_6,mek:CBF=138857.033
+top_bet_7,mek:leptin=127106.669
+top_bet_8,mek:FGF21=124845.432
+top_bet_9,mek:MRS_BRAIN_FRUCTOZ=105523.852
+top_bet_10,mek:PET_beyin_metabolizma=99056.22

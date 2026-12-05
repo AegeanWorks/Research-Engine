@@ -1,0 +1,6 @@
+claim,pmid,primary_component,CNS-fruktoz/poliyol,istah-ornegi,leptin-veya-ogl-Ahormon,same_protocol_triad
+iddia:2257,28239653,CNS/fruktoz (1H-MRS),MEASURED,NOT_MEASURED,NOT_MEASURED,NO
+iddia:2258,26035307,CNS/BOS fruktoz+sorbitol,MEASURED,NOT_MEASURED,NOT_MEASURED,NO
+iddia:2254,28216550,istah (VAS) + GIP/laktat,NOT_MEASURED,MEASURED,NOT_MEASURED,NO
+iddia:2253,30938760,leptin/GLP-1 hormonu,NOT_MEASURED,NOT_MEASURED,MEASURED,NO
+NEW_PRIMARY_NOT_IN_LEDGER,42323164,hipotalamik CBF + iştah (aynı protokol),NOT_MEASURED,MEASURED,NOT_MEASURED,NO — aynı protokolde hipotalamus+istah VAR ama fruktoz/leptin YOK

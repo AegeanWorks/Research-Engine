@@ -1,0 +1,5 @@
+pmid,species,finding,attached
+40864749,REVIEW,sensory circumventricular organs lie outside the BBB and initiate insulin-dependent cardiometabolic signalling,yes
+42740470,RAT,"Sglt2 expression in OVLT, SFO, SON and PVN; co-expressed in thirst-promoting NOS1 neurons",yes
+42997300,REVIEW,"dorsal vagal complex (area postrema, NTS, DMV) as BBB-free humoral gateway for peripheral inflammatory signals",yes
+42562142,MOUSE,median eminence oligodendrogenesis regulates blood-hypothalamus barrier permeability and glucose sensing,"yes - re-used source, new node edge"

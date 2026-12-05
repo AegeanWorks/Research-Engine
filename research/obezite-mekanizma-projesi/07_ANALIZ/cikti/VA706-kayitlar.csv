@@ -1,0 +1,4 @@
+pmid,species,finding,attached
+42653758,MOUSE potassium oxonate hyperuricemia with cinnamaldehyde and NLRP3 2026 (Pharmaceuticals),cinnamaldehyde lowered serum urate and raised ABCG2/OAT1/OCT2 while suppressing NLRP3 signaling though microbiome community separation was null,yes - EVIDENCE + ANIMAL_MECHANISM + PARTIAL + MEASUREMENT_ABSENT + counter-direction + inflammation bridge
+42693259,HUMAN hypertension with asymptomatic hyperuricemia randomized sacubitril/valsartan trial 2026 (Hypertension Research),sacubitril/valsartan lowered urate more than valsartan while blood pressure control was comparable,yes - EVIDENCE + MEASUREMENT_ABSENT + counter-direction/null
+41618223,HUMAN Japanese health checkup cohort with serum urate and MASLD 2026 (BMC Endocrine Disorders),higher urate tracked MASLD in both sexes but women exceeded risk below the conventional threshold and male quartiles were non-monotonic,yes - EVIDENCE + PARTIAL + MEASUREMENT_ABSENT + counter-direction

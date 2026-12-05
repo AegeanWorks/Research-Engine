@@ -1,0 +1,31 @@
+metric,value
+rule,source concentration (application 259)
+target,mek:ürik_asit
+distinct_sources_before,49
+distinct_sources_after,52
+genuinely_new_sources,PMID:36777082;PMID:38774922;PMID:40442934
+predicate_clearable,1
+verified_records,3
+counter_direction,40442934 KHK explicitly not activated; 38774922 fructose failed to raise uric acid and levels instead fell
+null_result,36777082 no significant TNF/NF-kB/IL-1beta/IL-18 mRNA change; 38774922 no fructose-induced urate rise; MEASUREMENT_ABSENT
+bridges,40442934 -> fructose/endogenous fructose; 40442934 -> KHK as negative control; 36777082 -> inflammation null
+subagent_workflow,candidate discovery by explore subagent ses_dd8058c49ffe7759ZrEekVlRoi; all 3 PMIDs re-verified via EPMC core EXT_ID in main session
+already_in_graph,"42995395, 42513352, 43032500, 43094694, 41555787, 43072584, 42243132, 42336330, 39380170 present; reviews/alternate 41012372 excluded"
+human_triad,rat and human urate studies; no hypothalamic fructose plus leptin/appetite measurement
+components,1
+largest,1260
+edges_added,14
+edges,3375
+nodes,1260
+new_human_triads,0
+triad_cell,FILLED — PMID 25941364 + fulltext 27207544
+top_bet_1,mek:fruktoz=280656.916
+top_bet_2,mek:istah_davranis=200287.928
+top_bet_3,mek:hipotalamus=131819.205
+top_bet_4,mek:inflamasyon=68799.756
+top_bet_5,mek:leptin=61933.065
+top_bet_6,mek:CBF=49820.855
+top_bet_7,mek:PET_beyin_metabolizma=49652.341
+top_bet_8,mek:DNL=49244.965
+top_bet_9,mek:FGF21=46521.269
+top_bet_10,mek:poliyol_yolu=42945.323

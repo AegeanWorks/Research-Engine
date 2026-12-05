@@ -1,0 +1,21 @@
+metric,value
+candidates_remaining,29
+epmc_core_verified,14
+human_brain_imaging,28911135;29723574;34225957;33484819;26653329
+components,1
+largest,255
+edges_added,23
+edges,435
+nodes,255
+new_human_triads,0
+triad_cell,FILLED — PMID 25941364
+top_bet_1,mek:fruktoz=14847.195
+top_bet_2,mek:hipotalamus=7692.519
+top_bet_3,mek:leptin=7618.737
+top_bet_4,mek:POMC-AgRP=6481.932
+top_bet_5,iddia:2263=4487.524
+top_bet_6,mek:istah_davranis=3178.434
+top_bet_7,PMID:25941364=3033.36
+top_bet_8,PMID:18627777=1935.746
+top_bet_9,PMID:18971329=1768.148
+top_bet_10,mek:inflamasyon=1668.752

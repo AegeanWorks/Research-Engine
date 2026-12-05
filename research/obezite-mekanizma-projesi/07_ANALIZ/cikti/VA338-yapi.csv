@@ -1,0 +1,31 @@
+metric,value
+rule,source concentration (application 171)
+target,mek:PET_beyin_metabolizma
+distinct_sources_before,34
+distinct_sources_after,37
+genuinely_new_sources,PMID:42395251;PMID:42945313;PMID:42981159
+predicate_clearable,1
+verified_records,3
+null_result,42395251 initial structural MRI was unremarkable despite FDG-PET hypometabolism; MEASUREMENT_ABSENT
+counter_direction,42945313 nicotine lowered brain FDG in all genotypes; 42981159 hypometabolism tracked BBB dysfunction rather than tau; 42395251 rapid weight loss preceded persistent cognitive deficits
+bridges,42981159 -> BBB; longitudinal case encoded as TEMPORAL_CONTEXT
+already_in_graph,"43041367, 42978998, 41908279, 43019186, 42762879 present; reviews excluded"
+retries,EPMC fetch timed out; core abstracts retrieved via curl.exe against the same REST endpoints
+human_triad,mouse FDG and human PET cohorts/case; no hypothalamic PET + fructose + appetite/leptin measurement
+components,1
+largest,996
+edges_added,10
+edges,2250
+nodes,996
+new_human_triads,0
+triad_cell,FILLED — PMID 25941364 + fulltext 27207544
+top_bet_1,mek:fruktoz=186880.083
+top_bet_2,mek:istah_davranis=116056.172
+top_bet_3,mek:hipotalamus=87760.272
+top_bet_4,mek:leptin=48271.567
+top_bet_5,mek:inflamasyon=40093.097
+top_bet_6,mek:POMC-AgRP=30606.774
+top_bet_7,mek:CBF=30418.212
+top_bet_8,mek:FGF21=27947.366
+top_bet_9,mek:DNL=27849.434
+top_bet_10,mek:PET_beyin_metabolizma=26181.696

@@ -1,0 +1,30 @@
+metric,value
+rule,source concentration (application 88)
+target,mek:NG2_glia
+distinct_sources_before,20
+distinct_sources_after,23
+genuinely_new_sources,PMID:28091609;PMID:35693337;PMID:41331284
+predicate_clearable,1
+verified_records,3
+protective_direction,28091609 leptin sustains OPC proliferation and remyelination via LepRb
+partial,35693337 STZ hyperglycaemia not fructose; 41331284 structural atlas without metabolic endpoint
+bridges,28091609 -> leptin
+already_in_graph,"39043444, 38802591, 41125938 present; not re-counted"
+human_triad,no human hypothalamic NG2-glia + fructose + appetite/leptin measurement
+components,1
+largest,747
+edges_added,7
+edges,1388
+nodes,747
+new_human_triads,0
+triad_cell,FILLED — PMID 25941364 + fulltext 27207544
+top_bet_1,mek:fruktoz=122452.766
+top_bet_2,mek:istah_davranis=59045.214
+top_bet_3,mek:hipotalamus=50661.549
+top_bet_4,mek:leptin=34268.306
+top_bet_5,mek:POMC-AgRP=21717.344
+top_bet_6,mek:inflamasyon=20221.319
+top_bet_7,mek:DNL=15892.413
+top_bet_8,mek:CBF=15437.7
+top_bet_9,mek:KHK=14227.901
+top_bet_10,mek:FGF21=14109.601

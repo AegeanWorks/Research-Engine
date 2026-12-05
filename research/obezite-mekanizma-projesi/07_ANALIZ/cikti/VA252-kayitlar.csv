@@ -1,0 +1,4 @@
+pmid,species,finding,attached
+41247769,HUMAN n=32 rs-fMRI 2025 (Am J Physiol Regul Integr Comp Physiol),"acute hypertonic saline: SFO-OVLT resting-state connectivity increased in men but decreased in women despite similar serum sodium, thirst, systolic BP and plasma AVP",yes - EVIDENCE + PARTIAL (sex divergence) + RS-fMRI bridge
+40877209,RAT upper-intestinal lipid infusion 2025 (Diabetes),kidney GDF15 rose and area-postrema GFRAL signalling suppressed food intake in chow-fed rats; high-fat-fed hyperphagic rats lost both the GDF15 rise and the feeding effect; GFRAL knockdown in AP abolished it,yes - ANIMAL + PARTIAL (HF blunting) + appetite bridge
+41173116,FEMALE MICE hCG 2026 (Physiol Behav),hCG suppressed locomotion but NOT food intake; no c-Fos increase in area postrema or NTS and AP/NTS lesions did not change hypoactivity,yes - EVIDENCE + MEASUREMENT_ABSENT (AP not engaged)

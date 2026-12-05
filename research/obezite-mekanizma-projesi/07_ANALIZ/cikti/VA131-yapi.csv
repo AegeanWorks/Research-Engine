@@ -1,0 +1,21 @@
+metric,value
+direct_bridge,mek:fruktoz -> mek:tanycit (35807744 fulltext)
+new_node,mek:NG2_glia
+barrier_plasticity,PMID 23562080 tanycytic VEGF-A
+components,1
+largest,331
+edges_added,12
+edges,615
+nodes,331
+new_human_triads,0
+triad_cell,FILLED — PMID 25941364 + fulltext 27207544
+top_bet_1,mek:fruktoz=28737.908
+top_bet_2,mek:hipotalamus=10946.365
+top_bet_3,mek:leptin=10820.075
+top_bet_4,mek:POMC-AgRP=8659.606
+top_bet_5,mek:istah_davranis=6302.836
+top_bet_6,iddia:2263=5866.374
+top_bet_7,mek:tanycit=4187.602
+top_bet_8,PMID:25941364=3973.648
+top_bet_9,mek:inflamasyon=2600.069
+top_bet_10,PMID:18627777=1971.832

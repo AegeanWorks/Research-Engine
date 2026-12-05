@@ -1,0 +1,4 @@
+pmid,species,finding,attached
+31243309,MOUSE LXR nuclear receptor targeting of GLUT5 promoter with T0901317 2019 (Scientific Reports),an LXRE at minus 385 bases mediated LXRalpha regulation and the agonist raised Glut5 mRNA and protein in duodenum and adipose tissue,yes - ANIMAL_MECHANISM + EVIDENCE + fructose bridge
+37062501,CELL trichostatin A with SNAI1 SNAI2 and human SLC2A5 in colon cancer 2023 (European Journal of Pharmacology),SNAI1 and SNAI2 overexpression lowered SLC2A5 while trichostatin A induced them inhibited GLUT5 and sensitised cells to platinum drugs,yes - EVIDENCE + PARTIAL + MEASUREMENT_ABSENT + fructose bridge
+35565929,HUMAN crossover trial of high fat versus high carbohydrate diet with jejunal transporters 2022 (Nutrients),high fat diet lowered apical SGLT1 and fructose transporter GLUT5 while basolateral GLUT2 rose through ketogenesis sirtuin and H3K9 acetylation,yes - PARTIAL + MEASUREMENT_ABSENT + counter-direction + fructose bridge

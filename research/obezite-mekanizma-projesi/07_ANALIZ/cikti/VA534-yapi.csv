@@ -1,0 +1,30 @@
+metric,value
+rule,source concentration (application 367)
+target,mek:CB1
+distinct_sources_before,71
+distinct_sources_after,74
+genuinely_new_sources,PMID:29035280;PMID:31281260;PMID:33763720
+predicate_clearable,1
+verified_records,3
+counter_direction,31281260 CB1 blocks satiation and blockade restores it; 33763720 lower endocannabinoid tone with better insulin sensitivity
+null_result,33763720 CB1 receptor never measured; MEASUREMENT_ABSENT
+bridges,31281260/33763720 -> gut-brain; 31281260 -> appetite
+subagent_workflow,ses_dd6f07d04ffety00UkOGpekCr5 re-verified in main session
+human_triad,human RCT and mouse models; no hypothalamic CB1 plus fructose plus leptin measurement
+components,1
+largest,1584
+edges_added,13
+edges,4857
+nodes,1584
+new_human_triads,0
+triad_cell,FILLED — PMID 25941364 + fulltext 27207544
+top_bet_1,mek:fruktoz=402469.729
+top_bet_2,mek:istah_davranis=320460.069
+top_bet_3,mek:hipotalamus=241517.602
+top_bet_4,mek:inflamasyon=105662.914
+top_bet_5,mek:DNL=92846.776
+top_bet_6,mek:leptin=91802.652
+top_bet_7,mek:CBF=85535.808
+top_bet_8,mek:PET_beyin_metabolizma=76739.423
+top_bet_9,mek:FGF21=73514.877
+top_bet_10,mek:NG2_glia=61263.147

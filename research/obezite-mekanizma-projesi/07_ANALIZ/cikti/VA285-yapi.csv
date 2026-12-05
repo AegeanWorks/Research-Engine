@@ -1,0 +1,29 @@
+metric,value
+rule,source concentration (application 118)
+target,mek:fMRI_food_cue
+distinct_sources_before,25
+distinct_sources_after,28
+genuinely_new_sources,PMID:25060944;PMID:36875231;PMID:39385774
+predicate_clearable,1
+verified_records,3
+null_result,"39385774 MC4R and PRS not related to cue reward responsivity; 36875231 no sensitization, only habituation; MEASUREMENT_ABSENT"
+bridges,39385774 -> hypothalamus (genuine lateral-hypothalamic measurement); 36875231 -> appetite; 25060944 -> leptin and appetite
+rejected,"40730315, 38237270, 37236384 reviews excluded; 40806034, 40877587, 40101866 already in graph"
+human_triad,39385774 has human hypothalamus but no leptin/fructose; 25060944 has leptin but no hypothalamus; five-element triad still not in one record
+components,1
+largest,837
+edges_added,10
+edges,1655
+nodes,837
+new_human_triads,0
+triad_cell,FILLED — PMID 25941364 + fulltext 27207544
+top_bet_1,mek:fruktoz=145073.546
+top_bet_2,mek:istah_davranis=75997.769
+top_bet_3,mek:hipotalamus=61836.318
+top_bet_4,mek:leptin=39677.031
+top_bet_5,mek:POMC-AgRP=25890.11
+top_bet_6,mek:inflamasyon=25794.35
+top_bet_7,mek:CBF=22248.891
+top_bet_8,mek:DNL=19558.935
+top_bet_9,mek:FGF21=19039.951
+top_bet_10,mek:KHK=18902.613

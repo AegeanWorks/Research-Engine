@@ -1,0 +1,4 @@
+pmid,species,finding,attached
+37965761,HUMAN and MOUSE type 2 diabetes with in vivo 1H MRS 2024 (Journal of Neurochemistry),T2D brain glucose and other metabolites rose in humans and db/db mice over longitudinal follow-up,yes - EVIDENCE + PARTIAL + MEASUREMENT_ABSENT + counter-direction
+39012255,HUMAN 10 Alzheimer and 9 controls with deuterium metabolic imaging at 3T 2024 (Radiology),deuterated glutamate to glucose ratio was lower in Alzheimer disease without regional localisation,yes - EVIDENCE + PARTIAL + MEASUREMENT_ABSENT + PET bridge
+41371621,RAT dynamic deuterium metabolic imaging validation against 13C 2026 (NMR in Biomedicine),deuterium MRSI cerebral glucose and TCA rates agreed with the 13C gold standard,yes - ANIMAL_MECHANISM + EVIDENCE + PARTIAL + MEASUREMENT_ABSENT

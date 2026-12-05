@@ -1,0 +1,30 @@
+metric,value
+rule,source concentration (application 282)
+target,mek:ChREBP
+distinct_sources_before,54
+distinct_sources_after,57
+genuinely_new_sources,PMID:39626011;PMID:39885014;PMID:40073115
+predicate_clearable,1
+verified_records,3
+counter_direction,40073115 high G6P inhibits ChoRE binding; 39626011 Them1 suppresses ChREBP lipogenesis; 39885014 ChREBP axis protective
+null_result,No fructose-specific readout in these records; PARTIAL_MEASUREMENT retained
+bridges,40073115/39626011 -> DNL; 39885014 -> inflammation
+subagent_workflow,ses_dd7d0e522ffeONLna0Ke3ihl1l; all 3 PMIDs re-verified via EPMC core EXT_ID
+human_triad,"molecular, mouse and human-context data; no hypothalamic fructose plus ChREBP plus leptin/appetite measurement"
+components,1
+largest,1329
+edges_added,11
+edges,3675
+nodes,1329
+new_human_triads,0
+triad_cell,FILLED — PMID 25941364 + fulltext 27207544
+top_bet_1,mek:fruktoz=299804.586
+top_bet_2,mek:istah_davranis=225484.612
+top_bet_3,mek:hipotalamus=151116.473
+top_bet_4,mek:inflamasyon=76375.325
+top_bet_5,mek:leptin=67294.905
+top_bet_6,mek:DNL=61893.15
+top_bet_7,mek:CBF=59194.964
+top_bet_8,mek:PET_beyin_metabolizma=55404.625
+top_bet_9,mek:FGF21=52075.847
+top_bet_10,mek:poliyol_yolu=46058.409

@@ -1,0 +1,3 @@
+source,target,edge_type,evidence
+mek:STAT3,mek:leptin,EVIDENCE_LINK,42564187: leptin-induced STAT3 transcriptional activity is the measured readout
+mek:ürik_asit,mek:leptin,EVIDENCE_LINK,42942356: uric acid and leptin/adiponectin ratio jointly associated with HOMA-IR in humans

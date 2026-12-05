@@ -1,0 +1,31 @@
+metric,value
+rule,source concentration (application 144)
+target,mek:KHK
+distinct_sources_before,30
+distinct_sources_after,33
+genuinely_new_sources,PMID:42302737;PMID:42520955;PMID:42664326
+predicate_clearable,1
+verified_records,3
+null_results,42520955 no PPAR activation and rat-only safety findings; 42302737 no AKI-risk difference between drinks; MEASUREMENT_ABSENT
+counter_direction,42664326 intestinal KHK blockade mitigated rather than worsened obesity and insulin resistance
+bridges,42664326 -> fructose/inflammation/gut-brain; 42302737 -> fructose
+already_in_graph,"42910225, 40358849, 43016920, 42336330, 41555787, 41214144, 39418102, 41998215 present; reviews excluded"
+retries,EPMC fetch timed out; core abstracts retrieved via curl.exe against the same REST endpoints
+human_triad,human crossover and rat/dog studies; no hypothalamic KHK + fructose + appetite/leptin measurement
+components,1
+largest,915
+edges_added,11
+edges,1944
+nodes,915
+new_human_triads,0
+triad_cell,FILLED — PMID 25941364 + fulltext 27207544
+top_bet_1,mek:fruktoz=161205.533
+top_bet_2,mek:istah_davranis=95948.193
+top_bet_3,mek:hipotalamus=74153.086
+top_bet_4,mek:leptin=44499.097
+top_bet_5,mek:inflamasyon=33504.067
+top_bet_6,mek:POMC-AgRP=27887.209
+top_bet_7,mek:CBF=26961.24
+top_bet_8,mek:DNL=22791.881
+top_bet_9,mek:FGF21=22649.596
+top_bet_10,mek:KHK=22428.269

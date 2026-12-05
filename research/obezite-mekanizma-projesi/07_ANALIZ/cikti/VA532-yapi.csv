@@ -1,0 +1,30 @@
+metric,value
+rule,source concentration (application 365)
+target,mek:RS_fMRI
+distinct_sources_before,70
+distinct_sources_after,73
+genuinely_new_sources,PMID:40734944;PMID:41937185;PMID:42299365
+predicate_clearable,1
+verified_records,3
+counter_direction,40734944 enhanced connectivity despite reduced cortical thickness; 42299365 null network finding
+null_result,42299365 no aberrant connections; 41937185 no BMI/fructose/insulin; MEASUREMENT_ABSENT
+bridges,40734944/41937185 -> appetite; 41937185 -> CBF
+subagent_workflow,ses_dd70bf748ffeqGa3kTnoa6jdbs re-verified in main session
+human_triad,human resting-state cohorts; no hypothalamic fructose plus RS-fMRI plus leptin measurement
+components,1
+largest,1578
+edges_added,10
+edges,4831
+nodes,1578
+new_human_triads,0
+triad_cell,FILLED — PMID 25941364 + fulltext 27207544
+top_bet_1,mek:fruktoz=399448.494
+top_bet_2,mek:istah_davranis=318382.251
+top_bet_3,mek:hipotalamus=238806.139
+top_bet_4,mek:inflamasyon=105333.832
+top_bet_5,mek:DNL=92487.353
+top_bet_6,mek:leptin=91398.151
+top_bet_7,mek:CBF=85275.267
+top_bet_8,mek:PET_beyin_metabolizma=76451.341
+top_bet_9,mek:FGF21=73293.579
+top_bet_10,mek:NG2_glia=61024.577

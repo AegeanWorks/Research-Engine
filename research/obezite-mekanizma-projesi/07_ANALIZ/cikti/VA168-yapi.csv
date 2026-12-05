@@ -1,0 +1,26 @@
+metric,value
+rule,source concentration (application 1)
+target,mek:hipokampus
+distinct_sources_before,6
+distinct_sources_after,9
+genuinely_new_sources,PMID:42082725;PMID:42106599;PMID:42831040
+predicate_clearable,1
+verified_records,3
+partial_result_recorded,"42082725 - most CA1 measures unchanged, small spine-area effect only"
+components,1
+largest,461
+edges_added,5
+edges,926
+nodes,461
+new_human_triads,0
+triad_cell,FILLED — PMID 25941364 + fulltext 27207544
+top_bet_1,mek:fruktoz=49603.782
+top_bet_2,mek:istah_davranis=24668.132
+top_bet_3,mek:hipotalamus=19142.668
+top_bet_4,mek:leptin=17554.535
+top_bet_5,mek:POMC-AgRP=12987.632
+top_bet_6,mek:inflamasyon=9603.506
+top_bet_7,iddia:2263=7651.827
+top_bet_8,mek:bagirsak_beyin_ekseni=5785.271
+top_bet_9,mek:tanycit=5436.478
+top_bet_10,PMID:25941364=4904.35

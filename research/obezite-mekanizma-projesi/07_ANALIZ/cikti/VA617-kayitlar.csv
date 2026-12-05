@@ -1,0 +1,4 @@
+pmid,species,finding,attached
+19158351,CELL human proximal tubular cells with KHK knockdown and fructose inflammation 2009 (Journal of the American Society of Nephrology),fructose induced MCP1 and ROS while KHK shRNA abolished both and uric acid independently induced MCP1,yes - EVIDENCE + PARTIAL + fructose bridge
+23813872,MOUSE western diet steatohepatitis with fructokinase knockout 2013 (Hepatology),high fat sucrose caused steatosis inflammation and fibrosis in wild type while fructokinase knockout mice were protected,yes - ANIMAL_MECHANISM + EVIDENCE + counter-direction + fructose bridge
+30898933,MOUSE high fructose corn syrup with intestinal tumour growth 2019 (Science),HFCS enlarged intestinal tumours without obesity or metabolic syndrome while tumours converted fructose to F1P and activated fatty acid synthesis,yes - MEASUREMENT_ABSENT + EVIDENCE + counter-direction + fructose/DNL bridges

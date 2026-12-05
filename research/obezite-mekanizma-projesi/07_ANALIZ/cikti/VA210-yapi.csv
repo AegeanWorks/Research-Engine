@@ -1,0 +1,27 @@
+metric,value
+rule,source concentration (application 43)
+target,mek:CVO
+distinct_sources_before,14
+distinct_sources_after,17
+genuinely_new_sources,PMID:42472974;PMID:42568179;PMID:42749783
+predicate_clearable,1
+verified_records,3
+temporal,42472974 - 4-week dehydration SFO astrocyte plasticity
+scope_note,"none tests fructose/metabolic load - CVO physiology, indirect core link"
+components,1
+largest,612
+edges_added,4
+edges,1126
+nodes,612
+new_human_triads,0
+triad_cell,FILLED — PMID 25941364 + fulltext 27207544
+top_bet_1,mek:fruktoz=86833.007
+top_bet_2,mek:istah_davranis=39338.584
+top_bet_3,mek:hipotalamus=33996.433
+top_bet_4,mek:leptin=25426.45
+top_bet_5,mek:POMC-AgRP=17387.548
+top_bet_6,mek:inflamasyon=14771.913
+top_bet_7,iddia:2263=10094.552
+top_bet_8,mek:CBF=8434.734
+top_bet_9,mek:FGF21=8234.213
+top_bet_10,mek:DNL=8166.591

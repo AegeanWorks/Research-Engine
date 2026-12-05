@@ -1,0 +1,30 @@
+metric,value
+rule,source concentration (application 97)
+target,mek:PET_beyin_metabolizma
+distinct_sources_before,22
+distinct_sources_after,25
+genuinely_new_sources,PMID:37824728;PMID:40604159;PMID:41348591
+predicate_clearable,1
+verified_records,3
+null_result,"41348591 intranasal insulin had NO significant effect on muscle, liver or adipose glucose uptake; MEASUREMENT_ABSENT"
+partial,40604159 insulin-resistance effect present in younger but not older adults; 37824728 obesity/cross-sectional PET-MRS coupling
+bridges,37824728 -> MRS (same subjects measured with both modalities)
+already_in_graph,"39644424, 37353036, 40775126 present; not re-counted"
+human_triad,all human PET studies but none measures hypothalamic fructose + appetite/leptin
+components,1
+largest,774
+edges_added,7
+edges,1457
+nodes,774
+new_human_triads,0
+triad_cell,FILLED — PMID 25941364 + fulltext 27207544
+top_bet_1,mek:fruktoz=130022.188
+top_bet_2,mek:istah_davranis=63654.329
+top_bet_3,mek:hipotalamus=54251.738
+top_bet_4,mek:leptin=35957.143
+top_bet_5,mek:POMC-AgRP=23703.561
+top_bet_6,mek:inflamasyon=20859.096
+top_bet_7,mek:CBF=18452.295
+top_bet_8,mek:KHK=16758.61
+top_bet_9,mek:DNL=16415.425
+top_bet_10,mek:FGF21=15558.971

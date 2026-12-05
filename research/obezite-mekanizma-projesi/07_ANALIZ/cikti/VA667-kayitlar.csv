@@ -1,0 +1,4 @@
+pmid,species,finding,attached
+40454488,MOUSE hepatic glycogen with AMPK CRTC2 and gluconeogenesis 2025 (Journal of Clinical Investigation),falling glycogen raised AMPK and CRTC2 driven glucose output while high glycogen inhibited AMPK,yes - ANIMAL_MECHANISM + EVIDENCE + counter-direction
+41250912,HUMAN and MOUSE SAPS3 AMPK interaction in liver and muscle 2025 (FEBS Letters),proposed inhibitory complex detected in HEK293 but not endogenous human or mouse tissue across fasting high fat and exercise,yes - MEASUREMENT_ABSENT + EVIDENCE + counter-direction
+42532442,MOUSE exercise with hepatic FGF21 and microglial AMPK TFEB mitophagy 2026 (Brain Behavior and Immunology),FGF21 knockdown abolished exercise benefits while AMPK TFEB drove hippocampal mitophagy and less inflammation,yes - ANIMAL_MECHANISM + EVIDENCE + PARTIAL + FGF21 bridge

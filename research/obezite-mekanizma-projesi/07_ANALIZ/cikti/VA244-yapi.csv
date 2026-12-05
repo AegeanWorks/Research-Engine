@@ -1,0 +1,30 @@
+metric,value
+rule,source concentration (application 77)
+target,mek:KHK
+distinct_sources_before,19
+distinct_sources_after,22
+genuinely_new_sources,PMID:42336330;PMID:42844400;PMID:43094694
+predicate_clearable,1
+verified_records,3
+human_evidence,42844400 n=15 inhibitor RCT; 43094694 human kidney biopsies; neither measures brain/appetite
+contrary_direction,"43094694 KHK decreased in CKD, opposite to the stated hypothesis"
+boundary,"42336330 intestine-specific deletion; peripheral gut-liver-kidney, not CNS"
+already_in_graph,40358849 and 42178306 present; not re-counted
+human_triad,no human hypothalamic KHK + fructose + appetite/leptin measurement
+components,1
+largest,714
+edges_added,6
+edges,1307
+nodes,714
+new_human_triads,0
+triad_cell,FILLED — PMID 25941364 + fulltext 27207544
+top_bet_1,mek:fruktoz=115939.396
+top_bet_2,mek:istah_davranis=53258.47
+top_bet_3,mek:hipotalamus=43726.668
+top_bet_4,mek:leptin=31841.995
+top_bet_5,mek:POMC-AgRP=20732.452
+top_bet_6,mek:inflamasyon=19320.64
+top_bet_7,mek:CBF=14705.434
+top_bet_8,mek:KHK=13710.274
+top_bet_9,mek:FGF21=13555.552
+top_bet_10,mek:DNL=13133.549

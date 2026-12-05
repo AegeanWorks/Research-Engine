@@ -1,0 +1,31 @@
+metric,value
+rule,source concentration (application 164)
+target,mek:RS_fMRI
+distinct_sources_before,33
+distinct_sources_after,36
+genuinely_new_sources,PMID:39873400;PMID:39914619;PMID:42322676
+predicate_clearable,1
+verified_records,3
+counter_direction,39914619 GLP-1 and amylin connectivity effects diverge by sex with different regions driving intake reduction
+null_result,39873400 no significant general cognitive improvement after sleeve gastrectomy despite increased mOFC RSFC; MEASUREMENT_ABSENT
+bridges,42322676 -> food-cue; 39914619 -> appetite/hypothalamus; 39873400 -> appetite
+already_in_graph,"43030110, 43012903, 42230985, 41906407, 41128009, 40893427, 42058712, 40878593 present; reviews excluded"
+retries,EPMC fetch timed out; core abstracts retrieved via curl.exe against the same REST endpoints
+human_triad,human cortical networks and awake-rat rsfMRI; no hypothalamic RS-fMRI + fructose + appetite/leptin measurement
+components,1
+largest,975
+edges_added,13
+edges,2160
+nodes,975
+new_human_triads,0
+triad_cell,FILLED — PMID 25941364 + fulltext 27207544
+top_bet_1,mek:fruktoz=177580.998
+top_bet_2,mek:istah_davranis=112098.952
+top_bet_3,mek:hipotalamus=83853.328
+top_bet_4,mek:leptin=47577.922
+top_bet_5,mek:inflamasyon=37927.229
+top_bet_6,mek:POMC-AgRP=29967.496
+top_bet_7,mek:CBF=29770.958
+top_bet_8,mek:FGF21=27157.82
+top_bet_9,mek:DNL=26362.831
+top_bet_10,mek:poliyol_yolu=25522.469

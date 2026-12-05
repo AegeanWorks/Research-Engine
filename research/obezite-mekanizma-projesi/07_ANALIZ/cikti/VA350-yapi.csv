@@ -1,0 +1,31 @@
+metric,value
+rule,source concentration (application 183)
+target,mek:RS_fMRI
+distinct_sources_before,36
+distinct_sources_after,39
+genuinely_new_sources,PMID:42265316;PMID:42477887;PMID:42637707
+predicate_clearable,1
+verified_records,3
+null_result,42637707 identified connectivity patterns resistant to or rapidly normalised after sleep manipulation; MEASUREMENT_ABSENT
+counter_direction,42265316 movie-watching FC outperformed resting-state FC; 42477887 connectivity trajectories diverged by behavioural resilience
+bridges,none - human cortical/network resting-state fMRI without hypothalamic or fructose measurement
+already_in_graph,"43030110, 43012903, 42230985, 41128009, 40893427, 39914619 present; reviews excluded"
+retries,EPMC fetch timed out; core abstracts retrieved via curl.exe against the same REST endpoints
+human_triad,human resting-state fMRI; no hypothalamic RS-fMRI + fructose + appetite/leptin measurement
+components,1
+largest,1032
+edges_added,8
+edges,2391
+nodes,1032
+new_human_triads,0
+triad_cell,FILLED — PMID 25941364 + fulltext 27207544
+top_bet_1,mek:fruktoz=196701.488
+top_bet_2,mek:istah_davranis=125220.137
+top_bet_3,mek:hipotalamus=95687.972
+top_bet_4,mek:leptin=50106.954
+top_bet_5,mek:inflamasyon=45620.927
+top_bet_6,mek:CBF=33871.979
+top_bet_7,mek:POMC-AgRP=32011.126
+top_bet_8,mek:FGF21=31113.469
+top_bet_9,mek:DNL=29360.896
+top_bet_10,mek:poliyol_yolu=27864.059

@@ -1,0 +1,23 @@
+metric,value
+targets,mek:STAT3(4);mek:ürik_asit(4)
+stat3_degree_after,5
+urik_degree_after,6
+verified_records,5
+human_records,42942356 (n=147)
+components,1
+largest,376
+edges_added,12
+edges,737
+nodes,376
+new_human_triads,0
+triad_cell,FILLED — PMID 25941364 + fulltext 27207544
+top_bet_1,mek:fruktoz=33841.733
+top_bet_2,mek:leptin=14365.259
+top_bet_3,mek:hipotalamus=13790.979
+top_bet_4,mek:istah_davranis=10353.09
+top_bet_5,mek:POMC-AgRP=10154.638
+top_bet_6,iddia:2263=6674.116
+top_bet_7,mek:inflamasyon=5319.006
+top_bet_8,mek:tanycit=4883.546
+top_bet_9,PMID:25941364=4432.6
+top_bet_10,PMID:18971329=2137.397

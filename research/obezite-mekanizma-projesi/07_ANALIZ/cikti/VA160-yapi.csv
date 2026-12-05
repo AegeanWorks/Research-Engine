@@ -1,0 +1,24 @@
+metric,value
+rule,unvalidated relational pairs (application 1)
+target_pair,PMID:31540873 <-> mek:fruktoz
+verified_source,PMID 31540873 (EPMC core abstract)
+unvalidated_pairs_before,16
+unvalidated_pairs_after,14
+predicate_clearable,1
+components,1
+largest,446
+edges_added,4
+edges,885
+nodes,446
+new_human_triads,0
+triad_cell,FILLED — PMID 25941364 + fulltext 27207544
+top_bet_1,mek:fruktoz=46675.633
+top_bet_2,mek:istah_davranis=23372.35
+top_bet_3,mek:hipotalamus=17512.017
+top_bet_4,mek:leptin=16910.941
+top_bet_5,mek:POMC-AgRP=12486.543
+top_bet_6,mek:inflamasyon=8247.756
+top_bet_7,iddia:2263=7417.213
+top_bet_8,mek:tanycit=5305.315
+top_bet_9,PMID:25941364=4653.081
+top_bet_10,mek:bagirsak_beyin_ekseni=3948.997

@@ -1,0 +1,30 @@
+metric,value
+rule,source concentration (application 546)
+target,mek:MRS_BRAIN_FRUCTOZ
+distinct_sources_before,102
+distinct_sources_after,105
+genuinely_new_sources,PMID:25708447;PMID:27276998;PMID:29017895
+predicate_clearable,1
+verified_records,3
+counter_direction,27276998 central elevation with peripheral null; 25708447 transport-limited entry; 29017895 brain effect without metabolic syndrome
+null_result,29017895 peripheral metabolic parameters null; MEASUREMENT_ABSENT
+bridges,all -> fructose only
+human_triad,human postmortem and rat work; no human hypothalamic MRS fructose plus leptin measurement
+subagent_workflow,ses_dd3b29993ffeblrWArwXbTSOH9 re-verified in main session
+components,1
+largest,2118
+edges_added,9
+edges,6946
+nodes,2118
+new_human_triads,0
+triad_cell,FILLED — PMID 25941364 + fulltext 27207544
+top_bet_1,mek:fruktoz=714327.679
+top_bet_2,mek:istah_davranis=565304.27
+top_bet_3,mek:hipotalamus=479753.192
+top_bet_4,mek:inflamasyon=196342.277
+top_bet_5,mek:CBF=173319.388
+top_bet_6,mek:DNL=166040.624
+top_bet_7,mek:FGF21=150822.877
+top_bet_8,mek:leptin=142358.476
+top_bet_9,mek:MRS_BRAIN_FRUCTOZ=129102.719
+top_bet_10,mek:CB1=120078.238

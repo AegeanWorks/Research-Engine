@@ -1,0 +1,30 @@
+metric,value
+rule,source concentration (application 338)
+target,mek:FGF21
+distinct_sources_before,65
+distinct_sources_after,68
+genuinely_new_sources,PMID:37469453;PMID:40507869;PMID:42292855
+predicate_clearable,1
+verified_records,3
+counter_direction,42292855 FGF21 catabolic rather than obesity-protective; 40507869 worse outcome marker; 37469453 orexigenic activation
+null_result,40507869 FGF21 lost independence after adjustment; MEASUREMENT_ABSENT
+bridges,42292855 -> AMPK/hypothalamus; 37469453 -> fructose/hypothalamus
+subagent_workflow,ses_dd741073affeEaewHO3q7C04ZS re-verified in main session
+human_triad,human cohorts and rodent work; no hypothalamic fructose plus FGF21 plus leptin measurement
+components,1
+largest,1497
+edges_added,13
+edges,4483
+nodes,1497
+new_human_triads,0
+triad_cell,FILLED — PMID 25941364 + fulltext 27207544
+top_bet_1,mek:fruktoz=359644.231
+top_bet_2,mek:istah_davranis=290484.15
+top_bet_3,mek:hipotalamus=209778.327
+top_bet_4,mek:inflamasyon=93159.276
+top_bet_5,mek:DNL=84250.06
+top_bet_6,mek:leptin=82312.904
+top_bet_7,mek:CBF=77487.973
+top_bet_8,mek:FGF21=67093.136
+top_bet_9,mek:PET_beyin_metabolizma=66734.568
+top_bet_10,mek:NG2_glia=54071.239

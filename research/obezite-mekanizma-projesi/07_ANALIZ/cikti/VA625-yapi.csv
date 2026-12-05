@@ -1,0 +1,30 @@
+metric,value
+rule,source concentration (application 459)
+target,mek:CB1
+distinct_sources_before,87
+distinct_sources_after,90
+genuinely_new_sources,PMID:37941317;PMID:38430210;PMID:40284208
+predicate_clearable,1
+verified_records,3
+counter_direction,37941317 weight loss without glucose benefit; 38430210 disease ligands up while DHA suppresses
+null_result,37941317 OGTT null; 40284208 CB1 receptor absent; MEASUREMENT_ABSENT
+bridges,38430210 -> DNL
+subagent_workflow,ses_dd64add6fffeR6PswNNj0i4W3A re-verified in main session
+human_triad,human trials and cohorts with mouse work; no hypothalamic CB1 plus fructose plus leptin measurement
+components,1
+largest,1857
+edges_added,9
+edges,5936
+nodes,1857
+new_human_triads,0
+triad_cell,FILLED — PMID 25941364 + fulltext 27207544
+top_bet_1,mek:fruktoz=553319.504
+top_bet_2,mek:istah_davranis=441342.245
+top_bet_3,mek:hipotalamus=349602.378
+top_bet_4,mek:inflamasyon=148195.284
+top_bet_5,mek:CBF=126115.635
+top_bet_6,mek:DNL=126107.777
+top_bet_7,mek:leptin=116945.561
+top_bet_8,mek:FGF21=115115.366
+top_bet_9,mek:MRS_BRAIN_FRUCTOZ=92852.868
+top_bet_10,mek:PET_beyin_metabolizma=92820.921

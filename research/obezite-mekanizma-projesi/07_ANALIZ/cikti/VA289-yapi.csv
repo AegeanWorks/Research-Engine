@@ -1,0 +1,30 @@
+metric,value
+rule,source concentration (application 122)
+target,mek:NG2_glia
+distinct_sources_before,26
+distinct_sources_after,29
+genuinely_new_sources,PMID:41331743;PMID:42062598;PMID:42185310
+predicate_clearable,1
+verified_records,3
+null_result,42062598 OPC Acly deletion lowered OPC numbers but OL differentiation was preserved by compensation; MEASUREMENT_ABSENT
+protective_direction,42185310 NG2-glia GABA or Gad1 restrained allogrooming; ablation increased it
+bridges,41331743 -> hippocampus (same NG2-glia synapses measured)
+already_in_graph,"42773558, 42742406, 41331284, 41801572, 38802591, 39043444, 37686294, 39325695, 41957643 present; not re-counted"
+human_triad,mouse; glucose not fructose; no human hypothalamic NG2 + fructose + appetite/leptin measurement
+components,1
+largest,849
+edges_added,8
+edges,1704
+nodes,849
+new_human_triads,0
+triad_cell,FILLED — PMID 25941364 + fulltext 27207544
+top_bet_1,mek:fruktoz=144318.434
+top_bet_2,mek:istah_davranis=77643.855
+top_bet_3,mek:hipotalamus=64666.83
+top_bet_4,mek:leptin=41964.996
+top_bet_5,mek:inflamasyon=28611.574
+top_bet_6,mek:POMC-AgRP=26218.078
+top_bet_7,mek:CBF=22607.718
+top_bet_8,mek:DNL=19957.283
+top_bet_9,mek:FGF21=19239.398
+top_bet_10,mek:KHK=19052.291

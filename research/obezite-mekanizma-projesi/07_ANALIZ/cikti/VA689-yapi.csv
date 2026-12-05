@@ -1,0 +1,30 @@
+metric,value
+rule,source concentration (application 523)
+target,mek:RS_fMRI
+distinct_sources_before,98
+distinct_sources_after,101
+genuinely_new_sources,PMID:26645739;PMID:29596854;PMID:30062852
+predicate_clearable,1
+verified_records,3
+counter_direction,26645739 reduced limbic coupling; 29596854 IR stratified reversal; 30062852 connectivity falls
+null_result,all lack fructose and leptin; MEASUREMENT_ABSENT
+bridges,26645739 -> hypothalamus; all -> appetite
+subagent_workflow,ses_dd446ce63ffenvjafRxxMp0BsU re-verified in main session
+human_triad,human cohorts; no hypothalamic RS-fMRI plus fructose plus leptin measurement
+components,1
+largest,2049
+edges_added,11
+edges,6702
+nodes,2049
+new_human_triads,0
+triad_cell,FILLED — PMID 25941364 + fulltext 27207544
+top_bet_1,mek:fruktoz=665658.186
+top_bet_2,mek:istah_davranis=528391.365
+top_bet_3,mek:hipotalamus=447082.906
+top_bet_4,mek:inflamasyon=184182.795
+top_bet_5,mek:CBF=158972.891
+top_bet_6,mek:DNL=158649.802
+top_bet_7,mek:FGF21=140628.983
+top_bet_8,mek:leptin=134915.654
+top_bet_9,mek:MRS_BRAIN_FRUCTOZ=121098.635
+top_bet_10,mek:CB1=111023.671

@@ -1,0 +1,30 @@
+metric,value
+rule,source concentration (application 564)
+target,mek:CVO
+distinct_sources_before,107
+distinct_sources_after,110
+genuinely_new_sources,PMID:38246589;PMID:38987598;PMID:42888305
+predicate_clearable,1
+verified_records,3
+counter_direction,38246589 hindbrain drive independent of hypothalamic AgRP; 38987598 anorexia persists without aversion; 42888305 ciliary IR absent
+null_result,42888305 insulin receptor not in cilium; MEASUREMENT_ABSENT
+bridges,38246589 -> tanycite/appetite; 38987598 -> appetite
+human_triad,mouse work; no human hypothalamic CVO plus fructose plus leptin measurement
+subagent_workflow,ses_dd33e958effeQVpUUWWSL0g43f re-verified in main session
+components,1
+largest,2190
+edges_added,12
+edges,7221
+nodes,2190
+new_human_triads,0
+triad_cell,FILLED — PMID 25941364 + fulltext 27207544
+top_bet_1,mek:fruktoz=757428.866
+top_bet_2,mek:istah_davranis=614940.639
+top_bet_3,mek:hipotalamus=519394.344
+top_bet_4,mek:inflamasyon=211079.782
+top_bet_5,mek:CBF=186304.602
+top_bet_6,mek:DNL=175675.432
+top_bet_7,mek:FGF21=165916.021
+top_bet_8,mek:leptin=145875.467
+top_bet_9,mek:MRS_BRAIN_FRUCTOZ=133983.373
+top_bet_10,mek:CB1=127840.611

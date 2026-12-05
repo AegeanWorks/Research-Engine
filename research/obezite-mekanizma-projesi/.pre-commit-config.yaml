@@ -1,0 +1,44 @@
+# Pre-commit hooks for Obezite Mekanizma Projesi
+# Install: pip install pre-commit && pre-commit install
+
+repos:
+  - repo: local
+    hooks:
+      - id: kontrol-butunluk
+        name: Tur Sonu Bütünlük Denetimi (kontrol.ps1)
+        description: Runs kontrol.ps1 to verify claim integrity, INDEX size, K-T7 compliance
+        entry: powershell -NoProfile -ExecutionPolicy Bypass -File .\08_ARACLAR\kontrol.ps1
+        language: system
+        pass_filenames: false
+        always_run: true
+        verbose: true
+
+      - id: pmid-dogrulama
+        name: PMID Doğrulama + Geri Çekilme (pmid.ps1)
+        description: Verifies all PMIDs in defter and checks for retractions
+        entry: powershell -NoProfile -ExecutionPolicy Bypass -File .\08_ARACLAR\pmid.ps1 -Defter -YalnizGeriCekilme
+        language: system
+        pass_filenames: false
+        always_run: false
+        verbose: true
+
+  # Optional: Python syntax check for analysis scripts
+  - repo: https://github.com/psf/black
+    rev: 24.3.0
+    hooks:
+      - id: black
+        name: Python formatting (black)
+        files: ^07_ANALIZ/betik/.*\.py$
+        args: [--check, --diff]
+
+  - repo: https://github.com/pycqa/flake8
+    rev: 7.0.0
+    hooks:
+      - id: flake8
+        name: Python linting (flake8)
+        files: ^07_ANALIZ/betik/.*\.py$
+        args: [--max-line-length=120, --ignore=E501,W503]
+
+# Configuration
+default_stages: [commit]
+fail_fast: false

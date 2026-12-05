@@ -1,0 +1,4 @@
+pmid,species,finding,attached
+41152612,CELL HepG2 fructose lipid accumulation with malvidin diglucoside and KHK-C 2026 (Naunyn-Schmiedeberg Archives of Pharmacology),M35G suppressed KHK C and PEPCK raised AMPK and PKM2 and reduced lipogenic enzymes with more beta oxidation,yes - EVIDENCE + PARTIAL + MEASUREMENT_ABSENT + fructose/DNL/AMPK bridges
+41760319,MOUSE high fructose corn syrup under energy restriction in middle-aged females 2026 (In Vivo),HFCS reduced insulin secretion while KHK mRNA only tended to rise and glucose tolerance was preserved,yes - EVIDENCE + PARTIAL + MEASUREMENT_ABSENT + counter-direction + fructose bridge
+42724565,MOUSE 3D printed metalloplatform with fructokinase inhibition in tumour macrophages 2027 (Bioactive Materials),KHK inhibitor in tumour associated macrophages suppressed carcinoma while manganese paradoxically upregulated fructose metabolism,yes - ANIMAL_MECHANISM + EVIDENCE + MEASUREMENT_ABSENT + counter-direction + fructose bridge

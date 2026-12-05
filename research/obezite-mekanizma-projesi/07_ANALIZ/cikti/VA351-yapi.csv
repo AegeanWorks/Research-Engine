@@ -1,0 +1,31 @@
+metric,value
+rule,source concentration (application 184)
+target,mek:bagirsak_beyin_ekseni
+distinct_sources_before,36
+distinct_sources_after,39
+genuinely_new_sources,PMID:41844830;PMID:42836611;PMID:43034459
+predicate_clearable,1
+verified_records,3
+null_result,42836611 3-methylindole alone did not induce neuroinflammation; MEASUREMENT_ABSENT
+counter_direction,43034459 microbiota depletion and TPH/SphK blockade weakened the behavioural benefit; 41844830 signalling did not require dynamin-dependent internalisation
+bridges,41844830 -> appetite; 42836611 and 43034459 -> inflammation/microglia
+already_in_graph,"42942979, 42883860, 40837338, 42195997, 42662784 present; reviews excluded"
+retries,EPMC fetch timed out; core abstracts retrieved via curl.exe against the same REST endpoints
+human_triad,human L-cell model and mouse gut-brain models; no hypothalamic GBA + fructose + appetite/leptin measurement
+components,1
+largest,1035
+edges_added,14
+edges,2405
+nodes,1035
+new_human_triads,0
+triad_cell,FILLED — PMID 25941364 + fulltext 27207544
+top_bet_1,mek:fruktoz=197358.86
+top_bet_2,mek:istah_davranis=126212.795
+top_bet_3,mek:hipotalamus=96115.626
+top_bet_4,mek:leptin=50197.519
+top_bet_5,mek:inflamasyon=46680.641
+top_bet_6,mek:CBF=33954.351
+top_bet_7,mek:POMC-AgRP=32099.155
+top_bet_8,mek:FGF21=31200.715
+top_bet_9,mek:DNL=29441.748
+top_bet_10,mek:poliyol_yolu=27948.533

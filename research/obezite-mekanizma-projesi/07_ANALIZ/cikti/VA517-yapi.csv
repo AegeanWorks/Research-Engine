@@ -1,0 +1,30 @@
+metric,value
+rule,source concentration (application 350)
+target,mek:bagirsak_beyin_ekseni
+distinct_sources_before,68
+distinct_sources_after,71
+genuinely_new_sources,PMID:40451577;PMID:42389262;PMID:42923050
+predicate_clearable,1
+verified_records,3
+counter_direction,42389262 behavioural benefit without metabolic change; 42923050 intake-independent and not health-positive shifts
+null_result,42389262 no intake or leptin measure; 42923050 no vagal or central GLP1R measure; MEASUREMENT_ABSENT
+bridges,40451577/42923050 -> appetite; 42389262 -> BBB/inflammation
+subagent_workflow,ses_dd72859b6ffejRz8BampR29d0O re-verified in main session
+human_triad,mouse and rat work; no human hypothalamic gut-brain plus fructose plus leptin measurement
+components,1
+largest,1533
+edges_added,15
+edges,4650
+nodes,1533
+new_human_triads,0
+triad_cell,FILLED — PMID 25941364 + fulltext 27207544
+top_bet_1,mek:fruktoz=375203.901
+top_bet_2,mek:istah_davranis=301331.254
+top_bet_3,mek:hipotalamus=223849.797
+top_bet_4,mek:inflamasyon=100067.764
+top_bet_5,mek:DNL=88837.135
+top_bet_6,mek:leptin=87359.772
+top_bet_7,mek:CBF=80715.573
+top_bet_8,mek:FGF21=68773.195
+top_bet_9,mek:PET_beyin_metabolizma=68645.043
+top_bet_10,mek:NG2_glia=57229.269

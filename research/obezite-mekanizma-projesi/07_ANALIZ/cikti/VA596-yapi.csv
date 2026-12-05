@@ -1,0 +1,30 @@
+metric,value
+rule,source concentration (application 430)
+target,mek:hipotalamik_gliosis
+distinct_sources_before,81
+distinct_sources_after,84
+genuinely_new_sources,PMID:27393312;PMID:29453986;PMID:30537237
+predicate_clearable,1
+verified_records,3
+counter_direction,27393312 anti-inflammatory gliosis without priming; 29453986 knockout reverses; 30537237 BOLD null
+null_result,30537237 group BOLD null; cross-sectional; MEASUREMENT_ABSENT
+bridges,all -> hypothalamus/astrocyte; 27393312/29453986 -> microglia/inflammation
+subagent_workflow,ses_dd687be5affe1QQyGrf15k9ZkD re-verified in main session
+human_triad,mouse and human paediatric imaging; no hypothalamic fructose plus gliosis plus leptin measurement
+components,1
+largest,1770
+edges_added,17
+edges,5605
+nodes,1770
+new_human_triads,0
+triad_cell,FILLED — PMID 25941364 + fulltext 27207544
+top_bet_1,mek:fruktoz=499200.664
+top_bet_2,mek:istah_davranis=403360.854
+top_bet_3,mek:hipotalamus=315122.986
+top_bet_4,mek:inflamasyon=136146.44
+top_bet_5,mek:DNL=110973.566
+top_bet_6,mek:CBF=110676.93
+top_bet_7,mek:leptin=110281.487
+top_bet_8,mek:FGF21=100550.51
+top_bet_9,mek:PET_beyin_metabolizma=86818.451
+top_bet_10,mek:MRS_BRAIN_FRUCTOZ=84543.537

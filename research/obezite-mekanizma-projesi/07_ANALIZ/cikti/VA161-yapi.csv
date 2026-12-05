@@ -1,0 +1,23 @@
+metric,value
+rule,unvalidated pairs (application 2)
+pairs_classified,14
+upgradeable_pairs,0
+verified_papers,33024433;40089786;35385296
+corroboration,PMID 35385296: peer-reviewed hyperpolarised [2-13C]-fructose MRS detects KHK-specific fructose-1-phosphate; corroborates the KHK-polyol axis claims of the Qeios preprint without upgrading the preprint itself
+components,1
+largest,446
+edges_added,2
+edges,887
+nodes,446
+new_human_triads,0
+triad_cell,FILLED — PMID 25941364 + fulltext 27207544
+top_bet_1,mek:fruktoz=46644.097
+top_bet_2,mek:istah_davranis=23373.779
+top_bet_3,mek:hipotalamus=17512.07
+top_bet_4,mek:leptin=16910.879
+top_bet_5,mek:POMC-AgRP=12486.534
+top_bet_6,mek:inflamasyon=8246.57
+top_bet_7,iddia:2263=7417.211
+top_bet_8,mek:tanycit=5304.892
+top_bet_9,PMID:25941364=4650.671
+top_bet_10,mek:bagirsak_beyin_ekseni=3948.778
