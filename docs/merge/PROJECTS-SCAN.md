@@ -105,6 +105,7 @@ explicit so no directory is silently skipped.
 | `harness` | 127 | 43 | Python + .json:21 | out of scope — agent test harness |
 | `iris` | 51 | 0 | .js:14, .md:7, .json:6 | out of scope — browser puzzle |
 | `keystone` | 161 | 130 | Python + .md:7 | out of scope — 3D game engine |
+| `kanun-doktoru` | 90 | 23 | Python + .json:30, .md:29 | out of scope — Turkish legislation audit and citation graph |
 | `lacon` | 54 | 23 | Python + .md:15 | reviewed — compressed reasoning, not a research primitive |
 | `lattice` | 102 | 50 | Python + .md:30 | merged |
 | `MemoryReconstruction` | 793 | 4 | Python + .png:576, .ts:93 | out of scope — game |
@@ -168,4 +169,12 @@ still names every top-level and archived directory.
 | `anvil` | out of scope - AIKit tooling, not a research primitive |
 | `cairn-rs` | out of scope - AIKit tooling, not a research primitive |
 | `slide-worker` | out of scope - AIKit tooling, not a research primitive |
+| `harness-lab` | out of scope - local-model harness test bed, not a research primitive |
 | `archive/crucible` | archived; read-only |
+| `Autism` | out of scope - assistive social AI app, not a research primitive |
+| `TradeBot` | out of scope - live trading engine, not a research primitive |
+| `wavefront` | out of scope - wave-survival game on the Keystone engine, not a research primitive |
+| `lung-xray` | out of scope - PulmoScope chest-radiograph inference app, not a research primitive |
+| `forgebench` | out of scope - model-edit reasoning/coding benchmark, not a research primitive |
+| `reelwright` | out of scope - local-first video production engine, not a research primitive |
+| `thinking-core` | out of scope - weighted recursive thinking core runtime, not a research primitive |
