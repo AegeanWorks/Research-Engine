@@ -1,6 +1,5 @@
 use clap::Parser;
-use research_engine::cli::{run, Cli, Commands};
-use research_engine::integrity;
+use research_engine::cli::{exit_code, run, Cli};
 use research_engine::util::to_stable_json;
 
 fn main() {
@@ -12,11 +11,9 @@ fn main() {
             } else {
                 print!("{}", output.text);
             }
-            // Python's check exits 1 when the graph has error-level findings.
-            if matches!(cli.command, Commands::Check)
-                && output.json.as_array().map(|items| integrity::has_errors(items)).unwrap_or(false)
-            {
-                std::process::exit(1);
+            let code = exit_code(&cli, &output);
+            if code != 0 {
+                std::process::exit(code);
             }
         }
         Err(error) => {

@@ -68,11 +68,16 @@ pub fn duplicate_sources(sources: &[Value], limit: Option<usize>) -> Result<Valu
         return Err(EngineError::new("duplicate limit is 0",
             "a report needs at least one group", "pass --limit 1 or more"));
     }
+    // A retracted row is history, not a live duplicate: reporting it would keep
+    // DUP-002 warning forever, because the documented fix is to retract it.
+    let live: Vec<&Value> = sources.iter()
+        .filter(|source| text(source, "status") != "retracted")
+        .collect();
     let mut groups: Vec<Value> = Vec::new();
     let mut assigned: std::collections::BTreeSet<String> = std::collections::BTreeSet::new();
 
     let mut by_doi: BTreeMap<(String, String), Vec<&Value>> = BTreeMap::new();
-    for source in sources {
+    for source in &live {
         let doi = normalize_doi(&text(source, "doi"));
         if !doi.is_empty() {
             by_doi.entry((text(source, "research_id"), doi)).or_default().push(source);
@@ -85,7 +90,7 @@ pub fn duplicate_sources(sources: &[Value], limit: Option<usize>) -> Result<Valu
     }
 
     let mut by_title_year: BTreeMap<(String, String, i64), Vec<&Value>> = BTreeMap::new();
-    for source in sources {
+    for source in &live {
         let title = normalize_title(&text(source, "title"));
         let id = text(source, "id");
         if title.is_empty() || assigned.contains(&id) { continue; }
@@ -100,7 +105,7 @@ pub fn duplicate_sources(sources: &[Value], limit: Option<usize>) -> Result<Valu
     }
 
     let mut by_title: BTreeMap<(String, String), Vec<&Value>> = BTreeMap::new();
-    for source in sources {
+    for source in &live {
         let title = normalize_title(&text(source, "title"));
         if title.is_empty() || assigned.contains(&text(source, "id")) { continue; }
         by_title.entry((text(source, "research_id"), title)).or_default().push(source);

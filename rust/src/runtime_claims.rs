@@ -66,6 +66,57 @@ pub fn revise_claim(
     core::get_claim(conn, &new_id)
 }
 
+/// Repair the reasoning text without moving the assertion.
+///
+/// A basis that names a claim by id goes stale when that claim is revised: the
+/// prose still reads as if it rests on live evidence while the id it names is
+/// history. Superseding the citing claim would be disproportionate — its
+/// assertion, quote and verdict are untouched — and it would cascade into every
+/// claim that cites *it*, so a citation fix is recorded as an amendment instead.
+pub fn amend_basis(conn: &Connection, reference: &str, basis: &str, reason: &str, actor: &str) -> Result<Value> {
+    let claim = core::get_claim(conn, reference)?;
+    let id = field(&claim, "id");
+    let successor = field(&claim, "superseded_by");
+    if !successor.is_empty() {
+        return Err(EngineError::new(
+            format!("claim {id} is superseded by {successor}"),
+            "only the head of a revision chain asserts anything.",
+            &format!("amend {successor} instead."),
+        ));
+    }
+    let reason = reason.trim();
+    if reason.is_empty() {
+        return Err(EngineError::new("amendment has no reason",
+            "a basis that changes without a stated reason cannot be audited.",
+            "pass --reason naming the stale citation or the correction."));
+    }
+    let cleaned = basis.trim();
+    if cleaned.is_empty() {
+        return Err(EngineError::new("amended basis is empty",
+            "a correction cannot blank the field it fixes.",
+            "pass a non-empty --basis, or leave the record alone."));
+    }
+    let before = field(&claim, "basis");
+    if cleaned == before {
+        return Err(EngineError::new("amendment changes nothing",
+            "the supplied basis already matches the record.",
+            "pass a different basis, or leave the record alone."));
+    }
+    let tx = conn.unchecked_transaction()?;
+    let amendment = crate::db::next_id(&tx, "am")?;
+    let stamp = crate::db::utc_now();
+    tx.execute(
+        "INSERT INTO amendment(id, subject_kind, subject_id, field, before_value, \
+         after_value, reason, actor, at) VALUES (?1,'claim',?2,'basis',?3,?4,?5,?6,?7)",
+        params![amendment, id, before, cleaned, reason, actor, stamp],
+    )?;
+    tx.execute("UPDATE claim SET basis = ?1, updated_at = ?2 WHERE id = ?3",
+        params![cleaned, stamp, id])?;
+    core::record_event(&tx, &field(&claim, "research_id"), "claim.amend-basis", &id, reason, actor)?;
+    tx.commit()?;
+    core::get_claim(conn, &id)
+}
+
 /// Move every edge touching `from` onto `to`, then delete the original edges.
 fn repoint_edges(conn: &Connection, from: &str, to: &str) -> Result<usize> {
     let mut stmt = conn.prepare(
@@ -139,6 +190,31 @@ pub fn merge_claims(conn: &Connection, keep_ref: &str, drop_refs: &[String],
                 "choose a live duplicate from the current revision chain."));
         }
         drops.push(claim);
+    }
+    // A repointed `contradicts` edge would leave the survivor both supporting
+    // and contradicting one question, so the merge is not a de-duplication at
+    // all: two opposite stances are two different assertions.
+    for claim in &drops {
+        let drop_id = field(claim, "id");
+        let conflicts: Vec<String> = conn.prepare(
+            "SELECT d.dst_id FROM edge d JOIN edge k ON k.dst_kind='question' AND k.dst_id=d.dst_id \
+             WHERE d.src_kind='claim' AND d.src_id=?1 AND d.dst_kind='question' \
+             AND k.src_kind='claim' AND k.src_id=?2 AND k.rel <> d.rel \
+             AND ((d.rel='contradicts' AND k.rel IN ('supports','answers')) \
+               OR (d.rel IN ('supports','answers') AND k.rel='contradicts')) \
+             ORDER BY d.dst_id")
+            .map_err(|error| EngineError::new("merge stance check failed", error.to_string(),
+                "inspect the duplicate's question links."))?
+            .query_map(params![drop_id, keep_id], |row| row.get(0))
+            .map_err(|error| EngineError::new("merge stance check failed", error.to_string(),
+                "inspect the duplicate's question links."))?
+            .collect::<std::result::Result<Vec<String>, _>>()?;
+        if let Some(question) = conflicts.first() {
+            return Err(EngineError::new(
+                format!("merging {drop_id} into {keep_id} would make {keep_id} both support and contradict {question}"),
+                "opposite stances on one question are different assertions, and a claim cannot contradict itself.",
+                "keep both claims, or re-link the duplicate's stance before merging."));
+        }
     }
     let tx = conn.unchecked_transaction()?;
     let mut moved = 0usize;

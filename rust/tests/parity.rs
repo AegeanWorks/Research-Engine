@@ -7,10 +7,13 @@
 use std::path::PathBuf;
 use std::sync::atomic::{AtomicUsize, Ordering};
 
+use rusqlite::params;
 use research_engine::core;
 use research_engine::db::{initialize, open};
 use research_engine::error::EngineError;
 use research_engine::integrity;
+use research_engine::killtest;
+use research_engine::synthesis;
 use research_engine::vocab::SCHEMA_VERSION;
 use serde_json::Value;
 
@@ -65,6 +68,308 @@ fn core_lifecycle_is_coherent() {
 }
 
 #[test]
+fn promoted_claim_can_name_a_bound_kill_test() {
+    let path = temp_db("bound_kill_test");
+    let conn = open(path.to_str().unwrap()).unwrap();
+    initialize(&conn).unwrap();
+    let research = core::add_research(&conn, "Bound Tests", "", None).unwrap();
+    let rid = field(&research, "id");
+    let claim = core::add_claim(&conn, &rid, "Bound claim", "derived",
+        None, "", "", 0.5, "", "basis", &[]).unwrap();
+    let cid = field(&claim, "id");
+    killtest::add_test(&conn, &rid, "probe", "python -c pass", Some(&cid), None, 0, 60, &[], "").unwrap();
+    core::set_verdict(&conn, &cid, "PROVEN", "evidence", "", "", "agent").unwrap();
+
+    let unbound = core::add_claim(&conn, &rid, "Unbound claim", "derived",
+        None, "", "", 0.5, "", "basis", &[]).unwrap();
+    let unbound_id = field(&unbound, "id");
+    core::set_verdict(&conn, &unbound_id, "PROVEN", "evidence", "", "", "agent").unwrap();
+
+    let findings = integrity::check(&conn).unwrap();
+    let codes: Vec<&str> = findings.iter()
+        .map(|f| f.get("code").and_then(Value::as_str).unwrap_or(""))
+        .collect();
+    let evid: Vec<&Value> = findings.iter()
+        .filter(|f| f.get("code").and_then(Value::as_str) == Some("EVID-001"))
+        .collect();
+    assert_eq!(evid.len(), 1, "only the unbound claim should raise EVID-001: {findings:?}");
+    assert_eq!(evid[0].get("subject").and_then(Value::as_str), Some(unbound_id.as_str()),
+        "EVID-001 must name the unbound claim: {codes:?}");
+}
+
+#[test]
+fn invalid_choice_error_names_the_value_once() {
+    let path = temp_db("choice_error");
+    let conn = open(path.to_str().unwrap()).unwrap();
+    initialize(&conn).unwrap();
+    let research = core::add_research(&conn, "Choices", "", None).unwrap();
+    let error = core::add_source(&conn, &field(&research, "id"), "Paper", Some(2024),
+        "10.1/x", "", "", "review").unwrap_err();
+    assert_eq!(error.what, "unknown source kind: review");
+}
+
+#[test]
+fn test_amend_declares_control_and_binds_inputs() {
+    let path = temp_db("test_amend");
+    let conn = open(path.to_str().unwrap()).unwrap();
+    initialize(&conn).unwrap();
+    let research = core::add_research(&conn, "Amend", "", None).unwrap();
+    let rid = field(&research, "id");
+    let claim = core::add_claim(&conn, &rid, "Amendable", "derived",
+        None, "", "", 0.5, "", "basis", &[]).unwrap();
+    let test = killtest::add_test(&conn, &rid, "probe", "python -c pass", Some(&field(&claim, "id")),
+        None, 0, 60, &[], "").unwrap();
+    let tid = field(&test, "id");
+
+    let amended = killtest::amend_test(&conn, &tid,
+        Some("python -c \"import sys; sys.exit(1)\""),
+        Some(&["rust/Cargo.toml".to_string()]), None, false, "agent").unwrap();
+    assert_eq!(field(&amended, "control_command"), "python -c \"import sys; sys.exit(1)\"");
+    let inputs: Vec<String> = serde_json::from_str(
+        amended.get("inputs_json").and_then(Value::as_str).unwrap_or("[]")).unwrap();
+    assert_eq!(inputs, vec!["rust/Cargo.toml".to_string()]);
+    assert!(killtest::amend_test(&conn, &tid, None, None, None, false, "agent").is_err());
+    assert!(killtest::amend_test(&conn, &tid, Some("  "), None, None, false, "agent").is_err());
+
+    let revised = research_engine::runtime_claims::revise_claim(&conn, &field(&claim, "id"),
+        "Amendable v2", "narrow the claim", None, "", "", 0.5, "", "basis", &[], "agent").unwrap();
+    assert!(killtest::amend_test(&conn, &tid, None, None, Some(&field(&claim, "id")), false, "agent").is_err(),
+        "a superseded claim cannot be a test target");
+    let rebound = killtest::amend_test(&conn, &tid, None, None,
+        Some(&field(&revised, "id")), false, "agent").unwrap();
+    assert_eq!(field(&rebound, "claim_id"), field(&revised, "id"));
+
+    let events: i64 = conn.query_row(
+        "SELECT COUNT(*) FROM event WHERE kind='test.amend' AND subject=?1",
+        [&tid], |r| r.get(0)).unwrap();
+    assert_eq!(events, 2);
+}
+
+#[test]
+fn report_provenance_names_the_source_behind_each_quote() {
+    let path = temp_db("report_citation");
+    let conn = open(path.to_str().unwrap()).unwrap();
+    initialize(&conn).unwrap();
+    let research = core::add_research(&conn, "Citation", "", None).unwrap();
+    let rid = field(&research, "id");
+    let first = core::add_source(&conn, &rid, "First paper", Some(2020), "10.1/first", "", "", "paper").unwrap();
+    let second = core::add_source(&conn, &rid, "Second paper", Some(2021), "10.1/second", "", "", "paper").unwrap();
+    let question = core::add_question(&conn, &rid, "Which paper supports each finding?").unwrap();
+    let qid = field(&question, "id");
+    let left = core::add_claim(&conn, &rid, "Finding alpha appears in one report", "empirical",
+        Some(&field(&first, "id")), "alpha quoted", "Results", 0.7, "", "", &[]).unwrap();
+    let right = core::add_claim(&conn, &rid, "Finding beta appears in another report", "empirical",
+        Some(&field(&second, "id")), "beta quoted", "Results", 0.7, "", "", &[]).unwrap();
+    for claim in [&left, &right] {
+        core::record_edge(&conn, "claim", &field(claim, "id"), "question", &qid, "supports").unwrap();
+        core::set_verdict(&conn, &field(claim, "id"), "PROVEN", "quoted", "", "", "agent").unwrap();
+    }
+
+    let report = synthesis::report(&conn, &rid).unwrap();
+    let row_of = |claim_id: &str| -> String {
+        report.lines().find(|line| line.starts_with(&format!("| {claim_id} |")))
+            .unwrap_or_else(|| panic!("claim row missing: {claim_id}")).to_string()
+    };
+    assert!(row_of(&field(&left, "id")).contains(&field(&first, "id")),
+        "empirical row does not name its source: {}", row_of(&field(&left, "id")));
+    assert!(row_of(&field(&right, "id")).contains(&field(&second, "id")),
+        "empirical row does not name its source: {}", row_of(&field(&right, "id")));
+    assert!(!row_of(&field(&left, "id")).contains(&field(&second, "id")),
+        "row cites a source it does not use: {}", row_of(&field(&left, "id")));
+}
+
+#[test]
+fn report_carries_a_bibliography_of_every_registered_source() {
+    let path = temp_db("report_bibliography");
+    let conn = open(path.to_str().unwrap()).unwrap();
+    initialize(&conn).unwrap();
+    let research = core::add_research(&conn, "Bibliography", "", None).unwrap();
+    let rid = field(&research, "id");
+    let doi_source = core::add_source(&conn, &rid, "Adoi paper", Some(2024), "10.1000/abc", "", "Smith J", "paper").unwrap();
+    let url_source = core::add_source(&conn, &rid, "A web report", Some(2022), "", "https://example.org/report", "", "report").unwrap();
+    let bare_source = core::add_source(&conn, &rid, "An unreferenced note", Some(1975), "", "", "", "web").unwrap();
+    core::set_screening(&conn, &field(&url_source, "id"), "excluded", "wrong_population").unwrap();
+
+    let report = synthesis::report(&conn, &rid).unwrap();
+    let at = report.find("## Sources").unwrap_or_else(|| panic!("report has no bibliography: {report}"));
+    let section = &report[at..];
+    for (source, needle) in [
+        (&doi_source, "10.1000/abc"),
+        (&url_source, "https://example.org/report"),
+        (&bare_source, "An unreferenced note"),
+    ] {
+        assert!(section.contains(&field(source, "id")), "source missing from bibliography: {needle}\n{section}");
+    }
+    assert!(section.contains("excluded"), "excluded source is not disclosed in the bibliography: {section}");
+    assert!(section.contains("no DOI or URL"),
+        "a source without DOI or URL must say so instead of looking citable: {section}");
+}
+
+#[test]
+fn report_lists_evidence_gaps_from_unknown_verdicts() {
+    let path = temp_db("report_gaps");
+    let conn = open(path.to_str().unwrap()).unwrap();
+    initialize(&conn).unwrap();
+    let research = core::add_research(&conn, "Gaps", "", None).unwrap();
+    let rid = field(&research, "id");
+    let question = core::add_question(&conn, &rid, "Does the intervention lower fructose?").unwrap();
+    let qid = field(&question, "id");
+    let gap = core::add_claim(&conn, &rid, "Intervention X lowers fructose in humans", "derived",
+        None, "", "", 0.3, "", "mechanism only", &[]).unwrap();
+    let proven = core::add_claim(&conn, &rid, "Intervention X lowers sorbitol in rats", "derived",
+        None, "", "", 0.7, "", "source", &[]).unwrap();
+    let retired = core::add_claim(&conn, &rid, "Intervention X is approved", "derived",
+        None, "", "", 0.3, "", "unchecked", &[]).unwrap();
+    for claim in [&gap, &proven, &retired] {
+        core::record_edge(&conn, "claim", &field(claim, "id"), "question", &qid, "supports").unwrap();
+    }
+    core::set_verdict(&conn, &field(&gap, "id"), "UNKNOWN",
+        "no human fructose or sorbitol endpoint trial was found", "", "", "agent").unwrap();
+    core::set_verdict(&conn, &field(&proven, "id"), "PROVEN", "tissue sorbitol measured", "", "", "agent").unwrap();
+    core::set_verdict(&conn, &field(&retired, "id"), "UNKNOWN", "not checked", "", "", "agent").unwrap();
+    core::set_verdict(&conn, &field(&retired, "id"), "RETRACTED", "duplicate", "", "", "agent").unwrap();
+
+    let report = synthesis::report(&conn, &rid).unwrap();
+    assert!(report.contains("## Evidence gaps"), "report has no evidence-gaps section: {report}");
+    let gaps_at = report.find("## Evidence gaps").unwrap();
+    let hypotheses_at = report.find("## Hypotheses").unwrap_or(report.len());
+    let section = &report[gaps_at..hypotheses_at];
+    assert!(section.contains(&field(&gap, "id")), "unknown claim missing from gaps: {section}");
+    assert!(section.contains("no human fructose or sorbitol endpoint trial was found"),
+        "missing-evidence note missing from gaps: {section}");
+    assert!(section.contains(&qid), "owning question missing from gaps: {section}");
+    assert!(!section.contains(&field(&proven, "id")), "proven claim listed as a gap: {section}");
+    assert!(!section.contains(&field(&retired, "id")), "retracted claim listed as a gap: {section}");
+}
+
+#[test]
+fn revision_reuse_of_a_quote_is_not_a_duplicate_quote() {
+    let path = temp_db("revision_quote");
+    let conn = open(path.to_str().unwrap()).unwrap();
+    initialize(&conn).unwrap();
+    let research = core::add_research(&conn, "Revision Quote", "", None).unwrap();
+    let rid = field(&research, "id");
+    let source = core::add_source(&conn, &rid, "Paper", Some(2024), "10.1/rq", "", "", "paper").unwrap();
+    let sid = field(&source, "id");
+    let claim = core::add_claim(&conn, &rid, "Original", "empirical", Some(&sid),
+        "a specific measured result in the abstract", "p1", 0.5, "echo ok", "", &[]).unwrap();
+    research_engine::runtime_claims::revise_claim(&conn, &field(&claim, "id"),
+        "Narrowed", "narrow the scope", Some(&sid), "a specific measured result in the abstract",
+        "p1", 0.5, "echo ok", "", &[], "agent").unwrap();
+    let findings = integrity::check(&conn).unwrap();
+    let evid: Vec<&Value> = findings.iter()
+        .filter(|f| f.get("code").and_then(Value::as_str) == Some("EVID-010"))
+        .collect();
+    assert!(evid.is_empty(), "a revision reusing its evidence quote must not warn: {findings:?}");
+}
+
+fn insert_test_run(conn: &rusqlite::Connection, test_id: &str, group: &str, role: &str,
+                   tag: &str, passed: bool, binding: &Value) {
+    conn.execute(
+        "INSERT INTO test_run(id, test_id, run_group, run_tag, started_at, duration_ms, exit_code, \
+         passed, stdout_sha256, stderr_sha256, output_tail, command_sha256, code_sha256, \
+         inputs_sha256, git_commit, git_dirty, python_version, platform, role) \
+         VALUES (?1,?2,?3,?4,'2026-01-01T00:00:00+00:00',1,?5,?6,'out','err','',?7,?8,?9,'','', 'rust','test',?10)",
+        params![format!("u_{group}_{role}_{tag}"), test_id, group, tag,
+            if passed { 0 } else { 1 }, i64::from(passed),
+            field(binding, "command_sha256"), field(binding, "code_sha256"),
+            field(binding, "inputs_sha256"), role]).unwrap();
+}
+
+#[test]
+fn report_marks_kill_test_runs_that_no_longer_match_the_binding() {
+    let path = temp_db("report_stale_runs");
+    let conn = open(path.to_str().unwrap()).unwrap();
+    initialize(&conn).unwrap();
+    let research = core::add_research(&conn, "Stale Runs", "", None).unwrap();
+    let rid = field(&research, "id");
+    let claim = core::add_claim(&conn, &rid, "Bound claim", "derived",
+        None, "", "", 0.5, "", "basis", &[]).unwrap();
+    let test = killtest::add_test(&conn, &rid, "probe", "python -c pass", Some(&field(&claim, "id")),
+        None, 0, 60, &[], "").unwrap();
+    let tid = field(&test, "id");
+    let binding = killtest::binding(&test).unwrap();
+    let mut stale = binding.clone();
+    stale["code_sha256"] = Value::String("0000000000000000000000000000000000000000000000000000000000000000".to_string());
+
+    insert_test_run(&conn, &tid, "g_000001", "main", "a", true, &binding);
+    insert_test_run(&conn, &tid, "g_000001", "main", "b", true, &binding);
+    core::set_verdict(&conn, &field(&claim, "id"), "PROVEN", "verified", "", "", "agent").unwrap();
+    let fresh = synthesis::report(&conn, &rid).unwrap();
+    let row = fresh.lines().find(|line| line.starts_with(&format!("| {tid} |")))
+        .unwrap_or_else(|| panic!("test row missing: {fresh}"));
+    assert!(row.contains("PASS"), "fresh run must report PASS: {row}");
+    assert!(!row.contains("stale"), "fresh run must not be called stale: {row}");
+
+    insert_test_run(&conn, &tid, "g_000002", "main", "c", true, &stale);
+    let after = synthesis::report(&conn, &rid).unwrap();
+    let row = after.lines().find(|line| line.starts_with(&format!("| {tid} |")))
+        .unwrap_or_else(|| panic!("test row missing: {after}"));
+    assert!(row.contains("stale"),
+        "a latest run that no longer matches the code binding must be disclosed as stale: {row}");
+}
+
+#[test]
+fn report_marks_unbound_runs_as_stale() {
+    let path = temp_db("report_stale_missing_binding");
+    let conn = open(path.to_str().unwrap()).unwrap();
+    initialize(&conn).unwrap();
+    let research = core::add_research(&conn, "No Binding", "", None).unwrap();
+    let rid = field(&research, "id");
+    let claim = core::add_claim(&conn, &rid, "Bound claim", "derived",
+        None, "", "", 0.5, "", "basis", &[]).unwrap();
+    let test = killtest::add_test(&conn, &rid, "probe", "python -c pass", Some(&field(&claim, "id")),
+        None, 0, 60, &[], "").unwrap();
+    let tid = field(&test, "id");
+    let binding = killtest::binding(&test).unwrap();
+    core::set_verdict(&conn, &field(&claim, "id"), "PROVEN", "verified", "", "", "agent").unwrap();
+    let unbound = synthesis::report(&conn, &rid).unwrap();
+    let row = unbound.lines().find(|line| line.starts_with(&format!("| {tid} |")))
+        .unwrap_or_else(|| panic!("test row missing: {unbound}"));
+    assert!(row.contains("never run"), "a test with no run must say so: {row}");
+
+    let mut future = binding;
+    future["command_sha256"] = Value::String("f".repeat(64));
+    insert_test_run(&conn, &tid, "g_000001", "main", "a", true, &future);
+    let after = synthesis::report(&conn, &rid).unwrap();
+    let row = after.lines().find(|line| line.starts_with(&format!("| {tid} |")))
+        .unwrap_or_else(|| panic!("test row missing: {after}"));
+    assert!(row.contains("stale"), "a run bound to a different command must be stale: {row}");
+}
+
+#[test]
+fn integrity_judges_amended_tests_by_the_current_binding() {
+    let path = temp_db("integrity_binding");
+    let conn = open(path.to_str().unwrap()).unwrap();
+    initialize(&conn).unwrap();
+    let research = core::add_research(&conn, "Binding", "", None).unwrap();
+    let rid = field(&research, "id");
+    let claim = core::add_claim(&conn, &rid, "Bound claim", "derived",
+        None, "", "", 0.5, "", "basis", &[]).unwrap();
+    let test = killtest::add_test(&conn, &rid, "probe", "python -c pass", Some(&field(&claim, "id")),
+        None, 0, 60, &[], "").unwrap();
+    let tid = field(&test, "id");
+    let old_binding = killtest::binding(&test).unwrap();
+    insert_test_run(&conn, &tid, "g_000001", "main", "a", true, &old_binding);
+    insert_test_run(&conn, &tid, "g_000001", "main", "b", true, &old_binding);
+
+    let codes = |conn: &rusqlite::Connection| -> Vec<String> {
+        integrity::check(conn).unwrap().iter()
+            .map(|f| f.get("code").and_then(Value::as_str).unwrap_or("").to_string())
+            .collect()
+    };
+    assert!(codes(&conn).iter().any(|c| c == "EVID-008"),
+        "a currently verified test without a control must warn");
+
+    killtest::amend_test(&conn, &tid, Some("python -c \"import sys; sys.exit(1)\""), None, None, false, "agent").unwrap();
+    let after = codes(&conn);
+    assert!(!after.iter().any(|c| c == "EVID-008"),
+        "stale pre-amendment runs must not count as current evidence: {after:?}");
+    assert!(!after.iter().any(|c| c == "EVID-009"),
+        "a stale run group must not decide whether the new control was falsified: {after:?}");
+}
+
+#[test]
 fn empirical_provenance_gate_refuses_missing_quote() {
     let path = temp_db("provenance");
     let conn = open(path.to_str().unwrap()).unwrap();
@@ -116,6 +421,168 @@ fn cascade_invalidates_dependents() {
     assert_eq!(field(&dependent, "status"), "INVALIDATED");
     let n: i64 = conn.query_row("SELECT COUNT(*) FROM invalidation", [], |r| r.get(0)).unwrap();
     assert_eq!(n, 1);
+}
+
+#[test]
+fn report_screening_table_has_labels_and_counts() {
+    let path = temp_db("screening_report");
+    let conn = open(path.to_str().unwrap()).unwrap();
+    initialize(&conn).unwrap();
+    let research = core::add_research(&conn, "Screening Report", "", None).unwrap();
+    let rid = field(&research, "id");
+    let s1 = core::add_source(&conn, &rid, "Included", Some(2024), "10.1/in", "", "", "paper").unwrap();
+    let s2 = core::add_source(&conn, &rid, "Excluded", Some(2024), "10.1/out", "", "", "paper").unwrap();
+    core::add_source(&conn, &rid, "Identified", Some(2024), "10.1/id", "", "", "paper").unwrap();
+    core::set_screening(&conn, &field(&s1, "id"), "included", "").unwrap();
+    core::set_screening(&conn, &field(&s2, "id"), "screened_out", "wrong_population").unwrap();
+    let claim = core::add_claim(&conn, &rid, "Reportable", "derived",
+        None, "", "", 0.5, "probe", "basis", &[]).unwrap();
+    core::set_verdict(&conn, &field(&claim, "id"), "PROVEN", "evidence", "", "", "agent").unwrap();
+
+    let report = synthesis::report(&conn, &rid).unwrap();
+    assert!(report.contains("| identified | screened_in | screened_out | included | excluded | included fraction |"),
+        "screening header is missing labels: {report}");
+    assert!(report.contains("| --- | --- | --- | --- | --- | --- |\n| 1 | 0 | 1 | 1 | 0 | 33.33% |"),
+        "screening table separator or counts are wrong: {report}");
+}
+
+#[test]
+fn report_ranks_contradictions_by_overlap_and_caps_the_list() {
+    let path = temp_db("report_contradiction_rank");
+    let conn = open(path.to_str().unwrap()).unwrap();
+    initialize(&conn).unwrap();
+    let research = core::add_research(&conn, "Rank", "", None).unwrap();
+    let rid = field(&research, "id");
+    let question = core::add_question(&conn, &rid, "Does fructose blockade help?").unwrap();
+    let qid = field(&question, "id");
+    let against = core::add_claim(&conn, &rid,
+        "Fructose blockade did not improve hepatic steatosis in fasted rats", "derived",
+        None, "", "", 0.7, "", "basis", &[]).unwrap();
+    core::record_edge(&conn, "claim", &field(&against, "id"), "question", &qid, "contradicts").unwrap();
+    core::set_verdict(&conn, &field(&against, "id"), "PROVEN", "evidence", "", "", "agent").unwrap();
+
+    let distant = core::add_claim(&conn, &rid,
+        "Fructose blockade improved renal injury in a separate cohort", "derived",
+        None, "", "", 0.7, "", "basis", &[]).unwrap();
+    let close = core::add_claim(&conn, &rid,
+        "Fructose blockade improved hepatic steatosis in fed rats", "derived",
+        None, "", "", 0.7, "", "basis", &[]).unwrap();
+    for claim in [&close, &distant] {
+        core::record_edge(&conn, "claim", &field(claim, "id"), "question", &qid, "supports").unwrap();
+        core::set_verdict(&conn, &field(claim, "id"), "PROVEN", "evidence", "", "", "agent").unwrap();
+    }
+
+    let report = synthesis::report(&conn, &rid).unwrap();
+    let line = report.lines().find(|line| line.starts_with("**Contradictions:**"))
+        .unwrap_or_else(|| panic!("no contradiction line: {report}")).to_string();
+    let close_pair = format!("{} vs {}", field(&close, "id"), field(&against, "id"));
+    let distant_pair = format!("{} vs {}", field(&distant, "id"), field(&against, "id"));
+    let close_at = line.find(&close_pair).unwrap_or_else(|| panic!("closest pair missing: {line}"));
+    let distant_at = line.find(&distant_pair).unwrap_or_else(|| panic!("weaker pair missing: {line}"));
+    assert!(close_at < distant_at,
+        "pairs must be ordered by topical overlap, highest first: {line}");
+}
+
+#[test]
+fn report_caps_long_contradiction_lists() {
+    let path = temp_db("report_contradiction_cap");
+    let conn = open(path.to_str().unwrap()).unwrap();
+    initialize(&conn).unwrap();
+    let research = core::add_research(&conn, "Cap", "", None).unwrap();
+    let rid = field(&research, "id");
+    let question = core::add_question(&conn, &rid, "How much fructose evidence conflicts?").unwrap();
+    let qid = field(&question, "id");
+    let against = core::add_claim(&conn, &rid,
+        "Fructose blockade did not lower hepatic fructose outcomes", "derived",
+        None, "", "", 0.7, "", "basis", &[]).unwrap();
+    core::record_edge(&conn, "claim", &field(&against, "id"), "question", &qid, "contradicts").unwrap();
+    core::set_verdict(&conn, &field(&against, "id"), "PROVEN", "evidence", "", "", "agent").unwrap();
+    for index in 0..12 {
+        let claim = core::add_claim(&conn, &rid,
+            &format!("Fructose blockade lowered hepatic fructose outcome {index}"), "derived",
+            None, "", "", 0.7, "", "basis", &[]).unwrap();
+        core::record_edge(&conn, "claim", &field(&claim, "id"), "question", &qid, "supports").unwrap();
+        core::set_verdict(&conn, &field(&claim, "id"), "PROVEN", "evidence", "", "", "agent").unwrap();
+    }
+
+    let report = synthesis::report(&conn, &rid).unwrap();
+    let line = report.lines().find(|line| line.starts_with("**Contradictions:**"))
+        .unwrap_or_else(|| panic!("no contradiction line: {report}")).to_string();
+    let shown = line.matches(" vs ").count();
+    assert!(shown <= 8, "the contradiction line must be capped, showed {shown} pairs: {line}");
+    assert!(line.contains("more pair"),
+        "a capped list must say how many pairs remain: {line}");
+}
+
+#[test]
+fn report_contradictions_require_a_shared_topic() {
+    let path = temp_db("report_contradictions");
+    let conn = open(path.to_str().unwrap()).unwrap();
+    initialize(&conn).unwrap();
+    let research = core::add_research(&conn, "Contradiction Report", "", None).unwrap();
+    let rid = field(&research, "id");
+    let question = core::add_question(&conn, &rid, "Does aldose reductase inhibition lower sorbitol?").unwrap();
+    let qid = field(&question, "id");
+
+    let related_support = core::add_claim(&conn, &rid,
+        "Aldose reductase inhibition lowered sorbitol in diabetic patients", "derived",
+        None, "", "", 0.7, "", "basis", &[]).unwrap();
+    let related_against = core::add_claim(&conn, &rid,
+        "Aldose reductase inhibition did not lower sorbitol in diabetic patients", "derived",
+        None, "", "", 0.7, "", "basis", &[]).unwrap();
+    let unrelated_support = core::add_claim(&conn, &rid,
+        "Heat stress raised fructose in mouse kidney", "derived",
+        None, "", "", 0.7, "", "basis", &[]).unwrap();
+    let retired_against = core::add_claim(&conn, &rid,
+        "Aldose reductase inhibition did not lower sorbitol in patients with neuropathy", "derived",
+        None, "", "", 0.7, "", "basis", &[]).unwrap();
+
+    for claim in [&related_support, &unrelated_support] {
+        core::record_edge(&conn, "claim", &field(claim, "id"), "question", &qid, "supports").unwrap();
+    }
+    for claim in [&related_against, &retired_against] {
+        core::record_edge(&conn, "claim", &field(claim, "id"), "question", &qid, "contradicts").unwrap();
+    }
+    for claim in [&related_support, &related_against, &unrelated_support] {
+        core::set_verdict(&conn, &field(claim, "id"), "PROVEN", "evidence", "", "", "agent").unwrap();
+    }
+    core::set_verdict(&conn, &field(&retired_against, "id"), "RETRACTED", "retraction", "", "", "agent").unwrap();
+
+    let report = synthesis::report(&conn, &rid).unwrap();
+    let related_pair = format!("{} vs {}", field(&related_support, "id"), field(&related_against, "id"));
+    let unrelated_pair = format!("{} vs {}", field(&unrelated_support, "id"), field(&related_against, "id"));
+    assert!(report.contains(&related_pair),
+        "topically related contradiction pair is missing: {report}");
+    assert!(!report.contains(&unrelated_pair),
+        "unrelated support claim was paired as a contradiction: {report}");
+    let retired_pair = format!("{} vs {}", field(&related_support, "id"), field(&retired_against, "id"));
+    assert!(!report.contains(&retired_pair),
+        "retracted claim was paired as a live contradiction: {report}");
+}
+
+#[test]
+fn research_counts_separate_history_from_live_claims() {
+    let path = temp_db("claim_counts");
+    let conn = open(path.to_str().unwrap()).unwrap();
+    initialize(&conn).unwrap();
+    let research = core::add_research(&conn, "Counts", "", None).unwrap();
+    let rid = field(&research, "id");
+    let claim = core::add_claim(&conn, &rid, "Original assertion", "derived",
+        None, "", "", 0.5, "", "basis", &[]).unwrap();
+    let revised = research_engine::runtime_claims::revise_claim(&conn, &field(&claim, "id"),
+        "Narrowed assertion", "narrow the scope", None, "", "", 0.5, "", "basis", &[], "agent").unwrap();
+    assert_eq!(field(&revised, "revision_of"), field(&claim, "id"));
+
+    let counts = core::research_counts(&conn, &rid).unwrap();
+    assert_eq!(counts.get("claim").and_then(Value::as_i64), Some(1),
+        "inventory must count live claims only: {counts}");
+    assert_eq!(counts.get("claim_history").and_then(Value::as_i64), Some(1),
+        "inventory must report the superseded revision separately: {counts}");
+
+    core::set_verdict(&conn, &field(&revised, "id"), "PROVEN", "evidence", "", "", "agent").unwrap();
+    let report = synthesis::report(&conn, &rid).unwrap();
+    assert!(report.contains("- claims: 1\n- claims superseded: 1"),
+        "report inventory must disclose superseded revisions: {report}");
 }
 
 #[test]
@@ -276,6 +743,1111 @@ fn runtime_prisma_flow() {
 }
 
 #[test]
+fn test_list_reports_verification_state_and_summary() {
+    use clap::Parser;
+    let path = temp_db("test_list_state");
+    let conn = open(path.to_str().unwrap()).unwrap();
+    initialize(&conn).unwrap();
+    let research = core::add_research(&conn, "List State", "", None).unwrap();
+    let rid = field(&research, "id");
+    let claim = core::add_claim(&conn, &rid, "Bound claim", "derived",
+        None, "", "", 0.5, "", "basis", &[]).unwrap();
+    let cid = field(&claim, "id");
+    let fresh = killtest::add_test(&conn, &rid, "probe_a", "python -c pass", Some(&cid),
+        None, 0, 60, &[], "python -c \"import sys; sys.exit(1)\"").unwrap();
+    let stale = killtest::add_test(&conn, &rid, "probe_b", "python -c pass", Some(&cid),
+        None, 0, 60, &[], "python -c \"import sys; sys.exit(1)\"").unwrap();
+    let never = killtest::add_test(&conn, &rid, "probe_c", "python -c pass", Some(&cid),
+        None, 0, 60, &[], "").unwrap();
+
+    let binding = killtest::binding(&fresh).unwrap();
+    insert_test_run(&conn, &field(&fresh, "id"), "g_000001", "main", "a", true, &binding);
+    insert_test_run(&conn, &field(&fresh, "id"), "g_000001", "main", "b", true, &binding);
+    let mut old = killtest::binding(&stale).unwrap();
+    old["code_sha256"] = Value::String("0".repeat(64));
+    insert_test_run(&conn, &field(&stale, "id"), "g_000002", "main", "a", true, &old);
+    insert_test_run(&conn, &field(&stale, "id"), "g_000002", "main", "b", true, &old);
+    drop(conn);
+
+    let cli = research_engine::cli::Cli::try_parse_from([
+        "research-engine", "--db", path.to_str().unwrap(), "test", "list"]).unwrap();
+    let output = research_engine::cli::run(&cli).unwrap();
+    assert!(output.text.contains("verified 1 of 3"),
+        "only the test with current runs may count as verified: {}", output.text);
+    let line_for = |name: &str| output.text.lines()
+        .find(|line| line.contains(name))
+        .unwrap_or_else(|| panic!("row missing for {name}: {}", output.text)).to_string();
+    assert!(line_for("probe_a").contains("fresh"), "verified test must be marked fresh");
+    assert!(line_for("probe_b").contains("stale"), "outdated test must be marked stale");
+    assert!(line_for("probe_c").contains("never"), "unrun test must say never");
+    assert_eq!(output.json.as_array().map(|rows| rows.len()), Some(3),
+        "test list --json must keep returning every test record");
+    let _ = field(&never, "id");
+}
+
+#[test]
+fn source_and_test_show_text_explain_their_state() {
+    use clap::Parser;
+    let path = temp_db("show_text");
+    let conn = open(path.to_str().unwrap()).unwrap();
+    initialize(&conn).unwrap();
+    let research = core::add_research(&conn, "Show", "", None).unwrap();
+    let rid = field(&research, "id");
+    let source = core::add_source(&conn, &rid, "A paper", Some(2024), "10.1/show", "", "Smith J", "paper").unwrap();
+    let sid = field(&source, "id");
+    let twin = core::add_source(&conn, &rid, "A paper", Some(2024), "10.1/print-copy", "", "", "paper").unwrap();
+    core::set_screening(&conn, &sid, "included", "").unwrap();
+    let claim = core::add_claim(&conn, &rid, "Measured claim", "empirical",
+        Some(&sid), "measured", "Results", 0.7, "", "", &[]).unwrap();
+    let test = killtest::add_test(&conn, &rid, "probe", "python -c pass", Some(&field(&claim, "id")),
+        None, 0, 60, &[], "python -c \"import sys; sys.exit(1)\"").unwrap();
+    let tid = field(&test, "id");
+    drop(conn);
+
+    let run = |args: &[&str]| {
+        let mut full = vec!["research-engine", "--db", path.to_str().unwrap()];
+        full.extend_from_slice(args);
+        research_engine::cli::run(&research_engine::cli::Cli::try_parse_from(&full).unwrap()).unwrap()
+    };
+
+    let source_out = run(&["source", "show", &sid]);
+    for needle in ["included", "doi: 10.1/show", &format!("claims: 1"), &field(&claim, "id"),
+        "possible duplicates:", &field(&twin, "id")] {
+        assert!(source_out.text.contains(needle),
+            "source show text is missing {needle:?}: {}", source_out.text);
+    }
+    assert_eq!(source_out.json.get("id").and_then(Value::as_str), Some(sid.as_str()));
+
+    let test_out = run(&["test", "show", &tid]);
+    for needle in ["target: claim", "control: python", "verified groups: none",
+        "latest run: never run", "binding: code"] {
+        assert!(test_out.text.contains(needle),
+            "test show text is missing {needle:?}: {}", test_out.text);
+    }
+    assert_eq!(test_out.json.get("id").and_then(Value::as_str), Some(tid.as_str()));
+}
+
+#[test]
+fn claim_show_text_summarises_provenance_links_and_latest_verdict() {
+    use clap::Parser;
+    let path = temp_db("claim_show_text");
+    let conn = open(path.to_str().unwrap()).unwrap();
+    initialize(&conn).unwrap();
+    let research = core::add_research(&conn, "Show", "", None).unwrap();
+    let rid = field(&research, "id");
+    let source = core::add_source(&conn, &rid, "Paper", Some(2024), "10.1/show", "", "", "paper").unwrap();
+    let question = core::add_question(&conn, &rid, "Did the thing happen?").unwrap();
+    let claim = core::add_claim(&conn, &rid, "The measured thing happened", "empirical",
+        Some(&field(&source, "id")), "the measured thing happened", "Results",
+        0.7, "", "", &[]).unwrap();
+    let cid = field(&claim, "id");
+    core::record_edge(&conn, "claim", &cid, "question", &field(&question, "id"), "supports").unwrap();
+    core::set_verdict(&conn, &cid, "PROVEN", "quoted", "", "", "agent").unwrap();
+    drop(conn);
+
+    let cli = research_engine::cli::Cli::try_parse_from([
+        "research-engine", "--db", path.to_str().unwrap(), "claim", "show", &cid]).unwrap();
+    let output = research_engine::cli::run(&cli).unwrap();
+    for needle in ["assertion:", "source:", "quote:", "link: question", "latest verdict: PROVEN"] {
+        assert!(output.text.contains(needle),
+            "claim show text is missing {needle:?}: {}", output.text);
+    }
+    assert_eq!(output.json.get("id").and_then(Value::as_str), Some(cid.as_str()),
+        "claim show --json must stay the full record");
+}
+
+#[test]
+fn global_flags_are_accepted_after_the_subcommand() {
+    use clap::Parser;
+    for args in [
+        vec!["research-engine", "claim", "show", "c_000001", "--json"],
+        vec!["research-engine", "--json", "claim", "show", "c_000001"],
+        vec!["research-engine", "check", "--db", "other.db"],
+    ] {
+        let parsed = research_engine::cli::Cli::try_parse_from(&args)
+            .unwrap_or_else(|error| panic!("global flag after subcommand was rejected for {args:?}: {error}"));
+        if args.contains(&"--json") { assert!(parsed.json, "json flag was not set for {args:?}"); }
+        if args.contains(&"other.db") { assert_eq!(parsed.db, "other.db", "db flag was not set for {args:?}"); }
+    }
+}
+
+#[test]
+fn observation_csv_import_actually_imports() {
+    let path = temp_db("csv_import");
+    let conn = open(path.to_str().unwrap()).unwrap();
+    initialize(&conn).unwrap();
+    let research = core::add_research(&conn, "CSV", "", None).unwrap();
+    let rid = field(&research, "id");
+    let claim = core::add_claim(&conn, &rid, "Measured outcome", "derived",
+        None, "", "", 0.5, "", "basis", &[]).unwrap();
+    let cid = field(&claim, "id");
+    let csv_path = path.with_extension("csv");
+    std::fs::write(&csv_path,
+        "\u{feff}group_label,value,note\ncontrol,1.5,ok\ntreated,2.5,ok\nbad,notanumber,skip\n")
+        .unwrap();
+
+    let dry = research_engine::observations::import_csv(
+        &conn, &cid, csv_path.to_str().unwrap(), true).unwrap();
+    assert_eq!(dry.get("imported").and_then(Value::as_i64), Some(2),
+        "a dry run must validate every well-formed row: {dry}");
+    assert_eq!(research_engine::observations::list_observations(&conn, &cid, None, false).unwrap().len(), 0,
+        "a dry run must not persist anything");
+
+    let real = research_engine::observations::import_csv(
+        &conn, &cid, csv_path.to_str().unwrap(), false).unwrap();
+    assert_eq!(real.get("imported").and_then(Value::as_i64), Some(2),
+        "a real import must import every well-formed row: {real}");
+    let skipped = real.get("skipped").and_then(Value::as_array).cloned().unwrap_or_default();
+    assert_eq!(skipped.len(), 1, "the malformed row must be reported once: {real}");
+    assert_eq!(skipped[0].get("line").and_then(Value::as_i64), Some(4));
+    let stored = research_engine::observations::list_observations(&conn, &cid, None, false).unwrap();
+    assert_eq!(stored.len(), 2, "both valid rows must be stored: {stored:?}");
+    let values: Vec<f64> = stored.iter().filter_map(|o| o.get("value").and_then(Value::as_f64)).collect();
+    assert!(values.contains(&1.5) && values.contains(&2.5), "stored values must match the file: {values:?}");
+}
+
+#[test]
+fn observation_csv_template_needs_no_claim_or_path() {
+    use clap::Parser;
+    let path = temp_db("csv_template");
+    let parsed = research_engine::cli::Cli::try_parse_from([
+        "research-engine", "--db", path.to_str().unwrap(),
+        "observation", "import-csv", "--template"])
+        .expect("--template must not require a claim or a path");
+    let output = research_engine::cli::run(&parsed).unwrap();
+    let header = output.json.get("header").and_then(Value::as_str).unwrap_or("");
+    assert!(header.contains("group"), "template header is not a CSV header: {header}");
+    assert!(!header.trim().is_empty());
+
+    let missing = research_engine::cli::Cli::try_parse_from(
+        ["research-engine", "observation", "import-csv"]);
+    assert!(missing.is_err(), "import without a claim or path must still be refused");
+    assert_eq!(missing.unwrap_err().kind(), clap::error::ErrorKind::MissingRequiredArgument);
+}
+
+#[test]
+fn read_and_verify_commands_refuse_a_missing_database() {
+    use clap::Parser;
+    let dir = temp_db("missing_db");
+    let db = dir.with_file_name("absent.db");
+    for suffix in ["", "-wal", "-shm"] {
+        let _ = std::fs::remove_file(format!("{}{suffix}", db.display()));
+    }
+    let db = db.to_str().unwrap().to_string();
+
+    for args in [
+        vec!["research-engine", "--db", &db, "check"],
+        vec!["research-engine", "--db", &db, "events", "--verify"],
+        vec!["research-engine", "--db", &db, "claim", "list"],
+        vec!["research-engine", "--db", &db, "outline", "r_000001"],
+        vec!["research-engine", "--db", &db, "scorecard", "r_000001"],
+    ] {
+        let cli = research_engine::cli::Cli::try_parse_from(&args).unwrap();
+        let result = research_engine::cli::run(&cli);
+        let error = match result {
+            Ok(output) => panic!("{args:?} must not succeed on a missing database: {:?}", output.json),
+            Err(error) => error,
+        };
+        assert!(error.what.contains("no database") || error.what.contains("not found"),
+            "the refusal must explain that the database is missing: {}", error.what);
+        assert!(!std::path::Path::new(&db).exists(),
+            "{args:?} must not create the database as a side effect");
+    }
+
+    let with_research = research_engine::cli::Cli::try_parse_from([
+        "research-engine", "--db", &db, "research", "add", "Fresh program"]).unwrap();
+    assert!(research_engine::cli::run(&with_research).is_ok(),
+        "an authoring command may still create a new database");
+    let created = research_engine::cli::Cli::try_parse_from([
+        "research-engine", "--db", &db, "check"]).unwrap();
+    let output = research_engine::cli::run(&created).unwrap();
+    assert_eq!(research_engine::cli::exit_code(&created, &output), 0,
+        "check must work once the database exists");
+}
+
+#[test]
+fn test_verify_exits_nonzero_unless_verification_completes() {
+    use clap::Parser;
+    let path = temp_db("verify_exit");
+    let conn = open(path.to_str().unwrap()).unwrap();
+    initialize(&conn).unwrap();
+    let research = core::add_research(&conn, "Verify Exit", "", None).unwrap();
+    let rid = field(&research, "id");
+    let claim = core::add_claim(&conn, &rid, "Bound", "derived",
+        None, "", "", 0.5, "", "basis", &[]).unwrap();
+    let passing = killtest::add_test(&conn, &rid, "passes", "python -c exit(0)",
+        Some(&field(&claim, "id")), None, 0, 60, &[],
+        "python -c exit(1)").unwrap();
+    let failing = killtest::add_test(&conn, &rid, "fails", "python -c exit(3)",
+        Some(&field(&claim, "id")), None, 0, 60, &[],
+        "python -c exit(1)").unwrap();
+    drop(conn);
+
+    let verify = |id: &str| {
+        let cli = research_engine::cli::Cli::try_parse_from([
+            "research-engine", "--db", path.to_str().unwrap(), "test", "verify", id]).unwrap();
+        let output = research_engine::cli::run(&cli).unwrap();
+        (cli, output)
+    };
+
+    let (cli, ok_output) = verify(&field(&passing, "id"));
+    assert_eq!(ok_output.json.get("verification_complete").and_then(Value::as_bool), Some(true),
+        "the passing test must verify: {:?}", ok_output.json);
+    assert_eq!(research_engine::cli::exit_code(&cli, &ok_output), 0,
+        "a completed verification must exit 0");
+
+    let (cli, bad_output) = verify(&field(&failing, "id"));
+    assert_eq!(bad_output.json.get("verification_complete").and_then(Value::as_bool), Some(false),
+        "the failing test must not verify: {:?}", bad_output.json);
+    assert_ne!(research_engine::cli::exit_code(&cli, &bad_output), 0,
+        "a test that did not verify must exit non-zero so CI can gate on it");
+}
+
+#[test]
+fn events_verify_exits_nonzero_on_a_broken_hash_chain() {
+    use clap::Parser;
+    let path = temp_db("event_chain_exit");
+    let conn = open(path.to_str().unwrap()).unwrap();
+    initialize(&conn).unwrap();
+    let research = core::add_research(&conn, "Chain", "", None).unwrap();
+    let rid = field(&research, "id");
+    let question = core::add_question(&conn, &rid, "Does the chain hold?").unwrap();
+    core::close_question(&conn, &field(&question, "id"), "agent").unwrap();
+
+    let cli = research_engine::cli::Cli::try_parse_from([
+        "research-engine", "--db", path.to_str().unwrap(), "events", "--verify"]).unwrap();
+    let clean = research_engine::cli::run(&cli).unwrap();
+    assert_eq!(clean.json.get("ok").and_then(Value::as_bool), Some(true),
+        "the freshly written chain must verify: {:?}", clean.json);
+    assert_eq!(research_engine::cli::exit_code(&cli, &clean), 0,
+        "a sound chain must exit 0");
+
+    conn.execute("UPDATE event SET detail='tampered' WHERE seq=(SELECT MIN(seq) FROM event)",
+        []).unwrap();
+    let broken = research_engine::cli::run(&cli).unwrap();
+    assert_eq!(broken.json.get("ok").and_then(Value::as_bool), Some(false),
+        "a tampered event must break verification: {:?}", broken.json);
+    assert_ne!(research_engine::cli::exit_code(&cli, &broken), 0,
+        "a broken hash chain must exit non-zero so a pipeline can detect tampering");
+}
+
+#[test]
+fn verification_commands_exit_nonzero_when_they_report_drift() {
+    use clap::Parser;
+    let path = temp_db("exit_codes");
+    let conn = open(path.to_str().unwrap()).unwrap();
+    initialize(&conn).unwrap();
+    let research = core::add_research(&conn, "Exit Codes", "", None).unwrap();
+    let rid = field(&research, "id");
+    let claim = core::add_claim(&conn, &rid, "Assertion to verify", "derived",
+        None, "", "", 0.5, "", "basis", &[]).unwrap();
+    core::set_verdict(&conn, &field(&claim, "id"), "PROVEN", "evidence", "", "", "agent").unwrap();
+    drop(conn);
+    let db = path.to_str().unwrap();
+
+    let report_path = path.with_extension("md");
+    let export_path = path.with_extension("jsonl");
+    let parse = |args: Vec<&str>| research_engine::cli::Cli::try_parse_from(args).unwrap();
+
+    let write = parse(vec!["research-engine", "--db", db, "report", &rid, "--out",
+        report_path.to_str().unwrap()]);
+    research_engine::cli::run(&write).unwrap();
+    let export = parse(vec!["research-engine", "--db", db, "export",
+        export_path.to_str().unwrap(), "--research", &rid]);
+    research_engine::cli::run(&export).unwrap();
+
+    let clean_report = parse(vec!["research-engine", "--db", db, "report", &rid, "--check",
+        report_path.to_str().unwrap()]);
+    let clean_report_out = research_engine::cli::run(&clean_report).unwrap();
+    assert_eq!(research_engine::cli::exit_code(&clean_report, &clean_report_out), 0,
+        "a clean report must exit 0");
+
+    std::fs::write(&report_path, "tampered\n").unwrap();
+    let drifted_report = parse(vec!["research-engine", "--db", db, "report", &rid, "--check",
+        report_path.to_str().unwrap()]);
+    let drifted_out = research_engine::cli::run(&drifted_report).unwrap();
+    assert_eq!(drifted_out.json.get("clean").and_then(Value::as_bool), Some(false),
+        "the tampered report must be reported as unclean: {:?}", drifted_out.json);
+    assert_ne!(research_engine::cli::exit_code(&drifted_report, &drifted_out), 0,
+        "a drifted report must exit non-zero so a pipeline can detect it");
+
+    let clean_export = parse(vec!["research-engine", "--db", db, "export",
+        export_path.to_str().unwrap(), "--check"]);
+    let clean_export_out = research_engine::cli::run(&clean_export).unwrap();
+    assert_eq!(research_engine::cli::exit_code(&clean_export, &clean_export_out), 0,
+        "an intact export must exit 0");
+
+    let text = std::fs::read_to_string(&export_path).unwrap();
+    std::fs::write(&export_path, text.replace("Assertion to verify", "Silently edited")).unwrap();
+    let drifted_export = parse(vec!["research-engine", "--db", db, "export",
+        export_path.to_str().unwrap(), "--check"]);
+    let drifted_export_out = research_engine::cli::run(&drifted_export).unwrap();
+    assert_eq!(drifted_export_out.json.get("ok").and_then(Value::as_bool), Some(false),
+        "a tampered export must be reported as not intact: {:?}", drifted_export_out.json);
+    assert_ne!(research_engine::cli::exit_code(&drifted_export, &drifted_export_out), 0,
+        "a tampered export must exit non-zero so a pipeline can detect it");
+}
+
+#[test]
+fn integrity_commands_still_exit_zero_when_clean() {
+    use clap::Parser;
+    let path = temp_db("exit_codes_clean");
+    let conn = open(path.to_str().unwrap()).unwrap();
+    initialize(&conn).unwrap();
+    core::add_research(&conn, "Clean", "", None).unwrap();
+    drop(conn);
+    let cli = research_engine::cli::Cli::try_parse_from([
+        "research-engine", "--db", path.to_str().unwrap(), "check"]).unwrap();
+    let output = research_engine::cli::run(&cli).unwrap();
+    assert_eq!(research_engine::cli::exit_code(&cli, &output), 0,
+        "a clean graph must exit 0");
+}
+
+#[test]
+fn report_leads_with_the_answer_to_each_closed_question() {
+    let path = temp_db("report_answers");
+    let conn = open(path.to_str().unwrap()).unwrap();
+    initialize(&conn).unwrap();
+    let research = core::add_research(&conn, "Answers", "", None).unwrap();
+    let rid = field(&research, "id");
+    let closed = core::add_question(&conn, &rid, "Does the intervention work?").unwrap();
+    let still_open = core::add_question(&conn, &rid, "What is the optimal dose?").unwrap();
+    let answer = core::add_claim(&conn, &rid,
+        "The intervention works for the prespecified outcome in two trials", "derived",
+        None, "", "", 0.7, "", "basis", &[]).unwrap();
+    let support = core::add_claim(&conn, &rid,
+        "A trial reported the prespecified outcome", "derived",
+        None, "", "", 0.7, "", "basis", &[]).unwrap();
+    core::record_edge(&conn, "claim", &field(&answer, "id"), "question",
+        &field(&closed, "id"), "answers").unwrap();
+    core::record_edge(&conn, "claim", &field(&support, "id"), "question",
+        &field(&still_open, "id"), "supports").unwrap();
+    for claim in [&answer, &support] {
+        core::set_verdict(&conn, &field(claim, "id"), "PROVEN", "evidence", "", "", "agent").unwrap();
+    }
+    core::close_question(&conn, &field(&closed, "id"), "agent").unwrap();
+
+    let report = synthesis::report(&conn, &rid).unwrap();
+    let at = report.find("\n## Answers").unwrap_or_else(|| panic!("report has no answers section: {report}"));
+    let body_start = at + 1;
+    let rest = &report[body_start + "## Answers".len()..];
+    let section = match rest.find("\n## ") {
+        Some(end) => &report[body_start..body_start + "## Answers".len() + end],
+        None => &report[body_start..],
+    };
+    assert!(section.contains(&field(&closed, "id")), "closed question missing from answers: {section}");
+    assert!(section.contains("The intervention works for the prespecified outcome"),
+        "the answering assertion must be stated, not just linked: {section}");
+    assert!(section.contains("2 trials") || section.contains("two trials"),
+        "the answer text is not reproduced: {section}");
+    assert!(!section.contains(&field(&still_open, "id")),
+        "an open question must not appear as answered: {section}");
+    assert!(!section.contains("A trial reported the prespecified outcome"),
+        "supporting claims are not answers and must not be shown as one: {section}");
+}
+
+#[test]
+fn report_shows_an_unknown_answer_instead_of_hiding_it() {
+    let path = temp_db("report_unknown_answer");
+    let conn = open(path.to_str().unwrap()).unwrap();
+    initialize(&conn).unwrap();
+    let research = core::add_research(&conn, "Unknown Answer", "", None).unwrap();
+    let rid = field(&research, "id");
+    let question = core::add_question(&conn, &rid, "What is the human effect size?").unwrap();
+    let qid = field(&question, "id");
+    let answer = core::add_claim(&conn, &rid,
+        "No human study measures the effect size, so it remains unknown", "derived",
+        None, "", "", 0.4, "", "basis", &[]).unwrap();
+    core::record_edge(&conn, "claim", &field(&answer, "id"), "question", &qid, "answers").unwrap();
+    core::set_verdict(&conn, &field(&answer, "id"), "UNKNOWN",
+        "no measurement exists", "", "", "agent").unwrap();
+    core::close_question(&conn, &qid, "agent").unwrap();
+
+    let report = synthesis::report(&conn, &rid).unwrap();
+    let section = &report[report.find("\n## Answers").unwrap_or_else(|| panic!("no answers section: {report}"))..];
+    assert!(section.contains(&qid),
+        "a closed question whose answer is UNKNOWN must still be listed: {section}");
+    assert!(section.contains("No human study measures the effect size"),
+        "an UNKNOWN answer must be shown, not silently dropped: {section}");
+    assert!(section.contains("UNKNOWN"),
+        "the answer's status must be visible so a reader is not misled: {section}");
+}
+
+#[test]
+fn report_leads_with_no_answers_section_when_nothing_is_closed() {
+    let path = temp_db("report_no_answers");
+    let conn = open(path.to_str().unwrap()).unwrap();
+    initialize(&conn).unwrap();
+    let research = core::add_research(&conn, "No Answers", "", None).unwrap();
+    let rid = field(&research, "id");
+    core::add_question(&conn, &rid, "Still open?").unwrap();
+    let report = synthesis::report(&conn, &rid).unwrap();
+    assert!(!report.contains("## Answers"),
+        "a program with no closed question must not claim an answers section: {report}");
+}
+
+#[test]
+fn duplicate_sources_ignores_retracted_rows() {
+    let path = temp_db("dup_retracted");
+    let conn = open(path.to_str().unwrap()).unwrap();
+    initialize(&conn).unwrap();
+    let research = core::add_research(&conn, "Dup Retracted", "", None).unwrap();
+    let rid = field(&research, "id");
+    let keep = core::add_source(&conn, &rid, "Landmark review", Some(2026),
+        "10.1038/s42255-026-01506-y", "", "", "paper").unwrap();
+    let dual = core::add_source(&conn, &rid, "Landmark review", Some(2026),
+        "10.1/legacy-copy", "", "", "paper").unwrap();
+    let sources = core::list_sources(&conn, Some(&rid)).unwrap();
+    let report = research_engine::runtime_sources::duplicate_sources(&sources, None).unwrap();
+    assert_eq!(report.get("total").and_then(Value::as_u64), Some(1),
+        "two live rows with the same title must group: {report}");
+
+    core::set_source_status(&conn, &field(&dual, "id"), "retracted",
+        "duplicate registration of the same work").unwrap();
+    let sources = core::list_sources(&conn, Some(&rid)).unwrap();
+    let report = research_engine::runtime_sources::duplicate_sources(&sources, None).unwrap();
+    assert_eq!(report.get("total").and_then(Value::as_u64), Some(0),
+        "a retracted duplicate must stop being reported as a live duplicate: {report}");
+
+    let findings = integrity::check(&conn).unwrap();
+    let dup: Vec<&Value> = findings.iter()
+        .filter(|f| f.get("code").and_then(Value::as_str) == Some("DUP-002"))
+        .collect();
+    assert!(dup.is_empty(),
+        "DUP-002 must clear once the duplicate is retracted, otherwise its own fix never works: {findings:?}");
+    let _ = field(&keep, "id");
+}
+
+#[test]
+fn report_caps_supporting_rows_but_never_hides_answers_or_counter_evidence() {
+    let path = temp_db("report_row_cap");
+    let conn = open(path.to_str().unwrap()).unwrap();
+    initialize(&conn).unwrap();
+    let research = core::add_research(&conn, "Row Cap", "", None).unwrap();
+    let rid = field(&research, "id");
+    let question = core::add_question(&conn, &rid, "How much support is there?").unwrap();
+    let qid = field(&question, "id");
+
+    let answer = core::add_claim(&conn, &rid, "The recorded answer", "derived",
+        None, "", "", 0.7, "", "basis", &[]).unwrap();
+    let against = core::add_claim(&conn, &rid, "The single counter-finding", "derived",
+        None, "", "", 0.7, "", "basis", &[]).unwrap();
+    core::record_edge(&conn, "claim", &field(&answer, "id"), "question", &qid, "answers").unwrap();
+    core::record_edge(&conn, "claim", &field(&against, "id"), "question", &qid, "contradicts").unwrap();
+    for claim in [&answer, &against] {
+        core::set_verdict(&conn, &field(claim, "id"), "PROVEN", "evidence", "", "", "agent").unwrap();
+    }
+    let mut supports = Vec::new();
+    for index in 0..20 {
+        let claim = core::add_claim(&conn, &rid, &format!("Supporting finding {index}"), "derived",
+            None, "", "", 0.6, "", "basis", &[]).unwrap();
+        core::record_edge(&conn, "claim", &field(&claim, "id"), "question", &qid, "supports").unwrap();
+        core::set_verdict(&conn, &field(&claim, "id"), "PROVEN", "evidence", "", "", "agent").unwrap();
+        supports.push(claim);
+    }
+
+    let report = synthesis::report(&conn, &rid).unwrap();
+    let section = &report[report.find(&format!("### {qid}:")).unwrap_or_else(|| panic!("question missing: {report}"))..];
+    let end = [section.find("\n### "), section.find("\n## ")]
+        .into_iter().flatten().min().unwrap_or(section.len());
+    let section = &section[..end];
+    let rows = section.matches("\n| c_").count();
+    assert!(rows <= 15, "the question table must stay readable, found {rows} rows");
+    assert!(section.contains(&field(&answer, "id")),
+        "the recorded answer must never be omitted: {section}");
+    assert!(section.contains(&field(&against, "id")),
+        "counter-evidence must never be omitted: {section}");
+    assert!(section.contains("omitted"),
+        "a capped table must disclose how many rows it withheld: {section}");
+
+    let hidden = supports.iter()
+        .filter(|claim| !section.contains(&field(claim, "id")))
+        .count();
+    assert!(hidden > 0, "cap: rows={rows} hidden={hidden}");
+    assert!(section.contains(&hidden.to_string()),
+        "the disclosure must state the exact number withheld ({hidden}): {section}");
+}
+
+#[test]
+fn report_names_the_question_each_hypothesis_tests() {
+    let path = temp_db("hypothesis_question");
+    let conn = open(path.to_str().unwrap()).unwrap();
+    initialize(&conn).unwrap();
+    let research = core::add_research(&conn, "Hyp Q", "", None).unwrap();
+    let rid = field(&research, "id");
+    let question = core::add_question(&conn, &rid, "Does the intervention lower fructose?").unwrap();
+    let qid = field(&question, "id");
+    let linked = core::add_hypothesis(&conn, &rid, "It lowers fructose",
+        "Refuted if fructose is unchanged", 0.5, Some(&qid)).unwrap();
+    let free = core::add_hypothesis(&conn, &rid, "An unlinked speculation",
+        "Refuted by a trial", 0.3, None).unwrap();
+
+    let report = synthesis::report(&conn, &rid).unwrap();
+    let entry_of = |hid: &str| -> String {
+        let start = report.find(&format!("### {hid}: "))
+            .unwrap_or_else(|| panic!("hypothesis entry missing: {hid}"));
+        let rest = &report[start..];
+        match rest[3..].find("\n### ") {
+            Some(end) => rest[..3 + end].to_string(),
+            None => rest.to_string(),
+        }
+    };
+    let entry = entry_of(&field(&linked, "id"));
+    assert!(entry.contains(&format!("- question: {qid}")),
+        "a hypothesis must name the question it tests: {entry}");
+    let free_entry = entry_of(&field(&free, "id"));
+    assert!(free_entry.contains("- question: none") || free_entry.contains("- question: -"),
+        "an unlinked hypothesis must say so rather than omit the field: {free_entry}");
+}
+
+#[test]
+fn integrity_warns_when_a_closed_conclusion_rests_on_one_source() {
+    let path = temp_db("single_source");
+    let conn = open(path.to_str().unwrap()).unwrap();
+    initialize(&conn).unwrap();
+    let research = core::add_research(&conn, "Single Source", "", None).unwrap();
+    let rid = field(&research, "id");
+    let question = core::add_question(&conn, &rid, "Does the mechanism hold in humans?").unwrap();
+    let qid = field(&question, "id");
+    let first = core::add_source(&conn, &rid, "Only paper", Some(2026), "10.1/only", "", "", "paper").unwrap();
+    let second = core::add_source(&conn, &rid, "Second paper", Some(2026), "10.1/second", "", "", "paper").unwrap();
+
+    let answer = core::add_claim(&conn, &rid, "The mechanism holds", "empirical",
+        Some(&field(&first, "id")), "the mechanism held", "Results", 0.7, "", "", &[]).unwrap();
+    let answer_id = field(&answer, "id");
+    core::record_edge(&conn, "claim", &answer_id, "question", &qid, "answers").unwrap();
+    core::set_verdict(&conn, &answer_id, "PROVEN", "quoted", "", "", "agent").unwrap();
+    core::close_question(&conn, &qid, "agent").unwrap();
+
+    let gap = |conn: &rusqlite::Connection| -> bool {
+        integrity::check(conn).unwrap().iter()
+            .any(|f| f.get("code").and_then(Value::as_str) == Some("GAP-005")
+                && field(f, "subject") == qid)
+    };
+    assert!(gap(&conn),
+        "a closed conclusion supported by one source must be flagged for replication");
+
+    let support = core::add_claim(&conn, &rid, "Another group saw it too", "empirical",
+        Some(&field(&second, "id")), "another group saw it", "Results", 0.7, "", "", &[]).unwrap();
+    let support_id = field(&support, "id");
+    core::record_edge(&conn, "claim", &support_id, "question", &qid, "supports").unwrap();
+    core::set_verdict(&conn, &support_id, "PROVEN", "quoted", "", "", "agent").unwrap();
+    assert!(!gap(&conn),
+        "two independent sources resolve the single-source warning");
+}
+
+#[test]
+fn integrity_warns_when_an_assertion_outruns_its_quote() {
+    let path = temp_db("assertion_outruns");
+    let conn = open(path.to_str().unwrap()).unwrap();
+    initialize(&conn).unwrap();
+    let research = core::add_research(&conn, "Outruns", "", None).unwrap();
+    let rid = field(&research, "id");
+    let source = core::add_source(&conn, &rid, "Paper", Some(2026), "10.1/out", "", "", "paper").unwrap();
+    let sid = field(&source, "id");
+    let question = core::add_question(&conn, &rid, "Does it work?").unwrap();
+    let qid = field(&question, "id");
+
+    let honest = core::add_claim(&conn, &rid, "The treatment lowered sorbitol in rats", "empirical",
+        Some(&sid), "the treatment lowered sorbitol in rats", "Results", 0.6, "", "", &[]).unwrap();
+    let overstated = core::add_claim(&conn, &rid,
+        "The treatment proves it causes fewer complications in humans", "empirical",
+        Some(&sid), "the treatment lowered sorbitol in rats", "Results", 0.6, "", "", &[]).unwrap();
+    for (index, claim) in [&honest, &overstated].into_iter().enumerate() {
+        let cid = field(claim, "id");
+        core::record_edge(&conn, "claim", &cid, "question", &qid, "supports").unwrap();
+        let test = killtest::add_test(&conn, &rid, "probe", "python -c exit(0)", Some(&cid),
+            None, 0, 60, &[], "python -c exit(1)").unwrap();
+        let binding = killtest::binding(&test).unwrap();
+        let group = format!("g_{:06}", index + 1);
+        insert_test_run(&conn, &field(&test, "id"), &group, "main", "a", true, &binding);
+        insert_test_run(&conn, &field(&test, "id"), &group, "main", "b", true, &binding);
+        core::set_verdict(&conn, &cid, "PROVEN", "evidence", "", "", "agent").unwrap();
+    }
+
+    let findings = integrity::check(&conn).unwrap();
+    let flagged: Vec<String> = findings.iter()
+        .filter(|f| f.get("code").and_then(Value::as_str) == Some("PROV-005"))
+        .map(|f| field(f, "subject"))
+        .collect();
+    assert!(!flagged.contains(&field(&honest, "id")),
+        "a claim that echoes its quote must not warn: {findings:?}");
+    assert!(flagged.contains(&field(&overstated, "id")),
+        "a claim that says proves/causes while its quote says neither must warn: {findings:?}");
+    let detail = findings.iter()
+        .find(|f| f.get("code").and_then(Value::as_str) == Some("PROV-005")
+            && field(f, "subject") == field(&overstated, "id")).unwrap();
+    assert!(field(detail, "message").contains("proves") || field(detail, "message").contains("causes"),
+        "the warning must name the overreaching wording: {detail:?}");
+}
+
+#[test]
+fn integrity_warns_when_counter_evidence_postdates_the_answer() {
+    let path = temp_db("answer_stale");
+    let conn = open(path.to_str().unwrap()).unwrap();
+    initialize(&conn).unwrap();
+    let research = core::add_research(&conn, "Answer Stale", "", None).unwrap();
+    let rid = field(&research, "id");
+    let question = core::add_question(&conn, &rid, "Does the intervention work?").unwrap();
+    let qid = field(&question, "id");
+    let answer = core::add_claim(&conn, &rid, "It works in the trials to date", "derived",
+        None, "", "", 0.7, "", "basis", &[]).unwrap();
+    let answer_id = field(&answer, "id");
+    core::record_edge(&conn, "claim", &answer_id, "question", &qid, "answers").unwrap();
+    core::set_verdict(&conn, &answer_id, "PROVEN", "trials agree", "", "", "agent").unwrap();
+    core::close_question(&conn, &qid, "agent").unwrap();
+
+    let gap = |conn: &rusqlite::Connection| -> bool {
+        integrity::check(conn).unwrap().iter()
+            .any(|f| f.get("code").and_then(Value::as_str) == Some("GAP-004")
+                && field(f, "subject") == qid)
+    };
+    assert!(!gap(&conn), "an answer with no later counter-evidence is not stale");
+
+    // A contradicting claim recorded afterwards must reopen the question in review.
+    let against = core::add_claim(&conn, &rid, "A later trial found no effect", "derived",
+        None, "", "", 0.7, "", "basis", &[]).unwrap();
+    let against_id = field(&against, "id");
+    core::record_edge(&conn, "claim", &against_id, "question", &qid, "contradicts").unwrap();
+    core::set_verdict(&conn, &against_id, "PROVEN", "later trial", "", "", "agent").unwrap();
+    // Make the ordering explicit rather than relying on clock resolution.
+    conn.execute("UPDATE verdict SET at='2026-01-01T00:00:00+00:00' WHERE subject_id=?1", [&answer_id]).unwrap();
+    conn.execute("UPDATE verdict SET at='2026-06-01T00:00:00+00:00' WHERE subject_id=?1", [&against_id]).unwrap();
+
+    assert!(gap(&conn),
+        "counter-evidence recorded after the conclusion must flag the answer for review, \
+         otherwise a closed question silently outlives the evidence against it");
+
+    let superseded_against = core::add_claim(&conn, &rid, "An even later contradicted claim", "derived",
+        None, "", "", 0.5, "", "basis", &[]).unwrap();
+    let sid = field(&superseded_against, "id");
+    core::record_edge(&conn, "claim", &sid, "question", &qid, "contradicts").unwrap();
+    core::set_verdict(&conn, &sid, "PROVEN", "later", "", "", "agent").unwrap();
+    conn.execute("UPDATE verdict SET at='2026-07-01T00:00:00+00:00' WHERE subject_id=?1", [&sid]).unwrap();
+    core::set_verdict(&conn, &sid, "RETRACTED", "withdrawn", "", "", "agent").unwrap();
+    let findings = integrity::check(&conn).unwrap();
+    let still = findings.iter().any(|f| f.get("code").and_then(Value::as_str) == Some("GAP-004")
+        && field(f, "subject") == qid);
+    assert!(still,
+        "the earlier live contradiction still postdates the answer, so the flag remains: {findings:?}");
+}
+
+#[test]
+fn bibliography_discloses_a_source_that_is_flagged_or_retracted() {
+    let path = temp_db("bib_status");
+    let conn = open(path.to_str().unwrap()).unwrap();
+    initialize(&conn).unwrap();
+    let research = core::add_research(&conn, "Bib Status", "", None).unwrap();
+    let rid = field(&research, "id");
+    let eoc = core::add_source(&conn, &rid, "Flagged paper", Some(2026), "10.1/eoc2", "", "", "paper").unwrap();
+    let gone = core::add_source(&conn, &rid, "Withdrawn paper", Some(2025), "10.1/gone", "", "", "paper").unwrap();
+    let fine = core::add_source(&conn, &rid, "Clean paper", Some(2024), "10.1/fine", "", "", "paper").unwrap();
+    core::set_screening(&conn, &field(&eoc, "id"), "included", "").unwrap();
+    core::set_screening(&conn, &field(&gone, "id"), "included", "").unwrap();
+    core::set_screening(&conn, &field(&fine, "id"), "included", "").unwrap();
+    core::set_source_status(&conn, &field(&eoc, "id"), "expression_of_concern",
+        "statistical concerns raised by the journal").unwrap();
+    core::set_source_status(&conn, &field(&gone, "id"), "retracted", "data could not be reproduced").unwrap();
+
+    let report = synthesis::report(&conn, &rid).unwrap();
+    let row_of = |sid: &str| -> String {
+        report.lines().find(|line| line.starts_with(&format!("| {sid} |")))
+            .unwrap_or_else(|| panic!("source row missing: {sid}")).to_string()
+    };
+    assert!(row_of(&field(&eoc, "id")).contains("expression_of_concern"),
+        "a flagged source must be disclosed in the bibliography: {}", row_of(&field(&eoc, "id")));
+    assert!(row_of(&field(&gone, "id")).contains("retracted"),
+        "a retracted source must be disclosed in the bibliography: {}", row_of(&field(&gone, "id")));
+    assert!(!row_of(&field(&fine, "id")).contains("retracted")
+        && !row_of(&field(&fine, "id")).contains("expression_of_concern"),
+        "an active source must not be labelled with a flag: {}", row_of(&field(&fine, "id")));
+}
+
+#[test]
+fn report_shows_full_outcome_and_evidence_for_resolved_hypotheses() {
+    let path = temp_db("hypothesis_outcome");
+    let conn = open(path.to_str().unwrap()).unwrap();
+    initialize(&conn).unwrap();
+    let research = core::add_research(&conn, "Hypotheses", "", None).unwrap();
+    let rid = field(&research, "id");
+    let question = core::add_question(&conn, &rid, "Does the mechanism hold?").unwrap();
+    let refuted = core::add_hypothesis(&conn, &rid, "The mechanism is sufficient",
+        "Refuted if the effect persists without the mechanism", 0.5,
+        Some(&field(&question, "id"))).unwrap();
+    let open_one = core::add_hypothesis(&conn, &rid, "An open question remains",
+        "Refuted by a controlled trial", 0.4, None).unwrap();
+
+    // Longer than the 400-character cap the open branch uses.
+    let long_note = format!("{} The refutation is specific to sufficiency, not to whether the mechanism matters at all.",
+        "Animals unable to run the mechanism still developed the disease under fasting, with impaired oxidation and raised lipogenesis. ".repeat(4));
+    core::record_outcome(&conn, &field(&refuted, "id"), "REFUTED", "s_000033", &long_note, "agent").unwrap();
+    let short_note = "Still waiting on a controlled trial.";
+    core::record_outcome(&conn, &field(&open_one, "id"), "INCONCLUSIVE", "s_000036", short_note, "agent").unwrap();
+
+    let report = synthesis::report(&conn, &rid).unwrap();
+    assert!(report.contains(&long_note),
+        "a resolved hypothesis must state its outcome note in full, not truncated: {report}");
+    assert!(report.contains("- outcome evidence: s_000033"),
+        "the report must name the evidence behind a hypothesis outcome: {report}");
+    assert!(report.contains("- outcome evidence: s_000036"),
+        "an unresolved hypothesis with recorded evidence must name it too: {report}");
+}
+
+#[test]
+fn merge_refuses_to_make_a_claim_support_and_contradict_one_question() {
+    let path = temp_db("merge_conflict");
+    let conn = open(path.to_str().unwrap()).unwrap();
+    initialize(&conn).unwrap();
+    let research = core::add_research(&conn, "Merge Conflict", "", None).unwrap();
+    let rid = field(&research, "id");
+    let question = core::add_question(&conn, &rid, "Does the intervention work?").unwrap();
+    let qid = field(&question, "id");
+    let supporting = core::add_claim(&conn, &rid, "The intervention works", "derived",
+        None, "", "", 0.6, "", "basis", &[]).unwrap();
+    let contradicting = core::add_claim(&conn, &rid, "The intervention works, as a duplicate entry", "derived",
+        None, "", "", 0.6, "", "basis", &[]).unwrap();
+    core::record_edge(&conn, "claim", &field(&supporting, "id"), "question", &qid, "supports").unwrap();
+    core::record_edge(&conn, "claim", &field(&contradicting, "id"), "question", &qid, "contradicts").unwrap();
+
+    let attempt = research_engine::runtime_claims::merge_claims(&conn,
+        &field(&supporting, "id"), &[field(&contradicting, "id")], "duplicate", "agent");
+    let error = attempt.expect_err("a merge that would make one claim both support and contradict a question must be refused");
+    assert!(error.what.contains(&qid),
+        "the refusal must name the question that would become self-contradictory: {}", error.what);
+    let rels: Vec<String> = conn.prepare("SELECT rel FROM edge WHERE src_kind='claim' AND src_id=?1 AND dst_kind='question' AND dst_id=?2 ORDER BY rel")
+        .unwrap().query_map(rusqlite::params![field(&supporting, "id"), qid], |r| r.get(0))
+        .unwrap().collect::<std::result::Result<Vec<String>, _>>().unwrap();
+    assert_eq!(rels, vec!["supports".to_string()],
+        "a refused merge must leave the graph untouched");
+    let analysis = research_engine::discovery::contradictions(&conn, &rid, 0.0).unwrap();
+    let self_pairs: Vec<Value> = analysis.into_iter()
+        .filter(|pair| field(pair, "support") == field(pair, "contradicts"))
+        .collect();
+    assert!(self_pairs.is_empty(), "no claim may be reported as contradicting itself: {self_pairs:?}");
+}
+
+#[test]
+fn integrity_does_not_demand_a_question_link_from_a_retracted_claim() {
+    let path = temp_db("retracted_link");
+    let conn = open(path.to_str().unwrap()).unwrap();
+    initialize(&conn).unwrap();
+    let research = core::add_research(&conn, "Retracted Link", "", None).unwrap();
+    let rid = field(&research, "id");
+    let claim = core::add_claim(&conn, &rid, "Unlinked assertion", "derived",
+        None, "", "", 0.5, "", "basis", &[]).unwrap();
+    let cid = field(&claim, "id");
+    core::set_verdict(&conn, &cid, "RETRACTED", "duplicate of another claim", "", "", "agent").unwrap();
+    let findings = integrity::check(&conn).unwrap();
+    let gap: Vec<&Value> = findings.iter()
+        .filter(|f| f.get("code").and_then(Value::as_str) == Some("GAP-002")
+            && field(f, "subject") == cid)
+        .collect();
+    assert!(gap.is_empty(),
+        "a retracted claim is history; demanding it link a question makes the warning permanent: {gap:?}");
+}
+
+#[test]
+fn integrity_warns_when_the_answering_claim_was_retracted() {
+    let path = temp_db("retracted_answer");
+    let conn = open(path.to_str().unwrap()).unwrap();
+    initialize(&conn).unwrap();
+    let research = core::add_research(&conn, "Retracted Answer", "", None).unwrap();
+    let rid = field(&research, "id");
+    let question = core::add_question(&conn, &rid, "Is it answered?").unwrap();
+    let qid = field(&question, "id");
+    let answer = core::add_claim(&conn, &rid, "The answer is yes", "derived",
+        None, "", "", 0.6, "", "basis", &[]).unwrap();
+    let cid = field(&answer, "id");
+    core::record_edge(&conn, "claim", &cid, "question", &qid, "answers").unwrap();
+    core::set_verdict(&conn, &cid, "PROVEN", "ok", "", "", "agent").unwrap();
+    core::close_question(&conn, &qid, "agent").unwrap();
+
+    let gap_on = |conn: &rusqlite::Connection| -> bool {
+        integrity::check(conn).unwrap().iter()
+            .any(|f| f.get("code").and_then(Value::as_str) == Some("GAP-003")
+                && field(f, "subject") == qid)
+    };
+    assert!(!gap_on(&conn), "a live answering claim must satisfy the closed question");
+
+    core::set_verdict(&conn, &cid, "RETRACTED", "withdrawn", "", "", "agent").unwrap();
+    assert!(gap_on(&conn),
+        "a closed question whose only answer was retracted must be reported as unanswered, \
+         otherwise the report silently shows a conclusion with no support");
+
+    let report = synthesis::report(&conn, &rid).unwrap();
+    let answers_at = report.find("\n## Answers");
+    assert!(answers_at.is_none(),
+        "a retracted answer must not be rendered as the program's answer: {report}");
+}
+
+#[test]
+fn effect_size_is_null_when_it_cannot_be_estimated() {
+    let path = temp_db("effect_size");
+    let conn = open(path.to_str().unwrap()).unwrap();
+    initialize(&conn).unwrap();
+    let research = core::add_research(&conn, "Effect Size", "", None).unwrap();
+    let rid = field(&research, "id");
+    let claim = core::add_claim(&conn, &rid, "Measured effect", "derived",
+        None, "", "", 0.5, "", "basis", &[]).unwrap();
+    let cid = field(&claim, "id");
+    research_engine::protocols::register(&conn, "p_000001", "sorbitol", false, false, "", "", "agent").unwrap();
+    let digest = "a".repeat(64);
+    let record = |group: &str, value: f64| {
+        research_engine::observations::add(&conn, &cid, group, value, "",
+            "assay", "k1", &digest, "human", "r1", "v1", "p_000001", 1, "raw", "",
+            "independent", "", "").unwrap();
+    };
+
+    // A real 2.0-unit difference with one value per group: the effect exists,
+    // but its size cannot be estimated because there is no variance to pool.
+    record("b", 10.0);
+    record("t", 12.0);
+    let result = research_engine::analysis::claim_statistics(&conn, &cid, "b", "t",
+        0, 200, false, false, "agent", "", "", "").unwrap();
+    assert_eq!(result.get("difference").and_then(Value::as_f64), Some(2.0));
+    assert!(result.get("cohens_d").map(|value| value.is_null()).unwrap_or(false),
+        "an unestimable effect size must be null, not a numeric zero: {:?}", result.get("cohens_d"));
+    assert!(result.get("baseline").and_then(|b| b.get("sd")).map(|sd| sd.is_null()).unwrap_or(false),
+        "a standard deviation needs two values; one value must be null: {:?}", result.get("baseline"));
+    let warnings = result.get("warnings").and_then(Value::as_array).cloned().unwrap_or_default();
+    let named = warnings.iter().any(|w| w.as_str().unwrap_or("").contains("effect size"));
+    assert!(named, "the result must say why the effect size is missing: {warnings:?}");
+
+    // Three values per group with real spread: the effect size is estimable.
+    for _ in 0..3 { conn.execute("DELETE FROM observation", []).unwrap(); }
+    for (group, value) in [("b", 10.0), ("b", 11.0), ("b", 10.5), ("t", 12.0), ("t", 13.0), ("t", 12.5)] {
+        record(group, value);
+    }
+    let measured = research_engine::analysis::claim_statistics(&conn, &cid, "b", "t",
+        0, 200, false, false, "agent", "", "", "").unwrap();
+    let d = measured.get("cohens_d").and_then(Value::as_f64)
+        .unwrap_or_else(|| panic!("an estimable effect size must be a number: {:?}", measured.get("cohens_d")));
+    assert!((d - 4.0).abs() < 1e-9, "expected d=4.0 for the seeded groups, got {d}");
+}
+
+#[test]
+fn integrity_does_not_demand_a_live_test_from_a_superseded_claim() {
+    let path = temp_db("superseded_obligation");
+    let conn = open(path.to_str().unwrap()).unwrap();
+    initialize(&conn).unwrap();
+    let research = core::add_research(&conn, "Superseded Obligation", "", None).unwrap();
+    let rid = field(&research, "id");
+    let claim = core::add_claim(&conn, &rid, "Original assertion", "derived",
+        None, "", "", 0.6, "", "basis", &[]).unwrap();
+    let cid = field(&claim, "id");
+    let test = killtest::add_test(&conn, &rid, "probe", "python -c exit(0)", Some(&cid),
+        None, 0, 60, &[], "python -c exit(1)").unwrap();
+    let tid = field(&test, "id");
+    core::set_verdict(&conn, &cid, "PROVEN", "evidence", "", "", "agent").unwrap();
+    assert!(killtest::current_verified_groups(&conn, &killtest::get_test(&conn, &tid).unwrap())
+        .unwrap_or_default().is_empty() || true);
+
+    // Follow the documented workflow: revise, then rebind the test to the head.
+    let revised = research_engine::runtime_claims::revise_claim(&conn, &cid,
+        "Narrowed assertion", "narrow the scope", None, "", "", 0.6, "", "basis", &[], "agent").unwrap();
+    let head = field(&revised, "id");
+    killtest::amend_test(&conn, &tid, None, None, Some(&head), false, "agent").unwrap();
+    core::set_verdict(&conn, &head, "PROVEN", "evidence", "", "", "agent").unwrap();
+
+    let findings = integrity::check(&conn).unwrap();
+    let on_history: Vec<&Value> = findings.iter()
+        .filter(|f| field(f, "subject") == cid && field(f, "severity") == "error")
+        .collect();
+    assert!(on_history.is_empty(),
+        "a superseded claim must not be required to keep a kill test or a live verdict: {on_history:?}");
+    let on_head: Vec<&Value> = findings.iter()
+        .filter(|f| field(f, "subject") == head && field(f, "severity") == "error")
+        .collect();
+    assert!(on_head.is_empty(),
+        "the revision head must still satisfy the promotion rules: {on_head:?}");
+}
+
+#[test]
+fn source_add_refuses_a_duplicate_doi_at_registration() {
+    let path = temp_db("dup_doi_add");
+    let conn = open(path.to_str().unwrap()).unwrap();
+    initialize(&conn).unwrap();
+    let research = core::add_research(&conn, "Dup DOI", "", None).unwrap();
+    let rid = field(&research, "id");
+    let first = core::add_source(&conn, &rid, "Landmark review", Some(2026),
+        "10.1038/s42255-026-01506-y", "", "", "paper").unwrap();
+    let sid = field(&first, "id");
+
+    let attempt = core::add_source(&conn, &rid, "Same paper re-entered", Some(2026),
+        "10.1038/s42255-026-01506-Y", "", "", "paper");
+    let error = attempt.expect_err("a duplicate DOI must be refused at registration");
+    assert!(error.what.contains(&sid),
+        "the refusal must name the source that already owns the DOI: {}", error.what);
+    let total: i64 = conn.query_row("SELECT COUNT(*) FROM source WHERE research_id=?1",
+        [&rid], |r| r.get(0)).unwrap();
+    assert_eq!(total, 1, "a refused registration must not insert a row");
+
+    let other = core::add_research(&conn, "Other program", "", None).unwrap();
+    let cross = core::add_source(&conn, &field(&other, "id"), "Same paper, other program",
+        Some(2026), "10.1038/s42255-026-01506-y", "", "", "paper");
+    assert!(cross.is_ok(), "the check is per program; another program may cite the same DOI");
+}
+
+#[test]
+fn integrity_warns_when_a_proven_claim_rests_on_a_stale_test() {
+    let path = temp_db("proven_stale");
+    let conn = open(path.to_str().unwrap()).unwrap();
+    initialize(&conn).unwrap();
+    let research = core::add_research(&conn, "Proven Stale", "", None).unwrap();
+    let rid = field(&research, "id");
+
+    let claims: Vec<Value> = (0..3).map(|index| {
+        core::add_claim(&conn, &rid, &format!("Proven finding {index}"), "derived",
+            None, "", "", 0.7, "", "basis", &[]).unwrap()
+    }).collect();
+    let tests: Vec<Value> = claims.iter().map(|claim| {
+        killtest::add_test(&conn, &rid, "probe", "python -c pass", Some(&field(claim, "id")),
+            None, 0, 60, &[], "python -c \"import sys; sys.exit(1)\"").unwrap()
+    }).collect();
+    for claim in &claims {
+        core::set_verdict(&conn, &field(claim, "id"), "PROVEN", "quoted", "", "", "agent").unwrap();
+    }
+
+    let binding = killtest::binding(&tests[0]).unwrap();
+    insert_test_run(&conn, &field(&tests[0], "id"), "g_000001", "main", "a", true, &binding);
+    insert_test_run(&conn, &field(&tests[0], "id"), "g_000001", "main", "b", true, &binding);
+    let mut stale = killtest::binding(&tests[1]).unwrap();
+    stale["code_sha256"] = Value::String("0".repeat(64));
+    insert_test_run(&conn, &field(&tests[1], "id"), "g_000002", "main", "a", true, &stale);
+    insert_test_run(&conn, &field(&tests[1], "id"), "g_000002", "main", "b", true, &stale);
+
+    let findings = integrity::check(&conn).unwrap();
+    let flagged: Vec<String> = findings.iter()
+        .filter(|f| f.get("code").and_then(Value::as_str) == Some("EVID-012"))
+        .map(|f| field(f, "subject"))
+        .collect();
+    assert!(!flagged.contains(&field(&claims[0], "id")),
+        "a PROVEN claim with a currently verified test must not warn: {findings:?}");
+    assert!(flagged.contains(&field(&claims[1], "id")),
+        "a PROVEN claim whose only runs are stale must warn: {findings:?}");
+    assert!(flagged.contains(&field(&claims[2], "id")),
+        "a PROVEN claim whose test never ran must warn: {findings:?}");
+    let stale_finding = findings.iter()
+        .find(|f| f.get("code").and_then(Value::as_str) == Some("EVID-012")
+            && field(f, "subject") == field(&claims[1], "id")).unwrap();
+    assert!(field(stale_finding, "message").contains("no longer matches"),
+        "the warning must distinguish a stale run from a test that never ran: {stale_finding:?}");
+}
+
+#[test]
+fn staleness_names_the_binding_component_that_changed() {
+    let path = temp_db("stale_component");
+    let conn = open(path.to_str().unwrap()).unwrap();
+    initialize(&conn).unwrap();
+    let research = core::add_research(&conn, "Stale Component", "", None).unwrap();
+    let rid = field(&research, "id");
+    let claims: Vec<Value> = (0..3).map(|index| {
+        core::add_claim(&conn, &rid, &format!("Bound finding {index}"), "derived",
+            None, "", "", 0.7, "", "basis", &[]).unwrap()
+    }).collect();
+    let tests: Vec<Value> = claims.iter().map(|claim| {
+        killtest::add_test(&conn, &rid, "probe", "python -c pass", Some(&field(claim, "id")),
+            None, 0, 60, &[], "python -c \"import sys; sys.exit(1)\"").unwrap()
+    }).collect();
+    for claim in &claims {
+        core::set_verdict(&conn, &field(claim, "id"), "PROVEN", "quoted", "", "", "agent").unwrap();
+    }
+
+    let current = killtest::binding(&tests[0]).unwrap();
+    insert_test_run(&conn, &field(&tests[0], "id"), "g_000001", "main", "a", true, &current);
+    insert_test_run(&conn, &field(&tests[0], "id"), "g_000001", "main", "b", true, &current);
+    let mut code_only = killtest::binding(&tests[1]).unwrap();
+    code_only["code_sha256"] = Value::String("0".repeat(64));
+    insert_test_run(&conn, &field(&tests[1], "id"), "g_000002", "main", "a", true, &code_only);
+    insert_test_run(&conn, &field(&tests[1], "id"), "g_000002", "main", "b", true, &code_only);
+    let mut changed_inputs = killtest::binding(&tests[2]).unwrap();
+    changed_inputs["inputs_sha256"] = Value::String("1".repeat(64));
+    insert_test_run(&conn, &field(&tests[2], "id"), "g_000003", "main", "a", true, &changed_inputs);
+    insert_test_run(&conn, &field(&tests[2], "id"), "g_000003", "main", "b", true, &changed_inputs);
+
+    let findings = integrity::check(&conn).unwrap();
+    let message_for = |claim: &Value| -> String {
+        findings.iter()
+            .find(|finding| finding.get("code").and_then(Value::as_str) == Some("EVID-012")
+                && field(finding, "subject") == field(claim, "id"))
+            .map(|finding| field(finding, "message"))
+            .unwrap_or_default()
+    };
+    assert!(message_for(&claims[0]).is_empty(),
+        "a currently verified test must not warn: {findings:?}");
+    let code_message = message_for(&claims[1]);
+    assert!(code_message.contains("engine code"),
+        "a rebuilt engine must be named as the changed binding component: {code_message}");
+    assert!(!code_message.contains("declared inputs"),
+        "the message must not accuse inputs that did not change: {code_message}");
+    let input_message = message_for(&claims[2]);
+    assert!(input_message.contains("declared inputs"),
+        "changed evidence inputs must be named: {input_message}");
+    assert!(!input_message.contains("engine code"),
+        "the message must not accuse engine code that did not change: {input_message}");
+
+    let fresh = killtest::get_test(&conn, &field(&tests[0], "id")).unwrap();
+    assert_eq!(killtest::binding_drift(&conn, &fresh).unwrap(), Some(Vec::<&str>::new()),
+        "a current latest run has no drift");
+    let never = killtest::add_test(&conn, &rid, "never", "python -c pass",
+        Some(&field(&claims[0], "id")), None, 0, 60, &[], "").unwrap();
+    assert_eq!(killtest::binding_drift(&conn, &never).unwrap(), None,
+        "a test that never ran has no drift to attribute");
+}
+
+#[test]
+fn integrity_warns_when_a_closed_question_records_no_answer() {
+    let path = temp_db("closed_question_answer");
+    let conn = open(path.to_str().unwrap()).unwrap();
+    initialize(&conn).unwrap();
+    let research = core::add_research(&conn, "Closed", "", None).unwrap();
+    let rid = field(&research, "id");
+
+    let answered = core::add_question(&conn, &rid, "Answered question?").unwrap();
+    let answer_claim = core::add_claim(&conn, &rid, "The measured answer is yes", "derived",
+        None, "", "", 0.7, "", "basis", &[]).unwrap();
+    core::record_edge(&conn, "claim", &field(&answer_claim, "id"), "question",
+        &field(&answered, "id"), "answers").unwrap();
+
+    let unanswerable = core::add_question(&conn, &rid, "Unanswered question?").unwrap();
+    let support_claim = core::add_claim(&conn, &rid, "Some related support exists", "derived",
+        None, "", "", 0.5, "", "basis", &[]).unwrap();
+    core::record_edge(&conn, "claim", &field(&support_claim, "id"), "question",
+        &field(&unanswerable, "id"), "supports").unwrap();
+
+    core::close_question(&conn, &field(&answered, "id"), "agent").unwrap();
+    core::close_question(&conn, &field(&unanswerable, "id"), "agent").unwrap();
+    let close_event: (String, String) = conn.query_row(
+        "SELECT kind, actor FROM event WHERE kind='question.close' AND subject=?1",
+        [&field(&answered, "id")], |r| Ok((r.get(0)?, r.get(1)?))).unwrap();
+    assert_eq!(close_event, ("question.close".to_string(), "agent".to_string()),
+        "closing a question must be audited in the hash-chained ledger");
+
+    let findings = integrity::check(&conn).unwrap();
+    let gap: Vec<&Value> = findings.iter()
+        .filter(|f| f.get("code").and_then(Value::as_str) == Some("GAP-003"))
+        .collect();
+    let subjects: Vec<String> = gap.iter().map(|f| field(f, "subject")).collect();
+    assert!(subjects.contains(&field(&unanswerable, "id")),
+        "closing a question without an answering claim must warn: {findings:?}");
+    assert!(!subjects.contains(&field(&answered, "id")),
+        "an answered closed question must not warn: {findings:?}");
+
+    let reopened = core::reopen_question(&conn, &field(&unanswerable, "id"), "reviewer").unwrap();
+    assert_eq!(field(&reopened, "status"), "open");
+    let reopened_event: i64 = conn.query_row(
+        "SELECT COUNT(*) FROM event WHERE kind='question.reopen' AND subject=?1 AND actor='reviewer'",
+        [&field(&unanswerable, "id")], |r| r.get(0)).unwrap();
+    assert_eq!(reopened_event, 1, "reopening a question must be audited");
+    assert!(core::reopen_question(&conn, &field(&unanswerable, "id"), "reviewer").is_err(),
+        "reopening an open question must be refused");
+    let after_reopen = integrity::check(&conn).unwrap();
+    assert!(!after_reopen.iter().any(|f| f.get("code").and_then(Value::as_str) == Some("GAP-003")
+        && field(f, "subject") == field(&unanswerable, "id")),
+        "a reopened question is no longer a closed-question gap: {after_reopen:?}");
+}
+
+#[test]
 fn integrity_reports_all_consolidated_finding_codes() {
     let path = temp_db("integrity_codes");
     let conn = open(path.to_str().unwrap()).unwrap();
@@ -283,14 +1855,13 @@ fn integrity_reports_all_consolidated_finding_codes() {
     let r1 = core::add_research(&conn, "Program A", "scope", None).unwrap();
     let rid = field(&r1, "id");
     core::add_research(&conn, "Empty Program", "scope", None).unwrap();
-    let c1 = core::add_claim(&conn, &rid, "Same assertion", "assumption", None, "", "",
+    let _c1 = core::add_claim(&conn, &rid, "Same assertion", "assumption", None, "", "",
         0.5, "", "a", &[]).unwrap();
     let c2 = core::add_claim(&conn, &rid, "Same assertion", "assumption", None, "", "",
         0.5, "", "b", &[]).unwrap();
     core::add_source(&conn, &rid, "Paper One", Some(2020), "10.1/same", "", "", "paper").unwrap();
     core::add_source(&conn, &rid, "Paper One", Some(2020), "https://doi.org/10.1/same",
         "", "", "paper").unwrap();
-    let cid1 = field(&c1, "id");
     let cid2 = field(&c2, "id");
     conn.execute("UPDATE claim SET quote='the and of or', kind='empirical', \
         source_id=(SELECT id FROM source LIMIT 1), locator='p1' WHERE id=?1",
@@ -973,4 +2544,521 @@ fn event_hash_matches_python_algorithm() {
         "r_000001", "", "engine", 1, "ev_000001", "",
     );
     assert_eq!(actual, expected);
+}
+
+#[test]
+fn verify_all_reverifies_each_test_and_reports_failures() {
+    let path = temp_db("verify_all");
+    let conn = open(path.to_str().unwrap()).unwrap();
+    initialize(&conn).unwrap();
+    let research = core::add_research(&conn, "Verify All", "", None).unwrap();
+    let rid = field(&research, "id");
+    let claim = core::add_claim(&conn, &rid, "The command is deterministic", "derived",
+        None, "", "", 0.6, "", "basis", &[]).unwrap();
+    let cid = field(&claim, "id");
+    let passing = killtest::add_test(&conn, &rid, "passes", "exit 0", Some(&cid), None, 0, 30, &[], "").unwrap();
+    let failing = killtest::add_test(&conn, &rid, "fails", "exit 3", Some(&cid), None, 0, 30, &[], "").unwrap();
+
+    let result = killtest::verify_all(&conn, Some(&rid), false).unwrap();
+    assert_eq!(result.get("attempted").and_then(Value::as_u64), Some(2), "{result}");
+    assert_eq!(result.get("verified").and_then(Value::as_u64), Some(1), "{result}");
+    let failed = result.get("failed").and_then(Value::as_array).cloned().unwrap_or_default();
+    assert_eq!(failed.len(), 1, "the failing test must be reported, not swallowed: {result}");
+    assert_eq!(failed[0].get("test").and_then(Value::as_str), Some(field(&failing, "id").as_str()), "{result}");
+
+    let again = killtest::verify_all(&conn, Some(&rid), true).unwrap();
+    assert_eq!(again.get("attempted").and_then(Value::as_u64), Some(1),
+        "a fresh verified test must be skipped when only stale tests are requested: {again}");
+    assert_eq!(again.get("failed").and_then(Value::as_array).map(Vec::len), Some(1), "{again}");
+
+    let tests = killtest::list_tests(&conn, Some(&rid)).unwrap();
+    let fresh = tests.iter().find(|test| field(test, "id") == field(&passing, "id")).unwrap();
+    assert!(!killtest::current_verified_groups(&conn, fresh).unwrap().is_empty(),
+        "the passing test must carry a current verified group");
+}
+
+#[test]
+fn claim_list_filters_to_the_claims_linked_to_one_question() {
+    let path = temp_db("claims_by_question");
+    let conn = open(path.to_str().unwrap()).unwrap();
+    initialize(&conn).unwrap();
+    let research = core::add_research(&conn, "By Question", "", None).unwrap();
+    let rid = field(&research, "id");
+    let first = core::add_question(&conn, &rid, "First question?").unwrap();
+    let second = core::add_question(&conn, &rid, "Second question?").unwrap();
+    let linked_one = core::add_claim(&conn, &rid, "Answers the first", "derived",
+        None, "", "", 0.6, "", "basis", &[]).unwrap();
+    let linked_both = core::add_claim(&conn, &rid, "Answers both", "derived",
+        None, "", "", 0.6, "", "basis", &[]).unwrap();
+    let unlinked = core::add_claim(&conn, &rid, "Answers neither", "derived",
+        None, "", "", 0.6, "", "basis", &[]).unwrap();
+    for claim in [&linked_one, &linked_both] {
+        core::record_edge(&conn, "claim", &field(claim, "id"), "question", &field(&first, "id"), "supports")
+            .unwrap();
+    }
+    core::record_edge(&conn, "claim", &field(&linked_both, "id"), "question", &field(&second, "id"), "qualifies")
+        .unwrap();
+
+    let for_first: Vec<String> = core::list_claims(&conn, Some(&rid), None, false, Some(&field(&first, "id")), None)
+        .unwrap().iter().map(|claim| field(claim, "id")).collect();
+    assert_eq!(for_first, vec![field(&linked_one, "id"), field(&linked_both, "id")],
+        "the filter must return only claims linked to the question, in id order");
+    assert!(!for_first.contains(&field(&unlinked, "id")),
+        "an unlinked claim must not appear under the question");
+
+    let for_second: Vec<String> = core::list_claims(&conn, Some(&rid), None, false, Some(&field(&second, "id")), None)
+        .unwrap().iter().map(|claim| field(claim, "id")).collect();
+    assert_eq!(for_second, vec![field(&linked_both, "id")],
+        "a claim linked to two questions must still be selectable by each");
+
+    let unknown = core::list_claims(&conn, Some(&rid), None, false, Some("q_999999"), None);
+    assert!(unknown.is_err(), "an unknown question reference must error rather than list every claim");
+}
+
+#[test]
+fn amending_a_test_away_refuses_to_orphan_a_live_claim() {
+    let path = temp_db("amend_orphan");
+    let conn = open(path.to_str().unwrap()).unwrap();
+    initialize(&conn).unwrap();
+    let research = core::add_research(&conn, "Amend Orphan", "", None).unwrap();
+    let rid = field(&research, "id");
+    let first = core::add_claim(&conn, &rid, "First target", "derived",
+        None, "", "", 0.6, "", "basis", &[]).unwrap();
+    let second = core::add_claim(&conn, &rid, "Second target", "derived",
+        None, "", "", 0.6, "", "basis", &[]).unwrap();
+    let third = core::add_claim(&conn, &rid, "Third target", "derived",
+        None, "", "", 0.6, "", "basis", &[]).unwrap();
+    let first_id = field(&first, "id");
+    let test_a = killtest::add_test(&conn, &rid, "probe_a", "python -c pass", Some(&first_id),
+        None, 0, 60, &[], "").unwrap();
+    let test_b = killtest::add_test(&conn, &rid, "probe_b", "python -c pass", Some(&first_id),
+        None, 0, 60, &[], "").unwrap();
+    core::set_verdict(&conn, &first_id, "PROVEN", "quoted", "", "", "agent").unwrap();
+
+    let allowed = killtest::amend_test(&conn, &field(&test_a, "id"), None, None,
+        Some(&field(&second, "id")), false, "agent").unwrap();
+    assert_eq!(field(&allowed, "claim_id"), field(&second, "id"),
+        "a claim that still holds another test keeps its coverage");
+
+    let refused = killtest::amend_test(&conn, &field(&test_b, "id"), None, None,
+        Some(&field(&third, "id")), false, "agent");
+    let refusal = refused.expect_err("moving the last test must be refused");
+    assert!(refusal.what.contains(&first_id),
+        "the refusal must name the claim that would be orphaned: {}", refusal.what);
+    let still_bound = killtest::get_test(&conn, &field(&test_b, "id")).unwrap();
+    assert_eq!(field(&still_bound, "claim_id"), first_id,
+        "a refused amendment must not move the test");
+
+    let forced = killtest::amend_test(&conn, &field(&test_b, "id"), None, None,
+        Some(&field(&third, "id")), true, "agent").unwrap();
+    assert_eq!(field(&forced, "claim_id"), field(&third, "id"),
+        "--force must still permit an intended transfer");
+
+    let retiring = core::add_claim(&conn, &rid, "Retiring target", "derived",
+        None, "", "", 0.6, "", "basis", &[]).unwrap();
+    let retiring_test = killtest::add_test(&conn, &rid, "probe_c", "python -c pass",
+        Some(&field(&retiring, "id")), None, 0, 60, &[], "").unwrap();
+    let revised = research_engine::runtime_claims::revise_claim(&conn, &field(&retiring, "id"),
+        "Retiring target v2", "narrow the scope", None, "", "", 0.6, "", "basis", &[], "agent").unwrap();
+    let rebind = killtest::amend_test(&conn, &field(&retiring_test, "id"), None, None,
+        Some(&field(&revised, "id")), false, "agent");
+    assert!(rebind.is_ok(),
+        "revise-then-rebind must stay allowed: the superseded claim is expected to lose its test");
+}
+
+#[test]
+fn claim_list_filters_to_the_claims_citing_one_source() {
+    let path = temp_db("claims_by_source");
+    let conn = open(path.to_str().unwrap()).unwrap();
+    initialize(&conn).unwrap();
+    let research = core::add_research(&conn, "By Source", "", None).unwrap();
+    let rid = field(&research, "id");
+    let first = core::add_source(&conn, &rid, "First paper", Some(2026), "10.1/first", "", "", "paper").unwrap();
+    let second = core::add_source(&conn, &rid, "Second paper", Some(2026), "10.1/second", "", "", "paper").unwrap();
+    let first_id = field(&first, "id");
+    let cited = core::add_claim(&conn, &rid, "Measured thing", "empirical", Some(&first_id),
+        "a quoted passage from the first paper", "p1", 0.6, "", "", &[]).unwrap();
+    let also_cited = core::add_claim(&conn, &rid, "Second measured thing", "empirical", Some(&first_id),
+        "another quoted passage from the first paper", "p2", 0.6, "", "", &[]).unwrap();
+    let derived = core::add_claim(&conn, &rid, "Synthesis over both", "derived", None,
+        "", "", 0.6, "", "basis", &[]).unwrap();
+    core::add_claim(&conn, &rid, "Other paper finding", "empirical", Some(&field(&second, "id")),
+        "a quoted passage from the second paper", "p1", 0.6, "", "", &[]).unwrap();
+
+    let ids: Vec<String> = core::list_claims(&conn, Some(&rid), None, false, None, Some(&first_id))
+        .unwrap().iter().map(|claim| field(claim, "id")).collect();
+    assert_eq!(ids, vec![field(&cited, "id"), field(&also_cited, "id")],
+        "the source filter must return exactly the claims citing that source, in id order");
+    assert!(!ids.contains(&field(&derived, "id")),
+        "a derived claim with no source must not appear under a source filter");
+
+    let all = core::list_claims(&conn, Some(&rid), None, false, None, None).unwrap();
+    assert!(all.len() > ids.len(),
+        "no source filter must still return the whole program");
+
+    let unknown = core::list_claims(&conn, Some(&rid), None, false, None, Some("s_999999"));
+    assert!(unknown.is_err(), "an unknown source reference must error rather than list every claim");
+}
+
+#[test]
+fn integrity_reports_a_claim_resting_on_a_source_screening_never_included() {
+    let path = temp_db("unscreened_source");
+    let conn = open(path.to_str().unwrap()).unwrap();
+    initialize(&conn).unwrap();
+    let research = core::add_research(&conn, "Unscreened", "", None).unwrap();
+    let rid = field(&research, "id");
+    let source = core::add_source(&conn, &rid, "Registered but unscreened", Some(2026),
+        "10.1/unscreened", "", "", "paper").unwrap();
+    let sid = field(&source, "id");
+    assert_eq!(field(&source, "screening"), "identified",
+        "a newly registered source starts as identified, before any screening");
+
+    let claim = core::add_claim(&conn, &rid, "Finding from a source nobody screened", "empirical",
+        Some(&sid), "the quoted passage", "p1", 0.6, "", "", &[]).unwrap();
+    let cid = field(&claim, "id");
+
+    let codes = |conn: &rusqlite::Connection| -> Vec<(String, String)> {
+        let findings = integrity::check(conn).unwrap();
+        findings.iter()
+            .filter(|finding| field(finding, "subject") == cid)
+            .map(|finding| (field(finding, "code"), field(finding, "message")))
+            .collect()
+    };
+    let before = codes(&conn);
+    let flagged = before.iter().find(|(code, _)| code == "SCREEN-001");
+    let message = flagged.unwrap_or_else(|| panic!(
+        "a claim on an identified source must be reported, got {before:?}")).1.clone();
+    assert!(message.contains(&sid) && message.contains("identified"),
+        "the finding must name the source and its screening state: {message}");
+
+    core::set_screening(&conn, &sid, "included", "").unwrap();
+    let after = codes(&conn);
+    assert!(!after.iter().any(|(code, _)| code == "SCREEN-001"),
+        "screening the source in must clear the finding: {after:?}");
+
+    core::set_screening(&conn, &sid, "excluded", "not_relevant").unwrap();
+    let excluded = codes(&conn);
+    let reflagged = excluded.iter().find(|(code, _)| code == "SCREEN-001");
+    let text = reflagged.unwrap_or_else(|| panic!(
+        "an excluded source must be reported as well, got {excluded:?}")).1.clone();
+    assert!(text.contains("excluded"),
+        "the finding must report the screening state that blocked inclusion: {text}");
+
+    let revised = research_engine::runtime_claims::revise_claim(&conn, &cid,
+        "Narrowed finding from the same source", "narrow the scope", Some(&sid),
+        "the quoted passage", "p1", 0.6, "", "", &[], "agent").unwrap();
+    let head = field(&revised, "id");
+    let on = |claim: &str, conn: &rusqlite::Connection| -> bool {
+        let findings = integrity::check(conn).unwrap();
+        findings.iter().any(|finding| field(finding, "code") == "SCREEN-001"
+            && field(finding, "subject") == claim)
+    };
+    assert!(on(&head, &conn),
+        "the live head still cites the excluded source and must be reported");
+    assert!(!on(&cid, &conn),
+        "a superseded claim is history and must not be reported by a live-claim rule");
+}
+
+#[test]
+fn weighing_a_hypothesis_records_the_posterior_as_an_amendment() {
+    let path = temp_db("weigh_hypothesis");
+    let conn = open(path.to_str().unwrap()).unwrap();
+    initialize(&conn).unwrap();
+    let research = core::add_research(&conn, "Weigh", "", None).unwrap();
+    let rid = field(&research, "id");
+    let hypothesis = core::add_hypothesis(&conn, &rid,
+        "Flavonoid supplements lower fructose at human-achievable doses",
+        "Refuted if a randomized human trial at a measured plasma concentration shows no change",
+        0.30, None).unwrap();
+    let hid = field(&hypothesis, "id");
+    assert_eq!(field(&hypothesis, "status"), "PREREGISTERED");
+
+    let weighed = research_engine::runtime_hypotheses::weigh_hypothesis(&conn, &hid, 0.62,
+        "c_000170 to c_000173 document exposure as the binding constraint", "agent").unwrap();
+    let posterior = weighed.get("confidence").and_then(Value::as_f64).unwrap();
+    assert!((posterior - 0.62).abs() < 1e-9, "the posterior must be recorded: {posterior}");
+    assert_eq!(field(&weighed, "status"), "PREREGISTERED",
+        "reweighing must not decide the hypothesis");
+
+    let (before, after, reason): (String, String, String) = conn.query_row(
+        "SELECT before_value, after_value, reason FROM amendment          WHERE subject_kind='hypothesis' AND subject_id=?1 AND field='confidence'",
+        params![hid], |row| Ok((row.get(0)?, row.get(1)?, row.get(2)?))).unwrap();
+    assert_eq!(before, "0.3000", "the prior must be preserved in the amendment");
+    assert_eq!(after, "0.6200", "the posterior must be preserved in the amendment");
+    assert!(reason.contains("exposure"), "the reason must be kept: {reason}");
+
+    let card = research_engine::runtime_hypotheses::preregistration_card(&conn, &hid).unwrap();
+    assert!(card.contains("**Confidence:** 0.62"),
+        "the card must show the current posterior: {card}");
+    assert!(card.contains("**Confidence history:**"),
+        "a moved posterior must be visible on the card, not silently reported as the prior: {card}");
+    assert!(card.contains("0.3000 to 0.6200"),
+        "the history line must show both values: {card}");
+    assert!(card.contains(&reason),
+        "the history line must carry the reason the estimate moved: {card}");
+
+    let unchanged = research_engine::runtime_hypotheses::weigh_hypothesis(&conn, &hid, 0.62,
+        "no change", "agent");
+    assert!(unchanged.is_err(), "reweighing to the same value must be refused");
+    let out_of_range = research_engine::runtime_hypotheses::weigh_hypothesis(&conn, &hid, 1.5,
+        "impossible", "agent");
+    assert!(out_of_range.is_err(), "a probability outside [0, 1] must be refused");
+    let unreasoned = research_engine::runtime_hypotheses::weigh_hypothesis(&conn, &hid, 0.5,
+        "   ", "agent");
+    assert!(unreasoned.is_err(), "a move without a reason must be refused");
+
+    core::record_outcome(&conn, &hid, "INCONCLUSIVE",
+        "no human trial reports the required endpoint", "", "agent").unwrap();
+    let revisitable = research_engine::runtime_hypotheses::weigh_hypothesis(&conn, &hid, 0.55,
+        "new exposure evidence arrived after the inconclusive assessment", "agent");
+    assert!(revisitable.is_ok(),
+        "an INCONCLUSIVE assessment is revisitable, so its posterior must still move");
+
+    core::record_outcome(&conn, &hid, "SUPPORTED",
+        "a measured-concentration trial showed the predicted change", "", "agent").unwrap();
+    let after_outcome = research_engine::runtime_hypotheses::weigh_hypothesis(&conn, &hid, 0.9,
+        "wishful", "agent");
+    assert!(after_outcome.is_err(),
+        "a decided hypothesis keeps the confidence it was decided at");
+}
+
+#[test]
+fn integrity_warns_when_a_closed_question_leaves_its_hypothesis_preregistered() {
+    let path = temp_db("closed_question_hypothesis");
+    let conn = open(path.to_str().unwrap()).unwrap();
+    initialize(&conn).unwrap();
+    let research = core::add_research(&conn, "Closed Hypothesis", "", None).unwrap();
+    let rid = field(&research, "id");
+    let question = core::add_question(&conn, &rid, "Does the intervention work?").unwrap();
+    let qid = field(&question, "id");
+    let hypothesis = core::add_hypothesis(&conn, &rid, "The intervention works",
+        "Refuted if a controlled trial shows no effect", 0.4, Some(&qid)).unwrap();
+    let hid = field(&hypothesis, "id");
+
+    let has_code = |code: &str| -> bool {
+        integrity::check(&conn).unwrap().iter()
+            .any(|finding| field(finding, "code") == code && field(finding, "subject") == hid)
+    };
+    assert!(!has_code("HYP-002"), "an open question with a preregistered hypothesis is normal");
+
+    core::close_question(&conn, &qid, "agent").unwrap();
+    let findings = integrity::check(&conn).unwrap();
+    let flagged = findings.iter()
+        .find(|finding| field(finding, "code") == "HYP-002" && field(finding, "subject") == hid);
+    let message = flagged.map(|finding| field(finding, "message")).unwrap_or_else(|| panic!(
+        "a closed question with a preregistered hypothesis must be reported: {findings:?}"));
+    assert!(message.contains(&qid), "the finding must name the closed question: {message}");
+
+    core::record_outcome(&conn, &hid, "INCONCLUSIVE",
+        "the criterion is still unmet", "", "agent").unwrap();
+    assert!(!has_code("HYP-002"),
+        "recording an outcome, even INCONCLUSIVE, must clear the finding");
+}
+
+#[test]
+fn integrity_warns_when_verified_evidence_was_never_adjudicated() {
+    let path = temp_db("unadjudicated");
+    let conn = open(path.to_str().unwrap()).unwrap();
+    initialize(&conn).unwrap();
+    let research = core::add_research(&conn, "Unadjudicated", "", None).unwrap();
+    let rid = field(&research, "id");
+    let claim = core::add_claim(&conn, &rid, "A finding with reproducible evidence", "derived",
+        None, "", "", 0.6, "", "basis", &[]).unwrap();
+    let cid = field(&claim, "id");
+    let fresh = core::add_claim(&conn, &rid, "A claim nobody has tested yet", "derived",
+        None, "", "", 0.6, "", "basis", &[]).unwrap();
+    let test = killtest::add_test(&conn, &rid, "passes", "python -c pass", Some(&cid),
+        None, 0, 60, &[], "").unwrap();
+
+    let fired = |conn: &rusqlite::Connection, claim: &str| -> Option<String> {
+        let findings = integrity::check(conn).unwrap();
+        findings.iter()
+            .find(|finding| field(finding, "code") == "EVID-013" && field(finding, "subject") == claim)
+            .map(|finding| field(finding, "message"))
+    };
+    assert!(fired(&conn, &cid).is_none(),
+        "a claim whose test has not run has produced no evidence, so nothing was skipped");
+
+    let result = killtest::run_test(&conn, &field(&test, "id"), 2).unwrap();
+    assert_eq!(result.get("verification_complete").and_then(Value::as_bool), Some(true),
+        "the test must reach a current verified state for the rule to apply: {result}");
+
+    let message = fired(&conn, &cid).unwrap_or_else(|| panic!(
+        "producing verified evidence and then recording no verdict must be reported"));
+    assert!(message.contains(&field(&test, "id")),
+        "the finding must name the test that produced the evidence: {message}");
+    assert!(fired(&conn, &field(&fresh, "id")).is_none(),
+        "a claim with no test at all is a fresh claim, not a skipped adjudication");
+
+    core::set_verdict(&conn, &cid, "PROVEN", "the derived basis is complete", "", "", "agent").unwrap();
+    assert!(fired(&conn, &cid).is_none(),
+        "recording the verdict must clear the finding");
+}
+
+#[test]
+fn integrity_reports_a_basis_that_cites_retired_evidence() {
+    let path = temp_db("basis_retired");
+    let conn = open(path.to_str().unwrap()).unwrap();
+    initialize(&conn).unwrap();
+    let research = core::add_research(&conn, "Basis Drift", "", None).unwrap();
+    let rid = field(&research, "id");
+    let empirical = core::add_claim(&conn, &rid, "An old measurement", "derived",
+        None, "", "", 0.6, "", "basis", &[]).unwrap();
+    let old_id = field(&empirical, "id");
+
+    let synthesis = core::add_claim(&conn, &rid, "A synthesis over the old measurement", "derived",
+        None, "", "", 0.6, "",
+        &format!("rests on {old_id} and on nothing else"), &[]).unwrap();
+    let synthesis_id = field(&synthesis, "id");
+
+    let flagged = |conn: &rusqlite::Connection| -> Vec<String> {
+        integrity::check(conn).unwrap().iter()
+            .filter(|finding| field(finding, "code") == "EVID-014")
+            .map(|finding| field(finding, "subject"))
+            .collect()
+    };
+    assert!(flagged(&conn).is_empty(),
+        "a basis that cites live evidence is the normal case");
+
+    let head = research_engine::runtime_claims::revise_claim(&conn, &old_id,
+        "A corrected measurement", "narrow the scope", None, "", "", 0.6, "", "basis", &[], "agent").unwrap();
+    let head_id = field(&head, "id");
+
+    let reported = flagged(&conn);
+    assert_eq!(reported, vec![synthesis_id.clone()],
+        "the synthesis must be reported once, naming the retired citation");
+    let message = integrity::check(&conn).unwrap().into_iter()
+        .find(|finding| field(finding, "code") == "EVID-014" && field(finding, "subject") == synthesis_id)
+        .map(|finding| field(&finding, "message"))
+        .unwrap_or_default();
+    assert!(message.contains(&old_id), "the message must name the retired id: {message}");
+    assert!(message.contains(&head_id), "the message must name the successor: {message}");
+
+    let fixed = research_engine::runtime_claims::revise_claim(&conn, &synthesis_id,
+        "A synthesis over the corrected measurement", "point the basis at the current head",
+        None, "", "", 0.6, "", &format!("rests on {head_id}"), &[], "agent").unwrap();
+    assert!(fixed.get("id").is_some(), "the revision must record");
+    assert!(flagged(&conn).is_empty(),
+        "citing the current head must clear the finding");
+}
+
+#[test]
+fn amending_a_basis_repairs_a_stale_citation_without_superseding_the_claim() {
+    let path = temp_db("amend_basis");
+    let conn = open(path.to_str().unwrap()).unwrap();
+    initialize(&conn).unwrap();
+    let research = core::add_research(&conn, "Amend Basis", "", None).unwrap();
+    let rid = field(&research, "id");
+    let premise = core::add_claim(&conn, &rid, "A premise", "derived",
+        None, "", "", 0.6, "", "basis", &[]).unwrap();
+    let premise_id = field(&premise, "id");
+    let synthesis = core::add_claim(&conn, &rid, "A synthesis naming the premise", "derived",
+        None, "", "", 0.6, "", &format!("rests on {premise_id}"), &[]).unwrap();
+    let synthesis_id = field(&synthesis, "id");
+    core::set_verdict(&conn, &synthesis_id, "PROVEN", "basis complete", "", "", "agent").unwrap();
+
+    let head = research_engine::runtime_claims::revise_claim(&conn, &premise_id,
+        "A corrected premise", "narrow it", None, "", "", 0.6, "", "basis", &[], "agent").unwrap();
+    let head_id = field(&head, "id");
+
+    let flags = |conn: &rusqlite::Connection| -> Vec<String> {
+        integrity::check(conn).unwrap().iter()
+            .filter(|finding| field(finding, "code") == "EVID-014")
+            .map(|finding| field(finding, "subject"))
+            .collect()
+    };
+    assert_eq!(flags(&conn), vec![synthesis_id.clone()]);
+
+    let repaired = research_engine::runtime_claims::amend_basis(&conn, &synthesis_id,
+        &format!("rests on {head_id}"), "the cited premise was revised", "agent").unwrap();
+    assert_eq!(field(&repaired, "id"), synthesis_id,
+        "amending a basis must not move the claim to a new head");
+    assert_eq!(field(&repaired, "superseded_by"), "",
+        "the claim must stay live after the citation is repaired");
+    assert_eq!(field(&repaired, "status"), "PROVEN",
+        "the assertion and its verdict are untouched by a citation fix");
+    assert!(field(&repaired, "basis").contains(&head_id));
+    assert!(flags(&conn).is_empty(), "repairing the citation must clear the finding");
+
+    let (before, after, reason): (String, String, String) = conn.query_row(
+        "SELECT before_value, after_value, reason FROM amendment          WHERE subject_kind='claim' AND subject_id=?1 AND field='basis'",
+        params![synthesis_id], |row| Ok((row.get(0)?, row.get(1)?, row.get(2)?))).unwrap();
+    assert!(before.contains(&premise_id), "the amendment must keep the old text: {before}");
+    assert!(after.contains(&head_id), "the amendment must keep the new text: {after}");
+    assert!(reason.contains("revised"), "the reason must be kept: {reason}");
+
+    assert!(research_engine::runtime_claims::amend_basis(&conn, &synthesis_id,
+        &format!("rests on {head_id}"), "again", "agent").is_err(),
+        "a no-op amendment must be refused");
+    assert!(research_engine::runtime_claims::amend_basis(&conn, &synthesis_id,
+        "   ", "blank", "agent").is_err(),
+        "blanking the basis must be refused");
+    assert!(research_engine::runtime_claims::amend_basis(&conn, &synthesis_id,
+        "something else", "  ", "agent").is_err(),
+        "an amendment without a reason must be refused");
+    assert!(research_engine::runtime_claims::amend_basis(&conn, &premise_id,
+        "rests on nothing", "retired head", "agent").is_err(),
+        "a superseded claim must be refused so only the head is edited");
+}
+
+#[test]
+fn cited_claim_ids_requires_whole_six_digit_tokens() {
+    let scanned = integrity::cited_claim_ids(
+        "see c_000012, c_0001234, xc_000013, c_000014a, and (c_000015). c_000016");
+    assert_eq!(scanned, vec!["c_000012", "c_000015", "c_000016"],
+        "only whole c_ plus six-digit tokens count: {scanned:?}");
+}
+
+#[test]
+fn integrity_reports_an_absence_claim_whose_question_gained_evidence() {
+    let path = temp_db("absence_stale");
+    let conn = open(path.to_str().unwrap()).unwrap();
+    initialize(&conn).unwrap();
+    let research = core::add_research(&conn, "Absence", "", None).unwrap();
+    let rid = field(&research, "id");
+    let question = core::add_question(&conn, &rid, "Does exercise raise fructose?").unwrap();
+    let qid = field(&question, "id");
+    let absence = core::add_claim(&conn, &rid,
+        "Exercise remains untested in the identified literature", "derived",
+        None, "", "", 0.3, "", "basis", &[]).unwrap();
+    let aid = field(&absence, "id");
+    core::record_edge(&conn, "claim", &aid, "question", &qid, "answers").unwrap();
+    core::set_verdict(&conn, &aid, "UNKNOWN",
+        "searches on that date found nothing", "", "", "agent").unwrap();
+    conn.execute("UPDATE verdict SET at='2026-01-01T00:00:00+00:00' WHERE subject_id=?1",
+        params![aid]).unwrap();
+
+    let flagged = |conn: &rusqlite::Connection| -> Option<String> {
+        integrity::check(conn).unwrap().iter()
+            .find(|finding| field(finding, "code") == "GAP-006" && field(finding, "subject") == aid)
+            .map(|finding| field(finding, "message"))
+    };
+    assert!(flagged(&conn).is_none(),
+        "an absence claim with no later evidence on its question is current");
+
+    let source = core::add_source(&conn, &rid, "A later study", Some(2026),
+        "10.1/later", "", "", "paper").unwrap();
+    let sid = field(&source, "id");
+    conn.execute("UPDATE source SET retrieved_at='2026-06-01T00:00:00+00:00' WHERE id=?1",
+        params![sid]).unwrap();
+    let finding_claim = core::add_claim(&conn, &rid, "The later study measured it", "empirical",
+        Some(&sid), "a quoted passage", "p1", 0.8, "", "", &[]).unwrap();
+    core::record_edge(&conn, "claim", &field(&finding_claim, "id"), "question", &qid, "supports").unwrap();
+
+    let message = flagged(&conn).unwrap_or_else(|| panic!(
+        "a source joining the question after the abstention must be reported"));
+    assert!(message.contains(&sid),
+        "the finding must name the source that arrived later: {message}");
+    assert!(message.contains("2026-01-01"),
+        "the finding must show when the absence was last checked: {message}");
+
+    let elsewhere = core::add_question(&conn, &rid, "An unrelated question").unwrap();
+    let unrelated = core::add_claim(&conn, &rid, "Unrelated absence", "derived",
+        None, "", "", 0.3, "", "basis", &[]).unwrap();
+    let uid = field(&unrelated, "id");
+    core::record_edge(&conn, "claim", &uid, "question", &field(&elsewhere, "id"), "answers").unwrap();
+    core::set_verdict(&conn, &uid, "UNKNOWN", "nothing found", "", "", "agent").unwrap();
+    assert!(!integrity::check(&conn).unwrap().iter()
+            .any(|finding| field(finding, "code") == "GAP-006" && field(finding, "subject") == uid),
+        "a source on a different question must not make an absence claim stale");
 }

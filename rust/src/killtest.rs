@@ -3,7 +3,7 @@
 use rusqlite::{params, Connection};
 use serde_json::{json, Value};
 
-use crate::core::{get_claim, get_hypothesis, get_research};
+use crate::core::{get_claim, get_hypothesis, get_research, record_event};
 use crate::db::{next_id, utc_now};
 use crate::error::{EngineError, Result};
 use crate::provenance::{self, fingerprint};
@@ -94,6 +94,95 @@ pub fn add_test(
     get_test(conn, &id)
 }
 
+/// Declare or replace the negative control, the bound inputs or the target
+/// claim of an existing test. A control or input change makes previous runs
+/// stale, so the test must be re-verified; a claim rebinding only moves the
+/// target and keeps the command binding.
+pub fn amend_test(
+    conn: &Connection,
+    reference: &str,
+    control: Option<&str>,
+    inputs: Option<&[String]>,
+    claim_ref: Option<&str>,
+    force: bool,
+    actor: &str,
+) -> Result<Value> {
+    let test = get_test(conn, reference)?;
+    let id = field(&test, "id");
+    if control.is_none() && inputs.is_none() && claim_ref.is_none() {
+        return Err(EngineError::new("test amend has nothing to change",
+            "an amendment needs a new negative control, a new input binding or a new target claim.",
+            "pass --control CMD, --input PATH and/or --claim REF."));
+    }
+    let tx = conn.unchecked_transaction()?;
+    let mut changes = Vec::new();
+    if let Some(reference) = claim_ref {
+        let claim = get_claim(conn, reference)?;
+        if !field(&claim, "superseded_by").is_empty() {
+            return Err(EngineError::new(
+                format!("claim {} is superseded by {}", field(&claim, "id"), field(&claim, "superseded_by")),
+                "a test on history cannot produce evidence for the live graph.",
+                "bind the test to the current head.",
+            ));
+        }
+        if field(&claim, "research_id") != field(&test, "research_id") {
+            return Err(EngineError::new("claim belongs to another research program",
+                "tests and targets must share a program.", "bind a claim from the test's program."));
+        }
+        if !force {
+            orphaning_claim(&tx, &test, &claim)?;
+        }
+        tx.execute("UPDATE killtest SET claim_id = ?1 WHERE id = ?2",
+            params![field(&claim, "id"), id])?;
+        changes.push("target claim rebound");
+    }
+    if let Some(control) = control {
+        if control.trim().is_empty() {
+            return Err(EngineError::new("negative control is empty",
+                "a declared control must be runnable and must fail; an empty control re-opens the vacuity gap.",
+                "pass a command that must fail, such as the evidence gate with --negative-control."));
+        }
+        tx.execute("UPDATE killtest SET control_command = ?1 WHERE id = ?2",
+            params![control.trim(), id])?;
+        changes.push("negative control declared");
+    }
+    if let Some(inputs) = inputs {
+        let declared = provenance::resolve_inputs(inputs)?;
+        tx.execute("UPDATE killtest SET inputs_json = ?1 WHERE id = ?2",
+            params![serde_json::to_string(&declared)?, id])?;
+        changes.push("input binding replaced");
+    }
+    record_event(&tx, &field(&test, "research_id"), "test.amend", &id,
+        &changes.join("; "), actor)?;
+    tx.commit()?;
+    get_test(conn, &id)
+}
+
+/// Refuse a rebinding that would leave the test's previous claim with no bound
+/// test at all. A promoted claim keeps its status when its only check moves to
+/// another target, so the loss is silent until the next `check` reports a claim
+/// whose test "never produced a verified run". A superseded or retracted claim is
+/// exempt because it is exactly the revise-then-rebind flow, and a claim that
+/// still holds another test keeps its coverage.
+fn orphaning_claim(conn: &Connection, test: &Value, incoming: &Value) -> Result<()> {
+    let previous = field(test, "claim_id");
+    if previous.is_empty() || previous == field(incoming, "id") { return Ok(()); }
+    let row = query_json(conn,
+        "SELECT status, superseded_by FROM claim WHERE id=?1", params![previous])?
+        .into_iter().next();
+    let row = match row { Some(row) => row, None => return Ok(()) };
+    let retired = field(&row, "status") == "RETRACTED" || !field(&row, "superseded_by").is_empty();
+    if retired { return Ok(()); }
+    let remaining: i64 = conn.query_row(
+        "SELECT COUNT(*) FROM killtest WHERE claim_id=?1 AND id<>?2",
+        params![previous, field(test, "id")], |row| row.get(0))?;
+    if remaining > 0 { return Ok(()); }
+    Err(EngineError::new(
+        format!("moving {} would leave claim {} with no bound test", field(test, "id"), previous),
+        "a live claim keeps its status when its only check is transferred, so the claim would assert more than anything demonstrates.",
+        format!("bind another test to {previous} first, revise the claim so it is superseded, or pass --force if the transfer is intended.")))
+}
+
 /// The identity a run must carry to count as evidence now.
 pub fn binding(test: &Value) -> Result<Value> {
     let declared: Vec<String> = serde_json::from_str(
@@ -144,42 +233,35 @@ fn run_once(command: &str, timeout_seconds: i64) -> RunOutcome {
                 .stdout(Stdio::piped()).stderr(Stdio::piped()).spawn()
         }
     };
-    let mut child = match child {
+    let child = match child {
         Ok(child) => child,
         Err(_) => return RunOutcome {
             exit_code: -1, timed_out: true, duration_ms: started.elapsed().as_millis() as i64,
             stdout: String::new(), stderr: "command could not be spawned".to_string(),
         },
     };
+    let pid = child.id();
+    let (sender, receiver) = std::sync::mpsc::channel();
+    std::thread::spawn(move || {
+        let _ = sender.send(child.wait_with_output());
+    });
     let deadline = Duration::from_secs(timeout_seconds.max(1) as u64);
-    let mut timed_out = false;
-    loop {
-        match child.try_wait() {
-            Ok(Some(_)) => break,
-            Ok(None) if started.elapsed() >= deadline => {
-                timed_out = true;
-                #[cfg(windows)]
-                {
-                    let _ = std::process::Command::new("taskkill")
-                        .args(["/PID", &child.id().to_string(), "/T", "/F"]).output();
-                }
-                #[cfg(not(windows))]
-                {
-                    let _ = child.kill();
-                }
-                let _ = child.wait();
-                break;
+    let (output, timed_out) = match receiver.recv_timeout(deadline) {
+        Ok(output) => (output.ok(), false),
+        Err(_) => {
+            #[cfg(windows)]
+            {
+                let _ = std::process::Command::new("taskkill")
+                    .args(["/PID", &pid.to_string(), "/T", "/F"]).output();
             }
-            Ok(None) => std::thread::sleep(Duration::from_millis(10)),
-            Err(_) => {
-                timed_out = true;
-                let _ = child.kill();
-                let _ = child.wait();
-                break;
+            #[cfg(not(windows))]
+            {
+                let _ = std::process::Command::new("kill")
+                    .args(["-9", &pid.to_string()]).output();
             }
+            (receiver.recv_timeout(Duration::from_secs(5)).ok().and_then(|result| result.ok()), true)
         }
-    }
-    let output = child.wait_with_output().ok();
+    };
     match output {
         Some(output) => RunOutcome {
             exit_code: if timed_out { -1 } else { i64::from(output.status.code().unwrap_or(-1)) },
@@ -323,14 +405,84 @@ pub fn run_test(conn: &Connection, reference: &str, runs: i64) -> Result<Value> 
     }))
 }
 
+/// Verify every test in scope with two agreeing runs and their negative
+/// controls. Re-verifying one test at a time is mechanical when a shared input
+/// changes and invalidates every binding, so the batch reports exactly which
+/// tests failed instead of stopping at the first one.
+pub fn verify_all(conn: &Connection, research_ref: Option<&str>, stale_only: bool) -> Result<Value> {
+    let tests = list_tests(conn, research_ref)?;
+    let mut attempted = Vec::new();
+    let mut verified = Vec::new();
+    let mut failed = Vec::new();
+    for test in &tests {
+        let id = field(test, "id");
+        if stale_only && !current_verified_groups(conn, test)?.is_empty() {
+            continue;
+        }
+        let result = run_test(conn, &id, MIN_BINDING_RUNS)?;
+        let complete = result.get("verification_complete").and_then(Value::as_bool) == Some(true);
+        let entry = json!({
+            "test": id,
+            "run_group": field(&result, "run_group"),
+            "verification_complete": complete,
+        });
+        if complete { verified.push(id.clone()); } else { failed.push(entry.clone()); }
+        attempted.push(entry);
+    }
+    Ok(json!({
+        "research": research_ref.unwrap_or(""),
+        "considered": tests.len(),
+        "attempted": attempted.len(),
+        "verified": verified.len(),
+        "verified_tests": verified,
+        "failed": failed,
+        "results": attempted,
+    }))
+}
+
 /// Currently valid verified groups for a test, newest first.
-pub fn current_verified_groups(conn: &Connection, test: &Value) -> Result<Vec<String>> {
-    let current = binding(test)?;
+pub fn current_verified_groups(conn: &Connection, test: &Value) -> Result<Vec<String>> {    let current = binding(test)?;
     let rows = query_json(conn,
         "SELECT run_group FROM test_run WHERE test_id=?1 AND role='main' AND command_sha256=?2 AND code_sha256=?3 AND inputs_sha256=?4 GROUP BY run_group HAVING COUNT(*)>=2 AND SUM(passed)=COUNT(*) AND COUNT(DISTINCT exit_code||':'||stdout_sha256||':'||stderr_sha256)=1 ORDER BY MAX(id) DESC",
         params![field(test, "id"), field(&current, "command_sha256"),
             field(&current, "code_sha256"), field(&current, "inputs_sha256")])?;
     Ok(rows.iter().map(|r| field(r, "run_group")).collect())
+}
+
+/// Binding components that changed since a test's latest main run, in a fixed
+/// order. `None` means the test never ran; an empty vector means the latest run
+/// still matches its binding, so any remaining staleness is a matter of run
+/// count or outcome rather than a changed binding. Naming the component lets a
+/// reader tell an engine rebuild from changed evidence inputs, instead of
+/// re-reading every run by hand.
+pub fn binding_drift(conn: &Connection, test: &Value) -> Result<Option<Vec<&'static str>>> {
+    let latest = query_json(conn,
+        "SELECT * FROM test_run WHERE test_id=?1 AND role='main' ORDER BY id DESC LIMIT 1",
+        params![field(test, "id")])?.into_iter().next();
+    let latest = match latest { Some(run) => run, None => return Ok(None) };
+    let current = binding(test)?;
+    let mut drift = Vec::new();
+    if field(&latest, "code_sha256") != field(&current, "code_sha256") {
+        drift.push("engine code");
+    }
+    if field(&latest, "command_sha256") != field(&current, "command_sha256") {
+        drift.push("command");
+    }
+    if field(&latest, "inputs_sha256") != field(&current, "inputs_sha256") {
+        drift.push("declared inputs");
+    }
+    Ok(Some(drift))
+}
+
+/// Readable phrase for a drift list: "engine code", "command and declared
+/// inputs", or the generic wording when the parts are somehow unknown.
+pub fn drift_phrase(parts: &[&str]) -> String {
+    match parts {
+        [one] => (*one).to_string(),
+        [first, second] => format!("{first} and {second}"),
+        [first, second, third] => format!("{first}, {second} and {third}"),
+        _ => "engine code, command or declared inputs".to_string(),
+    }
 }
 
 /// The authoritative group is the earliest non-replaceable completed attempt

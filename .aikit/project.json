@@ -1,6 +1,20 @@
 {
-  "schema": 1,
+  "created": "2026-10-27",
+  "gates": {},
+  "has_ui": false,
+  "license_topics": [
+    "source-available",
+    "aegean-science-license",
+    "research",
+    "commercial-license"
+  ],
   "name": "research-engine",
+  "runtime": {
+    "compat_entry": "python -m engine",
+    "entry": "research-engine",
+    "language": "rust"
+  },
+  "schema": 1,
   "test_command": "cd rust && cargo test && cd .. && python -m unittest tests.test_projects_scan",
   "topics": [
     "aikit",
@@ -24,29 +38,6 @@
     "reproducible-research",
     "research-automation"
   ],
-  "gates": {},
-  "ui_required": false,
-  "created": "2026-10-27",
-  "has_ui": false,
-  "ui_kind": "cli",
-  "ui_evidence": [
-    "domains/atlas/cli.py",
-    "domains/atlas/selftest.py",
-    "domains/obezite/backfill.py",
-    "domains/obezite/claim_index.py",
-    "domains/obezite/cokus.py",
-    "domains/obezite/dedup.py",
-    "domains/obezite/sentez.py",
-    "domains/obezite/split.py",
-    "domains/obezite/split_range.py",
-    "domains/pnn/cli.py",
-    "domains/pnn/curate.py",
-    "domains/pnn/mpo.py"
-  ],
-  "ui_checked_at": "2026-11-22",
-  "ui_source": "detected",
-  "topics_source": "ai:kilo:2026-10-27",
-  "topics_reviewed_at": "2026-10-28",
   "topics_choice": [
     "aegeanworks",
     "software",
@@ -78,15 +69,13 @@
     "reproducible-research",
     "open-science"
   ],
-  "license_topics": [
-    "source-available",
-    "aegean-science-license",
-    "research",
-    "commercial-license"
+  "topics_reviewed_at": "2026-10-28",
+  "topics_source": "ai:kilo:2026-10-27",
+  "ui_checked_at": "2026-11-26",
+  "ui_evidence": [
+    "research/endogenous-fructose/check_evidence.py"
   ],
-  "runtime": {
-    "language": "rust",
-    "entry": "research-engine",
-    "compat_entry": "python -m engine"
-  }
+  "ui_kind": "cli",
+  "ui_required": false,
+  "ui_source": "detected"
 }

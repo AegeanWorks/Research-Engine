@@ -42,7 +42,7 @@ fn validate_choice(value: &str, allowed: &[&str], what: &str, fix: &str) -> Resu
         Ok(())
     } else {
         Err(EngineError::new(
-            format!("{what}: {value}"),
+            what.to_string(),
             format!("allowed values are {}.", allowed.join(", ")),
             fix,
         ))
@@ -108,10 +108,18 @@ pub fn list_researches(conn: &Connection) -> Result<Vec<Value>> {
 pub fn research_counts(conn: &Connection, id: &str) -> Result<Value> {
     get_research(conn, id)?;
     let mut out = serde_json::Map::new();
-    for table in ["source", "question", "claim", "hypothesis", "killtest"] {
+    for table in ["source", "question", "hypothesis", "killtest"] {
         let n: i64 = conn.query_row(&format!("SELECT COUNT(*) FROM {table} WHERE research_id = ?1"), params![id], |r| r.get(0))?;
         out.insert(table.to_string(), json!(n));
     }
+    let live: i64 = conn.query_row(
+        "SELECT COUNT(*) FROM claim WHERE research_id = ?1 AND (superseded_by IS NULL OR superseded_by = '')",
+        params![id], |r| r.get(0))?;
+    let history: i64 = conn.query_row(
+        "SELECT COUNT(*) FROM claim WHERE research_id = ?1 AND superseded_by IS NOT NULL AND superseded_by <> ''",
+        params![id], |r| r.get(0))?;
+    out.insert("claim".to_string(), json!(live));
+    out.insert("claim_history".to_string(), json!(history));
     let open: i64 = conn.query_row(
         "SELECT COUNT(*) FROM question WHERE research_id = ?1 AND status = 'open'", params![id], |r| r.get(0))?;
     out.insert("open_questions".to_string(), json!(open));
@@ -156,11 +164,27 @@ pub fn add_source(
         ));
     }
     let tx = conn.unchecked_transaction()?;
+    // A DOI identifies exactly one work, so a second registration inside the
+    // same program is always a duplicate. Catch it here rather than letting
+    // DUP-002 report it later with claims already attached to the copy.
+    let doi = doi.trim();
+    if !doi.is_empty() {
+        let existing: Option<String> = tx.query_row(
+            "SELECT id FROM source WHERE research_id=?1 AND lower(trim(doi))=lower(?2) ORDER BY id LIMIT 1",
+            params![text(&research, "id"), doi], |row| row.get(0)).ok();
+        if let Some(existing) = existing {
+            return Err(EngineError::new(
+                format!("source already registered as {existing} with DOI {doi}"),
+                "a DOI identifies one work, so registering it twice splits its claims and evidence.",
+                format!("use {existing}, or re-point any new claim to it instead of adding a source."),
+            ));
+        }
+    }
     let id = next_id(&tx, "s")?;
     tx.execute(&(
         "INSERT INTO source(id, research_id, kind, title, authors, year, doi, url, retrieved_at)"
             .to_owned() + " VALUES (?1,?2,?3,?4,?5,?6,?7,?8,?9)"),
-        params![id, text(&research, "id"), kind, title, authors.trim(), year, doi.trim(), url.trim(), utc_now()],
+        params![id, text(&research, "id"), kind, title, authors.trim(), year, doi, url.trim(), utc_now()],
     )?;
     tx.commit()?;
     get_source(conn, &id)
@@ -189,13 +213,13 @@ pub fn set_source_status(conn: &Connection, id: &str, status: &str, note: &str) 
 
 pub fn set_screening(conn: &Connection, id: &str, status: &str, reason: &str) -> Result<Value> {
     let status = status.trim().to_lowercase();
-    validate_choice(&status, SCREENING_STATUSES, "unknown screening status",
+    validate_choice(&status, SCREENING_STATUSES, &format!("unknown screening status: {status}"),
         "pass one of the listed statuses with --status.")?;
     let terminal = status == "screened_out" || status == "excluded";
     let mut reason = reason.trim().to_lowercase();
     if terminal && reason.is_empty() { reason = "other".to_string(); }
     if !reason.is_empty() {
-        validate_choice(&reason, SCREENING_REASONS, "unknown exclusion reason",
+        validate_choice(&reason, SCREENING_REASONS, &format!("unknown exclusion reason: {reason}"),
             "pass a reason from the closed taxonomy.")?;
     }
     if !terminal { reason.clear(); }
@@ -245,7 +269,7 @@ pub fn list_questions(conn: &Connection, research_ref: Option<&str>) -> Result<V
     }
 }
 
-pub fn close_question(conn: &Connection, id: &str) -> Result<Value> {
+pub fn close_question(conn: &Connection, id: &str, actor: &str) -> Result<Value> {
     let question = get_question(conn, id)?;
     if text(&question, "status") == "closed" {
         return Err(EngineError::new(
@@ -256,6 +280,25 @@ pub fn close_question(conn: &Connection, id: &str) -> Result<Value> {
     }
     let tx = conn.unchecked_transaction()?;
     tx.execute("UPDATE question SET status = 'closed' WHERE id = ?1", params![id])?;
+    record_event(&tx, &text(&question, "research_id"), "question.close", id,
+        "status open -> closed", actor)?;
+    tx.commit()?;
+    get_question(conn, id)
+}
+
+pub fn reopen_question(conn: &Connection, id: &str, actor: &str) -> Result<Value> {
+    let question = get_question(conn, id)?;
+    if text(&question, "status") == "open" {
+        return Err(EngineError::new(
+            format!("question {id} is already open"),
+            "reopening an open question would add a misleading audit entry.",
+            "inspect the question, or close it instead.",
+        ));
+    }
+    let tx = conn.unchecked_transaction()?;
+    tx.execute("UPDATE question SET status = 'open' WHERE id = ?1", params![id])?;
+    record_event(&tx, &text(&question, "research_id"), "question.reopen", id,
+        "status closed -> open", actor)?;
     tx.commit()?;
     get_question(conn, id)
 }
@@ -418,13 +461,25 @@ pub fn add_claim_in(
     get_claim(conn, &id)
 }
 
-pub fn list_claims(conn: &Connection, research_ref: Option<&str>, status: Option<&str>, history: bool) -> Result<Vec<Value>> {
+pub fn list_claims(conn: &Connection, research_ref: Option<&str>, status: Option<&str>, history: bool,
+                   question_ref: Option<&str>, source_ref: Option<&str>) -> Result<Vec<Value>> {
     let mut sql = String::from("SELECT * FROM claim WHERE 1=1");
     let mut params_vec: Vec<Box<dyn rusqlite::ToSql>> = Vec::new();
     if let Some(reference) = research_ref {
         let research = get_research(conn, reference)?;
         sql.push_str(" AND research_id = ?");
         params_vec.push(Box::new(text(&research, "id")));
+    }
+    if let Some(reference) = question_ref {
+        let question = get_question(conn, reference)?;
+        sql.push_str(" AND id IN (SELECT src_id FROM edge WHERE src_kind='claim' \
+                      AND dst_kind='question' AND dst_id = ?)");
+        params_vec.push(Box::new(text(&question, "id")));
+    }
+    if let Some(reference) = source_ref {
+        let source = get_source(conn, reference)?;
+        sql.push_str(" AND source_id = ?");
+        params_vec.push(Box::new(text(&source, "id")));
     }
     if let Some(status) = status {
         sql.push_str(" AND status = ?");

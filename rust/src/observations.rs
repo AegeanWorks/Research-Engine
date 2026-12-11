@@ -134,16 +134,26 @@ pub fn add(
             "a producer is pinned by a 64-character lowercase hex digest.",
             "pass the digest of the producer, or omit --producer-digest."));
     }
-    let tx = conn.unchecked_transaction()?;
-    let id = next_id(&tx, "ob")?;
-    tx.execute(
-        "INSERT INTO observation(id, research_id, claim_id, group_label, value, note, at, voided, void_reason, instrument_kind, instrument_id, instrument_digest, rater_kind, rater_id, rater_version, protocol_id, sample_size, aggregation, unit, provenance_class, producer_path, producer_digest) VALUES (?1,?2,?3,?4,?5,?6,?7,0,'',?8,?9,?10,?11,?12,?13,?14,?15,?16,?17,?18,?19,?20)",
-        params![id, field(&claim, "research_id"), field(&claim, "id"), label, value, note.trim(),
-            utc_now(), instrument_kind, instrument_id, instrument_digest, rater_kind, rater_id,
-            rater_version, protocol_id, sample_size, aggregation, unit, provenance_class,
-            producer_path, producer_digest],
-    )?;
-    tx.commit()?;
+    let insert = |conn: &Connection| -> Result<Value> {
+        let id = next_id(conn, "ob")?;
+        conn.execute(
+            "INSERT INTO observation(id, research_id, claim_id, group_label, value, note, at, voided, void_reason, instrument_kind, instrument_id, instrument_digest, rater_kind, rater_id, rater_version, protocol_id, sample_size, aggregation, unit, provenance_class, producer_path, producer_digest) VALUES (?1,?2,?3,?4,?5,?6,?7,0,'',?8,?9,?10,?11,?12,?13,?14,?15,?16,?17,?18,?19,?20)",
+            params![id, field(&claim, "research_id"), field(&claim, "id"), label, value, note.trim(),
+                utc_now(), instrument_kind, instrument_id, instrument_digest, rater_kind, rater_id,
+                rater_version, protocol_id, sample_size, aggregation, unit, provenance_class,
+                producer_path, producer_digest],
+        )?;
+        Ok(json!({"id": id}))
+    };
+    // A bulk caller may already hold a transaction; opening another would fail.
+    let id = if conn.is_autocommit() {
+        let tx = conn.unchecked_transaction()?;
+        let inserted = insert(&tx)?;
+        tx.commit()?;
+        field(&inserted, "id")
+    } else {
+        field(&insert(conn)?, "id")
+    };
     get_observation(conn, &id)
 }
 

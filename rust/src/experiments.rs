@@ -269,7 +269,7 @@ fn window_warnings(baseline: &[Value], intervention: &[Value], baseline_days: i6
     if !baseline.is_empty() && !intervention.is_empty() {
         let b: Vec<f64> = baseline.iter().map(|r| r.get("value").and_then(Value::as_f64).unwrap_or(0.0)).collect();
         let t: Vec<f64> = intervention.iter().map(|r| r.get("value").and_then(Value::as_f64).unwrap_or(0.0)).collect();
-        if stats::sample_sd(&b) == 0.0 && stats::sample_sd(&t) == 0.0 {
+        if stats::sample_sd(&b) == Some(0.0) && stats::sample_sd(&t) == Some(0.0) {
             warnings.push("Zero variance in both baseline and intervention data.".to_string());
         }
     }

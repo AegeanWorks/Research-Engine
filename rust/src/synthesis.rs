@@ -1,11 +1,14 @@
 //! Evidence synthesis: graph-derived consensus and generated reports (G-006).
 
+use std::collections::BTreeSet;
+
 use rusqlite::{params, Connection};
 use serde_json::{json, Value};
 
 use crate::core::{get_research, research_counts};
 use crate::error::{EngineError, Result};
 use crate::markdown::{bullet, code, sanitize};
+use crate::runtime_screening::SCREENING_STATUSES;
 use crate::util::query_json;
 
 fn cell(text: &str, width: usize) -> String {
@@ -22,6 +25,7 @@ pub const LIMITS: &[&str] = &[
     "Numeric evidence is current only while its verified run matches the engine code, declared inputs and command.",
     "UNKNOWN records that the evidence is missing; it never counts as support.",
     "A numeric test without a negative control has not shown that it can fail.",
+    "A kill-test run labelled stale no longer matches the engine code, command or inputs; PROVEN verdicts are not auto-downgraded by that change.",
     "Sources are registered explicitly; the engine performs no literature crawling.",
     "Single-writer SQLite; concurrent authorship is out of scope.",
 ];
@@ -103,25 +107,75 @@ fn fmt_g(value: f64, precision: usize) -> String {
 }
 
 fn provenance_cell(_conn: &Connection, row: &Value) -> String {
+    let source = field(row, "source_id");
     if field(row, "kind") == "empirical" {
-        format!("quote at {}", field(row, "locator"))
+        let locator = field(row, "locator");
+        match (source.is_empty(), locator.is_empty()) {
+            (false, false) => format!("{source} quote at {locator}"),
+            (false, true) => format!("{source} quote"),
+            (true, false) => format!("quote at {locator}"),
+            (true, true) => "quote with no source".to_string(),
+        }
     } else if !field(row, "basis").is_empty() {
         field(row, "basis")
-    } else if !field(row, "source_id").is_empty() {
-        format!("source {}", field(row, "source_id"))
+    } else if !source.is_empty() {
+        format!("source {source}")
     } else { "-".to_string() }
     .chars().collect()
 }
 
-fn contradictions(_conn: &Connection, _question_id: &str, stances: &[(String, String, Value)]) -> Vec<(String, String)> {
-    let supports: Vec<String> = stances.iter()
-        .filter(|(_, rel, _)| rel == "supports" || rel == "answers")
-        .map(|(id, _, _)| id.clone()).collect();
-    let against: Vec<String> = stances.iter()
-        .filter(|(_, rel, _)| rel == "contradicts")
-        .map(|(id, _, _)| id.clone()).collect();
-    supports.iter().flat_map(|a| against.iter().map(move |b| (a.clone(), b.clone()))).collect()
+const FUNCTION_WORDS: &[&str] = &[
+    "the", "and", "for", "with", "that", "this", "these", "those", "from", "into", "than",
+    "then", "such", "not", "but", "while", "because", "were", "was", "are", "is", "has",
+    "have", "had", "did", "does", "can", "may", "might", "will", "would", "should", "could",
+    "more", "most", "less", "least", "also", "their", "there", "they", "which", "who", "whom",
+    "what", "when", "where", "how", "its", "our", "his", "her", "she", "he", "all", "any",
+    "both", "each", "few", "some", "only", "own", "same", "too", "very", "just", "about",
+    "over", "under", "after", "before", "during", "between", "through", "against", "above",
+    "below", "been", "being",
+];
+
+fn content_words(text: &str) -> BTreeSet<String> {
+    text.split(|c: char| !(c.is_alphanumeric() || c == '\'' || c == '-'))
+        .map(|word| word.trim_matches(|c: char| c == '\'' || c == '-').to_lowercase())
+        .filter(|word| word.chars().count() >= 3 && !FUNCTION_WORDS.contains(&word.as_str()))
+        .collect()
 }
+
+/// Contradiction pairs ordered by how much the two assertions overlap, so the
+/// most direct conflicts come first. The list is capped when rendered.
+fn contradictions(_conn: &Connection, _question_id: &str, stances: &[(String, String, Value)]) -> Vec<(String, String)> {
+    let live = |row: &Value| {
+        let status = field(row, "status");
+        field(row, "superseded_by").is_empty() && status != "RETRACTED" && status != "INVALIDATED"
+    };
+    let supports: Vec<&(String, String, Value)> = stances.iter()
+        .filter(|(_, rel, row)| (rel == "supports" || rel == "answers") && live(row))
+        .collect();
+    let against: Vec<&(String, String, Value)> = stances.iter()
+        .filter(|(_, rel, row)| rel == "contradicts" && live(row))
+        .collect();
+    let mut scored: Vec<(usize, String, String)> = Vec::new();
+    for a in &supports {
+        let left = content_words(&field(&a.2, "text"));
+        for b in &against {
+            let overlap = left.intersection(&content_words(&field(&b.2, "text"))).count();
+            if overlap >= 2 {
+                scored.push((overlap, a.0.clone(), b.0.clone()));
+            }
+        }
+    }
+    scored.sort_by(|left, right| right.0.cmp(&left.0)
+        .then_with(|| left.1.cmp(&right.1)).then_with(|| left.2.cmp(&right.2)));
+    scored.into_iter().map(|(_, a, b)| (a, b)).collect()
+}
+
+/// Number of contradiction pairs printed inline; the rest are summarised.
+const MAX_CONTRADICTION_PAIRS: usize = 8;
+
+/// Maximum claim rows per question table. Answers and contradictions are always
+/// listed; supporting rows beyond the remaining budget are counted, not shown.
+const MAX_QUESTION_ROWS: usize = 12;
 
 /// Render a reproducible report; every number comes from the graph.
 pub fn report(conn: &Connection, research_ref: &str) -> Result<String> {
@@ -153,14 +207,51 @@ pub fn report(conn: &Connection, research_ref: &str) -> Result<String> {
         format!("- integrity: {errors} error(s), {warnings} warning(s)"),
         String::new(),
     ];
+    if count("claim_history") > 0 {
+        if let Some(position) = lines.iter().position(|line| line.starts_with("- claims: ")) {
+            lines.insert(position + 1, format!("- claims superseded: {}", count("claim_history")));
+        }
+    }
+    // A closed question is the program's conclusion; state it before the detail.
+    // Any live answer is shown, including an UNKNOWN one, so a recorded
+    // "not established" is visible instead of vanishing from the report.
+    let answered = query_json(conn, "SELECT q.id AS question_id, q.text AS question_text, \
+        c.id AS claim_id, c.text AS claim_text, c.status AS claim_status, c.confidence AS confidence \
+        FROM question q \
+        JOIN claim c ON c.research_id = q.research_id \
+        AND c.status NOT IN ('RETRACTED','INVALIDATED') \
+        AND (c.superseded_by IS NULL OR c.superseded_by = '') \
+        JOIN edge e ON e.src_kind='claim' AND e.src_id=c.id \
+        AND e.dst_kind='question' AND e.dst_id=q.id AND e.rel='answers' \
+        WHERE q.research_id=?1 AND q.status='closed' ORDER BY q.id, c.id", params![rid])?;
+    if !answered.is_empty() {
+        lines.extend([
+            "## Answers".to_string(),
+            String::new(),
+            "Each closed question with the live claim recorded as its answer.".to_string(),
+            String::new(),
+        ]);
+        for row in &answered {
+            lines.push(format!("### {}: {}", field(row, "question_id"),
+                cell(&field(row, "question_text"), 160)));
+            lines.push(String::new());
+            lines.push(format!("- **answer** `{}` [{}] (confidence {:.2}): {}", field(row, "claim_id"),
+                field(row, "claim_status"),
+                row.get("confidence").and_then(Value::as_f64).unwrap_or(0.0),
+                field(row, "claim_text")));
+            lines.push(String::new());
+        }
+    }
     let flow = crate::context::prisma_flow(conn, Some(&rid))?;
     if flow.get("total").and_then(Value::as_i64).unwrap_or(0) > 0 {
         lines.extend(["## Source screening".to_string(), String::new()]);
-        let values: Vec<String> = flow.get("counts").and_then(Value::as_object)
-            .map(|m| m.values().filter_map(|v| v.as_i64()).map(|n| n.to_string()).collect())
-            .unwrap_or_default();
-        lines.push(format!("| {} | included fraction |", values.join(" | ")));
-        lines.push(format!("|{}|", "---|".repeat(values.len() + 1)));
+        let counts = flow.get("counts").and_then(Value::as_object).cloned().unwrap_or_default();
+        let headers: Vec<&str> = SCREENING_STATUSES.to_vec();
+        lines.push(format!("| {} | included fraction |", headers.join(" | ")));
+        lines.push(format!("| {} |", vec!["---"; headers.len() + 1].join(" | ")));
+        let values: Vec<String> = headers.iter()
+            .map(|status| counts.get(*status).and_then(Value::as_i64).unwrap_or(0).to_string())
+            .collect();
         lines.push(format!("| {} | {:.2}% |", values.join(" | "),
             flow.get("included_fraction").and_then(Value::as_f64).unwrap_or(0.0) * 100.0));
         lines.push(String::new());
@@ -171,6 +262,43 @@ pub fn report(conn: &Connection, research_ref: &str) -> Result<String> {
             lines.push(format!("Exclusions: {}", parts.join(", ")));
             lines.push(String::new());
         }
+    }
+    let sources = query_json(conn, "SELECT * FROM source WHERE research_id=?1 \
+        ORDER BY COALESCE(year, 9999), id", params![rid])?;
+    if !sources.is_empty() {
+        lines.extend([
+            "## Sources".to_string(),
+            String::new(),
+            "Every registered source, including screened-out ones, so the bibliography keeps the full record.".to_string(),
+            String::new(),
+            "| Id | Year | Title | Identifier | Screening |".to_string(),
+            "|---|---|---|---|---|".to_string(),
+        ]);
+        for row in &sources {
+            let year = row.get("year").and_then(Value::as_i64)
+                .map(|year| year.to_string()).unwrap_or_else(|| "-".to_string());
+            let doi = field(row, "doi");
+            let url = field(row, "url");
+            let identifier = if !doi.is_empty() {
+                format!("doi:{}", cell(&doi, 120))
+            } else if !url.is_empty() {
+                cell(&url, 120)
+            } else {
+                "no DOI or URL".to_string()
+            };
+            let screening = field(row, "screening");
+            let reason = field(row, "screening_reason");
+            let mut screening = if reason.is_empty() { screening } else { format!("{screening} ({reason})") };
+            // A flagged or retracted work must be visible next to the citation,
+            // not only in `check`; the screening column alone hides it.
+            let status = field(row, "status");
+            if !status.is_empty() && status != "active" {
+                screening.push_str(&format!("; status: {status}"));
+            }
+            lines.push(format!("| {} | {} | {} | {} | {} |", field(row, "id"), year,
+                cell(&field(row, "title"), 140), identifier, cell(&screening, 80)));
+        }
+        lines.push(String::new());
     }
     lines.extend(["## Questions".to_string(), String::new()]);
     let questions = query_json(conn, "SELECT * FROM question WHERE research_id=?1 ORDER BY id", params![rid])?;
@@ -193,37 +321,114 @@ pub fn report(conn: &Connection, research_ref: &str) -> Result<String> {
                 "| Claim | Stance | Status | Confidence | Assertion | Provenance |".to_string(),
                 "|---|---|---|---|---|---|".to_string(),
             ]);
+            // The report is a synthesis, not a dump: answers and counter-evidence
+            // are always listed, while supporting rows are capped and the withheld
+            // count disclosed, so growth stays readable without hiding a conclusion
+            // or a falsification.
+            let must_show = |rel: &str| rel == "answers" || rel == "contradicts";
+            let support_count = stance_rows.iter().filter(|(_, rel, _)| !must_show(rel)).count();
+            let support_budget = MAX_QUESTION_ROWS.saturating_sub(
+                stance_rows.iter().filter(|(_, rel, _)| must_show(rel)).count());
+            let mut supports_shown = 0usize;
+            let mut omitted = 0usize;
             for (claim_id, rel, row) in &stance_rows {
+                if !must_show(rel) {
+                    if supports_shown >= support_budget {
+                        omitted += 1;
+                        continue;
+                    }
+                    supports_shown += 1;
+                }
                 lines.push(format!("| {} | {} | {} | {:.2} | {} | {} |", claim_id, rel,
                     field(row, "status"), row.get("confidence").and_then(Value::as_f64).unwrap_or(0.0),
                     cell(&field(row, "text"), 160), cell(&provenance_cell(conn, row), 160)));
+            }
+            if omitted > 0 {
+                lines.push(String::new());
+                lines.push(format!("_{omitted} of {support_count} supporting claim(s) omitted from this table \
+for length; every claim is listed by `outline {rid}` and `claim list --research {rid}`._"));
             }
             lines.push(String::new());
         }
         let pairs = contradictions(conn, &qid, &stance_rows);
         if !pairs.is_empty() {
-            let names: Vec<String> = pairs.iter().map(|(a, b)| format!("{a} vs {b}")).collect();
-            lines.push(format!("**Contradictions:** {}", names.join(", ")));
+            let shown = pairs.len().min(MAX_CONTRADICTION_PAIRS);
+            let names: Vec<String> = pairs.iter().take(shown)
+                .map(|(a, b)| format!("{a} vs {b}")).collect();
+            let mut line = format!("**Contradictions:** {}", names.join(", "));
+            if pairs.len() > shown {
+                line.push_str(&format!(" ({} more pair(s) with weaker overlap; see `analysis contradictions`)",
+                    pairs.len() - shown));
+            }
+            lines.push(line);
             lines.push(String::new());
         }
+    }
+    let gap_rows = query_json(conn, "SELECT * FROM claim WHERE research_id=?1 AND status='UNKNOWN' \
+        AND (superseded_by IS NULL OR superseded_by='') ORDER BY id", params![rid])?;
+    if !gap_rows.is_empty() {
+        lines.extend([
+            "## Evidence gaps".to_string(),
+            String::new(),
+            format!("{} live claim(s) record what evidence is missing.", gap_rows.len()),
+            String::new(),
+            "| Claim | Question | Assertion | What is missing |".to_string(),
+            "|---|---|---|---|".to_string(),
+        ]);
+        for row in &gap_rows {
+            let cid = field(row, "id");
+            let owner = query_json(conn, "SELECT q.id, q.text FROM edge e JOIN question q \
+                ON q.id=e.dst_id WHERE e.src_kind='claim' AND e.src_id=?1 \
+                AND e.dst_kind='question' ORDER BY q.id LIMIT 1", params![cid])?;
+            let question = owner.first()
+                .map(|q| format!("{}: {}", field(q, "id"), cell(&field(q, "text"), 80)))
+                .unwrap_or_else(|| "-".to_string());
+            let notes = query_json(conn, "SELECT evidence FROM verdict WHERE subject_kind='claim' \
+                AND subject_id=?1 AND status='UNKNOWN' ORDER BY at DESC, id DESC LIMIT 1",
+                params![cid])?;
+            let missing = notes.first().map(|v| field(v, "evidence"))
+                .filter(|evidence| !evidence.trim().is_empty())
+                .unwrap_or_else(|| "reason not recorded".to_string());
+            lines.push(format!("| {} | {} | {} | {} |", cid, question,
+                cell(&field(row, "text"), 120), cell(&missing, 200)));
+        }
+        lines.push(String::new());
     }
     lines.extend(["## Hypotheses".to_string(), String::new()]);
     let hypotheses = query_json(conn, "SELECT * FROM hypothesis WHERE research_id=?1 ORDER BY id", params![rid])?;
     if hypotheses.is_empty() { lines.push("_No hypotheses pre-registered._".to_string()); }
     for row in &hypotheses {
+        let hid = field(row, "id");
+        let resolved = matches!(field(row, "status").as_str(), "REFUTED" | "SUPPORTED");
+        // A resolved hypothesis states its decisive rationale in full; an open one
+        // is capped so the report stays readable while the register is large.
+        let note = if resolved {
+            field(row, "outcome_note")
+        } else {
+            bullet(&field(row, "outcome_note"), 400)
+        };
+        let evidence = query_json(conn,
+            "SELECT evidence FROM verdict WHERE subject_kind='hypothesis' AND subject_id=?1 \
+             AND trim(evidence)<>'' ORDER BY id DESC LIMIT 1", params![hid])?
+            .into_iter().next().map(|row| field(&row, "evidence"))
+            .unwrap_or_default();
         lines.extend([
-            format!("### {}: {}", field(row, "id"), bullet(&field(row, "statement"), 160)),
+            format!("### {}: {}", hid, bullet(&field(row, "statement"), 160)),
             String::new(),
             format!("- status: {}", field(row, "status")),
+            format!("- question: {}", {
+                let owner = field(row, "question_id");
+                if owner.is_empty() { "none".to_string() } else { owner }
+            }),
             format!("- confidence: {:.2}", row.get("confidence").and_then(Value::as_f64).unwrap_or(0.0)),
             format!("- registered: {}", field(row, "registered_at")),
             format!("- verification criterion: {}", bullet(&field(row, "criterion"), 400)),
-            format!("- outcome note: {}", {
-                let note = bullet(&field(row, "outcome_note"), 400);
-                if note.is_empty() { "-".to_string() } else { note }
-            }),
-            String::new(),
+            format!("- outcome note: {}", if note.is_empty() { "-".to_string() } else { note }),
         ]);
+        if !evidence.is_empty() {
+            lines.push(format!("- outcome evidence: {}", cell(&evidence, 400)));
+        }
+        lines.push(String::new());
     }
     let calibration = crate::calibration::summary(conn, &rid, 10)?;
     if calibration.get("counts").and_then(|c| c.get("resolved")).and_then(Value::as_i64).unwrap_or(0) > 0 {
@@ -269,11 +474,20 @@ pub fn report(conn: &Connection, research_ref: &str) -> Result<String> {
             let latest = query_json(conn,
                 "SELECT * FROM test_run WHERE test_id=?1 AND role='main' ORDER BY id DESC LIMIT 1",
                 params![field(row, "id")])?.into_iter().next();
+            let binding = crate::killtest::binding(row).ok();
             let outcome = match latest {
                 None => "never run".to_string(),
-                Some(run) => format!("{} (exit {})",
-                    if run.get("passed").and_then(Value::as_i64) == Some(1) { "PASS" } else { "FAIL" },
-                    run.get("exit_code").and_then(Value::as_i64).unwrap_or(0)),
+                Some(run) => {
+                    let matches_binding = binding.as_ref().map(|binding|
+                        field(binding, "command_sha256") == field(&run, "command_sha256")
+                            && field(binding, "code_sha256") == field(&run, "code_sha256")
+                            && field(binding, "inputs_sha256") == field(&run, "inputs_sha256")
+                    ).unwrap_or(false);
+                    let suffix = if matches_binding { "" } else { " — stale" };
+                    format!("{} (exit {}){}",
+                        if run.get("passed").and_then(Value::as_i64) == Some(1) { "PASS" } else { "FAIL" },
+                        run.get("exit_code").and_then(Value::as_i64).unwrap_or(0), suffix)
+                }
             };
             let target = if !field(row, "claim_id").is_empty() { field(row, "claim_id") } else { field(row, "hypothesis_id") };
             let control = if field(row, "control_command").is_empty() { "none" } else { "declared" };

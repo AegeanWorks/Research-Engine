@@ -121,6 +121,13 @@ fn information_classes(quote: &str, questions: &[String], others: &[String]) -> 
 }
 
 /// Whether the declared negative control was falsified in one run group.
+/// Whole-word, case-insensitive containment. Substring matching would let
+/// "causes" match "because" and turn the overreach heuristic into noise.
+fn has_word(haystack: &str, needle: &str) -> bool {
+    haystack.split(|c: char| !c.is_alphanumeric() && c != '-')
+        .any(|token| token == needle)
+}
+
 fn control_falsified(conn: &Connection, test_id: &str, group: &str) -> Result<bool> {
     let rows = query_json(conn,
         "SELECT exit_code, passed, stdout_sha256, stderr_sha256 FROM test_run \
@@ -217,39 +224,58 @@ pub fn check(conn: &Connection) -> Result<Vec<Value>> {
             "source has no year, DOI or URL", "add an identifier so the source can be found again."));
     }
 
-    let sql = "SELECT * FROM claim WHERE status IN ('PROVEN','NUMERIC') AND (trim(kill_test)='' OR NOT EXISTS (SELECT 1 FROM verdict v WHERE v.subject_kind='claim' AND v.subject_id=claim.id AND v.status=claim.status AND trim(v.evidence)<>''))";
-    for row in query_json(conn, sql, [])? {
+    // Live claims only: `claim revise` moves obligations to the head, so a
+    // superseded row is history and must not need a current test or verdict.
+    let live = "(superseded_by IS NULL OR superseded_by = '')";
+    let sql = format!("SELECT * FROM claim WHERE status IN ('PROVEN','NUMERIC') AND {live} AND ((trim(kill_test)='' AND NOT EXISTS (SELECT 1 FROM killtest t WHERE t.claim_id=claim.id)) OR NOT EXISTS (SELECT 1 FROM verdict v WHERE v.subject_kind='claim' AND v.subject_id=claim.id AND v.status=claim.status AND trim(v.evidence)<>''))");
+    for row in query_json(conn, &sql, [])? {
         findings.push(finding("EVID-001", "error", &field(&row, "id"),
             "promoted claim has no kill test or no evidence-backed verdict",
             "record the kill test and the evidence path, or downgrade the claim."));
     }
 
-    let sql = "SELECT c.* FROM claim c WHERE c.status='NUMERIC' AND NOT EXISTS (SELECT 1 FROM killtest t WHERE t.claim_id=c.id AND EXISTS (SELECT 1 FROM (SELECT run_group FROM test_run WHERE test_id=t.id AND role='main' GROUP BY run_group HAVING COUNT(*)>=2 AND SUM(passed)=COUNT(*) AND COUNT(DISTINCT exit_code||':'||stdout_sha256||':'||stderr_sha256)=1)))";
-    for row in query_json(conn, sql, [])? {
+    let sql = format!("SELECT c.* FROM claim c WHERE c.status='NUMERIC' AND {live} AND NOT EXISTS (SELECT 1 FROM killtest t WHERE t.claim_id=c.id AND EXISTS (SELECT 1 FROM (SELECT run_group FROM test_run WHERE test_id=t.id AND role='main' GROUP BY run_group HAVING COUNT(*)>=2 AND SUM(passed)=COUNT(*) AND COUNT(DISTINCT exit_code||':'||stdout_sha256||':'||stderr_sha256)=1)))");
+    for row in query_json(conn, &sql, [])? {
         findings.push(finding("EVID-002", "error", &field(&row, "id"),
             "numeric claim has no test that passed twice with identical output",
             "bind a deterministic test and run `test verify`, or relabel the claim."));
     }
 
-    let sql = "SELECT c.* FROM claim c WHERE c.status='UNKNOWN' AND NOT EXISTS (SELECT 1 FROM verdict v WHERE v.subject_kind='claim' AND v.subject_id=c.id AND v.status='UNKNOWN' AND trim(v.evidence)<>'')";
-    for row in query_json(conn, sql, [])? {
+    let sql = format!("SELECT c.* FROM claim c WHERE c.status='UNKNOWN' AND {live} AND NOT EXISTS (SELECT 1 FROM verdict v WHERE v.subject_kind='claim' AND v.subject_id=c.id AND v.status='UNKNOWN' AND trim(v.evidence)<>'')");
+    for row in query_json(conn, &sql, [])? {
         findings.push(finding("EVID-007", "warning", &field(&row, "id"),
             "UNKNOWN claim has no recorded reason for the missing evidence",
             "record what is missing with `claim verdict --status UNKNOWN --evidence ...`, or leave the claim UNVERIFIED."));
     }
 
-    let sql = "SELECT id FROM killtest WHERE EXISTS (SELECT 1 FROM (SELECT run_group FROM test_run WHERE test_id=killtest.id AND role='main' GROUP BY run_group HAVING COUNT(*)>=2 AND SUM(passed)=COUNT(*) AND COUNT(DISTINCT exit_code||':'||stdout_sha256||':'||stderr_sha256)=1)) AND trim(control_command)=''";
-    for row in query_json(conn, sql, [])? {
+    for row in query_json(conn, "SELECT * FROM killtest ORDER BY id", [])? {
+        if !field(&row, "control_command").trim().is_empty() { continue; }
+        if crate::killtest::current_verified_groups(conn, &row)?.is_empty() { continue; }
         findings.push(finding("EVID-008", "warning", &field(&row, "id"),
             "test produces verified evidence but declares no negative control, so vacuity is not excluded",
             "add `--control CMD` with a command that must fail, then re-verify."));
     }
 
-    let sql = "SELECT c.id, s.id AS source_id, s.screening AS screening FROM claim c JOIN source s ON s.id=c.source_id WHERE s.screening IN ('screened_out','excluded') AND c.status NOT IN ('FALSIFIED','RETRACTED','INVALIDATED') ORDER BY c.id";
-    for row in query_json(conn, sql, [])? {
+    // A claim may only rest on a source that screening actually included.
+    // Registering a source leaves it `identified`, so a claim written straight
+    // after `source add` cites something the review never took in: the quote is
+    // real and the test passes, yet the PRISMA flow still lists the source as
+    // merely seen. Screened-out and excluded sources are the same contract with
+    // worse intent, so one rule covers every non-included state. History rows
+    // are exempt like every other live-claim rule: a superseded claim is kept
+    // for provenance and no longer asserts anything.
+    let sql = format!("SELECT c.id, s.id AS source_id, s.screening AS screening FROM claim c JOIN source s ON s.id=c.source_id WHERE s.screening <> 'included' AND c.status NOT IN ('FALSIFIED','RETRACTED','INVALIDATED') AND {live} ORDER BY c.id");
+    for row in query_json(conn, &sql, [])? {
+        let screening = field(&row, "screening");
+        let screened_out = screening == "screened_out" || screening == "excluded";
         findings.push(finding("SCREEN-001", "warning", &field(&row, "id"),
-            format!("claim cites source {} screened out of the review ({})", field(&row, "source_id"), field(&row, "screening")),
-            "justify the inclusion, or replace the source and re-record the claim."));
+            if screened_out {
+                format!("claim cites source {} screened out of the review ({})", field(&row, "source_id"), screening)
+            } else {
+                format!("claim cites source {} that screening never included ({})", field(&row, "source_id"), screening)
+            },
+            format!("run `source screen {} --status included`, or replace the source and re-record the claim.",
+                field(&row, "source_id"))));
     }
 
     let sql = "SELECT c.id, s.id AS source_id FROM claim c JOIN source s ON s.id=c.source_id WHERE s.status='retracted' AND c.status NOT IN ('FALSIFIED','RETRACTED','INVALIDATED') ORDER BY c.id";
@@ -278,6 +304,21 @@ pub fn check(conn: &Connection) -> Result<Vec<Value>> {
         findings.push(finding("EVID-004", "error", &field(&row, "id"),
             "hypothesis outcome has no evidence-backed verdict",
             "record the outcome evidence, or leave the hypothesis pre-registered."));
+    }
+
+    // A closed question whose hypothesis was never adjudicated leaves the
+    // program's own prediction dangling: the answer is stated while the
+    // falsifiable claim registered against it still reads as untested. The fix
+    // is an outcome, which may legitimately be INCONCLUSIVE when the criterion
+    // is still unmet, so the rule never demands that evidence exist.
+    let sql = "SELECT h.* FROM hypothesis h JOIN question q ON q.id = h.question_id \
+               WHERE h.status = 'PREREGISTERED' AND q.status = 'closed' ORDER BY h.id";
+    for row in query_json(conn, sql, [])? {
+        findings.push(finding("HYP-002", "warning", &field(&row, "id"),
+            format!("hypothesis is still preregistered although its question {} is closed",
+                field(&row, "question_id")),
+            format!("run `hypothesis outcome {} --status ... --evidence ...`; INCONCLUSIVE is the honest outcome when the criterion is still unmet.",
+                field(&row, "id"))));
     }
 
     for cycle in cycles(conn, DEPENDENCY_RELATIONS) {
@@ -344,7 +385,117 @@ pub fn check(conn: &Connection) -> Result<Vec<Value>> {
             "collect evidence, or close the question as out of scope."));
     }
 
-    let sql = "SELECT c.* FROM claim c WHERE c.superseded_by IS NULL AND NOT EXISTS (SELECT 1 FROM edge e WHERE e.src_kind='claim' AND e.src_id=c.id AND e.dst_kind='question')";
+    // An `answers` edge to a retracted or superseded claim is not an answer:
+    // the report omits it, so a closed question would show no conclusion while
+    // `check` stayed silent.
+    let sql = "SELECT q.* FROM question q WHERE q.status='closed' AND NOT EXISTS \
+        (SELECT 1 FROM edge e JOIN claim c ON c.id=e.src_id \
+         WHERE e.dst_kind='question' AND e.dst_id=q.id AND e.src_kind='claim' AND e.rel='answers' \
+         AND c.status NOT IN ('RETRACTED','INVALIDATED') \
+         AND (c.superseded_by IS NULL OR c.superseded_by = '')) ORDER BY q.id";
+    for row in query_json(conn, sql, [])? {
+        findings.push(finding("GAP-003", "warning", &field(&row, "id"),
+            "closed question records no live answering claim, so the conclusion is unstated",
+            "link a live claim with `claim link-question --stance answers`, or reopen the question."));
+    }
+
+    // A conclusion can outlive its evidence: if counter-evidence was recorded
+    // after the answering claim's verdict, the answer needs review even though
+    // it still has a live `answers` link.
+    let sql = "SELECT q.id AS question_id, c.id AS claim_id, \
+        (SELECT MAX(v.at) FROM verdict v WHERE v.subject_kind='claim' AND v.subject_id=c.id) AS answered_at \
+        FROM question q JOIN edge e ON e.dst_kind='question' AND e.dst_id=q.id AND e.rel='answers' \
+        JOIN claim c ON c.id=e.src_id AND c.status NOT IN ('RETRACTED','INVALIDATED') \
+        AND (c.superseded_by IS NULL OR c.superseded_by = '') \
+        WHERE q.status='closed' AND EXISTS ( \
+            SELECT 1 FROM edge a JOIN claim x ON x.id=a.src_id \
+            JOIN verdict xv ON xv.subject_kind='claim' AND xv.subject_id=x.id \
+            WHERE a.dst_kind='question' AND a.dst_id=q.id AND a.rel='contradicts' \
+            AND x.status NOT IN ('RETRACTED','INVALIDATED') \
+            AND (x.superseded_by IS NULL OR x.superseded_by = '') \
+            AND xv.at > (SELECT MAX(v2.at) FROM verdict v2 WHERE v2.subject_kind='claim' AND v2.subject_id=c.id)) \
+        ORDER BY q.id";
+    for row in query_json(conn, sql, [])? {
+        findings.push(finding("GAP-004", "warning", &field(&row, "question_id"),
+            format!("counter-evidence recorded after the answer {} was concluded", field(&row, "claim_id")),
+            "review the answer against the newer contradiction, then revise it or reopen the question."));
+    }
+
+    // PROV-005 -- an assertion may not claim more than its quote says. The
+    // provenance gate proves the quote exists; this is a bounded heuristic that
+    // flags causal language in the assertion that the quote never uses.
+    let causal = ["proves", "proven", "causes", "caused", "causing", "drives", "driving",
+        "establishes", "demonstrates", "confirms", "therefore"];
+    let sql = "SELECT id, text, quote FROM claim WHERE kind='empirical' \
+        AND status IN ('PROVEN','NUMERIC') AND trim(quote) <> '' \
+        AND (superseded_by IS NULL OR superseded_by = '') ORDER BY id";
+    for row in query_json(conn, sql, [])? {
+        let assertion = field(&row, "text").to_lowercase();
+        let quote = field(&row, "quote").to_lowercase();
+        let overreach: Vec<&str> = causal.iter().copied()
+            .filter(|word| has_word(&assertion, word) && !has_word(&quote, word))
+            .collect();
+        if overreach.is_empty() { continue; }
+        findings.push(finding("PROV-005", "warning", &field(&row, "id"),
+            format!("assertion uses {} but its quote does not, so it may claim more than the evidence states",
+                overreach.join(", ")),
+            "narrow the assertion to what the quote says, or quote the sentence that supports the stronger wording."));
+    }
+
+    // A conclusion drawn from one study is a hypothesis about replication, not
+    // a settled answer. Flag a closed question whose live promoted evidence all
+    // comes from a single source.
+    let sql = "SELECT q.id AS question_id, MIN(cl.source_id) AS only_source, \
+        COUNT(DISTINCT cl.source_id) AS source_count \
+        FROM question q \
+        JOIN edge e ON e.dst_kind='question' AND e.dst_id=q.id AND e.rel IN ('supports','answers') \
+        JOIN claim cl ON cl.id=e.src_id AND cl.status IN ('PROVEN','NUMERIC') \
+        AND (cl.superseded_by IS NULL OR cl.superseded_by = '') AND trim(cl.source_id) <> '' \
+        WHERE q.status='closed' GROUP BY q.id HAVING COUNT(DISTINCT cl.source_id) = 1 \
+        ORDER BY q.id";
+    for row in query_json(conn, sql, [])? {
+        findings.push(finding("GAP-005", "warning", &field(&row, "question_id"),
+            format!("closed conclusion rests on a single source ({})", field(&row, "only_source")),
+            "find an independent replication, or reopen the question and record that the answer is unreplicated."));
+    }
+
+    // GAP-006 — an absence claim whose question has gained evidence since.
+    // An UNKNOWN claim usually says "no study reports X". That statement is
+    // dated: it was true of the corpus at the moment the abstention was
+    // recorded. Nothing else notices when a source joins the same question
+    // afterwards, so the claim can silently present a stale search as current.
+    // The comparison is structural — source retrieval time against the verdict
+    // time — because the search date otherwise survives only as prose.
+    let absences = query_json(conn, &format!(
+        "SELECT c.id AS claim_id, MAX(v.at) AS searched_at FROM claim c \
+         JOIN verdict v ON v.subject_kind='claim' AND v.subject_id=c.id AND v.status='UNKNOWN' \
+         WHERE c.status='UNKNOWN' AND {live} \
+         AND EXISTS (SELECT 1 FROM edge e WHERE e.src_kind='claim' AND e.src_id=c.id AND e.dst_kind='question') \
+         GROUP BY c.id ORDER BY c.id"), [])?;
+    for row in &absences {
+        let claim_id = field(row, "claim_id");
+        let searched_at = field(row, "searched_at");
+        let newer = query_json(conn,
+            "SELECT DISTINCT s.id AS id, s.retrieved_at AS retrieved_at \
+             FROM edge e1 \
+             JOIN edge e2 ON e2.src_kind='claim' AND e2.dst_kind='question' AND e2.dst_id=e1.dst_id \
+             JOIN claim c2 ON c2.id=e2.src_id AND c2.id<>?1 \
+             JOIN source s ON s.id=c2.source_id \
+             WHERE e1.src_kind='claim' AND e1.src_id=?1 AND e1.dst_kind='question' \
+               AND s.retrieved_at > ?2 ORDER BY s.id",
+            params![claim_id, searched_at])?;
+        if newer.is_empty() { continue; }
+        let names: Vec<String> = newer.iter().map(|s| field(s, "id")).collect();
+        findings.push(finding("GAP-006", "warning", &claim_id,
+            format!("absence claim was last checked at {searched_at}, but {} joined its question afterwards ({})",
+                if names.len() == 1 { "a source".to_string() } else { format!("{} sources", names.len()) },
+                names.join(", ")),
+            "re-run the search and re-record the UNKNOWN verdict, so the abstention covers the current corpus."));
+    }
+
+    let sql = "SELECT c.* FROM claim c WHERE c.superseded_by IS NULL \
+        AND c.status NOT IN ('RETRACTED','INVALIDATED') \
+        AND NOT EXISTS (SELECT 1 FROM edge e WHERE e.src_kind='claim' AND e.src_id=c.id AND e.dst_kind='question')";
     for row in query_json(conn, sql, [])? {
         findings.push(finding("GAP-002", "warning", &field(&row, "id"),
             "claim is not linked to any question",
@@ -476,7 +627,8 @@ pub fn check(conn: &Connection) -> Result<Vec<Value>> {
 
     // EVID-010 — information-poor stored quote.
     let quote_rows = query_json(conn, "SELECT id, research_id, quote FROM claim WHERE \
-        trim(quote) <> '' AND status NOT IN ('RETRACTED','INVALIDATED') ORDER BY id", [])?;
+        trim(quote) <> '' AND status NOT IN ('RETRACTED','INVALIDATED') \
+        AND (superseded_by IS NULL OR superseded_by = '') ORDER BY id", [])?;
     let mut quotes_by_research: std::collections::BTreeMap<String, Vec<String>> =
         std::collections::BTreeMap::new();
     for row in &quote_rows {
@@ -505,15 +657,118 @@ pub fn check(conn: &Connection) -> Result<Vec<Value>> {
     }
 
     // EVID-009 — declared negative control never failed reproducibly.
-    for row in query_json(conn, "SELECT id, claim_id FROM killtest ORDER BY id", [])? {
-        let test_id = field(&row, "id");
-        let test = crate::killtest::get_test(conn, &test_id)?;
-        let verified = verified_groups_any(conn, &test_id)?;
+    for test in query_json(conn, "SELECT * FROM killtest ORDER BY id", [])? {
+        let test_id = field(&test, "id");
+        let verified = crate::killtest::current_verified_groups(conn, &test)?;
         if verified.is_empty() || field(&test, "control_command").is_empty() { continue; }
         if !control_falsified(conn, &test_id, &verified[0])? {
             findings.push(finding("EVID-009", "error", &test_id,
                 "the declared negative control never failed reproducibly, so the test has not shown it can fail",
                 "make the control fail deterministically twice, then re-verify the test."));
+        }
+    }
+
+    // EVID-012 — a promoted claim whose bound test no longer reproduces.
+    // EVID-001 only requires that a test exists; after a rebuild every run can
+    // stop matching the code binding while `check` stays silent.
+    for row in query_json(conn, "SELECT c.id FROM claim c WHERE c.status IN ('PROVEN','NUMERIC') \
+        AND (c.superseded_by IS NULL OR c.superseded_by = '') AND EXISTS \
+        (SELECT 1 FROM killtest t WHERE t.claim_id=c.id) ORDER BY c.id", [])? {
+        let claim_id = field(&row, "id");
+        let tests: Vec<Value> = query_json(conn,
+            "SELECT * FROM killtest WHERE claim_id=?1 ORDER BY id", params![claim_id])?;
+        let mut current = false;
+        let mut ran = false;
+        let mut drift: Option<Vec<&'static str>> = None;
+        for test in &tests {
+            if !crate::killtest::current_verified_groups(conn, test)?.is_empty() {
+                current = true;
+                break;
+            }
+            if drift.is_none() {
+                if let Some(parts) = crate::killtest::binding_drift(conn, test)? {
+                    if !parts.is_empty() { drift = Some(parts); }
+                }
+            }
+            if !verified_groups_any(conn, &field(test, "id"))?.is_empty() {
+                ran = true;
+            }
+        }
+        if current { continue; }
+        let message = if let Some(parts) = &drift {
+            format!("promoted claim's bound test no longer matches the current {}, so its check does not reproduce",
+                crate::killtest::drift_phrase(parts))
+        } else if ran {
+            "promoted claim's bound test no longer matches the current code, command or input binding, so its check does not reproduce".to_string()
+        } else {
+            "promoted claim's bound test has never produced a verified run, so nothing demonstrates it can pass".to_string()
+        };
+        let fix = if ran {
+            "run `test verify` for the bound test, or `test verify-all --stale` when a shared change invalidated many bindings, then re-record or confirm the verdict."
+        } else {
+            "run `test verify` for the bound test with a declared negative control."
+        };
+        findings.push(finding("EVID-012", "warning", &claim_id, message, fix));
+    }
+
+    // EVID-013 — evidence exists but the claim was never adjudicated.
+    // `EVID-001` only inspects promoted claims, so a claim that acquires a
+    // passing test and then receives no verdict is silent: the work of producing
+    // evidence is done and the judgment that should follow it never happened.
+    // Ten claims reached that state in one session because the batch that
+    // verified them recorded no verdicts. A claim with no test at all is left to
+    // EVID-001's judgement-free zone on purpose: a fresh claim is not a defect.
+    for row in query_json(conn, &format!("SELECT c.id FROM claim c WHERE c.status = 'UNVERIFIED' \
+        AND {live} AND EXISTS (SELECT 1 FROM killtest t WHERE t.claim_id = c.id) ORDER BY c.id"), [])? {
+        let claim_id = field(&row, "id");
+        let tests: Vec<Value> = query_json(conn,
+            "SELECT * FROM killtest WHERE claim_id=?1 ORDER BY id", params![claim_id])?;
+        let mut verified = Vec::new();
+        for test in &tests {
+            if !crate::killtest::current_verified_groups(conn, test)?.is_empty() {
+                verified.push(field(test, "id"));
+            }
+        }
+        if verified.is_empty() { continue; }
+        findings.push(finding("EVID-013", "warning", &claim_id,
+            format!("claim is still UNVERIFIED although {} produce current verified evidence",
+                verified.join(", ")),
+            "record a verdict with `claim verdict REF --status ... --evidence ...`, or drop the test if the claim is not ready to be judged."));
+    }
+
+    // EVID-014 — a basis that points at retired evidence.
+    // Basis prose names the claims a synthesis rests on. `claim revise` moves a
+    // conclusion to a new head and retires the old row, so a basis that still
+    // names the retired id points a reader at superseded reasoning: the text
+    // reads as if it cites live evidence while the id it names is history.
+    let retired: std::collections::HashMap<String, String> = query_json(conn,
+        "SELECT id, status, superseded_by FROM claim \
+         WHERE status IN ('RETRACTED','INVALIDATED') OR trim(superseded_by) <> ''", [])?
+        .into_iter()
+        .map(|row| {
+            let successor = field(&row, "superseded_by");
+            let reason = if successor.is_empty() {
+                format!("is {}", field(&row, "status"))
+            } else {
+                format!("is superseded by {successor}")
+            };
+            (field(&row, "id"), reason)
+        })
+        .collect();
+    if !retired.is_empty() {
+        for row in query_json(conn, &format!(
+            "SELECT id, basis FROM claim WHERE trim(basis) <> '' AND {live} ORDER BY id"), [])? {
+            let own = field(&row, "id");
+            let mut cited = cited_claim_ids(&field(&row, "basis"));
+            cited.sort();
+            cited.dedup();
+            for cited_id in cited {
+                if cited_id == own { continue; }
+                let Some(reason) = retired.get(&cited_id) else { continue };
+                findings.push(finding("EVID-014", "warning", &own,
+                    format!("basis cites {cited_id}, which {reason}"),
+                    "cite the current head in the basis, so the reasoning does not point at retired evidence."));
+            }
         }
     }
 
@@ -625,8 +880,35 @@ fn emit_stale(findings: &mut Vec<Value>, claim_id: &str) {
         "re-run `test verify` for the claim's test, or downgrade the claim."));
 }
 
-fn fetch_entity(conn: &Connection, kind: &str, id: &str) -> Result<Option<Value>> {
-    let table = match kind { "claim" => "claim", "question" => "question",
+/// Claim ids named inside free prose: `c_` followed by exactly six digits, with
+/// an alphanumeric boundary on both sides. The boundary matters because basis
+/// text can contain other identifiers, and `c_0000031` must not report a
+/// reference to `c_000003`.
+pub fn cited_claim_ids(text: &str) -> Vec<String> {
+    let bytes = text.as_bytes();
+    let mut found = Vec::new();
+    let mut index = 0;
+    while index + 8 <= bytes.len() {
+        let opens = &bytes[index..index + 2] == b"c_";
+        let after_open = index + 2;
+        let digits_end = bytes[after_open..]
+            .iter()
+            .position(|byte| !byte.is_ascii_digit())
+            .map(|offset| after_open + offset)
+            .unwrap_or(bytes.len());
+        let left_ok = index == 0 || !bytes[index - 1].is_ascii_alphanumeric();
+        let right_ok = digits_end >= bytes.len() || !bytes[digits_end].is_ascii_alphanumeric();
+        if opens && left_ok && right_ok && digits_end - after_open == 6 {
+            found.push(text[index..digits_end].to_string());
+            index = digits_end;
+        } else {
+            index += 1;
+        }
+    }
+    found
+}
+
+fn fetch_entity(conn: &Connection, kind: &str, id: &str) -> Result<Option<Value>> {    let table = match kind { "claim" => "claim", "question" => "question",
         "hypothesis" => "hypothesis", "source" => "source", _ => return Ok(None) };
     Ok(query_json(conn, &format!("SELECT * FROM {table} WHERE id = ?1"), params![id])?
         .into_iter().next())

@@ -307,7 +307,7 @@ pub fn render_draft(conn: &Connection, reference: &str) -> Result<String> {
         String::new(),
         "## Established claims".to_string(),
     ];
-    let heads = crate::core::list_claims(conn, Some(&rid), None, false)?;
+    let heads = crate::core::list_claims(conn, Some(&rid), None, false, None, None)?;
     let mut established = Vec::new();
     let mut withheld = Vec::new();
     for claim in heads {

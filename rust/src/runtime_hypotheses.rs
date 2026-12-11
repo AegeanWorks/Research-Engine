@@ -14,7 +14,7 @@ fn field(value: &Value, key: &str) -> String {
 
 pub fn preregistration_card(conn: &Connection, reference: &str) -> Result<String> {
     let hypothesis = core::get_hypothesis(conn, reference)?;
-    Ok(format!(
+    let mut card = format!(
         "# K13 Pre-registration: {}\n\n**Registered:** {}\n**Statement:** {}\n\
          **Confidence:** {:.2}\n**Verification criterion:** {}\n\
          **Most likely to be wrong:** {}\n**Status:** {}\n",
@@ -23,7 +23,65 @@ pub fn preregistration_card(conn: &Connection, reference: &str) -> Result<String
         hypothesis.get("confidence").and_then(Value::as_f64).unwrap_or(0.0),
         field(&hypothesis, "criterion"), field(&hypothesis, "criterion"),
         field(&hypothesis, "status"),
-    ))
+    );
+    // A posterior is only auditable when the card shows that the number moved
+    // and why. Without this the card silently reports the latest estimate as if
+    // it were the registered prior.
+    let history = crate::util::query_json(conn,
+        "SELECT before_value, after_value, reason, at FROM amendment \
+         WHERE subject_kind='hypothesis' AND subject_id=?1 AND field='confidence' ORDER BY at, id",
+        params![field(&hypothesis, "id")])?;
+    if !history.is_empty() {
+        card.push_str("\n**Confidence history:**\n");
+        for entry in &history {
+            card.push_str(&format!("- {} to {} ({}) {}\n",
+                field(entry, "before_value"), field(entry, "after_value"),
+                field(entry, "at"), field(entry, "reason")));
+        }
+    }
+    Ok(card)
+}
+
+pub fn weigh_hypothesis(conn: &Connection, reference: &str, confidence: f64, reason: &str,
+                        actor: &str) -> Result<Value> {
+    let hypothesis = core::get_hypothesis(conn, reference)?;
+    let id = field(&hypothesis, "id");
+    let status = field(&hypothesis, "status");
+    if status == "SUPPORTED" || status == "REFUTED" {
+        return Err(EngineError::new(
+            format!("hypothesis already has outcome {status}"),
+            "a decided hypothesis keeps the confidence it was decided at, so the outcome stays readable",
+            "register a new hypothesis, or leave the decided confidence alone"));
+    }
+    if !(0.0..=1.0).contains(&confidence) {
+        return Err(EngineError::new("confidence out of range",
+            "confidence is a probability in [0, 1].",
+            "pass a value such as --confidence 0.6"));
+    }
+    let reason = reason.trim();
+    if reason.is_empty() {
+        return Err(EngineError::new("reweighing has no reason",
+            "a posterior that moves without a stated reason cannot be audited against the evidence that moved it",
+            "pass --reason naming the claims or findings that changed the estimate"));
+    }
+    let before = hypothesis.get("confidence").and_then(Value::as_f64).unwrap_or(0.0);
+    if (before - confidence).abs() < 1e-12 {
+        return Err(EngineError::new("reweighing changes nothing",
+            format!("the recorded confidence is already {before:.2}"),
+            "pass a different value, or leave the estimate alone"));
+    }
+    let amendment = next_id(conn, "am")?;
+    let stamp = utc_now();
+    conn.execute(
+        "INSERT INTO amendment(id, subject_kind, subject_id, field, before_value, \
+         after_value, reason, actor, at) VALUES (?1,'hypothesis',?2,'confidence',?3,?4,?5,?6,?7)",
+        params![amendment, id, format!("{before:.4}"), format!("{confidence:.4}"), reason, actor, stamp],
+    )?;
+    conn.execute("UPDATE hypothesis SET confidence = ?1, updated_at = ?2 WHERE id = ?3",
+        params![confidence, stamp, id])?;
+    core::record_event(conn, &field(&hypothesis, "research_id"), "hypothesis.weigh",
+        &id, reason, actor)?;
+    core::get_hypothesis(conn, &id)
 }
 
 pub fn amend_hypothesis(conn: &Connection, reference: &str, reason: &str,

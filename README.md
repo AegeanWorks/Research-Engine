@@ -20,10 +20,13 @@ A falsification-first research engine for provenance-backed claims, executable k
 ### 🛠️ AIKit Commands (run from the AIKit folder)
 | Role | Command |
 |---|---|
-| Status, task and gates | `python aikit.py status research-engine` |
-| Phase 4: every gate | `python aikit.py check research-engine` |
-| Repair memory and map, then check | `python aikit.py fix research-engine` |
-| Resume an interrupted task | `python aikit.py resume research-engine` |
+| Status, task and gates | `aikit status research-engine` |
+| Phase 4: every gate | `aikit check research-engine` |
+| Repair memory and map, then check | `aikit fix research-engine` |
+| Resume an interrupted task | `aikit resume research-engine` |
+
+`aikit` is the native CLI (`rust/prebuilt/win32-x64/aikit.exe` on Windows; add it to `PATH` or
+call it by path). There is no Python harness.
 
 ## Why this is not "just lattice"
 
@@ -41,7 +44,15 @@ and per-domain surfaces were consolidated into cohesive subsystems behind `run`;
    locator; `kind=derived` needs a basis or premises.
 4. **Hypotheses are pre-registered.** `hypothesis add` records the statement, confidence and the
    observation that would refute it at the moment of registration. Comparisons cite preregistered
-   plans; uncited runs read as exploratory, corrections through amendments.
+   plans; uncited runs read as exploratory, corrections through amendments. The report prints a
+   resolved hypothesis's outcome note in full and always names the evidence recorded with
+   `hypothesis outcome --evidence`, so a refutation and the study behind it stay visible.
+   The registered confidence is a prior, not a verdict: `hypothesis weigh REF --confidence X
+   --reason ...` records a posterior with the claims that moved it as an amendment, so the whole
+   trajectory is auditable. Reweighing stays open while a hypothesis is pre-registered or
+   inconclusive and freezes once an outcome decides it. A hypothesis left pre-registered after
+   its question closes is reported as `HYP-002`, since the program would otherwise state an
+   answer while its own falsifiable prediction reads as untested.
 5. **Kill tests are executable and bound.** A test binds a command, declared inputs and the
    engine code to a claim or hypothesis; `test verify` requires two agreeing runs. Each run
    records command, code and input hashes, git commit and runtime, so stale evidence is
@@ -54,33 +65,88 @@ and per-domain surfaces were consolidated into cohesive subsystems behind `run`;
    `INVALIDATED`, preserving the reason in the invalidation record. `--preview-digest` binds
    the action to a `cascade preview`.
 8. **Reports are generated and verifiable.** `report` and `scorecard` compute consensus,
-   contradictions, gaps and audit findings. `report --out` writes a manifest with content and
-   record digests; `--check` and `--strict` prove it; `export --check` proves a snapshot. No
-   number is hand-written; verdict-less programs are refused.
+   contradictions, gaps and audit findings. A contradiction pair is listed only for live claims
+   whose assertions share a topic (at least two content words), so a support claim is not paired
+   with every unrelated contradicting claim in its question. Pairs are ordered by how many content
+   words they share and the inline list stops at eight, naming how many weaker pairs remain for
+   `analysis contradictions`. An `## Answers` section leads with every closed question and the
+   live claim recorded as its answer, so the program's conclusions appear before its detail. An
+   `## Evidence gaps` section lists
+   every live `UNKNOWN` claim with its owning question and the missing-evidence note recorded in
+   the latest `UNKNOWN` verdict. A `## Sources` bibliography lists every registered source in year
+   order with its DOI or URL and screening status, including screened-out sources, and says
+   `no DOI or URL` rather than leaving a source looking citable. A source whose status is not
+   `active` is labelled in the same row (`included; status: retracted`), so an expression of
+   concern or a retraction is visible beside the citation. Each question row then names the
+   source behind an empirical quote (`s_000010 quote at Results`), so a claim can be traced to the
+   bibliography in the same document. The kill-test table marks a latest run `stale` when its
+   command, code or input fingerprint no longer matches the test's current binding, so a PASS is
+   never shown for evidence that a code change has invalidated. `report --out` writes a manifest
+   with content and record digests;
+   `--check` and `--strict` prove it; `export --check` proves a snapshot. Every verification
+   command exits `1` when it reports drift or an incomplete check (`check` with error findings,
+   `report --check` when unclean, `export --check` when not intact, `events --verify` on a broken
+   hash chain, `test verify` unless verification completes) and `0` when clean, so a pipeline can
+   gate on it. A read or verification command given a `--db` path that does not exist fails with
+   `no database at PATH` instead of creating an empty one, so a mistyped path cannot report a
+   clean graph that was never there; authoring commands may still create the database.
+   No number is hand-written; verdict-less programs are refused.
 9. **Sources can be retired.** `source status` notes concern; `source retract`
    retires every claim citing that work, twins included, and cascades.
 10. **Missing evidence is explicit.** `claim verdict --status UNKNOWN` records what is missing,
     carries no weight, never promotes and never cascades.
 11. **Budgeted views.** `outline`, `brief` and `claim context` report omitted lines.
+    `claim list --question REF` and `claim list --source REF` list exactly the claims linked
+    to one question or citing one source, so either relation can be inspected without
+    regenerating the report or filtering JSON by hand.
 12. **Duplicates merge; refinements revise.** `claim merge` repoints edges and bound tests to
-    the survivor and records duplicates as RETRACTED. `claim revise` supersedes the old claim,
-    moves its edges to the new head, and starts untested; old verdicts stay visible.
+    the survivor and records duplicates as RETRACTED, refusing a merge whose duplicate holds the
+    opposite stance on a shared question (a claim cannot contradict itself). `claim revise`
+    supersedes the old claim, moves its edges to the new head, and starts untested; old verdicts
+    stay visible. Inventory counts live heads only and reports superseded revisions as
+    `claim_history`; the live-claim rules (`EVID-001`, `EVID-002`, `EVID-007`, `EVID-012`,
+    `GAP-002`, `EVID-014`) ignore superseded and retracted rows, so revise-then-rebind and merge
+    both leave a clean graph. A basis names claims by id, so revising a cited claim strands that
+    citation: `claim amend-basis REF --basis ... --reason ...` repairs the reasoning text as an
+    amendment without superseding the claim, which keeps the assertion, quote and verdict intact
+    and avoids cascading revisions through every claim that cites it.
 13. **A test must be able to fail.** `test add --control CMD` declares a reproducibly-failing
     negative control. A verified test without a control warns (`EVID-008`); a control that
-    never fails errors (`EVID-009`).
+    never fails errors (`EVID-009`). `test amend --control CMD --input PATH --claim REF`
+    declares or replaces the control, rebinds inputs, or moves the target to a revision head;
+    a control or input change makes the old runs stale, so re-run `test verify`. Moving the
+    target is refused when it would leave the previous claim with no bound test at all,
+    unless `--force` is passed; revise-then-rebind stays allowed because the superseded claim
+    is expected to lose its test. Integrity
+    judges controls against the current binding, not a superseded one, and a revision that
+    reuses its evidence quote is not reported as a duplicate quote (`EVID-010`). `test list`
+    prefixes each test with `fresh`, `stale` or `never` and a `verified N of M` header, so the
+    tests needing re-verification after a code change are visible without reading every run.
+    `test show` names which binding component a stale latest run no longer matches (engine
+    code, command or declared inputs), and the stale-run warning in `check` names it too, so a
+    rebuild is distinguishable from changed evidence without reading the run history.
+    When a shared input changes and invalidates many bindings at once, `test verify-all
+    [--research REF] [--stale]` re-verifies every affected test in one pass, reports each
+    failure and exits `1` unless every attempted test completes.
 14. **Sources are screened.** `source screen` moves a source through the lifecycle with a
     closed-taxonomy reason; `source prisma` shows the flow, and citing an excluded source
     warns (`SCREEN-001`).
 15. **Measurements are recorded, not retyped.** `observation add` stores each value in a named
    group with instrument, rater, protocol and unit. Incomparable groups need
    `--allow-incomparable`; `--provenance-class self_reported` quarantines a system number.
-   `observation void` retires one with a reason (`OBS-001`..`OBS-004` warn).
-16. **Every non-verdict action is logged.** Status changes, screening, merges, reports and
-    migrations append to a hash-chained log; `events --verify` checks continuity,
-    `events --tree`/`--path` render causality.
+   `observation void` retires one with a reason (`OBS-001`..`OBS-004` warn). A statistic that
+   cannot be estimated is `null`, never a sentinel zero: `analysis stats` reports `cohens_d` and
+   `sd` as `null` with a warning when a group has fewer than two values or no pooled spread, so
+   an unmeasurable effect cannot read as "no effect".
+16. **Material state changes are logged.** Revisions, merges, hypothesis amendments, question
+    close/reopen, test amendments, analysis plans, report writes and migrations append to a
+    hash-chained log with an actor and timestamp; `events --verify` checks continuity,
+    `events --tree`/`--path` render causality. Registration and screening carry their own
+    timestamps in their rows, and verdicts and runs are append-only tables.
 17. **Discovery is lexical and bounded.** `search` ranks records by exact phrase then matched
     terms and packs text to `--budget`; `source duplicates` groups DOI/title matches and
-    `DUP-002` warns on a hard duplicate.
+    `DUP-002` warns on a hard duplicate. `source add` refuses a DOI that is already registered
+    in the program, and a retracted duplicate row stops counting as a live duplicate.
 18. **Confidence is scored, not just stored.** `analysis calibration` computes Brier, log loss,
     reliability bins, coverage and a baseline skill score from preregistered confidence and
     recorded outcomes; a small resolved set is labelled descriptive.
@@ -111,13 +177,13 @@ implemented in `rust/src`; there is no Python entry point. The command tree is a
 research-engine [--db PATH] [--json] init | demo | check | inventory | report | scorecard | outline | brief | events | diff | export
 research-engine [--db PATH] [--json] search QUERY [--research REF] [--kind KIND]...
 research-engine [--db PATH] research add LIST | show REF
-research-engine [--db PATH] question add | list | close
-research-engine [--db PATH] source add | list | status | screen | retract | prisma | duplicates
+research-engine [--db PATH] question add | list | close | reopen
+research-engine [--db PATH] source add | list | show | status | screen | retract | prisma | duplicates
 research-engine [--db PATH] protocol add | list | amend
 research-engine [--db PATH] observation add | list | void | import-csv
 research-engine [--db PATH] claim add | list | show | revise | merge | link | link-question | verdict | history | context | invalidate
 research-engine [--db PATH] hypothesis add | list | card | amend | outcome
-research-engine [--db PATH] test add | list | run | verify | runs | attempts
+research-engine [--db PATH] test add | list | show | run | verify | verify-all | amend | runs | attempts
 research-engine [--db PATH] cascade preview
 research-engine [--db PATH] analysis stats | stats-all | trend | calibration | contradictions | matrix | keystone | expose | correlation | plan
 research-engine [--db PATH] db integrity | backup
@@ -150,20 +216,34 @@ and `corpus.*` (bibliography parsing and duplicate-source detection). See
 - numeric claims citing a non-authoritative verdict group (`EVID-006`);
 - failed/invalidated claims without verdict evidence (`EVID-003`);
 - hypothesis outcomes without verdict evidence (`EVID-004`);
+- a hypothesis still pre-registered although its question is closed (`HYP-002`, warning);
+- a live claim still UNVERIFIED although a bound test produces current verified evidence
+  (`EVID-013`, warning — the evidence step finished and the verdict never followed);
+- a basis naming a claim that was superseded, retracted or invalidated (`EVID-014`, warning —
+  the reasoning text points at retired evidence);
+- an absence claim whose question gained a source after the abstention was recorded
+  (`GAP-006`, warning — a dated "no study reports X" needs rechecking when the corpus grows);
 - claims citing a retracted source (`PROV-003`) or one under concern (`PROV-004`, warning);
+- an assertion whose causal wording (proves, causes, drives, demonstrates, therefore) never
+  appears in its own quote (`PROV-005`, warning — a bounded heuristic, not a fidelity proof);
 - dependency cycles (`GRAPH-001`), dangling edges (`GRAPH-002`), self edges (`GRAPH-003`),
   support cycles (`GRAPH-004`, warning);
 - cross-program edges (`SCOPE-001`);
 - dependents left standing after a failed premise (`CASCADE-001`);
 - outcome timestamps before registration (`PRE-001`);
-- evidence gaps (`GAP-001`, `GAP-002`), duplicate claim text (`DUP-001`, live only), empty programs (`EMPTY-001`);
-- duplicate source identity (`DUP-002`, warning);
+- evidence gaps (`GAP-001`, `GAP-002`), a closed question with no live answering claim
+  (`GAP-003`, warning: a retracted or superseded answer does not count), an answer that predates
+  its counter-evidence (`GAP-004`, warning), a closed conclusion whose promoted evidence all
+  comes from one source (`GAP-005`, warning), duplicate claim text (`DUP-001`, live only), empty
+  programs (`EMPTY-001`);
+- duplicate source identity among non-retracted rows (`DUP-002`, warning);
 - a verified test without a negative control (`EVID-008`, warning) or whose control never failed (`EVID-009`, error);
+- a promoted claim whose bound test no longer reproduces — all runs stale after a rebuild, or never run (`EVID-012`, warning; the message names the changed binding component);
 - a live quote restating a question, duplicating another quote, or empty (`EVID-010`, warning);
 - observations with missing or stale statistics (`OBS-001`, warning);
 - observations with no instrument, rater or protocol (`OBS-002`, warning);
 - observations not classified as independent or self-reported (`OBS-003`, warning), and self-reported observations quarantined from independent comparisons (`OBS-004`, warning);
-- a live claim citing a screened-out source (`SCREEN-001`, warning);
+- a live claim citing a source that screening never included, whether screened out or still only identified (`SCREEN-001`, warning);
 - a test bound to a retired (`TEST-001`, warning) or superseded (`REV-002`, warning) claim, or a dependent pointing at a superseded claim (`REV-001`, warning);
 - a test created after another test on the same claim failed (`TEST-002`, warning);
 - an UNKNOWN claim with no recorded reason (`EVID-007`, warning).
@@ -236,7 +316,8 @@ research-engine/
 provenance, verdicts, cascade, screening, analysis, statistics, AI artifacts, the lattice catalog
 and the four consolidated engine subsystems. The Python runtime and its tests were removed under
 ADR-064; the binary writes the same schema-14 graph and takes the same global `--db`/`--json`
-flags. Build with `cd rust && cargo build`, test with `cargo test`. See
+flags, before or after the subcommand (`check --json` works like `--json check`). Build with
+`cd rust && cargo build`, test with `cargo test`. See
 [rust/README.md](rust/README.md).
 
 ## Deliberate Limits

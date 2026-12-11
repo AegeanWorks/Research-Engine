@@ -18,16 +18,21 @@ fn variance(values: &[f64]) -> f64 {
     values.iter().map(|v| (v - m).powi(2)).sum::<f64>() / (values.len() - 1) as f64
 }
 
-pub fn sample_sd(values: &[f64]) -> f64 {
-    if values.len() > 1 { variance(values).sqrt() } else { 0.0 }
+/// Sample standard deviation, or `None` when it is undefined (fewer than two
+/// values). A zero would claim perfect precision from a single measurement.
+pub fn sample_sd(values: &[f64]) -> Option<f64> {
+    if values.len() > 1 { Some(variance(values).sqrt()) } else { None }
 }
 
-pub fn cohens_d(baseline: &[f64], treatment: &[f64]) -> f64 {
-    if baseline.len() < 2 || treatment.len() < 2 { return 0.0; }
+/// Cohen's d, or `None` when it is not estimable: each group needs at least two
+/// values, and the pooled deviation must be non-zero. A zero would claim "no
+/// effect" for a comparison that carries no variance information at all.
+pub fn cohens_d(baseline: &[f64], treatment: &[f64]) -> Option<f64> {
+    if baseline.len() < 2 || treatment.len() < 2 { return None; }
     let pooled = (((baseline.len() - 1) as f64 * variance(baseline)
         + (treatment.len() - 1) as f64 * variance(treatment))
         / (baseline.len() + treatment.len() - 2) as f64).sqrt();
-    if pooled == 0.0 { 0.0 } else { (mean(treatment) - mean(baseline)) / pooled }
+    if pooled == 0.0 { None } else { Some((mean(treatment) - mean(baseline)) / pooled) }
 }
 
 fn betacf(a: f64, b: f64, x: f64) -> f64 {
@@ -361,8 +366,13 @@ pub fn compare_groups(baseline: &[f64], treatment: &[f64], seed: i64, resamples:
     if baseline.len() < MIN_GROUP || treatment.len() < MIN_GROUP {
         warnings.push(format!("fewer than {MIN_GROUP} observations in a group"));
     }
-    if sample_sd(baseline) == 0.0 && sample_sd(treatment) == 0.0 {
+    let spans_zero_variance = sample_sd(baseline) == Some(0.0) && sample_sd(treatment) == Some(0.0);
+    if spans_zero_variance {
         warnings.push("no variance in either group; the tests are degenerate".to_string());
+    }
+    let effect = cohens_d(baseline, treatment);
+    if effect.is_none() {
+        warnings.push("effect size is not estimable: each group needs at least two values and non-zero spread".to_string());
     }
     if nonparametric.get("method").and_then(|v| v.as_str()) == Some("asymptotic") {
         warnings.push("rank test uses the normal approximation because of ties or sample size".to_string());
@@ -377,7 +387,7 @@ pub fn compare_groups(baseline: &[f64], treatment: &[f64], seed: i64, resamples:
         "baseline": {"n": baseline.len(), "mean": mean(baseline), "sd": sample_sd(baseline)},
         "treatment": {"n": treatment.len(), "mean": mean(treatment), "sd": sample_sd(treatment)},
         "difference": difference,
-        "cohens_d": cohens_d(baseline, treatment),
+        "cohens_d": effect,
         "welch": parametric,
         "mann_whitney": nonparametric,
         "bootstrap": interval,

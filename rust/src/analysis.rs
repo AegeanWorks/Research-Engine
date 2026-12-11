@@ -252,9 +252,10 @@ pub fn claim_statistics(
         object.insert("window".to_string(), json!({"since": since, "until": until}));
         object.insert("warnings".to_string(), Value::Array(warnings));
     }
-    let detail = format!("{}->{} n={}/{} d={:.3} welch_p={:.4} mwu_p={:.4}", baseline, treatment,
-        b_values.len(), t_values.len(),
-        result.get("cohens_d").and_then(Value::as_f64).unwrap_or(0.0),
+    let effect = result.get("cohens_d").and_then(Value::as_f64)
+        .map(|d| format!("{d:.3}")).unwrap_or_else(|| "n/a".to_string());
+    let detail = format!("{}->{} n={}/{} d={} welch_p={:.4} mwu_p={:.4}", baseline, treatment,
+        b_values.len(), t_values.len(), effect,
         result.get("welch").and_then(|w| w.get("p")).and_then(Value::as_f64).unwrap_or(1.0),
         result.get("mann_whitney").and_then(|w| w.get("p")).and_then(Value::as_f64).unwrap_or(1.0));
     record_event(conn, &field(&claim, "research_id"), "claim.stats", &field(&claim, "id"), &detail, actor)?;
