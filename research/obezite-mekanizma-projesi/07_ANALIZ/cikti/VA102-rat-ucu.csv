@@ -1,7 +1,0 @@
-item,detail,verdict
-design,"rats, 2 weeks sucrose/glucose/fructose solution + chow; water control",CONFIRMED
-intake,all sugar groups increased total caloric intake and body weight,CONFIRMED
-peripheral,serum leptin elevated; PYY decreased; ghrelin increased in fructose group,CONFIRMED
-central,hypothalamic NPY mRNA down; CB1 mRNA up with sucrose/fructose; POMC mRNA down with glucose/fructose,CONFIRMED
-implication,"rodent protocol measures peripheral leptin AND hypothalamic neuropeptides together — human triad gap is species-specific, not biologically impossible",TRIAD_ANALOGUE_IN_RODENT
-limits,rat; no fMRI; no human; abstract-level verification,ABSENT_HUMAN

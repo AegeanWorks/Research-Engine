@@ -1,4 +1,0 @@
-pmid,species,finding,attached
-42736279,HUMAN postmortem hypothalamic AgRP and POMC neuron transcriptomes 2026 (Nature Communications),human AgRP and POMC neurons differed in receptors and cotransmitters with no intake or leptin endpoint,yes - EVIDENCE + MEASUREMENT_ABSENT + hypothalamus bridge
-39643082,MOUSE chemogenetic GPCR pathways in AgRP neurons segregating feeding from glucose 2025 (Molecular Metabolism),both pathways drove hyperphagia but only one enhanced glucose disposal while POMC was unmeasured,yes - ANIMAL_MECHANISM + EVIDENCE + PARTIAL + counter-direction + hypothalamus/appetite bridges
-42902516,MOUSE POMC neurons gating fear feeding tradeoff 2026 (Advanced Science),POMC activation suppressed feeding under threat through CRH and CB1R while AgRP and leptin were absent,yes - ANIMAL_MECHANISM + EVIDENCE + MEASUREMENT_ABSENT + counter-direction + hypothalamus/appetite bridges

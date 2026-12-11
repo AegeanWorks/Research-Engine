@@ -1,4 +1,0 @@
-pmid,species,finding,attached
-42703509,HUMAN children with hypothalamic and common obesity and appetite hormones 2026 (Journal of the Endocrine Society),alpha-MSH AgRP leptin insulin ghrelin were measured and hyperphagia scores did not differ while lower alpha-MSH tracked faster BMI gain,yes - EVIDENCE + PARTIAL + MEASUREMENT_ABSENT + counter-direction + leptin/appetite bridges
-42236905,MOUSE neurosecretory GL and GM double knockout 2026 (Communications Biology),double knockout mice were lean with less food intake and more energy expenditure and raised hypothalamic POMC,yes - ANIMAL_MECHANISM + EVIDENCE + PARTIAL + hypothalamus/appetite bridges
-43068809,MOUSE maternal western diet with PVH DNMT3B GNAS methylation in offspring 2026 (Metabolism),male offspring showed upregulated Agrp downregulated Pomc and Mc4r with leptin resistance and PVH GNAS rescue reduced weight,yes - ANIMAL_MECHANISM + EVIDENCE + PARTIAL + MEASUREMENT_ABSENT + hypothalamus/leptin bridges

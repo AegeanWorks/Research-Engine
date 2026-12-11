@@ -1,4 +1,0 @@
-pmid,species,finding,attached
-42929357,HUMAN 3 healthy adults with interleaved 1H 13C MRS at 7T 2026 (Journal of Magnetic Resonance Imaging),labelled glucose was detected in six minutes with glutamate glutamine enrichment and TCA flux in frontal lobe,yes - EVIDENCE + PARTIAL + MEASUREMENT_ABSENT + PET partial modality bridge
-40619573,MOUSE hyperpolarised pyruvate and lactate MRS in healthy and post stroke brain 2025 (NMR in Biomedicine),metabolite ratios and kinetic rates fell after ischemia across reperfusion timepoints,yes - ANIMAL_MECHANISM + EVIDENCE + PARTIAL + MEASUREMENT_ABSENT + counter-direction
-42218273,HUMAN brain acetate metabolism by 13C MRS across alcohol use states 2026 (Neuropsychopharmacology),acetate metabolism fell in early abstinence rose in heavy drinkers and normalised in long term recovery,yes - EVIDENCE + PARTIAL + MEASUREMENT_ABSENT + counter-direction

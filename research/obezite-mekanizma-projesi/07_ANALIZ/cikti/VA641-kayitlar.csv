@@ -1,4 +1,0 @@
-pmid,species,finding,attached
-36293486,MOUSE CB1 deletion from catecholaminergic neurons with diet induced obesity 2022 (International Journal of Molecular Sciences),deletion raised sympathetic drive reduced adipogenesis and enhanced brown fat thermogenesis protecting from weight gain,yes - ANIMAL_MECHANISM + EVIDENCE + PARTIAL + hypothalamus bridge
-39216835,MOUSE peripheral CB1 antagonist AM6545 molecular signature in adipose liver muscle 2024 (Toxicology and Applied Pharmacology),signalling proxies changed while phosphorylation of metabolic markers remained unaffected diverging from earlier reports,yes - ANIMAL_MECHANISM + EVIDENCE + MEASUREMENT_ABSENT + counter-direction
-41866124,HUMAN 254 adults with diabetic kidney disease in monlunabant phase 2 trial 2026 (Kidney International),CB1 inverse agonist failed to lower albuminuria with no eGFR or proteinuria difference,yes - EVIDENCE + MEASUREMENT_ABSENT + counter-direction

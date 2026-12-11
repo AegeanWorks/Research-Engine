@@ -1,4 +1,0 @@
-pmid,species,finding,attached
-42944606,MOUSE Monascus fermented black rice with xanthine oxidase and fructose hyperuricaemia 2026 (Food and Function),fermented extract inhibited xanthine oxidase and lowered serum urate in an oxonate fructose model while restoring purine lipid metabolism,yes - ANIMAL_MECHANISM + EVIDENCE + fructose bridge
-42941763,MOUSE empagliflozin metformin with cardio kidney metabolic syndrome and urate metabolism 2026 (International Journal of Molecular Sciences),high fat diet with sweetened beverages induced syndrome while combination reduced weight glucose blood pressure and renal oxidative stress with urate metabolism proteins modulated,yes - ANIMAL_MECHANISM + EVIDENCE + PARTIAL + fructose/inflammation bridges
-42478475,HUMAN 3573 nonobese adults with urate HDL ratio and liver steatosis 2026 (Metabolic Syndrome and Related Disorders),the ratio tracked steatosis but not fibrosis,yes - PARTIAL + MEASUREMENT_ABSENT + counter-direction

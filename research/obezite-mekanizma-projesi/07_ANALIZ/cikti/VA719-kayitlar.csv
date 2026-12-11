@@ -1,4 +1,0 @@
-pmid,species,finding,attached
-28628040,MOUSE ChREBP knockout with high fructose diet 2017 (Journal of Clinical Investigation),ChREBP loss turned fructose adaptation into steatohepatitis with CHOP and SREBP2 activation showing a protective role,yes - EVIDENCE + ANIMAL_MECHANISM + counter + fructose/DNL bridges
-28661453,MOUSE LXR alpha knockout with glucose versus fructose feeding 2017 (Nutrients),lipogenic genes and ChREBP alpha activity fell with glucose but not fructose feeding and L-pk binding rose in fructose-fed knockouts,yes - PARTIAL + counter/null + fructose/DNL bridges
-35141506,ZEBRAFISH PHLPP1 with AMPK ChREBP lipid uptake and synthesis 2022 (iScience),PHLPP1 raised ChREBP recruitment to Fasn and lipid accumulation was attenuated by AMPK activation and CRISPR disruption,yes - EVIDENCE + ANIMAL_MECHANISM + PARTIAL + AMPK/DNL bridges

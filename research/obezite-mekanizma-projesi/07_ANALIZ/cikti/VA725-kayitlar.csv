@@ -1,4 +1,0 @@
-pmid,species,finding,attached
-21489572,RAT pair-fed sucrose with Glut5 KHK and fatty liver 2011 (Metabolism Clinical and Experimental),sucrose raised Glut5 and KHK with fatty liver independent of excess energy intake while urate drove islet inflammation,yes - EVIDENCE + ANIMAL_MECHANISM + PARTIAL + counter + fructose/DNL/KHK/urate bridges
-33558456,HUMAN T2D atria plus Zucker rats with myocardial fructose sorbitol and Glut5 2021 (Nutrition and Diabetes),cardiac fructose and sorbitol rose with diastolic dysfunction while Glut5 and KHK-A were up and lipid inclusions formed,yes - EVIDENCE + ANIMAL_MECHANISM + PARTIAL + fructose/KHK/polyol/DNL bridges
-21890532,RAT metabolic syndrome models with vascular GLUT5 aldolase B and methylglyoxal 2011 (Cardiovascular Research),fructose fed and insulin raised GLUT5 in vascular smooth muscle while polyol pathway inhibition lowered methylglyoxal,yes - EVIDENCE + ANIMAL_MECHANISM + PARTIAL + fructose/endogenous-fructose bridges

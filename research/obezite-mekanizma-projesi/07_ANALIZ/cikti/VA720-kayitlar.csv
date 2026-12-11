@@ -1,4 +1,0 @@
-pmid,species,finding,attached
-39251890,MOUSE oligodendroglial fatty acid metabolism as CNS energy reserve 2024 (Nature Neuroscience),oligodendroglial lipid degradation fed white matter ATP under glucose deprivation while GLUT1 loss caused behaviorally silent demyelination,yes - EVIDENCE + MEASUREMENT_ABSENT + counter
-42578521,MOUSE chronic stress with NG2-Cre OPC manipulation and clemastine rescue 2026 (Glia),stress reduced OPC and OL density and OL-specific M1R loss or clemastine rescued while pre-existing myelin stayed unchanged,yes - ANIMAL_MECHANISM + EVIDENCE + PARTIAL + counter
-36732069,MOUSE Gamt creatine deficiency with oligodendrocyte lineage and AMPK 2023 (Journal of Neuroscience),creatine loss delayed myelination and altered AMPK signaling while supplementation accelerated remyelination,yes - PARTIAL + EVIDENCE + counter + AMPK bridge

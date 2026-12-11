@@ -1,4 +1,0 @@
-pmid,species,finding,attached
-35111373,MOUSE fat sugar rich diet with hippocampal MRS and diet reversal 2022 (Aging and Disease),high fat sucrose caused obesity and metabolite changes with memory loss that reversed on diet normalization,yes - ANIMAL_MECHANISM + EVIDENCE + PARTIAL + MEASUREMENT_ABSENT + counter-direction + fructose diet bridge
-23715622,HUMAN type 1 diabetes with 13C MRS brain lactate during hypoglycaemia 2013 (Diabetes),brain lactate rose sharply without increased lactate oxidation,yes - EVIDENCE + PARTIAL + MEASUREMENT_ABSENT + counter-direction
-28074323,HUMAN primary brain tumours with ketogenic diet and proton MRS 2017 (Journal of Neuro Oncology),ketone signals appeared in responders but not controls with very small sample,yes - EVIDENCE + PARTIAL + MEASUREMENT_ABSENT

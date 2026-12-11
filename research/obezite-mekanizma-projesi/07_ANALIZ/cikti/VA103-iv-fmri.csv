@@ -1,6 +1,0 @@
-item,detail,verdict
-design,"9 healthy subjects, IV glucose/fructose/saline 0.3 mg/kg over 2 min, randomized double-blind crossover, BOLD fMRI",CONFIRMED
-cortical BOLD,glucose increased cortical control areas (p=0.002); fructose decreased them (p=0.006) — opposite responses,CONFIRMED
-hypothalamic BOLD,neither infusion significantly altered hypothalamic BOLD signal,NULL_HYPOTHALAMIC
-blood,"glucose, fructose, lactate, insulin measured; LEPTIN NOT MEASURED",LEPTIN_ABSENT
-pattern,another human fructose+CNS study without leptin arm; consistent complementarity,CONFIRMED

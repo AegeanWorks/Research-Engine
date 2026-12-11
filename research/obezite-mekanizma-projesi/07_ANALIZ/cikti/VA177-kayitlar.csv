@@ -1,6 +1,0 @@
-pmid,species,finding,attached
-41238906,HUMAN+MOUSE,glycerol-3-phosphate activates ChREBP to transcribe FGF21; FGF21 acts in brain to restrain sweet/alcohol intake; liver-brain signalling,yes
-42669966,HUMAN (75),"perinatal serum FGF21 rises T1->T2, stays elevated postpartum; association with postpartum insulin resistance",yes + TEMPORAL
-41920739,MOUSE,pharmacological FGF21 reverses obesity via NTS/AP KLB neurons projecting to parabrachial nucleus; NOT hypothalamus,yes - ANIMAL + PARTIAL (contrary)
-41920734,MOUSE,"NTS-KLB neurons mediate FGF21 effects; SCN, PVN, VMH (hypothalamic nuclei) NOT required",yes - PARTIAL (contrary)
-42957849,REVIEW,FGF21 and GDF15 as stress mediators in metabolic disease and aging,yes

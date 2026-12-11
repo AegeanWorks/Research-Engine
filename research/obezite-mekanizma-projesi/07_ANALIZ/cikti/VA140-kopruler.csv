@@ -1,3 +1,0 @@
-source,target,edge_type,evidence
-mek:SREBP-1c,mek:ACC,EVIDENCE_LINK,"42278450: SREBP-mediated upregulation of ACC, ACLY, FASN, SCD1"
-mek:ACC,mek:AMPK,EVIDENCE_LINK,43030109: hepatic ACC and AMPK phosphorylation measured in same protocol

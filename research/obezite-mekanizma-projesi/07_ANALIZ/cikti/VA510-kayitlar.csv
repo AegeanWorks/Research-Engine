@@ -1,4 +1,0 @@
-pmid,species,finding,attached
-31001674,HUMAN type 1 diabetes with 1H-MRS under euglycaemic clamps 2019 (Diabetologia),brain glutamate was higher in T1D and correlated with HbA1c but not hypoglycaemia awareness,yes - EVIDENCE + PARTIAL + MEASUREMENT_ABSENT + counter-direction
-12149510,HUMAN two infants with hyperinsulinaemic hypoglycaemia given oral beta-hydroxybutyrate with MRS 2002 (Pediatric Research),MRS directly detected intracerebral ketone uptake across the blood-brain barrier,yes - EVIDENCE + PARTIAL + MEASUREMENT_ABSENT + counter-direction
-16987249,RAT chronic hypoglycaemia with localized 13C NMR of brain glucose and glycogen 2006 (Journal of Neurochemistry),brain glucose and GLUT1 rose after chronic hypoglycaemia while glycogen was unchanged,yes - ANIMAL_MECHANISM + EVIDENCE + PARTIAL + MEASUREMENT_ABSENT + counter-direction

@@ -1,4 +1,0 @@
-pmid,species,finding,attached
-39380170,HUMAN n=774 PCOS case-control 2024 (Hum Reprod),"serum fructose and uric acid both higher in PCOS; serum fructose an independent risk factor for hyperuricemia; cross-sectional with residual covariates (smoking, ethnicity)","yes - EVIDENCE + PARTIAL (cross-sectional, women only)"
-39796487,HUMAN n=200 Pacific adolescents 2024 (Nutrients),"sugary-drink intake positively associated with serum uric acid in both sexes, but appendicular skeletal muscle mass also positively related (r=0.593 in boys) and attenuated the sugar association",yes - EVIDENCE + PARTIAL (muscle-mass confounding)
-22701608,HUMAN n=2076 Scotland 2012 (PLoS One),sugar-sweetened beverage consumption positively associated with plasma urate (p=0.008) BUT energy-adjusted fructose intake NOT associated (p=0.66); purine-rich vegetables also null,yes - EVIDENCE + MEASUREMENT_ABSENT (fructose not the causal agent)

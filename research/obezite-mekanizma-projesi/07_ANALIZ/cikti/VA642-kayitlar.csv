@@ -1,4 +1,0 @@
-pmid,species,finding,attached
-36359767,HUMAN empagliflozin ketosis with brain MRS in non diabetics 2022 (Cells),empagliflozin raised beta hydroxybutyrate and brain insulin signalling while MRS showed lower glutamate and glutamine,yes - EVIDENCE + PARTIAL + MEASUREMENT_ABSENT + counter-direction
-23298837,HUMAN type 1 diabetes with 13C brain MRS during hypoglycaemia 2013 (Journal of Clinical Investigation),TCA flux rose in patients under hypoglycaemia compared with controls rather than falling,yes - EVIDENCE + PARTIAL + MEASUREMENT_ABSENT + counter-direction
-42749864,RAT maternal fructose with hypothalamic mitochondrial dysfunction and tBHQ rescue 2026 (Molecular Neurobiology),maternal fructose suppressed offspring hypothalamic mitochondrial complexes and synaptic proteins while tBHQ reversed it,yes - ANIMAL_MECHANISM + EVIDENCE + MEASUREMENT_ABSENT + fructose bridge

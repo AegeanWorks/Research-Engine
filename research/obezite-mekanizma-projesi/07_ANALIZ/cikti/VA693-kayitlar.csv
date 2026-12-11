@@ -1,4 +1,0 @@
-pmid,species,finding,attached
-39969070,MOUSE monlunabant with appetite and central CB1 mechanism 2025 (Behavioural Pharmacology),monlunabant reduced appetite centrally while peripheral saturating doses had no effect,yes - ANIMAL_MECHANISM + EVIDENCE + PARTIAL + MEASUREMENT_ABSENT + counter-direction + appetite bridge
-41429684,RAT dual endocannabinoid ligands with binge eating and hypothalamic signalling 2025 (Pharmacological Research),dual ligands cut palatable intake and partly restored hypothalamic leptin opioid and cannabinoid signals,yes - ANIMAL_MECHANISM + EVIDENCE + PARTIAL + MEASUREMENT_ABSENT + hypothalamus/appetite bridges
-40650347,MOUSE CB1 blockade with SGLT2 inhibition in diabetic nephropathy 2025 (British Journal of Pharmacology),combination improved albuminuria and fibrosis additively while appetite weight and CNS were absent,yes - ANIMAL_MECHANISM + EVIDENCE + MEASUREMENT_ABSENT

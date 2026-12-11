@@ -1,4 +1,0 @@
-pmid,species,finding,attached
-38750219,HUMAN salt and fructose load with FGF21 and hydration 2024 (Hypertension Research),fructose raised FGF21 more than salt while water largely abolished the response,yes - EVIDENCE + PARTIAL + fructose bridge
-35363898,MOUSE SBK1 with Nur77 FGF21 in high fructose steatosis 2023 (Hepatology),SBK1 loss worsened steatosis while overexpression alleviated fructose steatosis through Nur77 phosphorylation inducing FGF21,yes - ANIMAL_MECHANISM + EVIDENCE + PARTIAL + fructose/DNL bridges
-39542224,MOUSE chemogenetic hepatic G12 activation with FGF21 neutralisation 2025 (Biochim Biophys Acta Mol Basis Dis),G12 activation reduced steatosis and obesity while anti FGF21 only partly abolished benefit and DNL and oxidation were unchanged,yes - EVIDENCE + PARTIAL + MEASUREMENT_ABSENT + counter-direction + DNL null

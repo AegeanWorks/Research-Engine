@@ -1,4 +1,0 @@
-source,target,edge_type,evidence
-mek:tanycit,mek:leptin,EVIDENCE_LINK,36949050: tanycytes respond to metabolic signals including leptin
-mek:G6PC,mek:tanycit,EVIDENCE_LINK,41476944: G6Pase essential in tanycytes for feeding
-mek:tanycit,mek:POMC-AgRP,EVIDENCE_LINK,35198055/28623340: tanycyte metabolites act on POMC neurons

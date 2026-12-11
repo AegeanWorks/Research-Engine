@@ -1,4 +1,0 @@
-pmid,species,finding,attached
-40945691,MOUSE brown adipocyte ChREBP knockout with cold and snRNA-seq 2025 (Molecular Metabolism),ChREBP-high lipogenic adipocytes depleted by acute cold with other subtypes maintaining DNL and near absence in ChREBP-deficient mice,yes - ANIMAL_MECHANISM + EVIDENCE + PARTIAL + MEASUREMENT_ABSENT + counter-direction + DNL bridge
-41196679,CELL creatine kinase B with AKT and ChREBP during adipogenesis 2025 (Cell Reports),CKB loss sustained AKT mTORC1 signalling raising glycolytic flux ChREBP activation and lipid synthesis,yes - EVIDENCE + PARTIAL + counter-direction + DNL bridge
-41528029,MOUSE low-dose galactose with fructose or glucose driven DNL and alcohol liver disease 2026 (AJP Gastrointestinal and Liver Physiology),galactose suppressed glucose-induced DNL but not fructose-driven DNL through ChREBP and improved ethanol-fed mice,yes - ANIMAL_MECHANISM + EVIDENCE + PARTIAL + counter-direction + fructose/DNL bridges

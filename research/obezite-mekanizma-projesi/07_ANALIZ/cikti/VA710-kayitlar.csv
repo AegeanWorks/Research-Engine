@@ -1,4 +1,0 @@
-pmid,species,finding,attached
-1634504,HUMAN GLUT5 expressed in Xenopus oocytes and human sperm 1992 (Journal of Biological Chemistry),GLUT5 mediated fructose-selective cytochalasin-B-insensitive transport with high expression in testis and sperm,yes - EVIDENCE + fructose bridge
-27258609,RAT fructose hyperuricemia with allopurinol and benzbromarone 2016 (Pharmacological Reports),allopurinol lowered urate and intestinal GLUT5 while benzbromarone lowered urate without changing GLUT5,yes - ANIMAL_MECHANISM + EVIDENCE + fructose/urate bridges + counter-direction
-30565998,RAT proximal tubule fructose flux with SGLT inhibition and dietary fructose 2019 (American Journal of Physiology Renal Physiology),fructose reabsorption assigned to SGLT4/5 entry and GLUT2 exit while GLUT5 was merely listed as expressed,yes - MEASUREMENT_ABSENT + EVIDENCE + fructose bridge + counter

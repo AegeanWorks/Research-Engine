@@ -1,4 +1,0 @@
-pmid,species,finding,attached
-35075185,MOUSE MAFLD progression with in vivo 1H MRS of thalamus 2022 (Scientific Reports),MAFLD progression raised thalamic metabolites while western diet reduced cerebral volume,yes - ANIMAL_MECHANISM + EVIDENCE + PARTIAL + MEASUREMENT_ABSENT + counter-direction
-39995103,HUMAN 27 adults with bipolar disorder in ketogenic diet pilot with MRS 2025 (BJPsych Open),diet lowered weight and BMI while glutamate-glutamine fell in cingulate and ketones tracked mood,yes - EVIDENCE + PARTIAL + MEASUREMENT_ABSENT
-42270051,RAT type 2 diabetes with Lactobacillus casei and hippocampal NMR metabolomics 2026 (Journal of Nutritional Biochemistry),diabetes disrupted hippocampal metabolites and cognition while probiotic attenuated the changes,yes - ANIMAL_MECHANISM + EVIDENCE + PARTIAL + MEASUREMENT_ABSENT + counter-direction

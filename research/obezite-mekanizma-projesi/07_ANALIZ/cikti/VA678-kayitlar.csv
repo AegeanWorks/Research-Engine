@@ -1,4 +1,0 @@
-pmid,species,finding,attached
-40377893,HUMAN 104 obese patients before and after bypass with GDF15 and FGF21 2025 (European Journal of Clinical Investigation),FGF21 tracked glycaemic status and weight loss while higher presurgery levels predicted harder excess weight loss,yes - EVIDENCE + PARTIAL + counter-direction
-41330377,MOUSE low protein diet after sleeve gastrectomy with metabolic improvements 2025 (Cell Reports Medicine),low protein maximised weight loss and glycaemic control partly through FGF21 induction,yes - ANIMAL_MECHANISM + EVIDENCE + PARTIAL + counter-direction
-42901161,MOUSE adaptamer controlled in vivo FGF21 gene expression 2026 (Molecular Cell),inducible FGF21 transgene reversed obesity and hepatic steatosis while endogenous FGF21 was not measured,yes - ANIMAL_MECHANISM + EVIDENCE + MEASUREMENT_ABSENT

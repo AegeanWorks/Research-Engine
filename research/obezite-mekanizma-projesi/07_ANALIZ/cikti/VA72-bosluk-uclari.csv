@@ -1,8 +1,0 @@
-node,attach_target,edge_type,meaning
-iddia:2250,iddia:2091,MEASUREMENT_ABSENT,aldolaz/G3BP1 beta-hucre — fruktoz/hipotalamus okulmadi
-iddia:2265,iddia:2091,MEASUREMENT_ABSENT,"T578/T588 meta: olcum var, ucu ayni protokolde YOK (VA69'da bulundu)"
-iddia:2268,iddia:2258,MEASUREMENT_ABSENT,kloroid/BOS fruktoz-spesifik salinim olcumu yok
-iddia:2336,iddia:2091,MEASUREMENT_ABSENT,ChREBP bile hipotalamus x fruktozda olculmedi
-iddia:2632,iddia:1943,MEASUREMENT_ABSENT,chemerin/RARRES2/CMKLR1 fruktoz kesismi 0 hit
-iddia:2151,iddia:2250,MEASUREMENT_ABSENT,"HFCS→serotonin/striatum, hipotalamus DEGIL"
-iddia:2214,iddia:2632,MEASUREMENT_ABSENT,"HFCS→bobrek NLRP3/karaciger fruktokinaz, kompartman disi"

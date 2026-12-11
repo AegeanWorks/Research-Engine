@@ -1,9 +1,0 @@
-pmid,pmcid,component,verdict,fulltext_quote
-27207544,PMC5384636,fruktoz,CONFIRMED,glucose and fructose drinks; plasma fructose by gas chromatography-tandem mass spectrometry
-27207544,PMC5384636,CNS/CBF,CONFIRMED,A baseline perfusion (CBF) scan was performed in a 3-Tesla Trio scanner; hypothalamic and ventral striatal CBF
-27207544,PMC5384636,leptin,CONFIRMED,"two baseline (-20 and 0 min) serum samples obtained for insulin, glucose, leptin, and adiponectin; leptin by RIA"
-27207544,PMC5384636,istah/davranis,CONFIRMED,homeostatic appetite regions of the brain (hypothalamus); hunger ratings and acyl-ghrelin in CBF analyses
-27207544,PMC5384636,leptin >=12h,NOT_MET,only fasting baseline (-20 and 0 min) leptin; no postprandial or 12h leptin time course
-25139883,PMC4207200,leptin + food-image fMRI,CONFIRMED,leptin-centered analysis; fMRI during HCF/LCF/nonfood visual stimuli 2h after isocaloric meal
-25139883,PMC4207200,fruktoz,ABSENT_IN_PAPER,full text contains no fructose administration; separate cohort of 25 obese + 15 lean adolescents
-25139883,PMC4207200,CBF/perfusion,ABSENT_IN_PAPER,"fMRI reward/emotion responses, not cerebral blood flow perfusion"

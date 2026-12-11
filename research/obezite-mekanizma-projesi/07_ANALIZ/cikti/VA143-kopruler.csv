@@ -1,3 +1,0 @@
-source,target,edge_type,evidence
-mek:fNIRS,mek:istah_davranis,EVIDENCE_LINK,fNIRS food-cue/sweetness PFC responses are appetite measures
-mek:fNIRS,mek:fMRI_food_cue,EVIDENCE_LINK,both non-invasive cortical food-cue imaging methods

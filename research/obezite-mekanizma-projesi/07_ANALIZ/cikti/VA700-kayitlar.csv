@@ -1,4 +1,0 @@
-pmid,species,finding,attached
-42287384,MOUSE fenitrothion sex specific glucose dysregulation with ChREBP 2026 (Archives of Toxicology),pesticide suppressed ChREBP in males with cAMP AMPK activation while females used a TCA route,yes - ANIMAL_MECHANISM + EVIDENCE + PARTIAL + counter-direction + AMPK bridge
-42200446,MOUSE macrophage autotaxin deficiency with steatosis and ChREBP 2026 (American Journal of Physiology Gastrointestinal and Liver Physiology), knockout worsened steatosis and raised Chrebp and Srebf1 opposite to expected protection,yes - ANIMAL_MECHANISM + EVIDENCE + PARTIAL + counter-direction
-41688031,RAT high protein diet source dependent steatosis via ChREBP 2026 (Journal of Nutritional Biochemistry),egg white and plant proteins cut liver fat through ChREBP and raised ApoB while casein failed and weight rose,yes - ANIMAL_MECHANISM + EVIDENCE + PARTIAL + counter-direction

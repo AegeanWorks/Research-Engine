@@ -1,8 +1,0 @@
-community,size,claims,label,attach_target,non_claim_nodes
-C33,8,5,TMAO hipotalamik kanalı (katman:TMAO),katman:TMAO,PMID:42738852;PMID:42769929;katman:TMAO
-C34,8,6,Kir7.1 / ML418 / Kir6.2-sparing,mek:POMC-AgRP,PMID:42649184;PMID:5131535
-C35,8,6,tanisitik retinoid-tiroid / nöromatriks olgunlaşması,mek:hipotalamus,PMID:12594514;PMID:16836633
-C36,8,6,endojen fruktoz / KHK-A-C / FBP1,mek:fruktoz,PMID:41214144;PMID:41266437
-C37,8,5,mikroglial fruktoz metabolizması / GLUT5,mek:inflamasyon,PMID:1349521;PMID:40500435;PMID:41843684
-C38,8,6,antibiyotik kohort / enfeksiyon (Leong),iddia:1943,PMID:31968118;enfeksiyon
-C39,7,5,AgRP-C4S / PNN karşı-harita boşluğu,mek:POMC-AgRP,PMID:31245789;PMID:39112471

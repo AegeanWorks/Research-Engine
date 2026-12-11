@@ -1,4 +1,0 @@
-pmid,species,finding,attached
-42163351,MOUSE Alzheimer model with 1H MRS in hippocampus thalamus and hypothalamus 2026 (Journal of Translational Medicine),male AD mice showed lower hippocampal macromolecule and glutamate signals with female null and a strong correlation between the two,yes - ANIMAL_MECHANISM + EVIDENCE + PARTIAL + MEASUREMENT_ABSENT + counter-direction + hypothalamus bridge
-41219687,MOUSE hyperpolarised pyruvate MRS with longer infusion times 2026 (Magnetic Resonance in Medicine),longer delivery approached pseudo steady state while preserving lactate generation,yes - ANIMAL_MECHANISM + EVIDENCE + PARTIAL + MEASUREMENT_ABSENT
-41575281,HUMAN strenuous exercise with dynamic 1H MRS and MRSI 2026 (FASEB Journal),exercise lowered frontal creatine and raised glutamate glutamine with exploratory lactate increase,yes - EVIDENCE + PARTIAL + MEASUREMENT_ABSENT

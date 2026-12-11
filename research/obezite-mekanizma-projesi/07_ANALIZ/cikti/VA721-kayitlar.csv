@@ -1,4 +1,0 @@
-pmid,species,finding,attached
-41039657,MOUSE ARC whole-cell patch with topiramate on NPY AgRP and POMC neurons 2026 (Obesity),topiramate silenced orexigenic AgRP neurons via GABA-B while POMC neurons were negligibly affected,yes - ANIMAL_MECHANISM + PARTIAL + counter + hypothalamus bridge
-42893998,MOUSE high fat diet ARC AgRP to PVN CRH to LHA circuit 2026 (Nature Communications),circuit inhibition reduced both anxiety and hyperphagia while LHA CRHR2 selectively drove hyperphagia,yes - EVIDENCE + ANIMAL_MECHANISM + PARTIAL + hypothalamus/appetite bridges
-37422762,MOUSE adult AgRP NPY ablation with body weight and refeeding 2023 (Cell Reports),near complete ablation left ad libitum feeding and body weight unchanged while fasting refeeding was blunted,yes - MEASUREMENT_ABSENT + counter + hypothalamus/appetite bridges

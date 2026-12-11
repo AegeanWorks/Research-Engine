@@ -1,4 +1,0 @@
-pmid,species,finding,attached
-39050819,HUMAN and MOUSE resistin with CB1 positive macrophages and insulin resistance 2024 (Research Washington DC),human plaques showed CB1R macrophages with resistin while humanized mice linked adipose endocannabinoids to CB1R resistin cells and insulin resistance relieved by blockade,yes - ANIMAL_MECHANISM + EVIDENCE + PARTIAL
-40368157,MOUSE peripheral CB1R iNOS dual inhibitors in high fat obesity 2025 (Metabolism),brain sparing antagonists improved glucose insulin and hepatic lipids with only modest food intake reduction,yes - ANIMAL_MECHANISM + EVIDENCE + PARTIAL + appetite partial bridge
-39547267,RAT maternal obesity with intestinal endocannabinoid system in weanlings 2025 (Journal of Nutritional Biochemistry),offspring intestinal CB2 rose and faecal PEA OEA fell with impaired glycaemia while CB1 was not measured,yes - MEASUREMENT_ABSENT + PARTIAL + EVIDENCE + counter-direction + gut-brain bridge

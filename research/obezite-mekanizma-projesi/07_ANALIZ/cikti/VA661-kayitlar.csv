@@ -1,4 +1,0 @@
-pmid,species,finding,attached
-34188196,HUMAN and MOUSE S100P with SLC2A5 promoter demethylation in colorectal cancer 2021 (British Journal of Cancer),S100P bound the SLC2A5 promoter lowered methylation and drove metastasis while knockdown altered invasion,yes - EVIDENCE + ANIMAL_MECHANISM + PARTIAL + MEASUREMENT_ABSENT + fructose bridge
-36245009,CELL and MOUSE ATF4 with GLUT5 ALDOB and glioblastoma growth 2022 (Nature Communications),glucose deprivation induced GLUT5 and fructolysis while blocking it inhibited tumour growth,yes - ANIMAL_MECHANISM + EVIDENCE + PARTIAL + counter-direction + fructose bridge
-36906698,MOUSE L sorbose via GLUT5 and KHK with antitumor glycolysis 2023 (Communications Biology),a fructose epimer entered cells through GLUT5 and was phosphorylated by KHK to block hexokinase and sensitise tumours,yes - ANIMAL_MECHANISM + EVIDENCE + counter-direction + fructose/KHK bridges

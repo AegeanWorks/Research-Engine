@@ -1,4 +1,0 @@
-pmid,species,finding,attached
-38968406,HUMAN n=189 2025 (Cannabis Cannabinoid Res),CNR1 rs1049353 GA/AA carriers had lower risk of high cognitive-restriction eating scores (OR=0.11); no significant association with perceived stress; FAAH variant related to stress but not eating patterns,yes - EVIDENCE + MEASUREMENT_ABSENT + appetite bridge
-41186286,RAT 8 weeks 2026 (Nutritional neuroscience),palatable diet and aerobic training both reduced CB1 and NAPE-PLD in hypothalamus but increased them in frontal cortex; plasma leptin increased with palatable diet,yes - ANIMAL + PARTIAL (region-specific reversal) + hypothalamus bridge
-39366030,MOUSE obesity-NAFLD 2024 (Biomed Pharmacother),"peripherally restricted CB1 antagonists PMG-505-010/-013 improved glucose, dyslipidaemia, steatosis, inflammation and fibrosis while limiting brain exposure to avoid CNS side effects","yes - ANIMAL + PARTIAL (peripheral, not central CB1 evidence)"

@@ -1,4 +1,0 @@
-pmid,species,finding,attached
-24583185,HUMAN 19 PCOS women with food-cue fMRI after glucose or water 2014 (Brain Research),glucose reduced corticolimbic food-cue BOLD in insulin-sensitive but not insulin-resistant women,yes - EVIDENCE + PARTIAL + MEASUREMENT_ABSENT + counter-direction + appetite bridge
-17986612,HUMAN 3 adults with congenital leptin deficiency and fMRI food cues before and after leptin 2007 (PNAS),leptin replacement reduced hunger-region activation and increased inhibition-region activation during food cues,yes - EVIDENCE + PARTIAL + leptin/appetite bridges
-23555620,HUMAN obese inpatients with weight maintenance and leptin repletion with food-cue hypothalamic connectivity 2013 (PLoS One),leptin repletion shifted hypothalamic connectivity from visual and dorsal ACC to interoceptive insula and reduced frontal connectivity,yes - EVIDENCE + PARTIAL + hypothalamus/leptin/RS-fMRI/appetite bridges

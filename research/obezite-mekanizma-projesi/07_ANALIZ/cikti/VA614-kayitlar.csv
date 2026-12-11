@@ -1,4 +1,0 @@
-pmid,species,finding,attached
-42811891,HUMAN type 2 diabetes cognitive decline with electroacupuncture and resting state fMRI 2026 (Journal of Integrative Neuroscience),electroacupuncture reduced hippocampal default mode connectivity and raised cognition while corrected connectivity cognition association was null,yes - EVIDENCE + MEASUREMENT_ABSENT + counter-direction
-38001311,HUMAN children with Prader Willi syndrome with resting network connectivity 2024 (Neuroradiology),intranetwork connectivity was lower while internetwork connectivity correlated oppositely with developmental quotients,yes - EVIDENCE + PARTIAL + counter-direction
-40878593,HUMAN 45 bariatric patients with presurgical resting connectivity and explainable AI 2025 (Diabetes Obesity and Metabolism),connectivity based model predicted weight loss while conventional fMRI methods proved inadequate and no appetite measure existed,yes - EVIDENCE + MEASUREMENT_ABSENT + counter-direction

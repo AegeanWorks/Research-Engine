@@ -1,3 +1,0 @@
-n,query,hits,verdict,note
-30,CITES:25941364,0,NON_ANSWER,"Europe PMC alinti indeksi bu PMID icin bos — bilimsel yokluk degil, indeksleme siniri"
-31,ClinicalTrials.gov fructose AND leptin AND (appetite OR satiety),2+,NEAR_MISS,"NCT04674033 Sweet PEA: anne sutu fruktoz+leptin+bebek MR; NCT01713023: fruktoz/glukoz crossover+istah VAS, leptin/CNS yok"

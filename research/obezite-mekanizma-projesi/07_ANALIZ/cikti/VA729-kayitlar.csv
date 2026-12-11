@@ -1,4 +1,0 @@
-pmid,species,finding,attached
-38777856,MOUSE colonic enteroendocrine cells with microbiota transfer and hyperphagia 2024 (Nature Metabolism),enteroendocrine deficient mice became hyperphagic and obese with dysbiotic microbiota necessary and sufficient and colonic glutamate raising intake,yes - EVIDENCE + ANIMAL_MECHANISM + PARTIAL + appetite bridge
-37817436,MOUSE stomach clusterin with vagotomy and c-fos in NTS area postrema and PVN 2024 (BMB Reports),clusterin suppressed fasting intake and vagotomy abolished the effect while gastric overexpression lowered intake,yes - EVIDENCE + ANIMAL_MECHANISM + hypothalamus/CVO/appetite bridges
-42189938,MOUSE DREADD vagal activation in obese mice with nNOS insulin response 2026 (Science Signaling),obesity reversed the expected early insulin rise into a delayed decrease and nNOS deficiency restored release,yes - EVIDENCE + ANIMAL_MECHANISM + MEASUREMENT_ABSENT + counter

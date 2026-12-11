@@ -1,4 +1,0 @@
-pmid,species,finding,attached
-38200154,MOUSE polyol pathway with nuclear KHK A and gastric cancer metastasis 2024 (Experimental and Molecular Medicine),hyperglycaemia drove endogenous fructose and nuclear KHK A signalling while knockdown attenuated metastasis,yes - ANIMAL_MECHANISM + EVIDENCE + PARTIAL + MEASUREMENT_ABSENT + endogenous-fructose/fructose bridges
-35777901,CELL miR155 with KHK C and fructose metabolism in hypoxic cardiac fibroblasts 2022 (Journal of Advanced Research),miR155 loss raised KHK C and fructose use which reduced infarct damage with GLUT5 measured,yes - EVIDENCE + PARTIAL + MEASUREMENT_ABSENT + counter-direction + GLUT5/fructose bridges
-34252535,RAT IL6 STAT3 with KHK A and fructose podocyte hypertrophy 2021 (Cellular Signalling),high fructose raised KHK A while siRNA restored TTP and reduced podocyte overproliferation and hypertrophy,yes - ANIMAL_MECHANISM + EVIDENCE + PARTIAL + MEASUREMENT_ABSENT + fructose bridge

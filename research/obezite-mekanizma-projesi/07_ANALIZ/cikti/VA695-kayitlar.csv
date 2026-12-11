@@ -1,4 +1,0 @@
-pmid,species,finding,attached
-37797237,HUMAN 31 subjects with duodenal GLUT5 and NAFLD fibrosis 2024 (Journal of Internal Medicine),duodenal GLUT5 was higher in NAFLD and tracked insulin resistance and urate while GLUT2 showed no difference,yes - EVIDENCE + PARTIAL + counter-direction + fructose bridge
-28428423,ANIMAL naked mole rat fructose glycolysis and anoxia resistance 2017 (Science),high GLUT5 and KHK supported fructose fuelled glycolysis during anoxia bypassing PFK feedback,yes - ANIMAL_MECHANISM + EVIDENCE + fructose/KHK bridges
-29913554,HUMAN and MOUSE breast cancer GLUT1 GLUT2 GLUT5 with hypoxia 2018 (FASEB Journal),FDF uptake poorly matched GLUT5 protein while GLUT2 compensated functionally,yes - PARTIAL + MEASUREMENT_ABSENT + counter-direction + fructose bridge

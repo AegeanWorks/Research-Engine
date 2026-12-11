@@ -1,4 +1,0 @@
-pmid,species,finding,attached
-41373582,HUMAN (55),"MLXIPL/PPARA/FGF21 expression in liver, subcutaneous and omental adipose across MHO/MUL/MUO/MHL groups",yes
-42119922,MOUSE + cells,"ChREBP identified as potential coregulator, but in vitro Bmal1 NOT Chrebp regulated cholesterol accumulation",yes - PARTIAL
-40076869,MOUSE L-ChREBP-KO,HFD 12/24/48 weeks: hepatic ChREBP deletion impairs hepatocarcinogenesis - time-dependent,yes + TEMPORAL

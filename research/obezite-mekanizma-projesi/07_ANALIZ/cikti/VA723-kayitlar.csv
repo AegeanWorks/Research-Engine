@@ -1,4 +1,0 @@
-pmid,species,finding,attached
-43031926,RAT sucrose-rich diet with cardiac CB1R and cannabis oil 2026 (Frontiers in Nutrition),sucrose raised myocardial triglycerides NF-kB and CB1R protein while mixed cannabis oil attenuated the changes without selective CB1 manipulation,yes - EVIDENCE + ANIMAL_MECHANISM + PARTIAL + ABSENT + inflammation bridge
-41254232,MOUSE neutral CB1 antagonist AM6527 with milk intake and motivated responding 2026 (Psychopharmacology),CB1 blockade dose dependently reduced milk intake and progressive ratio responding without body weight or adiposity data,yes - EVIDENCE + ANIMAL_MECHANISM + PARTIAL + ABSENT + appetite bridge
-41781471,MOUSE cancer cachexia with endocannabinoidome lipidomics 2026 (BJC Reports),hepatic AEA and 2-AG rose with steatosis and weight loss opposite to obesity while CB1 receptor was not assayed,yes - EVIDENCE + ANIMAL_MECHANISM + PARTIAL + ABSENT + counter

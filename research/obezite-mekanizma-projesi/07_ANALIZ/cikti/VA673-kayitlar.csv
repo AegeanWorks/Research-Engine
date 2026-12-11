@@ -1,4 +1,0 @@
-pmid,species,finding,attached
-40055725,MOUSE microglial progranulin with hypothalamic lysosomes in lean and obese 2025 (Journal of Neuroinflammation),Grn depletion harmed lysosomes on chow but suppressed HFD stress while bafilomycin Disrupted POMC and leptin signalling,yes - ANIMAL_MECHANISM + EVIDENCE + counter-direction + hypothalamus/inflammation/leptin bridges
-41107567,MOUSE weight loss aggravating obesity induced hypothalamic inflammation 2026 (GeroScience),return to chow worsened ARC microglia despite full glucose normalisation in mid aged mice,yes - ANIMAL_MECHANISM + EVIDENCE + PARTIAL + counter-direction + hypothalamus/inflammation bridges
-40759954,MOUSE resistin TLR4 miR155 axis in hypothalamic neuroinflammation 2025 (Journal of Neuroinflammation),resistin raised miR155 through TLR4 while knockdown improved glucose and restored Quaking in microglia,yes - EVIDENCE + PARTIAL + hypothalamus/inflammation bridges

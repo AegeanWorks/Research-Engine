@@ -1,4 +1,0 @@
-pmid,species,finding,attached
-23161873,RAT ChREBP antisense oligonucleotide in fructose fed animals 2013 (Endocrinology),antisense lowered lipogenic genes and triglycerides but did not change hepatic lipid content and raised injury markers,yes - EVIDENCE + ANIMAL_MECHANISM + PARTIAL + counter + fructose/DNL bridges
-16705063,MOUSE ChREBP deficiency in ob/ob background 2006 (American Journal of Physiology Endocrinology and Metabolism),ChREBP loss reduced lipogenesis adiposity and food intake and lowered hypothalamic AgRP expression,yes - EVIDENCE + ANIMAL_MECHANISM + PARTIAL + DNL/hypothalamus bridges
-32705195,MOUSE trimetazidine in NAFLD with AMPK ChREBP pathway 2020 (Molecular Medicine Reports),trimetazidine reduced ChREBP FAS and ACC and activated AMPK while AMPK inhibition abolished effects,yes - EVIDENCE + ANIMAL_MECHANISM + PARTIAL + AMPK/DNL bridges

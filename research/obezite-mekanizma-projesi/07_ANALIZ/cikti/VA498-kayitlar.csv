@@ -1,4 +1,0 @@
-pmid,species,finding,attached
-42097399,MOUSE and CELL luteolin in MASH-HCC with AMPK inhibitor epistasis 2026 (Life Sciences),luteolin raised pAMPK and pACC and reduced DNL and tumour burden while AMPK inhibition abolished lipid lowering,yes - ANIMAL_MECHANISM + EVIDENCE + DNL bridge
-41601974,RAT hypothalamic injury obesity with setmelanotide MC4R CaMKK2 AMPK 2025 (Frontiers in Pharmacology),setmelanotide restored CaMKK2 and AMPK and reversed hyperphagia and obesity in hypothalamic obesity,yes - ANIMAL_MECHANISM + EVIDENCE + PARTIAL + hypothalamus/appetite bridges
-42320628,MOUSE hepatic vimentin with IGF1R LKB1 and AMPK suppression 2026 (Journal of Biological Chemistry),Kupffer-cell vimentin sequestered LKB1 lowering AMPK activation and enhancing DNL despite insulin resistance,yes - ANIMAL_MECHANISM + EVIDENCE + PARTIAL + counter-direction + DNL bridge

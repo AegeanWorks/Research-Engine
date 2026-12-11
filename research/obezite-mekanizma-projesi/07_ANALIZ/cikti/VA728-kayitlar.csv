@@ -1,4 +1,0 @@
-pmid,species,finding,attached
-39704789,HUMAN pediatric Prader-Willi syndrome with DTI and resting-state graph metrics 2025 (European Child and Adolescent Psychiatry),structural functional coupling fell while functional nodal properties rose opposite to structural decreases,yes - EVIDENCE + MEASUREMENT_ABSENT + counter
-36717308,HUMAN bariatric surgery with resting-state connectivity before and after 2023 (Surgery for Obesity and Related Diseases),lower baseline connectivity predicted greater gain while diabetes negatively predicted change and no hypothalamic or perfusion ROI,yes - EVIDENCE + absence branches + counter
-28718512,HUMAN female twin pairs discordant for overweight with ICA resting-state networks 2017 (Human Brain Mapping),putamen connectivity fell in heavier co-twins while salience default mode and ACC orbitofrontal networks showed no difference and fat intake tracked putamen,yes - EVIDENCE + MEASUREMENT_ABSENT + appetite bridge

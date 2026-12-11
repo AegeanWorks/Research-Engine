@@ -1,4 +1,0 @@
-pmid,species,finding,attached
-39180950,MOUSE AgRP neuron Xbp1s with diet obesity and leptin sensitivity 2024 (Neuropeptides),AgRP specific spliced Xbp1 reversed obesity and improved leptin and insulin sensitivity despite ER stress,yes - ANIMAL_MECHANISM + EVIDENCE + PARTIAL + counter-direction + hypothalamus/leptin bridges
-40296822,MOUSE POMC specific NPAS4 depletion with obesity and feeding 2025 (Endocrinology),POMC knockout lowered weight through reduced intake with altered GABAergic glutamatergic inputs and refeeding transcriptome,yes - ANIMAL_MECHANISM + EVIDENCE + PARTIAL + counter-direction + hypothalamus/appetite bridges
-41850420,MOUSE AgRP lesion with time restricted feeding and body temperature 2026 (Metabolism),AgRP lesion caused lethal hypothermia under time restricted chow but did not affect obesity or GLP1RA weight loss,yes - ANIMAL_MECHANISM + EVIDENCE + MEASUREMENT_ABSENT + counter-direction + hypothalamus/appetite bridges

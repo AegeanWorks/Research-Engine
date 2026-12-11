@@ -1,7 +1,0 @@
-metric,before,after
-edges,4068,4065
-components,1,2
-largest_component,1813,1801
-artifact_leptin_edges,3,0
-929_to_leptin,3 (substantive),3
-2258_to_leptin,1 (artifact),3

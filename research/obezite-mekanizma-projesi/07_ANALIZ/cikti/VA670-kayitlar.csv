@@ -1,4 +1,0 @@
-pmid,species,finding,attached
-41705369,HUMAN and MOUSE phosphatidic acid TRIM59 Olig2 in periventricular white matter injury 2026 (Advanced Science),phosphatidic acid stabilised TRIM59 to degrade Olig2 impairing OPC differentiation while synthesis inhibition rescued myelination,yes - ANIMAL_MECHANISM + EVIDENCE + PARTIAL + MEASUREMENT_ABSENT
-32017258,MOUSE FABP7 in oligodendrocyte differentiation during myelination but not remyelination 2020 (Glia),knockout delayed developmental myelination but remyelination efficiency was unchanged,yes - ANIMAL_MECHANISM + EVIDENCE + PARTIAL + MEASUREMENT_ABSENT + counter-direction
-32030468,MOUSE niacin with microglia CD36 and remyelination in aging CNS 2020 (Acta Neuropathologica),niacin raised CD36 enhanced debris clearance and increased OPC numbers and remyelination,yes - ANIMAL_MECHANISM + EVIDENCE + PARTIAL + MEASUREMENT_ABSENT + mikroglia bridge

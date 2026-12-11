@@ -1,4 +1,0 @@
-pmid,species,finding,attached
-30365523,RAT OLETF diabetes with rimonabant and hepatic Nrf2 AMPK 2018 (PLoS One),rimonabant reduced intake but not body weight or glycaemia while hepatic fat inflammation and fibrosis fell with Nrf2 and AMPK activation,yes - ANIMAL_MECHANISM + EVIDENCE + MEASUREMENT_ABSENT + counter-direction + AMPK/appetite bridges
-39298666,HUMAN 40 adults with isotope palmitate and PET white adipose endocannabinoids 2025 (Journal of Clinical Endocrinology and Metabolism),postprandial 2-MAG and anandamide associated with fatty-acid appearance and energy expenditure while causality was unproven and receptor unmeasured,yes - EVIDENCE + PARTIAL + MEASUREMENT_ABSENT
-38163565,CELL human adipose stromal cells with anandamide GPR55 and TRPV1 2024 (Experimental Cell Research),GPR55 restrained anandamide pro-adipogenic signalling and blockade increased adipogenesis,yes - EVIDENCE + PARTIAL + MEASUREMENT_ABSENT + counter-direction

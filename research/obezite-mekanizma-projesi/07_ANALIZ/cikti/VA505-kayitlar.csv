@@ -1,4 +1,0 @@
-pmid,species,finding,attached
-42292855,HUMAN and RODENT phenylketonuria with FGF21 and BAT thermogenesis 2026 (MedComm),PKU children had higher BAT temperature with FGF21 and central FGF21 in rodents lowered hypothalamic AMPK while driving BAT thermogenesis,yes - EVIDENCE + ANIMAL_MECHANISM + PARTIAL + AMPK/hypothalamus bridges
-40507869,HUMAN 6025 PREVEND cohort with FGF21 and ketone bodies 2025 (IJMS),FGF21 and ketones were uncorrelated but each tracked MASLD and mortality with FGF21 association losing independence after adjustment,yes - EVIDENCE + PARTIAL + MEASUREMENT_ABSENT + counter-direction
-37469453,MOUSE sweet-fat obese mice with FGF21 administration and sex differences 2023 (Vavilov Journal of Genetics and Selection),FGF21 lowered weight in both sexes while orexigenic hypothalamic pathways activated and metabolic benefits appeared only in males,yes - ANIMAL_MECHANISM + EVIDENCE + PARTIAL + counter-direction + fructose/hypothalamus bridges

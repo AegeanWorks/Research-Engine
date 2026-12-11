@@ -1,4 +1,0 @@
-pmid,species,finding,attached
-42826806,MOUSE Anthocleista nobilis with urate lowering and anti inflammation 2027 (Journal of Ethnopharmacology),extract lowered plasma urate by 63 percent inhibited xanthine oxidase and reduced joint edema and renal cytokines,yes - EVIDENCE + ANIMAL_MECHANISM + inflammation bridge
-42860231,RAT Gardenia jasminoides fraction with PPARgamma and urate transporters 2027 (Journal of Ethnopharmacology),fraction lowered serum urate raised excretion via ABCG2 OAT1 OAT3 and suppressed NFkB with antagonist confirming PPARgamma dependence,yes - EVIDENCE + ANIMAL_MECHANISM + PARTIAL + inflammation bridge
-43068965,HUMAN 605 adults with urate lowering strategies and kidney trajectories 2026 (Renal Failure),no between group eGFR slope difference yet rapid decline favored dotinurad and allopurinol,yes - EVIDENCE + counter-direction + MEASUREMENT_ABSENT

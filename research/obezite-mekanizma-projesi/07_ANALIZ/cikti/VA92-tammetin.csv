@@ -1,9 +1,0 @@
-item,detail,verdict
-gastric leptin,oral fructose 2 g/kg -> gastric juice leptin ~10x at 15 min (galactose no effect),CONFIRMED
-plasma leptin 15 min,no significant change at 15 min,CONFIRMED
-plasma leptin 4 h,1.50 -> 2.85 ng/mL (p<0.05) — CORRECTION to abstract-only note,CORRECTED
-receptor specificity,L39A/D40A/F41A leptin antagonist blocked GLUT2/5 stimulation,CONFIRMED
-transporters,"GLUT5 BBM 2.2x with fructose, 3.4x with fructose+leptin; GLUT2 2x with leptin",CONFIRMED
-signaling,PKCbetaII and AMPKalpha phosphorylation; abolished in AMPKalpha2-/- mice,CONFIRMED
-liver,"SREBP-1c/ACC-1/FAS up, Fiaf down; triglycerides up",CONFIRMED
-CNS,no hypothalamic/CNS measurement anywhere in paper,ABSENT

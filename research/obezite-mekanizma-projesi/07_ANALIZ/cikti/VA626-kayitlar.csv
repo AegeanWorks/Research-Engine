@@ -1,4 +1,0 @@
-pmid,species,finding,attached
-40830598,HUMAN and RODENT fluorescent GLP1R GIPR probes mapping pancreatic and brain targets 2025 (Nature Metabolism),probes labelled CVO neurons with incomplete barrier but did not penetrate beyond CVO and brain penetration was excluded as efficacy driver,yes - EVIDENCE + PARTIAL + MEASUREMENT_ABSENT + counter-direction + BBB/appetite bridges
-40089597,RAT perinatal hypertonic NaCl with adult sodium intake and AngII systems 2025 (Scientific Reports),perinatal salt raised adult sodium intake and subfornical and PVN Agtr1a while hypertension itself was null,yes - ANIMAL_MECHANISM + EVIDENCE + PARTIAL + MEASUREMENT_ABSENT + counter-direction + hypothalamus/appetite bridges
-41055205,RODENT single nucleus atlas of dorsal vagal complex 2025 (eLife),atlas identified leptin receptor expressing area postrema neurons with Pdgfra marker and cross species divergence,yes - EVIDENCE + PARTIAL + counter-direction + leptin/appetite bridges

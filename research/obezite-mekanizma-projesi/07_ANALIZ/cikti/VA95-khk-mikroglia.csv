@@ -1,3 +1,0 @@
-pmid,level,ledger,claim,result,missing
-37907746,TAM METIN (PMC10689812),VAR (iddia 2079),"db/db (Lepr-defektif) fare, 24 hafta, hipokampus multiomik; AR->sorbitol->SDH->fruktoz, KHK mikroglia","sorbitol/fruktoz ↑, ATP ↓; Khk/AR/GLUT5 ↑; KHK mikroglialarda; NOX4 mitokondriye transloke -> ROS; Khk knockdown sinapsi ve bilisu duzeltti",insan yok; leptin olcumu yok (genetik LepR modeli)
-30572328,core abstract,VAR,"Wistar disi sican, 9 hafta kronik stres + fruktoz diyeti, hipotalamus qPCR/WB","Akt fosforilasyonu ↓, 11b-HSD1/GR ↑; NPY/AgRP/POMC/CART degismedi; LEPTIN RESEPTORU ve SOCS3 degismedi; antioksidan/enflamatuar ↓",insan yok; leptin reseptorunde etki yok (null)

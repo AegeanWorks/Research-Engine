@@ -1,6 +1,0 @@
-pmid,name,fructose,cns,leptin_long,appetite,criteria_met,minimal_addition,detail
-25941364,Luo 2015 PNAS,1,1,0,1,3,leptin >=12h + hipotalamik ROI,"75g, fMRI kortikal, leptin 1h AUC (null), VAS+WTP"
-23280226,Page 2013 JAMA,1,1,0,1,3,leptin >=12h,"75g, hipotalamik ASL-CBF, leptin 1h (null), VAS"
-15181085,Teff 2004 JCEM,1,0,1,0,2,CNS görüntüleme + iştah VAS,"30% kcal fruktoz 24h leptin AUC -33%/-21%, kadin"
-33352724,Sigala 2020 Nutrients,1,0,1,1,3,CNS görüntüleme,"2 hafta sekerli icecek, 24h leptin AUC -14, ad libitum yem"
-23512943,Rezvani 2013 J Nutr,1,0,1,1,3,CNS görüntüleme,"8 hafta, 24h leptin profili, ASP/adiponektin"

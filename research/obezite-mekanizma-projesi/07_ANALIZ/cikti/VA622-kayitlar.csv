@@ -1,4 +1,0 @@
-pmid,species,finding,attached
-34602995,HUMAN middle aged adults with activity breaks and prefrontal fNIRS 2021 (Frontiers in Human Neuroscience),short walking breaks lowered right prefrontal oxygenation at highest working memory load while performance improved and glucose did not differ,yes - EVIDENCE + PARTIAL + counter-direction + CBF partial
-36523435,HUMAN 36 adults with palatable versus unpalatable gum chewing and fNIRS 2022 (Frontiers in Neuroscience),cortical hemodynamics rose with chewing and palatability shifted frontopolar activation while masseter activity and heart rate were null,yes - EVIDENCE + PARTIAL + MEASUREMENT_ABSENT + appetite partial
-36961779,HUMAN 24 adults with open skill exercise and fNIRS inhibitory control 2023 (PLoS One),badminton improved Stroop performance while fNIRS showed no brain activation change,yes - EVIDENCE + MEASUREMENT_ABSENT + counter-direction

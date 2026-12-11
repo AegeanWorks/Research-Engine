@@ -1,9 +1,0 @@
-claim,pmid,primary_component,CNS-fruktoz/poliyol,istah-ornegi,leptin-veya-ogl-Ahormon,same_protocol_triad,supporting_communities
-iddia:2257,28239653,CNS/fruktoz (1H-MRS),MEASURED,NOT_MEASURED,NOT_MEASURED,NO,"C4 (BOS fruktoz), C7 (çapraz-tür)"
-iddia:2258,26035307,CNS/BOS fruktoz+sorbitol,MEASURED,NOT_MEASURED,NOT_MEASURED,NO,"C4 (BOS fruktoz), C7 (çapraz-tür)"
-iddia:2254,28216550,istah (VAS) + GIP/laktat,NOT_MEASURED,MEASURED,NOT_MEASURED,NO,"C2 (POMC/AgRP), C6 (C4S/ARSB), C8 (H1/H3), C10 (K-ATP), C12 (programlama)"
-iddia:2253,30938760,leptin/GLP-1 hormonu,NOT_MEASURED,NOT_MEASURED,MEASURED,NO,"C3 (BOS leptin), C5 (GLP-1)"
-NEW_PRIMARY_NOT_IN_LEDGER,42323164,hipotalamik CBF + iştah (aynı protokol),NOT_MEASURED,MEASURED,NOT_MEASURED,NO — aynı protokolde hipotalamus+istah VAR ama fruktoz/leptin YOK,"C2 (POMC/AgRP), C6 (C4S/ARSB), C8 (H1/H3), C10 (K-ATP), C12 (programlama)"
-iddia:1919,C3-topluluk,insan BOS leptini ölçülebilir (r=0.79),NOT_MEASURED,NOT_MEASURED,MEASURED,"NO — BOS leptin var, fruktoz/iştah aynı öznede yok","C3 (BOS leptin), C5 (GLP-1)"
-NCT03974139,"LEPTOB (kayıt, sonuç yok)",insan BOS/plazma leptin + AgRP/POMC/NPY + hipotalamik GABA MRS + TFEQ,NOT_MEASURED,PLANNED_NO_RESULT,PLANNED_NO_RESULT,"NO — fruktoz kolu YOK, hasResults:false, durum UNKNOWN (2023)",C14 (LEPTOB)
-iddia:2091,25941364,Luo 2015 PNAS — fruktoz+beyin+leptin+istah,MEASURED,MEASURED,"MEASURED (Luminex, AUC)","YES — 24 ozne, ayni crossover protokol; sonuc: leptin AUC fark YOK, beyin/istah fruktozda YUKSEK","TRIAD_EVIDENCE; rule 7 application 417: AMPK 80 -> 83 sources; Sirt3 loss blocks antilipogenic AMPK signalling in female adipocytes, LGALS4 needs AMPK to clear steatosis, and ebastine stabilises AMPK against fructose MASH — VA583 (subagent research re-verified in main session)"

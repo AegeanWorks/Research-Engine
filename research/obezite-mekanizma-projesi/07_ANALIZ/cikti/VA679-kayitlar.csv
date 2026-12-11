@@ -1,4 +1,0 @@
-pmid,species,finding,attached
-37507736,HUMAN and MOUSE fructose with endothelial GLUT5 and angiogenesis 2023 (Journal of Experimental and Clinical Cancer Research),fructose activated endothelial Akt Src and tube formation while tumour GLUT5 tracked microvascular density,yes - EVIDENCE + ANIMAL_MECHANISM + fructose bridge
-28955901,CELL and MOUSE Brd4 P TEFb with intestinal SLC2A5 expression 2016 (Biochemical and Biophysical Research Communications),Brd4 knockdown abolished SLC2A5 induction and heterozygous mice had lower weaning Slc2a5,yes - ANIMAL_MECHANISM + PARTIAL + fructose bridge
-36496710,CELL coffee extracts with Caco-2 sugar uptake and GLUT2 versus GLUT5 2022 (Foods),extracts cut labelled fructose uptake while GLUT2 fell and GLUT5 was unchanged,yes - MEASUREMENT_ABSENT + counter-direction + fructose bridge

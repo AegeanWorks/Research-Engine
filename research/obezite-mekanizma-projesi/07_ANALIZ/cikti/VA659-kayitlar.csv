@@ -1,4 +1,0 @@
-pmid,species,finding,attached
-40353878,HUMAN 18 adults with obesity in nabilone CB1 agonist pilot trial 2025 (Cannabis and Cannabinoid Research),trial stopped early for poor tolerability leaving no valid efficacy endpoint,yes - MEASUREMENT_ABSENT + counter-direction
-37368516,HUMAN 36 young men with abdominal adipose CB1 receptor PET 2023 (Obesity),high risk men showed lower adipose CB1 availability with receptor correlated to insulin sensitivity and adiposity,yes - EVIDENCE + PARTIAL + counter-direction
-37866428,MOUSE n3 PUFA with CB1 adiponectin ceramide and NAFLD 2024 (Journal of Nutritional Biochemistry),omega3 lowered endocannabinoids and adipose CB1 while raising adiponectin and reducing liver fat synthesis,yes - EVIDENCE + ANIMAL_MECHANISM + DNL bridge

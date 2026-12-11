@@ -1,4 +1,0 @@
-pmid,species,finding,attached
-40190403,MOUSE mast cells with hypothalamic microglia and POMC suppression in obesity 2025 (Frontiers in Endocrinology),high fat diet raised arcuate mast cells which activated microglia that suppressed POMC neurons increasing appetite and reducing expenditure,yes - ANIMAL_MECHANISM + EVIDENCE + hypothalamus/inflammation bridges
-41228515,MOUSE PLX3397 microglial ablation with high energy diet and sex dependent adipose 2025 (Nutrients),microglial suppression raised weight in males but lowered it in females with reduced fat in males and null metabolic measures in females,yes - ANIMAL_MECHANISM + EVIDENCE + PARTIAL + counter-direction + hypothalamus bridge
-42440064,MOUSE PLX3397 reshaping hepatic lipid metabolism independent of microglial depletion 2026 (Neuroscience Bulletin),PLX3397 enhanced hepatic lipid use and ketogenesis independently of microglial depletion,yes - MEASUREMENT_ABSENT + counter-direction

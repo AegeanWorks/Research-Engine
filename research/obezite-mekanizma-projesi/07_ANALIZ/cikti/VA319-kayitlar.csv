@@ -1,4 +1,0 @@
-pmid,species,finding,attached
-42675041,HUMAN ccRCC cells/organoids and mouse xenografts 2026 (Cell Death Dis),"GLUT5 was upregulated while KHK, aldolase B and triokinase were downregulated; glucose-plus-fructose suppressed proliferation via F1P accumulation, ATP depletion and PERK-ATF4-CHOP ER stress, reversed by 4-PBA or nucleosides",yes - EVIDENCE + PARTIAL (counter-direction) + fructose bridge
-41783576,RAT olanzapine-induced NAFLD and dapagliflozin 2026 (Drug Des Devel Ther),GLUT5 was highly expressed in intestine and liver with a GLUT5/AMPK/mTOR gut-liver axis injury that dapagliflozin reversed,yes - ANIMAL + PARTIAL + fructose/AMPK bridges
-41276507,"MOUSE and human cells, fructose and Th17 2025 (Nat Commun)",fructose selectively enhanced pathogenic Th17 differentiation via glycolysis-ROS-EGFR-STAT3/Rorc while homeostatic Th17 cells were unaffected; NAC mitigated colitis and EAE,yes - EVIDENCE + PARTIAL (selective effect) + inflammation bridge

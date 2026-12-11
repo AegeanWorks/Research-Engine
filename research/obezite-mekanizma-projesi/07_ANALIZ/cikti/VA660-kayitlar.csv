@@ -1,4 +1,0 @@
-pmid,species,finding,attached
-37340286,HUMAN 40 type 2 diabetes and 55 controls with ASL perfusion and resting fMRI 2024 (Endocrine),occipital hypoperfusion tracked fasting insulin and HOMA IR with resting activity read as compensation,yes - EVIDENCE + PARTIAL + RS-fMRI bridge
-36973931,HUMAN 103 older adults with adiposity indices and ASL perfusion 2023 (Journal of Nutrition Health and Aging),only waist to height and body roundness indices tracked lower perfusion with stronger effect at high insulin resistance while six indices were null,yes - EVIDENCE + PARTIAL + null
-36072887,HUMAN 105 overweight adults with FTO genotype and perfusion in a weight loss trial 2022 (Frontiers in Human Neuroscience),A carriers showed counter directional regional perfusion with no genotype intervention interaction and weight loss raised flow regardless,yes - EVIDENCE + MEASUREMENT_ABSENT + counter-direction

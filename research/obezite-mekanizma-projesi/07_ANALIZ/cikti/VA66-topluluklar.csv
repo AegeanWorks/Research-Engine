@@ -1,8 +1,0 @@
-community,size,claims,label,attach_target,non_claim_nodes
-C15,14,12,UPF/emulgator + oksidasyon durumu (Z1),mek:inflamasyon,PMID:41739765;upf
-C16,13,8,WNK1/SPAK geri çekilen kayıt + Korgan ön-baskı,mek:hipotalamus,PMID:19665974;PMID:26126716;PMID:29176664;PMID:36725979;PMID:5701213
-C17,13,11,MCAS kod-tarihçe/D89.40,iddia:1943,PMID:40532872;mcas
-C18,12,10,NHANES DXA + egzersiz yoğunluğu,mek:leptin,PMID:15331386;dxa
-C19,11,7,EGR1 fruktoz×hipotalamus kanalı,iddia:2787,PMID:39519293;PMID:42403816;PMID:42811021;katman:EGR1
-C20,11,10,PNN matriks / FGF1 remisyon,mek:POMC-AgRP,PMID:32895577
-C21,11,8,termojenez/GPR75/OGT fruktoz testi,katman:ACOT,PMID:15064421;PMID:25303527;PMID:29944994

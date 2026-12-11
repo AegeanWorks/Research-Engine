@@ -1,4 +1,0 @@
-pmid,species,finding,attached
-41926710,MOUSE FGF21 with brown adipose and ectopic muscle beta-klotho 2026 (Endocrinology),FGF21 enhanced insulin sensitivity through brown adipose but ectopic muscle klotho did not restore muscle glucose uptake or whole-body sensitivity,yes - EVIDENCE + PARTIAL + MEASUREMENT_ABSENT + counter-direction
-42425435,RAT exercise and central lactate with hypothalamic FGF21 and fat mobilisation 2026 (Molecular and Cellular Endocrinology),exercise raised hypothalamic FGF21 and CSF levels through lactate GPR81 p38 signalling driving sympathetic lipolysis,yes - ANIMAL_MECHANISM + EVIDENCE + hypothalamus bridge
-34337280,HUMAN 10 men with 75 g fructose and somatostatin hepatokine measurement 2021 (Journal of the Endocrine Society),fructose raised FGF21 about 3.7 fold and somatostatin increased it further implying insulin inhibition,yes - EVIDENCE + PARTIAL + fructose bridge

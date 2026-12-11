@@ -1,6 +1,0 @@
-pmid,species,finding,attached
-41906407,HUMAN (83),rs-fMRI: maternal pre-pregnancy BMI associated with child frontostriatal (NAcc-frontal) connectivity,yes
-40893427,HUMAN,rs-fMRI: intestinal SCFA turnover NOT associated with mesolimbic resting-state connectivity -> NULL,yes (PARTIAL_MEASUREMENT)
-42104858,HUMAN (83),simultaneous PET/MRI: basal forebrain resting-state FC + FDG glucose metabolism in AD,yes (also PET node)
-42787490,RAT (34),resting-state fMRI interoception network dynamically coupled to fed vs fasted state; vagus-dependent,yes
-42762879,REVIEW,human neuroimaging systematic review incl. resting-state fMRI and temporal dynamics,"yes - re-used source, new node edge"

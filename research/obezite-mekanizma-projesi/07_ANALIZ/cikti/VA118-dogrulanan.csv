@@ -1,9 +1,0 @@
-pmid,edges,detail
-25496265,1,mek:fruktoz:EVIDENCE_LINK
-27207544,4,mek:fruktoz:EVIDENCE_LINK;mek:CBF:EVIDENCE_LINK;mek:hipotalamus:EVIDENCE_LINK;mek:istah_davranis:EVIDENCE_LINK
-25139883,3,mek:fMRI_food_cue:EVIDENCE_LINK;mek:leptin:EVIDENCE_LINK;mek:istah_davranis:EVIDENCE_LINK
-28123933,1,mek:fruktoz:ANIMAL_MECHANISM
-27669460,1,mek:fruktoz:ANIMAL_MECHANISM
-33812993,2,mek:fruktoz:REVIEW_LINK;mek:heksosamin_yolu:REVIEW_LINK
-36413406,1,mek:fruktoz:ANIMAL_MECHANISM
-34619074,1,mek:fruktoz:REVIEW_LINK

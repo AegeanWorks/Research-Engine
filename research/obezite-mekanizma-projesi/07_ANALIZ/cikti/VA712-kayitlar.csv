@@ -1,4 +1,0 @@
-pmid,species,finding,attached
-27276998,HUMAN postmortem Alzheimer brain mass spectrometry with glucose sorbitol and fructose 2016 (Scientific Reports),"brain glucose, sorbitol and fructose were markedly elevated in all regions while plasma glucose and copper were unchanged",yes - EVIDENCE + PARTIAL + fructose bridge + counter
-25708447,RAT labeled fructose uptake in neocortex and isolated nerve terminals 2015 (Journal of Neurochemistry),fructose entered and was oxidatively metabolized with aldose reductase and sorbitol dehydrogenase while GLUT5 was only about four percent of GLUT3,yes - ANIMAL_MECHANISM + PARTIAL + fructose bridge + counter
-29017895,RAT one-week fructose loading without metabolic syndrome 2018 (Biochimica et Biophysica Acta Molecular Basis of Disease),"hippocampal plasticity fell with raised GLUT5 and KHK while body weight, glucose tolerance and insulin sensitivity stayed null",yes - ANIMAL_MECHANISM + PARTIAL + fructose bridge + counter

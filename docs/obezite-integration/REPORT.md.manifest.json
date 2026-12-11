@@ -1,0 +1,39 @@
+{
+  "content_sha256": "edf0aefb95010002ba440c8b7d5f32413dab434dbd31d102b71f280381543a97",
+  "counts": {
+    "claim": 3066,
+    "claim_history": 0,
+    "hypothesis": 37,
+    "killtest": 0,
+    "open_questions": 16,
+    "question": 73,
+    "source": 461
+  },
+  "engine": "0.2.0",
+  "findings": {
+    "errors": 1334,
+    "warnings": 5154
+  },
+  "generated_at": "2026-12-11T09:26:39+00:00",
+  "graph_sha256": "d24640e51a055c9d06e72000a973eb8ce1207d59d0a0141412a94e71aee24ae0",
+  "license": {
+    "id": "ASL-1.1",
+    "sha256": "536506397dc5a3ac156bae6fe4c438dcdefb0440bf9a0a5f6728a36065efc2b0"
+  },
+  "limits": [
+    "PROVEN records an evidence path and a named kill test; it is not a machine-checked proof.",
+    "Consensus is a display heuristic over recorded stances; it never changes a verdict.",
+    "Numeric evidence is current only while its verified run matches the engine code, declared inputs and command.",
+    "UNKNOWN records that the evidence is missing; it never counts as support.",
+    "A numeric test without a negative control has not shown that it can fail.",
+    "A kill-test run labelled stale no longer matches the engine code, command or inputs; PROVEN verdicts are not auto-downgraded by that change.",
+    "Sources are registered explicitly; the engine performs no literature crawling.",
+    "Single-writer SQLite; concurrent authorship is out of scope."
+  ],
+  "report_sha256": "6b31382ea245c4abaff9da62f1fd5e927c95b0c1c076119c669fffe3ed05d87d",
+  "research": {
+    "id": "r_000002",
+    "slug": "obezite-mekanizma-projesi"
+  },
+  "schema": "research-engine.report/3"
+}

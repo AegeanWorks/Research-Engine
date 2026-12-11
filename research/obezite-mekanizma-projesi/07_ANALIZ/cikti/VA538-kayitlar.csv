@@ -1,4 +1,0 @@
-pmid,species,finding,attached
-41446777,MOUSE ageing with oral DEHP and cerebellar myelination 2025 (Environment and Health),DEHP caused hypomyelination with more NG2 OPCs and fewer mature oligodendrocytes through thyroid signalling and microglial inflammation,yes - ANIMAL_MECHANISM + EVIDENCE + PARTIAL + counter-direction + microglia/inflammation bridges
-41018676,HUMAN postmortem DLPFC with NG2 and neuroinflammation in major depression 2025 (Brain Behavior and Immunity Health),controls showed age-related NG2 rise while MDD showed a null and cytokine trends,yes - EVIDENCE + MEASUREMENT_ABSENT + counter-direction + inflammation partial bridge
-42623448,MOUSE Tmem117 in oligodendrocyte lineage with myelin and counterregulation 2026 (PNAS),oligodendrocyte lineage depletion caused myelin deficits and male-specific glucagon counterregulatory failure through NCX calcium,yes - ANIMAL_MECHANISM + EVIDENCE + PARTIAL + counter-direction + hypothalamus bridge

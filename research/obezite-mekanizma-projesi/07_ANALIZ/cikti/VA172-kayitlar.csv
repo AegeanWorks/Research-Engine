@@ -1,8 +1,0 @@
-pmid,species,finding,attached
-33621267,HUMAN UK Biobank,KHK loss-of-function variants; few significant cardiometabolic differences after multiple-comparison adjustment -> NULL,yes (PARTIAL_MEASUREMENT)
-40260383,REVIEW,KHK-C inhibitors; PF-06835919 phase II reduced liver fat and improved insulin sensitivity,yes
-40789968,REVIEW,HIF-1alpha induces cardiac KHK-C in ischaemia; CKM syndrome,yes
-37907746,MOUSE,db/db mice: cerebral endogenous fructose metabolism via KHK in microglia drives cognitive dysfunction; already full-text read in earlier VA,yes (FULLTEXT_VERIFIED)
-40116750,HUMAN SLICES + MOUSE,mannose reduces fructose metabolism and reverses MASH fibrosis in human precision-cut liver slices and murine models,yes
-41019116,DROSOPHILA/MOUSE,astragaloside IV directly inhibits KHK at Asn261/Ala226; prevents fructose-induced intestinal stem-cell senescence,yes
-42178306,MOUSE/HUMAN HCC,F1P inhibits MPI in HCC; KHK mentioned only in passing,NO - not attached

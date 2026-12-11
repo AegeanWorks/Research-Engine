@@ -1,4 +1,0 @@
-pmid,species,finding,attached
-39518998,MOUSE ChREBP knockout 2024 (IJMS),unexpected tumour-suppressive role: ChREBP-KO diabetic mice developed clear-cell tubules more frequently and renal tumours earlier; spontaneous renal neoplasms appeared in non-diabetic KO but not wildtype; human ccRCC showed reduced ChREBP,yes - ANIMAL + PARTIAL (protective direction)
-38101397,HUMAN GWAS + mouse 2024 (Cell Metabolism),"GCKR/reductive stress activates ChREBP and drives hepatic fat, circulating FGF21 and acylglycerols; signature upregulated in human fatty liver and downregulated after bariatric surgery",yes - EVIDENCE + PARTIAL + FGF21 bridge
-29107286,MOUSE liver-specific ChREBP KO 2017 (Mol Metab),glucose infusion rate during hyperinsulinaemic-euglycaemic clamp was 25% lower on chow and 33% lower on high-fat diet; hepatic ChREBP concluded protective for insulin sensitivity and glucose homeostasis,yes - ANIMAL + PARTIAL (protective direction)

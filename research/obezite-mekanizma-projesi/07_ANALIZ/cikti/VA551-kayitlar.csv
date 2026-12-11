@@ -1,4 +1,0 @@
-pmid,species,finding,attached
-40246973,MOUSE and HUMAN activin B with FGF21 induction and hepatic glucagon resistance 2025 (Nature Communications),activin B induced FGF21 improved insulin sensitivity and suppressed hepatic glucose production while FSTL3 overexpression attenuated the benefit,yes - ANIMAL_MECHANISM + EVIDENCE + counter-direction
-40590617,SHEEP FGF21 dosing in well-fed and underfed ewes 2025 (Journal of Animal Science),FGF21 improved insulin action in both states but lowered glucose without changing insulin and failed to raise adiponectin in underfed animals,yes - ANIMAL_MECHANISM + EVIDENCE + PARTIAL + MEASUREMENT_ABSENT + null
-40943431,HUMAN 923 severe obesity with biopsy-confirmed MASLD MASH and FGF21 adiponectin axis 2025 (International Journal of Molecular Sciences),FGF21 rose with liver disease severity with sex-specific leptin and adiponectin shifts and lower FGF19,yes - EVIDENCE + PARTIAL + counter-direction + leptin bridge

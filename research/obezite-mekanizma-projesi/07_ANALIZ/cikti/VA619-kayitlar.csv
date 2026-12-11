@@ -1,4 +1,0 @@
-pmid,species,finding,attached
-37201952,MOUSE pulmonary endothelial PFKFB3 knockout with fructose and GLUT5 2023 (American Journal of Respiratory Cell and Molecular Biology),PFKFB3 loss raised GLUT5 and fructose use while protecting cells in hypoxia and raising lung lactate after fructose gavage,yes - ANIMAL_MECHANISM + EVIDENCE + PARTIAL + counter-direction + fructose bridge
-39824341,RODENT Gansu zokor brain GLUT5 KHK with fructose driven synaptic function 2025 (Neuroscience),zokor brain showed higher GLUT5 and Khk with fructose supporting synaptic transmission where rat hippocampus dysfunction arose,yes - EVIDENCE + PARTIAL + counter-direction + fructose/KHK bridges
-36500626,RAT PET imaging of fructose metabolism in neuroinflammation with GLUT5 targeted tracer 2022 (Molecules),the fructose tracer accumulated at the inflamed striatum earlier than FDG while transporter density was inferred not quantified,yes - PARTIAL + MEASUREMENT_ABSENT + fructose bridge

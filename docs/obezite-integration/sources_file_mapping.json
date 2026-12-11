@@ -1,0 +1,5218 @@
+{
+ "1992-lichtman-ozbildirim-dlw.md": {
+  "disposition": "source",
+  "source_ids": [
+   "s_000050"
+  ],
+  "source_id": "s_000050"
+ },
+ "1997-dulloo-kollateral-yaglanma.md": {
+  "disposition": "source",
+  "source_ids": [
+   "s_000051"
+  ],
+  "source_id": "s_000051"
+ },
+ "2000-flint-vas-validasyon.md": {
+  "disposition": "source",
+  "source_ids": [
+   "s_000052"
+  ],
+  "source_id": "s_000052"
+ },
+ "2007-drapeau-satiety-quotient.md": {
+  "disposition": "source",
+  "source_ids": [
+   "s_000053"
+  ],
+  "source_id": "s_000053"
+ },
+ "2007-niemeier-ic-disinhibisyon.md": {
+  "disposition": "source",
+  "source_ids": [
+   "s_000054"
+  ],
+  "source_id": "s_000054"
+ },
+ "2008-bates-nlaas-kusak-taslak.md": {
+  "disposition": "source",
+  "source_ids": [
+   "s_000055"
+  ],
+  "source_id": "s_000055"
+ },
+ "2013-buttenheim-meksika-genclik.md": {
+  "disposition": "source",
+  "source_ids": [
+   "s_000056"
+  ],
+  "source_id": "s_000056"
+ },
+ "2013-page-fruktoz-glukoz-beyin.md": {
+  "disposition": "source",
+  "source_ids": [
+   "s_000057"
+  ],
+  "source_id": "s_000057"
+ },
+ "2013-ullmann-lafans-boyuna.md": {
+  "disposition": "source",
+  "source_ids": [
+   "s_000058"
+  ],
+  "source_id": "s_000058"
+ },
+ "2015-luo-fruktoz-odul.md": {
+  "disposition": "source",
+  "source_ids": [
+   "s_000059"
+  ],
+  "source_id": "s_000059"
+ },
+ "2017-akinbami-bebek-antropometri.md": {
+  "disposition": "source",
+  "source_ids": [
+   "s_000060"
+  ],
+  "source_id": "s_000060"
+ },
+ "2017-freedman-wic-bebek.md": {
+  "disposition": "source",
+  "source_ids": [
+   "s_000061"
+  ],
+  "source_id": "s_000061"
+ },
+ "2019-farr-ofc-artis.md": {
+  "disposition": "source",
+  "source_ids": [
+   "s_000062"
+  ],
+  "source_id": "s_000062"
+ },
+ "2019-gong-chis-asyali-kusak.md": {
+  "disposition": "source",
+  "source_ids": [
+   "s_000063"
+  ],
+  "source_id": "s_000063"
+ },
+ "2019-hall-ultra-islenmis.md": {
+  "disposition": "source",
+  "source_ids": [
+   "s_000064"
+  ],
+  "source_id": "s_000064"
+ },
+ "2021-fazzino-hpf-kohort.md": {
+  "disposition": "source",
+  "source_ids": [
+   "s_000065"
+  ],
+  "source_id": "s_000065"
+ },
+ "2021-k5-hpf-fsod-null.md": {
+  "disposition": "source",
+  "source_ids": [
+   "s_000065"
+  ],
+  "source_id": "s_000065"
+ },
+ "2021-step1-makro-dagilim.md": {
+  "disposition": "source",
+  "source_ids": [
+   "s_000066"
+  ],
+  "source_id": "s_000066"
+ },
+ "2021-step4-kesinti-mekanizma.md": {
+  "disposition": "source",
+  "source_ids": [
+   "s_000067"
+  ],
+  "source_id": "s_000067"
+ },
+ "2022-step1-uzatma-geri-alim.md": {
+  "disposition": "source",
+  "source_ids": [
+   "s_000068"
+  ],
+  "source_id": "s_000068"
+ },
+ "2022-surmount1-makro-dagilim.md": {
+  "disposition": "source",
+  "source_ids": [
+   "s_000069"
+  ],
+  "source_id": "s_000069"
+ },
+ "2022-yau-tfl-adban.md": {
+  "disposition": "source",
+  "source_ids": [
+   "s_000070"
+  ],
+  "source_id": "s_000070"
+ },
+ "2023-dakin-ebt-meta.md": {
+  "disposition": "source",
+  "source_ids": [
+   "s_000071"
+  ],
+  "source_id": "s_000071"
+ },
+ "2023-fazzino-hpf-ogun.md": {
+  "disposition": "source",
+  "source_ids": [
+   "s_000072"
+  ],
+  "source_id": "s_000072"
+ },
+ "2024-crave-makro-paralel.md": {
+  "disposition": "source",
+  "source_ids": [
+   "s_000073"
+  ],
+  "source_id": "s_000073"
+ },
+ "2024-hall-plato-modeli.md": {
+  "disposition": "source",
+  "source_ids": [
+   "s_000074"
+  ],
+  "source_id": "s_000074"
+ },
+ "2024-lookahead-geri-alim.md": {
+  "disposition": "source",
+  "source_ids": [
+   "s_000075"
+  ],
+  "source_id": "s_000075"
+ },
+ "2024-nwcr-koruma-lapse.md": {
+  "disposition": "source",
+  "source_ids": [
+   "s_000076"
+  ],
+  "source_id": "s_000076"
+ },
+ "2024-surmount4-kesinti-mekanizma.md": {
+  "disposition": "source",
+  "source_ids": [
+   "s_000077"
+  ],
+  "source_id": "s_000077"
+ },
+ "2025-breit-dlw-hata-bandi.md": {
+  "disposition": "source",
+  "source_ids": [
+   "s_000078"
+  ],
+  "source_id": "s_000078"
+ },
+ "2025-faz1-tirzepatid-makro-tercih.md": {
+  "disposition": "source",
+  "source_ids": [
+   "s_000079"
+  ],
+  "source_id": "s_000079"
+ },
+ "2025-royo-portugal-adban.md": {
+  "disposition": "source",
+  "source_ids": [
+   "s_000080"
+  ],
+  "source_id": "s_000080"
+ },
+ "2025-tzp-dom-sekonder-dagilim.md": {
+  "disposition": "source",
+  "source_ids": [
+   "s_000081"
+  ],
+  "source_id": "s_000081"
+ },
+ "2026-barros-upf-ed.md": {
+  "disposition": "source",
+  "source_ids": [
+   "s_000082"
+  ],
+  "source_id": "s_000082"
+ },
+ "2026-boyland-akut-alim-taslak.md": {
+  "disposition": "source",
+  "source_ids": [
+   "s_000083"
+  ],
+  "source_id": "s_000083"
+ },
+ "2026-frontiers-odul-reaktivite.md": {
+  "disposition": "source",
+  "source_ids": [
+   "s_000084"
+  ],
+  "source_id": "s_000084"
+ },
+ "2026-gocmen-aleyhte-B1.md": {
+  "disposition": "source",
+  "source_ids": [
+   "s_000085"
+  ],
+  "source_id": "s_000085"
+ },
+ "2026-gocmen-izlem-L2.md": {
+  "disposition": "source",
+  "source_ids": [
+   "s_000086"
+  ],
+  "source_id": "s_000086"
+ },
+ "2026-gocmen-kohort-L1.md": {
+  "disposition": "source",
+  "source_ids": [
+   "s_000087"
+  ],
+  "source_id": "s_000087"
+ },
+ "2026-japon-semaglutid-tercih.md": {
+  "disposition": "source",
+  "source_ids": [
+   "s_000088"
+  ],
+  "source_id": "s_000088"
+ },
+ "2026-k5-hpf-er.md": {
+  "disposition": "source",
+  "source_ids": [
+   "s_000089"
+  ],
+  "source_id": "s_000089"
+ },
+ "2026-k5-hpf-risk-tersligi.md": {
+  "disposition": "source",
+  "source_ids": [
+   "s_000090"
+  ],
+  "source_id": "s_000090"
+ },
+ "2026-s01-01-T309-K5-plato-karsiti.md": {
+  "disposition": "skipped_non_primary_record"
+ },
+ "2026-s01-01-T309-L1-cinsiyet-trend.md": {
+  "disposition": "skipped_non_primary_record"
+ },
+ "2026-s01-01-T309-P1-nhsr122.md": {
+  "disposition": "source",
+  "source_ids": [
+   "s_000091"
+  ],
+  "source_id": "s_000091"
+ },
+ "2026-s01-02-T305-K5-yanit-glp1.md": {
+  "disposition": "skipped_non_primary_record"
+ },
+ "2026-s01-02-T305-L1-siddetli-trend.md": {
+  "disposition": "skipped_non_primary_record"
+ },
+ "2026-s01-02-T305-P1-db508.md": {
+  "disposition": "source",
+  "source_ids": [
+   "s_000092"
+  ],
+  "source_id": "s_000092"
+ },
+ "2026-s01-02-T311-K5-homojen-kuyruk.md": {
+  "disposition": "skipped_non_primary_record"
+ },
+ "2026-s01-02-T311-L1-irk-kuyruk.md": {
+  "disposition": "skipped_non_primary_record"
+ },
+ "2026-s01-02-T313-K5-standardizasyon-null.md": {
+  "disposition": "skipped_non_primary_record"
+ },
+ "2026-s01-02-T313-L1-yas-standardize.md": {
+  "disposition": "skipped_non_primary_record"
+ },
+ "2026-s01-02-T315-K5-etkilesim-null.md": {
+  "disposition": "skipped_non_primary_record"
+ },
+ "2026-s01-02-T315-L1-etkilesim.md": {
+  "disposition": "skipped_non_primary_record"
+ },
+ "2026-s01-02-T316-K5-yas-homojenlik.md": {
+  "disposition": "skipped_non_primary_record"
+ },
+ "2026-s01-02-T316-L1-irk-yas.md": {
+  "disposition": "skipped_non_primary_record"
+ },
+ "2026-s01-02-T317-K5-yanit-tersinme.md": {
+  "disposition": "skipped_non_primary_record"
+ },
+ "2026-s01-02-T317-L1-agirlik-duyarlilik.md": {
+  "disposition": "skipped_non_primary_record"
+ },
+ "2026-s01-02-T323-K5-alim-farki.md": {
+  "disposition": "source",
+  "source_ids": [
+   "s_000093"
+  ],
+  "source_id": "s_000093"
+ },
+ "2026-s01-02-T323-L1-eksik-bildirim.md": {
+  "disposition": "skipped_non_primary_record"
+ },
+ "2026-s01-02-T324-K5-parite-null.md": {
+  "disposition": "skipped_non_primary_record"
+ },
+ "2026-s01-02-T324-L1-parite.md": {
+  "disposition": "skipped_non_primary_record"
+ },
+ "2026-s01-03-T312-K5-baski-karsiti.md": {
+  "disposition": "skipped_non_primary_record"
+ },
+ "2026-s01-03-T312-L1-uptake.md": {
+  "disposition": "skipped_non_primary_record"
+ },
+ "2026-s01-04-T307-K5-gradyan-karsiti.md": {
+  "disposition": "skipped_non_primary_record"
+ },
+ "2026-s01-04-T307-P1-advance347.md": {
+  "disposition": "source",
+  "source_ids": [
+   "s_000094"
+  ],
+  "source_id": "s_000094"
+ },
+ "2026-s01-04-T314-K5-standardizasyon-karsiti.md": {
+  "disposition": "skipped_non_primary_record"
+ },
+ "2026-s01-04-T314-L1-standardize-degisim.md": {
+  "disposition": "skipped_non_primary_record"
+ },
+ "2026-s01-06-T296-K5-olcek-gecersizlik.md": {
+  "disposition": "source",
+  "source_ids": [
+   "s_000095"
+  ],
+  "source_id": "s_000095"
+ },
+ "2026-s01-06-T296-K5b-plato-null.md": {
+  "disposition": "source",
+  "source_ids": [
+   "s_000096"
+  ],
+  "source_id": "s_000096"
+ },
+ "2026-s01-06-T296-L1-flint-validasyon.md": {
+  "disposition": "skipped_non_primary_record"
+ },
+ "2026-s01-06-T296-L2-disinhibisyon.md": {
+  "disposition": "source",
+  "source_ids": [
+   "s_000097"
+  ],
+  "source_id": "s_000097"
+ },
+ "2026-s01-06-T296-L3-hall-bireysel.md": {
+  "disposition": "source",
+  "source_ids": [
+   "s_000098"
+  ],
+  "source_id": "s_000098"
+ },
+ "2026-s01-06-T296-P1-flint-2000.md": {
+  "disposition": "source",
+  "source_ids": [
+   "s_000052"
+  ],
+  "source_id": "s_000052"
+ },
+ "2026-s01-06-T296-P2-dakin-2023.md": {
+  "disposition": "source",
+  "source_ids": [
+   "s_000071"
+  ],
+  "source_id": "s_000071"
+ },
+ "2026-s01-06-T296-P3-hall-2024.md": {
+  "disposition": "source",
+  "source_ids": [
+   "s_000074"
+  ],
+  "source_id": "s_000074"
+ },
+ "2026-s01-06-T296-P4-niemeier-2007.md": {
+  "disposition": "source",
+  "source_ids": [
+   "s_000054"
+  ],
+  "source_id": "s_000054"
+ },
+ "2026-s01-06-T296-P5-drapeau-2007.md": {
+  "disposition": "source",
+  "source_ids": [
+   "s_000099"
+  ],
+  "source_id": "s_000099"
+ },
+ "2026-s01-06-T302-K5-prospektif-null.md": {
+  "disposition": "source",
+  "source_ids": [
+   "s_000100"
+  ],
+  "source_id": "s_000100"
+ },
+ "2026-s01-06-T302-L1-prospektif.md": {
+  "disposition": "source",
+  "source_ids": [
+   "s_000101"
+  ],
+  "source_id": "s_000101"
+ },
+ "2026-s01-06-T302-P1-lillis-2016.md": {
+  "disposition": "source",
+  "source_ids": [
+   "s_000097"
+  ],
+  "source_id": "s_000097"
+ },
+ "2026-s01-09-K5-aleyhte.md": {
+  "disposition": "source",
+  "source_ids": [
+   "s_000503"
+  ],
+  "source_id": "s_000503"
+ },
+ "2026-s01-09-K5a-fruktoz-null.md": {
+  "disposition": "source",
+  "source_ids": [
+   "s_000102"
+  ],
+  "source_id": "s_000102"
+ },
+ "2026-s01-09-K5b-elestirmen-poliol.md": {
+  "disposition": "source",
+  "source_ids": [
+   "s_000102"
+  ],
+  "source_id": "s_000102"
+ },
+ "2026-s01-09-K5b-sonlandirilmis-envanter.md": {
+  "disposition": "skipped_non_primary_record"
+ },
+ "2026-s01-09-L1-fruktoz-glukoz-arama.md": {
+  "disposition": "skipped_non_primary_record"
+ },
+ "2026-s01-09-L1-izokalorik-fruktoz.md": {
+  "disposition": "source",
+  "source_ids": [
+   "s_000057"
+  ],
+  "source_id": "s_000057"
+ },
+ "2026-s01-09-L2-glp1-fruktoz-arama.md": {
+  "disposition": "skipped_non_primary_record"
+ },
+ "2026-s01-09-L2-upf-ward-ed.md": {
+  "disposition": "source",
+  "source_ids": [
+   "s_000064"
+  ],
+  "source_id": "s_000064"
+ },
+ "2026-s01-09-L3-hpf.md": {
+  "disposition": "source",
+  "source_ids": [
+   "s_000103"
+  ],
+  "source_id": "s_000103"
+ },
+ "2026-s01-09-L3-matriks-arama.md": {
+  "disposition": "skipped_non_primary_record"
+ },
+ "2026-s01-09-L4-glp1-fruktoz-istah.md": {
+  "disposition": "source",
+  "source_ids": [
+   "s_000104"
+  ],
+  "source_id": "s_000104"
+ },
+ "2026-s01-09-T285-K5a-upf-null.md": {
+  "disposition": "source",
+  "source_ids": [
+   "s_000064"
+  ],
+  "source_id": "s_000064"
+ },
+ "2026-s01-09-T285-K5b-nova-elestiri.md": {
+  "disposition": "skipped_non_primary_record"
+ },
+ "2026-s01-09-T285-L1-ed-mediation.md": {
+  "disposition": "source",
+  "source_ids": [
+   "s_000105"
+  ],
+  "source_id": "s_000105"
+ },
+ "2026-s01-09-T285-L2-hpf-izolasyon.md": {
+  "disposition": "source",
+  "source_ids": [
+   "s_000065"
+  ],
+  "source_id": "s_000065"
+ },
+ "2026-s01-09-T285-L3-upf-kohort.md": {
+  "disposition": "source",
+  "source_ids": [
+   "s_000106"
+  ],
+  "source_id": "s_000106"
+ },
+ "2026-s01-09-T285-L4-derin-kayit.md": {
+  "disposition": "source",
+  "source_ids": [
+   "s_000105"
+  ],
+  "source_id": "s_000105"
+ },
+ "2026-s01-09-T287-K5a-null.md": {
+  "disposition": "source",
+  "source_ids": [
+   "s_000107"
+  ],
+  "source_id": "s_000107"
+ },
+ "2026-s01-09-T287-K5b-poliol.md": {
+  "disposition": "source",
+  "source_ids": [
+   "s_000108"
+  ],
+  "source_id": "s_000108"
+ },
+ "2026-s01-09-T287-L1-biyobelirtec.md": {
+  "disposition": "source",
+  "source_ids": [
+   "s_000109"
+  ],
+  "source_id": "s_000109"
+ },
+ "2026-s01-09-T287-L2-normal-doz.md": {
+  "disposition": "source",
+  "source_ids": [
+   "s_000107"
+  ],
+  "source_id": "s_000107"
+ },
+ "2026-s01-09-T287-L3-tg-vat.md": {
+  "disposition": "source",
+  "source_ids": [
+   "s_000110"
+  ],
+  "source_id": "s_000110"
+ },
+ "2026-s01-09-T287-L4-angelopoulos.md": {
+  "disposition": "source",
+  "source_ids": [
+   "s_000107"
+  ],
+  "source_id": "s_000107"
+ },
+ "2026-s01-09-T288-K5a-kompanzasyon.md": {
+  "disposition": "source",
+  "source_ids": [
+   "s_000111"
+  ],
+  "source_id": "s_000111"
+ },
+ "2026-s01-09-T288-K5b-zamanlama.md": {
+  "disposition": "source",
+  "source_ids": [
+   "s_000112"
+  ],
+  "source_id": "s_000112"
+ },
+ "2026-s01-09-T288-L1-arz-serisi.md": {
+  "disposition": "source",
+  "source_ids": [
+   "s_000113"
+  ],
+  "source_id": "s_000113"
+ },
+ "2026-s01-09-T288-L2-porsiyon.md": {
+  "disposition": "source",
+  "source_ids": [
+   "s_000114"
+  ],
+  "source_id": "s_000114"
+ },
+ "2026-s01-09-T289-K5a-ozbildirim-yeter.md": {
+  "disposition": "source",
+  "source_ids": [
+   "s_000115"
+  ],
+  "source_id": "s_000115"
+ },
+ "2026-s01-09-T289-K5b-alternatif.md": {
+  "disposition": "source",
+  "source_ids": [
+   "s_000116"
+  ],
+  "source_id": "s_000116"
+ },
+ "2026-s01-09-T289-L1-pencere-av.md": {
+  "disposition": "skipped_non_primary_record"
+ },
+ "2026-s01-09-T289-L2-ozbildirim.md": {
+  "disposition": "source",
+  "source_ids": [
+   "s_000117"
+  ],
+  "source_id": "s_000117"
+ },
+ "2026-s01-09-T290-K5m-yanlilik.md": {
+  "disposition": "source",
+  "source_ids": [
+   "s_000118"
+  ],
+  "source_id": "s_000118"
+ },
+ "2026-s01-09-T290-L1-nhis-kullanim.md": {
+  "disposition": "source",
+  "source_ids": [
+   "s_000119"
+  ],
+  "source_id": "s_000119"
+ },
+ "2026-s01-09-T292-K5a-sabitetki.md": {
+  "disposition": "skipped_non_primary_record"
+ },
+ "2026-s01-09-T292-K5b-bagimsizlik.md": {
+  "disposition": "source",
+  "source_ids": [
+   "s_000120"
+  ],
+  "source_id": "s_000120"
+ },
+ "2026-s01-09-T292-L1-substitusyon.md": {
+  "disposition": "source",
+  "source_ids": [
+   "s_000121"
+  ],
+  "source_id": "s_000121"
+ },
+ "2026-s01-09-T292-L2-mediation.md": {
+  "disposition": "source",
+  "source_ids": [
+   "s_000122"
+  ],
+  "source_id": "s_000122"
+ },
+ "2026-s01-09-T293-K5a-pontzer.md": {
+  "disposition": "skipped_non_primary_record"
+ },
+ "2026-s01-09-T293-K5b-null.md": {
+  "disposition": "source",
+  "source_ids": [
+   "s_000123"
+  ],
+  "source_id": "s_000123"
+ },
+ "2026-s01-09-T293-L1-mesleki.md": {
+  "disposition": "source",
+  "source_ids": [
+   "s_000124"
+  ],
+  "source_id": "s_000124"
+ },
+ "2026-s01-09-T293-L2-dlw.md": {
+  "disposition": "source",
+  "source_ids": [
+   "s_000125"
+  ],
+  "source_id": "s_000125"
+ },
+ "2026-s01-14-K5-aleyhte.md": {
+  "disposition": "source",
+  "source_ids": [
+   "s_000126"
+  ],
+  "source_id": "s_000126"
+ },
+ "2026-s01-14-L1-arama-taramasi.md": {
+  "disposition": "skipped_non_primary_record"
+ },
+ "2026-s01-14-L2-wanting-arama.md": {
+  "disposition": "skipped_non_primary_record"
+ },
+ "2026-s01-14-T300-K5-unimodal-null.md": {
+  "disposition": "source",
+  "source_ids": [
+   "s_000126"
+  ],
+  "source_id": "s_000126"
+ },
+ "2026-s01-14-T300-K5b-pro-dagilim.md": {
+  "disposition": "source",
+  "source_ids": [
+   "s_000073"
+  ],
+  "source_id": "s_000073"
+ },
+ "2026-s01-14-T300-L1-sema-wanting.md": {
+  "disposition": "source",
+  "source_ids": [
+   "s_000126"
+  ],
+  "source_id": "s_000126"
+ },
+ "2026-s01-14-T300-L2-makro-dagilim.md": {
+  "disposition": "skipped_non_primary_record"
+ },
+ "2026-s01-14-T300-P1-tronieri-2026.md": {
+  "disposition": "source",
+  "source_ids": [
+   "s_000127"
+  ],
+  "source_id": "s_000127"
+ },
+ "2026-s01-14-T300-P2-crave-dagilim.md": {
+  "disposition": "source",
+  "source_ids": [
+   "s_000073"
+  ],
+  "source_id": "s_000073"
+ },
+ "2026-s01-14-T300-P3-tzpdom-fig1c.md": {
+  "disposition": "source",
+  "source_ids": [
+   "s_000128"
+  ],
+  "source_id": "s_000128"
+ },
+ "2026-s01-14-T303-K5-supplement-av.md": {
+  "disposition": "source",
+  "source_ids": [
+   "s_000129"
+  ],
+  "source_id": "s_000129"
+ },
+ "2026-s01-14-T303-P1-step1-supplement.md": {
+  "disposition": "source",
+  "source_ids": [
+   "s_000066"
+  ],
+  "source_id": "s_000066"
+ },
+ "2026-s01-14-T303-P2-surmount1-supplement.md": {
+  "disposition": "source",
+  "source_ids": [
+   "s_000069"
+  ],
+  "source_id": "s_000069"
+ },
+ "2026-s01-16-K5-aleyhte.md": {
+  "disposition": "source",
+  "source_ids": [
+   "s_000130"
+  ],
+  "source_id": "s_000130"
+ },
+ "2026-s01-16-K5b-nwcr-arama.md": {
+  "disposition": "skipped_non_primary_record"
+ },
+ "2026-s01-16-L1-dongu-bitisi-arama.md": {
+  "disposition": "skipped_non_primary_record"
+ },
+ "2026-s01-16-L2-kesinti-arama.md": {
+  "disposition": "skipped_non_primary_record"
+ },
+ "2026-s01-16-T298-K5-bitis-null.md": {
+  "disposition": "source",
+  "source_ids": [
+   "s_000131"
+  ],
+  "source_id": "s_000131"
+ },
+ "2026-s01-16-T298-K5b-hall-bireysel-iddia.md": {
+  "disposition": "source",
+  "source_ids": [
+   "s_000132"
+  ],
+  "source_id": "s_000132"
+ },
+ "2026-s01-16-T298-L1-tirzepatid-plato.md": {
+  "disposition": "source",
+  "source_ids": [
+   "s_000096"
+  ],
+  "source_id": "s_000096"
+ },
+ "2026-s01-16-T298-L2-withdrawal.md": {
+  "disposition": "source",
+  "source_ids": [
+   "s_000077"
+  ],
+  "source_id": "s_000077"
+ },
+ "2026-s01-16-T298-L3-trajektori.md": {
+  "disposition": "skipped_non_primary_record"
+ },
+ "2026-s01-16-T298-P1-horn-ttwp.md": {
+  "disposition": "source",
+  "source_ids": [
+   "s_000096"
+  ],
+  "source_id": "s_000096"
+ },
+ "2026-s01-16-T298-P2-surmount4.md": {
+  "disposition": "source",
+  "source_ids": [
+   "s_000077"
+  ],
+  "source_id": "s_000077"
+ },
+ "2026-s01-22-K5-aleyhte.md": {
+  "disposition": "skipped_non_primary_record"
+ },
+ "2026-s01-22-K5b-test-gecerligi.md": {
+  "disposition": "skipped_non_primary_record"
+ },
+ "2026-s01-22-L1-malabsorpsiyon-arama.md": {
+  "disposition": "skipped_non_primary_record"
+ },
+ "2026-s01-22-L2-semptom-alim-arama.md": {
+  "disposition": "skipped_non_primary_record"
+ },
+ "2026-siroux-powell-adaptasyon.md": {
+  "disposition": "source",
+  "source_ids": [
+   "s_000133"
+  ],
+  "source_id": "s_000133"
+ },
+ "2026-tronieri-reward-60hf.md": {
+  "disposition": "source",
+  "source_ids": [
+   "s_000127"
+  ],
+  "source_id": "s_000127"
+ },
+ "2026-va140-T304-K5-iki-cepehli.md": {
+  "disposition": "skipped_non_primary_record"
+ },
+ "2026-va140-T304-L1-atif-tarama.md": {
+  "disposition": "skipped_non_primary_record"
+ },
+ "2026-va140-T304-P1-severi-2021.md": {
+  "disposition": "source",
+  "source_ids": [
+   "s_000134"
+  ],
+  "source_id": "s_000134"
+ },
+ "2026-va144-T319-P1-arkuat-pnn.md": {
+  "disposition": "source",
+  "source_ids": [
+   "s_000135"
+  ],
+  "source_id": "s_000135"
+ },
+ "2026-va145-T319-P2-invivo-arsb.md": {
+  "disposition": "source",
+  "source_ids": [
+   "s_000136"
+  ],
+  "source_id": "s_000136"
+ },
+ "2026-va146-T319-P3-stra6-blokaj.md": {
+  "disposition": "source",
+  "source_ids": [
+   "s_000137"
+  ],
+  "source_id": "s_000137"
+ },
+ "2026-va147-149-T320-K5-karsi-fig.md": {
+  "disposition": "skipped_non_primary_record"
+ },
+ "2026-va147-T320-P1-mukoadhezif.md": {
+  "disposition": "source",
+  "source_ids": [
+   "s_000138"
+  ],
+  "source_id": "s_000138"
+ },
+ "2026-va148-T320-P2-cilk1i-kombinasyon.md": {
+  "disposition": "source",
+  "source_ids": [
+   "s_000139"
+  ],
+  "source_id": "s_000139"
+ },
+ "2026-va149-T320-P3-kilit-kirici.md": {
+  "disposition": "source",
+  "source_ids": [
+   "s_000140"
+  ],
+  "source_id": "s_000140"
+ },
+ "2026-va14x-T319-K5-karsi-fig.md": {
+  "disposition": "skipped_non_primary_record"
+ },
+ "2026-va150-T321-P1-cerrahi-reset.md": {
+  "disposition": "source",
+  "source_ids": [
+   "s_000141"
+  ],
+  "source_id": "s_000141"
+ },
+ "2026-va151-T321-P2-retatrutide.md": {
+  "disposition": "source",
+  "source_ids": [
+   "s_000142"
+  ],
+  "source_id": "s_000142"
+ },
+ "2026-va152-T321-P3-inkretin-arsb.md": {
+  "disposition": "source",
+  "source_ids": [
+   "s_000140"
+  ],
+  "source_id": "s_000140"
+ },
+ "2026-va153-T318-K5-pmid-karsi.md": {
+  "disposition": "source",
+  "source_ids": [
+   "s_000143"
+  ],
+  "source_id": "s_000143"
+ },
+ "2026-va153-T322-K5-tutarlilik-savunmasi.md": {
+  "disposition": "source",
+  "source_ids": [
+   "s_000144"
+  ],
+  "source_id": "s_000144"
+ },
+ "2026-va153-T322-P1-satir-durumlari.md": {
+  "disposition": "skipped_non_primary_record"
+ },
+ "2026-va154-T318-L1-envanter.md": {
+  "disposition": "skipped_non_primary_record"
+ },
+ "2026-va15x-T321-K5-karsi-fig.md": {
+  "disposition": "source",
+  "source_ids": [
+   "s_000145"
+  ],
+  "source_id": "s_000145"
+ },
+ "k5-2010-johnson-d2r-consequence.md": {
+  "disposition": "source",
+  "source_ids": [
+   "s_000146"
+  ],
+  "source_id": "s_000146"
+ },
+ "k5-2010-stice-weightgain-blunting.md": {
+  "disposition": "source",
+  "source_ids": [
+   "s_000147"
+  ],
+  "source_id": "s_000147"
+ },
+ "k5-2017-powell-reklam-null.md": {
+  "disposition": "source",
+  "source_ids": [
+   "s_000148"
+  ],
+  "source_id": "s_000148"
+ },
+ "k5-2022-boyland-politika-sentez.md": {
+  "disposition": "source",
+  "source_ids": [
+   "s_000149"
+  ],
+  "source_id": "s_000149"
+ },
+ "k5-2023-fretes-telafi.md": {
+  "disposition": "source",
+  "source_ids": [
+   "s_000150"
+  ],
+  "source_id": "s_000150"
+ },
+ "k5-2025-lapopais-bariatric-reverse.md": {
+  "disposition": "source",
+  "source_ids": [
+   "s_000151"
+  ],
+  "source_id": "s_000151"
+ },
+ "tur-27-tamir-protokolu.md": {
+  "disposition": "skipped_non_primary_record"
+ },
+ "tur-28-ketojenik-gliozis-dulloo.md": {
+  "disposition": "skipped_non_primary_record"
+ },
+ "va066b-infra-devre.md": {
+  "disposition": "source",
+  "source_ids": [
+   "s_000152"
+  ],
+  "source_id": "s_000152"
+ },
+ "va066b-infra-k5-null.md": {
+  "disposition": "source",
+  "source_ids": [
+   "s_000153"
+  ],
+  "source_id": "s_000153"
+ },
+ "va066b-infra-k5c-tavan.md": {
+  "disposition": "skipped_non_primary_record"
+ },
+ "va066b-infra-kaynak.md": {
+  "disposition": "source",
+  "source_ids": [
+   "s_000504"
+  ],
+  "source_id": "s_000504"
+ },
+ "va077-infra-derleme.md": {
+  "disposition": "skipped_non_primary_record"
+ },
+ "va077-infra-k5-arsiv.md": {
+  "disposition": "skipped_non_primary_record"
+ },
+ "va077-infra-k5c-tavan.md": {
+  "disposition": "skipped_non_primary_record"
+ },
+ "va077-infra-kaynak.md": {
+  "disposition": "source",
+  "source_ids": [
+   "s_000505"
+  ],
+  "source_id": "s_000505"
+ },
+ "va086-ikilik-kapanis.md": {
+  "disposition": "skipped_non_primary_record"
+ },
+ "va086-infra-insan-kayit.md": {
+  "disposition": "source",
+  "source_ids": [
+   "s_000154"
+  ],
+  "source_id": "s_000154"
+ },
+ "va086-infra-k5-vagotomi.md": {
+  "disposition": "source",
+  "source_ids": [
+   "s_000155"
+  ],
+  "source_id": "s_000155"
+ },
+ "va086-infra-k5c-tavan.md": {
+  "disposition": "skipped_non_primary_record"
+ },
+ "va086-infra-kaynak-tarama.md": {
+  "disposition": "source",
+  "source_ids": [
+   "s_000506"
+  ],
+  "source_id": "s_000506"
+ },
+ "va086-infra-nts-dmv.md": {
+  "disposition": "source",
+  "source_ids": [
+   "s_000156"
+  ],
+  "source_id": "s_000156"
+ },
+ "va086-k5b-erisim-ornek.md": {
+  "disposition": "skipped_non_primary_record"
+ },
+ "va086-kayit-gozlem.md": {
+  "disposition": "skipped_non_primary_record"
+ },
+ "va140-hcn-L3.md": {
+  "disposition": "source",
+  "source_ids": [
+   "s_000157"
+  ],
+  "source_id": "s_000157"
+ },
+ "va140-k5-artefakt.md": {
+  "disposition": "source",
+  "source_ids": [
+   "s_000134"
+  ],
+  "source_id": "s_000134"
+ },
+ "va140-k5-fiksasyon.md": {
+  "disposition": "source",
+  "source_ids": [
+   "s_000158"
+  ],
+  "source_id": "s_000158"
+ },
+ "va140-raman-L2.md": {
+  "disposition": "source",
+  "source_ids": [
+   "s_000134"
+  ],
+  "source_id": "s_000134"
+ },
+ "va140-replikasyon-avi.md": {
+  "disposition": "skipped_non_primary_record"
+ },
+ "va140-sitasyon-L1.md": {
+  "disposition": "source",
+  "source_ids": [
+   "s_000159"
+  ],
+  "source_id": "s_000159"
+ },
+ "va140-sitasyon-izi.md": {
+  "disposition": "skipped_non_primary_record"
+ },
+ "va152-arsb-mukoza.md": {
+  "disposition": "source",
+  "source_ids": [
+   "s_000160"
+  ],
+  "source_id": "s_000160"
+ },
+ "va152-intranasal-iletkenlik.md": {
+  "disposition": "source",
+  "source_ids": [
+   "s_000160"
+  ],
+  "source_id": "s_000160"
+ },
+ "va152-k5-bakim-tavan.md": {
+  "disposition": "source",
+  "source_ids": [
+   "s_000068"
+  ],
+  "source_id": "s_000068"
+ },
+ "va152-k5-dogalseyir-v1.md": {
+  "disposition": "source",
+  "source_ids": [
+   "s_000161"
+  ],
+  "source_id": "s_000161"
+ },
+ "va152-k5-guvenlik-v1.md": {
+  "disposition": "source",
+  "source_ids": [
+   "s_000162"
+  ],
+  "source_id": "s_000162"
+ },
+ "va152-k5-mukozal-tavan.md": {
+  "disposition": "source",
+  "source_ids": [
+   "s_000163"
+  ],
+  "source_id": "s_000163"
+ },
+ "va152-k5-risk.md": {
+  "disposition": "source",
+  "source_ids": [
+   "s_000136"
+  ],
+  "source_id": "s_000136"
+ },
+ "va152-kas-koruma-v1.md": {
+  "disposition": "source",
+  "source_ids": [
+   "s_000164"
+  ],
+  "source_id": "s_000164"
+ },
+ "va152-retatrutide-bakim.md": {
+  "disposition": "source",
+  "source_ids": [
+   "s_000077"
+  ],
+  "source_id": "s_000077"
+ },
+ "va152-seri-avi.md": {
+  "disposition": "source",
+  "source_ids": [
+   "s_000165"
+  ],
+  "source_id": "s_000165"
+ },
+ "va152-tasarim-doz.md": {
+  "disposition": "source",
+  "source_ids": [
+   "s_000166"
+  ],
+  "source_id": "s_000166"
+ },
+ "va152-tasarim-mukoza.md": {
+  "disposition": "source",
+  "source_ids": [
+   "s_000167"
+  ],
+  "source_id": "s_000167"
+ },
+ "va152-uzundonem-v1.md": {
+  "disposition": "source",
+  "source_ids": [
+   "s_000168"
+  ],
+  "source_id": "s_000168"
+ },
+ "va152-withdrawal-v1.md": {
+  "disposition": "source",
+  "source_ids": [
+   "s_000077"
+  ],
+  "source_id": "s_000077"
+ },
+ "va153-bluteau-kashiwagi-L2.md": {
+  "disposition": "source",
+  "source_ids": [
+   "s_000169"
+  ],
+  "source_id": "s_000169"
+ },
+ "va153-bluteau-kashiwagi.md": {
+  "disposition": "skipped_non_primary_record"
+ },
+ "va153-echtay-L3.md": {
+  "disposition": "source",
+  "source_ids": [
+   "s_000170"
+  ],
+  "source_id": "s_000170"
+ },
+ "va153-flannery-L1.md": {
+  "disposition": "source",
+  "source_ids": [
+   "s_000171"
+  ],
+  "source_id": "s_000171"
+ },
+ "va153-flannery.md": {
+  "disposition": "skipped_non_primary_record"
+ },
+ "va153-iddia627.md": {
+  "disposition": "source",
+  "source_ids": [
+   "s_000170"
+  ],
+  "source_id": "s_000170"
+ },
+ "va153-k5-tavan.md": {
+  "disposition": "skipped_non_primary_record"
+ },
+ "va154-cikarim-229-231.md": {
+  "disposition": "skipped_non_primary_record"
+ },
+ "va154-cikarim-232-234.md": {
+  "disposition": "skipped_non_primary_record"
+ },
+ "va154-cikarim-235-237.md": {
+  "disposition": "skipped_non_primary_record"
+ },
+ "va155-beddows-citedby-spatial.md": {
+  "disposition": "source",
+  "source_ids": [
+   "s_000140"
+  ],
+  "source_id": "s_000140"
+ },
+ "va155-dortlu-panel.md": {
+  "disposition": "source",
+  "source_ids": [
+   "s_000172"
+  ],
+  "source_id": "s_000172"
+ },
+ "va155-ekspresyon-metodoloji-tavani.md": {
+  "disposition": "skipped_non_primary_record"
+ },
+ "va155-harita-avi.md": {
+  "disposition": "skipped_non_primary_record"
+ },
+ "va155-k5-null.md": {
+  "disposition": "source",
+  "source_ids": [
+   "s_000173"
+  ],
+  "source_id": "s_000173"
+ },
+ "va155-k5a-aleyhte-cografya.md": {
+  "disposition": "skipped_non_primary_record"
+ },
+ "va155-k5c-tavan.md": {
+  "disposition": "skipped_non_primary_record"
+ },
+ "va155-maldi-teknik-pencere.md": {
+  "disposition": "skipped_non_primary_record"
+ },
+ "va155-spatial-sulfasyon-av.md": {
+  "disposition": "skipped_non_primary_record"
+ },
+ "va156-2024-2026-dar-guncelleme.md": {
+  "disposition": "skipped_non_primary_record"
+ },
+ "va156-aldh1a1-zincir-av.md": {
+  "disposition": "skipped_non_primary_record"
+ },
+ "va156-arsb-retinoid-kombinasyon.md": {
+  "disposition": "skipped_non_primary_record"
+ },
+ "va156-k5-null.md": {
+  "disposition": "source",
+  "source_ids": [
+   "s_000174"
+  ],
+  "source_id": "s_000174"
+ },
+ "va156-k5a-aleyhte-en-guclu-restorasyon.md": {
+  "disposition": "skipped_non_primary_record"
+ },
+ "va156-k5c-tavan.md": {
+  "disposition": "skipped_non_primary_record"
+ },
+ "va156-registry-toksisite-tavani.md": {
+  "disposition": "skipped_non_primary_record"
+ },
+ "va156-retinoid-protokol.md": {
+  "disposition": "source",
+  "source_ids": [
+   "s_000175"
+  ],
+  "source_id": "s_000175"
+ },
+ "va156-stoney-wagner.md": {
+  "disposition": "source",
+  "source_ids": [
+   "s_000176"
+  ],
+  "source_id": "s_000176"
+ },
+ "va157-icd-tarihce-kodlanabilirlik.md": {
+  "disposition": "source",
+  "source_ids": [
+   "s_000177"
+  ],
+  "source_id": "s_000177"
+ },
+ "va157-k5-artefakt-v1.md": {
+  "disposition": "source",
+  "source_ids": [
+   "s_000178"
+  ],
+  "source_id": "s_000178"
+ },
+ "va157-k5-null.md": {
+  "disposition": "source",
+  "source_ids": [
+   "s_000179"
+  ],
+  "source_id": "s_000179"
+ },
+ "va157-k5-tani-artisi.md": {
+  "disposition": "skipped_non_primary_record"
+ },
+ "va157-k5a-aleyhte-en-guclu-karsi-kanit.md": {
+  "disposition": "skipped_non_primary_record"
+ },
+ "va157-k5c-tavan.md": {
+  "disposition": "skipped_non_primary_record"
+ },
+ "va157-mcas-bmi-L2.md": {
+  "disposition": "source",
+  "source_ids": [
+   "s_000180"
+  ],
+  "source_id": "s_000180"
+ },
+ "va157-mcas-dxa-v1.md": {
+  "disposition": "source",
+  "source_ids": [
+   "s_000181"
+  ],
+  "source_id": "s_000181"
+ },
+ "va157-mcas-kohort-adipozite.md": {
+  "disposition": "skipped_non_primary_record"
+ },
+ "va157-mcas-seri-L1.md": {
+  "disposition": "source",
+  "source_ids": [
+   "s_000182"
+  ],
+  "source_id": "s_000182"
+ },
+ "va157-mcas-seri-av.md": {
+  "disposition": "source",
+  "source_ids": [
+   "s_000183"
+  ],
+  "source_id": "s_000183"
+ },
+ "va157-registry-konfounder.md": {
+  "disposition": "skipped_non_primary_record"
+ },
+ "va157-seri-avi.md": {
+  "disposition": "source",
+  "source_ids": [
+   "s_000184"
+  ],
+  "source_id": "s_000184"
+ },
+ "va157-tani-kriter.md": {
+  "disposition": "source",
+  "source_ids": [
+   "s_000182"
+  ],
+  "source_id": "s_000182"
+ },
+ "va159-2019-dauvilliers-harmony3-kilo.md": {
+  "disposition": "skipped_non_primary_record"
+ },
+ "va159-2019-diaz-bir-ligand-zinciri.md": {
+  "disposition": "source",
+  "source_ids": [
+   "s_000185"
+  ],
+  "source_id": "s_000185"
+ },
+ "va159-2020-2026-guncelleme-taramasi.md": {
+  "disposition": "skipped_non_primary_record"
+ },
+ "va159-k5-null.md": {
+  "disposition": "source",
+  "source_ids": [
+   "s_000507"
+  ],
+  "source_id": "s_000507"
+ },
+ "va159-k5a-aleyhte-en-guclu-karsi-kanit.md": {
+  "disposition": "skipped_non_primary_record"
+ },
+ "va159-pitolisant-kilo.md": {
+  "disposition": "source",
+  "source_ids": [
+   "s_000507"
+  ],
+  "source_id": "s_000507"
+ },
+ "va159-rct-avi.md": {
+  "disposition": "skipped_non_primary_record"
+ },
+ "va159-registry-h3-obezite-taramasi.md": {
+  "disposition": "skipped_non_primary_record"
+ },
+ "va160-1993-rasmussen-cimetidine-negatif.md": {
+  "disposition": "source",
+  "source_ids": [
+   "s_000186"
+  ],
+  "source_id": "s_000186"
+ },
+ "va160-1993-stoa-birketvedt-cimetidine-istah.md": {
+  "disposition": "source",
+  "source_ids": [
+   "s_000187"
+  ],
+  "source_id": "s_000187"
+ },
+ "va160-2004-poyurovsky-famotidin-olanzapin.md": {
+  "disposition": "source",
+  "source_ids": [
+   "s_000188"
+  ],
+  "source_id": "s_000188"
+ },
+ "va160-h2ra-L3.md": {
+  "disposition": "source",
+  "source_ids": [
+   "s_000189"
+  ],
+  "source_id": "s_000189"
+ },
+ "va160-h2ra-ppi-v1.md": {
+  "disposition": "source",
+  "source_ids": [
+   "s_000190"
+  ],
+  "source_id": "s_000190"
+ },
+ "va160-k5-mikrobiyota-v1.md": {
+  "disposition": "source",
+  "source_ids": [
+   "s_000191"
+  ],
+  "source_id": "s_000191"
+ },
+ "va160-k5-null.md": {
+  "disposition": "source",
+  "source_ids": [
+   "s_000192"
+  ],
+  "source_id": "s_000192"
+ },
+ "va160-k5a-1984-abernethy-simetidin-dagilim-null-taslak.md": {
+  "disposition": "source",
+  "source_ids": [
+   "s_000193"
+  ],
+  "source_id": "s_000193"
+ },
+ "va160-k5b-1985-walan-asidite-null-taslak.md": {
+  "disposition": "source",
+  "source_ids": [
+   "s_000194"
+  ],
+  "source_id": "s_000194"
+ },
+ "va160-k5b-2002-barak-gerd-obezite-taslak.md": {
+  "disposition": "source",
+  "source_ids": [
+   "s_000195"
+  ],
+  "source_id": "s_000195"
+ },
+ "va160-k5c-tavan.md": {
+  "disposition": "skipped_non_primary_record"
+ },
+ "va160-recete-kilo.md": {
+  "disposition": "source",
+  "source_ids": [
+   "s_000196"
+  ],
+  "source_id": "s_000196"
+ },
+ "va160-seri-avi.md": {
+  "disposition": "source",
+  "source_ids": [
+   "s_000197"
+  ],
+  "source_id": "s_000197"
+ },
+ "va161-derm-rct-kilo-sekonder.md": {
+  "disposition": "skipped_non_primary_record"
+ },
+ "va161-h4-adipozit.md": {
+  "disposition": "source",
+  "source_ids": [
+   "s_000198"
+  ],
+  "source_id": "s_000198"
+ },
+ "va161-k5-null.md": {
+  "disposition": "source",
+  "source_ids": [
+   "s_000199"
+  ],
+  "source_id": "s_000199"
+ },
+ "va161-k5a-aleyhte-en-guclu-karsi-kanit.md": {
+  "disposition": "skipped_non_primary_record"
+ },
+ "va161-k5c-tavan.md": {
+  "disposition": "skipped_non_primary_record"
+ },
+ "va161-ligand-h4-kilo-ekseni.md": {
+  "disposition": "skipped_non_primary_record"
+ },
+ "va161-registry-h4-obezite-taramasi.md": {
+  "disposition": "skipped_non_primary_record"
+ },
+ "va161-zhao-browning.md": {
+  "disposition": "source",
+  "source_ids": [
+   "s_000198"
+  ],
+  "source_id": "s_000198"
+ },
+ "va161-zhao-citedby-replikasyon-avi.md": {
+  "disposition": "source",
+  "source_ids": [
+   "s_000198"
+  ],
+  "source_id": "s_000198"
+ },
+ "va162-2020-chelimotekrar-doz.md": {
+  "disposition": "source",
+  "source_ids": [
+   "s_000200"
+  ],
+  "source_id": "s_000200"
+ },
+ "va162-2026-elli-lombardia.md": {
+  "disposition": "source",
+  "source_ids": [
+   "s_000201"
+  ],
+  "source_id": "s_000201"
+ },
+ "va162-2026-goodwin-bradford.md": {
+  "disposition": "source",
+  "source_ids": [
+   "s_000202"
+  ],
+  "source_id": "s_000202"
+ },
+ "va162-2026-lim-malezya.md": {
+  "disposition": "source",
+  "source_ids": [
+   "s_000203"
+  ],
+  "source_id": "s_000203"
+ },
+ "va162-2026-sing-atopy-trajektori.md": {
+  "disposition": "source",
+  "source_ids": [
+   "s_000204"
+  ],
+  "source_id": "s_000204"
+ },
+ "va162-2026-trinh-pediatrik.md": {
+  "disposition": "source",
+  "source_ids": [
+   "s_000205"
+  ],
+  "source_id": "s_000205"
+ },
+ "va162-antibiyotik-kohort-L2.md": {
+  "disposition": "source",
+  "source_ids": [
+   "s_000206"
+  ],
+  "source_id": "s_000206"
+ },
+ "va162-antibiyotik-seri-L1.md": {
+  "disposition": "source",
+  "source_ids": [
+   "s_000207"
+  ],
+  "source_id": "s_000207"
+ },
+ "va162-erken-yasam.md": {
+  "disposition": "source",
+  "source_ids": [
+   "s_000208"
+  ],
+  "source_id": "s_000208"
+ },
+ "va162-k5-kardes-null.md": {
+  "disposition": "source",
+  "source_ids": [
+   "s_000209"
+  ],
+  "source_id": "s_000209"
+ },
+ "va162-k5-null.md": {
+  "disposition": "source",
+  "source_ids": [
+   "s_000209"
+  ],
+  "source_id": "s_000209"
+ },
+ "va162-k5a-2016-gerber-ikiz-null.md": {
+  "disposition": "source",
+  "source_ids": [
+   "s_000210"
+  ],
+  "source_id": "s_000210"
+ },
+ "va162-k5a-2019-sejersen-doz-null.md": {
+  "disposition": "source",
+  "source_ids": [
+   "s_000211"
+  ],
+  "source_id": "s_000211"
+ },
+ "va162-k5a-2020-leong-kardes-null.md": {
+  "disposition": "source",
+  "source_ids": [
+   "s_000209"
+  ],
+  "source_id": "s_000209"
+ },
+ "va162-k5b-2019-jess-prenatal-null.md": {
+  "disposition": "source",
+  "source_ids": [
+   "s_000212"
+  ],
+  "source_id": "s_000212"
+ },
+ "va162-k5b-2020-leong-sibling-null.md": {
+  "disposition": "source",
+  "source_ids": [
+   "s_000209"
+  ],
+  "source_id": "s_000209"
+ },
+ "va162-k5b-2020-li-enfeksiyon.md": {
+  "disposition": "source",
+  "source_ids": [
+   "s_000213"
+  ],
+  "source_id": "s_000213"
+ },
+ "va162-k5c-tavan.md": {
+  "disposition": "skipped_non_primary_record"
+ },
+ "va162-seri-avi.md": {
+  "disposition": "source",
+  "source_ids": [
+   "s_000214"
+  ],
+  "source_id": "s_000214"
+ },
+ "va163-2016-yuan-sezaryen-kardes.md": {
+  "disposition": "source",
+  "source_ids": [
+   "s_000215"
+  ],
+  "source_id": "s_000215"
+ },
+ "va163-2019-ahlqvist-sezaryen-elektif.md": {
+  "disposition": "source",
+  "source_ids": [
+   "s_000216"
+  ],
+  "source_id": "s_000216"
+ },
+ "va163-2019-hawkins-sezaryen-kardes.md": {
+  "disposition": "source",
+  "source_ids": [
+   "s_000217"
+  ],
+  "source_id": "s_000217"
+ },
+ "va163-2025-lamadrid-meksika-sezaryen.md": {
+  "disposition": "source",
+  "source_ids": [
+   "s_000218"
+  ],
+  "source_id": "s_000218"
+ },
+ "va163-2025-pires-brezilya-robson.md": {
+  "disposition": "source",
+  "source_ids": [
+   "s_000219"
+  ],
+  "source_id": "s_000219"
+ },
+ "va163-2025-shtainmetz-israil-robson.md": {
+  "disposition": "source",
+  "source_ids": [
+   "s_000220"
+  ],
+  "source_id": "s_000220"
+ },
+ "va163-k5-null.md": {
+  "disposition": "source",
+  "source_ids": [
+   "s_000221"
+  ],
+  "source_id": "s_000221"
+ },
+ "va163-k5a-2018-rifasshiman-sibling-null.md": {
+  "disposition": "source",
+  "source_ids": [
+   "s_000222"
+  ],
+  "source_id": "s_000222"
+ },
+ "va163-k5a-2019-masukume-prelabor-null.md": {
+  "disposition": "source",
+  "source_ids": [
+   "s_000223"
+  ],
+  "source_id": "s_000223"
+ },
+ "va163-k5a-2021-minguez-maternalbmi-dxa.md": {
+  "disposition": "source",
+  "source_ids": [
+   "s_000224"
+  ],
+  "source_id": "s_000224"
+ },
+ "va163-k5b-2016-kawakita-endikasyon-bmi.md": {
+  "disposition": "source",
+  "source_ids": [
+   "s_000225"
+  ],
+  "source_id": "s_000225"
+ },
+ "va163-k5b-2018-rifas-shiman-kardes-sifir.md": {
+  "disposition": "source",
+  "source_ids": [
+   "s_000222"
+  ],
+  "source_id": "s_000222"
+ },
+ "va163-k5b-2019-masukume-planli-acil-null.md": {
+  "disposition": "source",
+  "source_ids": [
+   "s_000221"
+  ],
+  "source_id": "s_000221"
+ },
+ "va163-k5c-tavan.md": {
+  "disposition": "skipped_non_primary_record"
+ },
+ "va163-seri-avi.md": {
+  "disposition": "source",
+  "source_ids": [
+   "s_000226"
+  ],
+  "source_id": "s_000226"
+ },
+ "va163-sezaryen-seri-L1.md": {
+  "disposition": "source",
+  "source_ids": [
+   "s_000227"
+  ],
+  "source_id": "s_000227"
+ },
+ "va163-sibling-kohort.md": {
+  "disposition": "skipped_non_primary_record"
+ },
+ "va164-2013-martin-probit-adiposite.md": {
+  "disposition": "source",
+  "source_ids": [
+   "s_000228"
+  ],
+  "source_id": "s_000228"
+ },
+ "va164-2014-colen-kardes-null.md": {
+  "disposition": "source",
+  "source_ids": [
+   "s_000229"
+  ],
+  "source_id": "s_000229"
+ },
+ "va164-2017-boccolini-brezilya-gosterge.md": {
+  "disposition": "source",
+  "source_ids": [
+   "s_000230"
+  ],
+  "source_id": "s_000230"
+ },
+ "va164-2024-kristiansen-norvec-spedkost.md": {
+  "disposition": "source",
+  "source_ids": [
+   "s_000231"
+  ],
+  "source_id": "s_000231"
+ },
+ "va164-2025-vad-isvec-doz-null.md": {
+  "disposition": "source",
+  "source_ids": [
+   "s_000232"
+  ],
+  "source_id": "s_000232"
+ },
+ "va164-2026-han-kore-sure.md": {
+  "disposition": "source",
+  "source_ids": [
+   "s_000233"
+  ],
+  "source_id": "s_000233"
+ },
+ "va164-emzirme-seri-L1.md": {
+  "disposition": "source",
+  "source_ids": [
+   "s_000234"
+  ],
+  "source_id": "s_000234"
+ },
+ "va164-formul-protein-L3.md": {
+  "disposition": "source",
+  "source_ids": [
+   "s_000235"
+  ],
+  "source_id": "s_000235"
+ },
+ "va164-k5-kardes-null.md": {
+  "disposition": "source",
+  "source_ids": [
+   "s_000229"
+  ],
+  "source_id": "s_000229"
+ },
+ "va164-k5-null.md": {
+  "disposition": "source",
+  "source_ids": [
+   "s_000217"
+  ],
+  "source_id": "s_000217"
+ },
+ "va164-k5a-2005-evenhouse-sibling-null.md": {
+  "disposition": "source",
+  "source_ids": [
+   "s_000236"
+  ],
+  "source_id": "s_000236"
+ },
+ "va164-k5a-2008-huus-ekskluziv-null.md": {
+  "disposition": "source",
+  "source_ids": [
+   "s_000237"
+  ],
+  "source_id": "s_000237"
+ },
+ "va164-k5a-2011-brion-kohort-karsilastirma.md": {
+  "disposition": "source",
+  "source_ids": [
+   "s_000238"
+  ],
+  "source_id": "s_000238"
+ },
+ "va164-k5b-2005-evenhouse-kardes-null.md": {
+  "disposition": "source",
+  "source_ids": [
+   "s_000236"
+  ],
+  "source_id": "s_000236"
+ },
+ "va164-k5b-2011-brion-kohort-karsilastirma.md": {
+  "disposition": "source",
+  "source_ids": [
+   "s_000238"
+  ],
+  "source_id": "s_000238"
+ },
+ "va164-k5b-2021-dewey-sibling-derleme.md": {
+  "disposition": "source",
+  "source_ids": [
+   "s_000239"
+  ],
+  "source_id": "s_000239"
+ },
+ "va164-k5c-tavan.md": {
+  "disposition": "skipped_non_primary_record"
+ },
+ "va164-probit-L2.md": {
+  "disposition": "source",
+  "source_ids": [
+   "s_000228"
+  ],
+  "source_id": "s_000228"
+ },
+ "va164-seri-avi.md": {
+  "disposition": "source",
+  "source_ids": [
+   "s_000240"
+  ],
+  "source_id": "s_000240"
+ },
+ "va164-sibling-protein.md": {
+  "disposition": "source",
+  "source_ids": [
+   "s_000241"
+  ],
+  "source_id": "s_000241"
+ },
+ "va165-2024-maslin-interpregnancy-2yas.md": {
+  "disposition": "source",
+  "source_ids": [
+   "s_000242"
+  ],
+  "source_id": "s_000242"
+ },
+ "va165-2025-mclaughlin-prams-prepregnancy.md": {
+  "disposition": "source",
+  "source_ids": [
+   "s_000243"
+  ],
+  "source_id": "s_000243"
+ },
+ "va165-2026-bond-moba-ebeveyn-bmi.md": {
+  "disposition": "source",
+  "source_ids": [
+   "s_000244"
+  ],
+  "source_id": "s_000244"
+ },
+ "va165-2026-nguyen-mr-gdm-cocuk-bmi.md": {
+  "disposition": "source",
+  "source_ids": [
+   "s_000245"
+  ],
+  "source_id": "s_000245"
+ },
+ "va165-2026-seghieri-toskana-gdm.md": {
+  "disposition": "source",
+  "source_ids": [
+   "s_000246"
+  ],
+  "source_id": "s_000246"
+ },
+ "va165-2026-thomsen-faroe-gdm.md": {
+  "disposition": "source",
+  "source_ids": [
+   "s_000247"
+  ],
+  "source_id": "s_000247"
+ },
+ "va165-gdm-L2.md": {
+  "disposition": "source",
+  "source_ids": [
+   "s_000248"
+  ],
+  "source_id": "s_000248"
+ },
+ "va165-k5-genetik.md": {
+  "disposition": "source",
+  "source_ids": [
+   "s_000244"
+  ],
+  "source_id": "s_000244"
+ },
+ "va165-k5-null.md": {
+  "disposition": "source",
+  "source_ids": [
+   "s_000242"
+  ],
+  "source_id": "s_000242"
+ },
+ "va165-k5a-2007-daveysmith-paternal-simetri.md": {
+  "disposition": "source",
+  "source_ids": [
+   "s_000249"
+  ],
+  "source_id": "s_000249"
+ },
+ "va165-k5a-2012-fleten-kardes-null.md": {
+  "disposition": "source",
+  "source_ids": [
+   "s_000250"
+  ],
+  "source_id": "s_000250"
+ },
+ "va165-k5a-2017-richmond-mr-null.md": {
+  "disposition": "source",
+  "source_ids": [
+   "s_000251"
+  ],
+  "source_id": "s_000251"
+ },
+ "va165-k5b-2008-lawlor-fto-paternal.md": {
+  "disposition": "source",
+  "source_ids": [
+   "s_000252"
+  ],
+  "source_id": "s_000252"
+ },
+ "va165-k5b-2017-richmond-mr-null.md": {
+  "disposition": "source",
+  "source_ids": [
+   "s_000253"
+  ],
+  "source_id": "s_000253"
+ },
+ "va165-k5b-2025-dieguez-hapo-grs.md": {
+  "disposition": "source",
+  "source_ids": [
+   "s_000254"
+  ],
+  "source_id": "s_000254"
+ },
+ "va165-k5c-tavan.md": {
+  "disposition": "skipped_non_primary_record"
+ },
+ "va165-maternal-seri-L1.md": {
+  "disposition": "source",
+  "source_ids": [
+   "s_000255"
+  ],
+  "source_id": "s_000255"
+ },
+ "va165-seri-avi.md": {
+  "disposition": "source",
+  "source_ids": [
+   "s_000256"
+  ],
+  "source_id": "s_000256"
+ },
+ "va165-sibling-paternal.md": {
+  "disposition": "skipped_non_primary_record"
+ },
+ "va166-2021-maixner-hallstatt-transekt.md": {
+  "disposition": "source",
+  "source_ids": [
+   "s_000257"
+  ],
+  "source_id": "s_000257"
+ },
+ "va166-2021-rinott-otolog-fmt.md": {
+  "disposition": "source",
+  "source_ids": [
+   "s_000258"
+  ],
+  "source_id": "s_000258"
+ },
+ "va166-2025-oksanen-bebek-sekuler.md": {
+  "disposition": "source",
+  "source_ids": [
+   "s_000259"
+  ],
+  "source_id": "s_000259"
+ },
+ "va166-2025-wilson-fmt-4yil.md": {
+  "disposition": "source",
+  "source_ids": [
+   "s_000260"
+  ],
+  "source_id": "s_000260"
+ },
+ "va166-2026-seethaler-baslangic-mikrobiyom.md": {
+  "disposition": "source",
+  "source_ids": [
+   "s_000261"
+  ],
+  "source_id": "s_000261"
+ },
+ "va166-2026-tarihsel-seri-yokluk.md": {
+  "disposition": "source",
+  "source_ids": [
+   "s_000262"
+  ],
+  "source_id": "s_000262"
+ },
+ "va166-fmt-L2.md": {
+  "disposition": "source",
+  "source_ids": [
+   "s_000263"
+  ],
+  "source_id": "s_000263"
+ },
+ "va166-k5-gf-null.md": {
+  "disposition": "source",
+  "source_ids": [
+   "s_000264"
+  ],
+  "source_id": "s_000264"
+ },
+ "va166-k5-null.md": {
+  "disposition": "source",
+  "source_ids": [
+   "s_000265"
+  ],
+  "source_id": "s_000265"
+ },
+ "va166-k5a-2019-zhang-fmt-sr-null.md": {
+  "disposition": "source",
+  "source_ids": [
+   "s_000266"
+  ],
+  "source_id": "s_000266"
+ },
+ "va166-k5a-2020-yu-fmt-trim-null.md": {
+  "disposition": "source",
+  "source_ids": [
+   "s_000265"
+  ],
+  "source_id": "s_000265"
+ },
+ "va166-k5a-2025-zhang-fmt-meta-null.md": {
+  "disposition": "source",
+  "source_ids": [
+   "s_000267"
+  ],
+  "source_id": "s_000267"
+ },
+ "va166-k5b-2016-sze-sinyal-null.md": {
+  "disposition": "source",
+  "source_ids": [
+   "s_000268"
+  ],
+  "source_id": "s_000268"
+ },
+ "va166-k5b-2016-zhernakova-karistirici.md": {
+  "disposition": "source",
+  "source_ids": [
+   "s_000269"
+  ],
+  "source_id": "s_000269"
+ },
+ "va166-k5b-2024-lietzen-ikiz-null.md": {
+  "disposition": "source",
+  "source_ids": [
+   "s_000270"
+  ],
+  "source_id": "s_000270"
+ },
+ "va166-k5c-tavan.md": {
+  "disposition": "skipped_non_primary_record"
+ },
+ "va166-kompozisyon-transfer.md": {
+  "disposition": "source",
+  "source_ids": [
+   "s_000271"
+  ],
+  "source_id": "s_000271"
+ },
+ "va166-lif-L3.md": {
+  "disposition": "source",
+  "source_ids": [
+   "s_000272"
+  ],
+  "source_id": "s_000272"
+ },
+ "va166-mikrobiyota-seri-L1.md": {
+  "disposition": "source",
+  "source_ids": [
+   "s_000273"
+  ],
+  "source_id": "s_000273"
+ },
+ "va166-seri-avi.md": {
+  "disposition": "source",
+  "source_ids": [
+   "s_000274"
+  ],
+  "source_id": "s_000274"
+ },
+ "va167-fao-porsiyon.md": {
+  "disposition": "source",
+  "source_ids": [
+   "s_000275"
+  ],
+  "source_id": "s_000275"
+ },
+ "va167-k5-null.md": {
+  "disposition": "source",
+  "source_ids": [
+   "s_000112"
+  ],
+  "source_id": "s_000112"
+ },
+ "va167-k5c-tavan.md": {
+  "disposition": "skipped_non_primary_record"
+ },
+ "va167-seri-avi.md": {
+  "disposition": "source",
+  "source_ids": [
+   "s_000276"
+  ],
+  "source_id": "s_000276"
+ },
+ "va168-2010-popkin-ogun-sikligi.md": {
+  "disposition": "source",
+  "source_ids": [
+   "s_000277"
+  ],
+  "source_id": "s_000277"
+ },
+ "va168-2012-ritchie-yeme-sikligi.md": {
+  "disposition": "source",
+  "source_ids": [
+   "s_000278"
+  ],
+  "source_id": "s_000278"
+ },
+ "va168-2015-kant-yeme-penceresi.md": {
+  "disposition": "source",
+  "source_ids": [
+   "s_000279"
+  ],
+  "source_id": "s_000279"
+ },
+ "va168-2016-murakami-ndns-tanim.md": {
+  "disposition": "source",
+  "source_ids": [
+   "s_000280"
+  ],
+  "source_id": "s_000280"
+ },
+ "va168-2017-taylor-bebek-siklik.md": {
+  "disposition": "source",
+  "source_ids": [
+   "s_000281"
+  ],
+  "source_id": "s_000281"
+ },
+ "va168-2018-alviso-peru-atistirma.md": {
+  "disposition": "source",
+  "source_ids": [
+   "s_000282"
+  ],
+  "source_id": "s_000282"
+ },
+ "va168-k5-null.md": {
+  "disposition": "source",
+  "source_ids": [
+   "s_000283"
+  ],
+  "source_id": "s_000283"
+ },
+ "va168-k5a-2025-schultz-temporal-koruyucu.md": {
+  "disposition": "source",
+  "source_ids": [
+   "s_000284"
+  ],
+  "source_id": "s_000284"
+ },
+ "va168-k5a-2026-elalam-ogun-sikligi-null.md": {
+  "disposition": "source",
+  "source_ids": [
+   "s_000285"
+  ],
+  "source_id": "s_000285"
+ },
+ "va168-k5a-2026-nosrati-irkayit-koruyucu.md": {
+  "disposition": "source",
+  "source_ids": [
+   "s_000286"
+  ],
+  "source_id": "s_000286"
+ },
+ "va168-k5b-2015-oconnor-fenland-ters.md": {
+  "disposition": "source",
+  "source_ids": [
+   "s_000287"
+  ],
+  "source_id": "s_000287"
+ },
+ "va168-k5b-2020-cowan-nhanes-tanim.md": {
+  "disposition": "source",
+  "source_ids": [
+   "s_000288"
+  ],
+  "source_id": "s_000288"
+ },
+ "va168-k5b-2023-berry-zoe-siklik-null.md": {
+  "disposition": "source",
+  "source_ids": [
+   "s_000283"
+  ],
+  "source_id": "s_000283"
+ },
+ "va168-k5c-tavan.md": {
+  "disposition": "skipped_non_primary_record"
+ },
+ "va168-seri-avi.md": {
+  "disposition": "source",
+  "source_ids": [
+   "s_000289"
+  ],
+  "source_id": "s_000289"
+ },
+ "va168-zamanlama-kohort.md": {
+  "disposition": "source",
+  "source_ids": [
+   "s_000290"
+  ],
+  "source_id": "s_000290"
+ },
+ "va169-2016-lee-abdominal-obesity.md": {
+  "disposition": "source",
+  "source_ids": [
+   "s_000291"
+  ],
+  "source_id": "s_000291"
+ },
+ "va169-2019-amini-bmi-trajectory.md": {
+  "disposition": "source",
+  "source_ids": [
+   "s_000292"
+  ],
+  "source_id": "s_000292"
+ },
+ "va169-2024-vanduijne-nightshift-weightgain.md": {
+  "disposition": "source",
+  "source_ids": [
+   "s_000293"
+  ],
+  "source_id": "s_000293"
+ },
+ "va169-2025-cho-nonday-trend.md": {
+  "disposition": "source",
+  "source_ids": [
+   "s_000294"
+  ],
+  "source_id": "s_000294"
+ },
+ "va169-2025-dasilva-brezilya-gece.md": {
+  "disposition": "source",
+  "source_ids": [
+   "s_000295"
+  ],
+  "source_id": "s_000295"
+ },
+ "va169-2025-wong-overnight.md": {
+  "disposition": "source",
+  "source_ids": [
+   "s_000296"
+  ],
+  "source_id": "s_000296"
+ },
+ "va169-k5-null.md": {
+  "disposition": "source",
+  "source_ids": [
+   "s_000297"
+  ],
+  "source_id": "s_000297"
+ },
+ "va169-k5a-2013-kim-guncel-null.md": {
+  "disposition": "source",
+  "source_ids": [
+   "s_000297"
+  ],
+  "source_id": "s_000297"
+ },
+ "va169-k5a-2018-buchvold-doz-yok.md": {
+  "disposition": "source",
+  "source_ids": [
+   "s_000298"
+  ],
+  "source_id": "s_000298"
+ },
+ "va169-k5a-2023-elshaer-santral-null.md": {
+  "disposition": "source",
+  "source_ids": [
+   "s_000299"
+  ],
+  "source_id": "s_000299"
+ },
+ "va169-k5b-2006-kivimaki-cikis.md": {
+  "disposition": "source",
+  "source_ids": [
+   "s_000300"
+  ],
+  "source_id": "s_000300"
+ },
+ "va169-k5b-2008-nabe-nielsen-giris.md": {
+  "disposition": "source",
+  "source_ids": [
+   "s_000301"
+  ],
+  "source_id": "s_000301"
+ },
+ "va169-k5b-2021-daghlas-secim.md": {
+  "disposition": "source",
+  "source_ids": [
+   "s_000302"
+  ],
+  "source_id": "s_000302"
+ },
+ "va169-k5c-tavan.md": {
+  "disposition": "skipped_non_primary_record"
+ },
+ "va169-seri-avi.md": {
+  "disposition": "source",
+  "source_ids": [
+   "s_000303"
+  ],
+  "source_id": "s_000303"
+ },
+ "va169-uyku-kronotip.md": {
+  "disposition": "source",
+  "source_ids": [
+   "s_000304"
+  ],
+  "source_id": "s_000304"
+ },
+ "va170-cozum-guncelleme.md": {
+  "disposition": "skipped_non_primary_record"
+ },
+ "va170-cozum-ikame-tavan.md": {
+  "disposition": "skipped_non_primary_record"
+ },
+ "va170-cozum-k5a-en-guclu-pro.md": {
+  "disposition": "source",
+  "source_ids": [
+   "s_000305"
+  ],
+  "source_id": "s_000305"
+ },
+ "va170-cozum-k5b-null.md": {
+  "disposition": "source",
+  "source_ids": [
+   "s_000306"
+  ],
+  "source_id": "s_000306"
+ },
+ "va170-cozum-kohort-tekrar.md": {
+  "disposition": "source",
+  "source_ids": [
+   "s_000307"
+  ],
+  "source_id": "s_000307"
+ },
+ "va170-cozum-trend-pfas.md": {
+  "disposition": "skipped_non_primary_record"
+ },
+ "va170-cozum2-direnc-tekrar.md": {
+  "disposition": "source",
+  "source_ids": [
+   "s_000308"
+  ],
+  "source_id": "s_000308"
+ },
+ "va170-cozum2-guncelleme.md": {
+  "disposition": "skipped_non_primary_record"
+ },
+ "va170-cozum2-ikame-tavan.md": {
+  "disposition": "skipped_non_primary_record"
+ },
+ "va170-cozum2-k5a-en-guclu-pro.md": {
+  "disposition": "source",
+  "source_ids": [
+   "s_000307"
+  ],
+  "source_id": "s_000307"
+ },
+ "va170-cozum2-k5b-null.md": {
+  "disposition": "source",
+  "source_ids": [
+   "s_000309"
+  ],
+  "source_id": "s_000309"
+ },
+ "va170-cozum2-trend-pfas.md": {
+  "disposition": "skipped_non_primary_record"
+ },
+ "va170-cozum3-direnc-tekrar.md": {
+  "disposition": "skipped_non_primary_record"
+ },
+ "va170-cozum3-guncelleme.md": {
+  "disposition": "skipped_non_primary_record"
+ },
+ "va170-cozum3-ikame-tavan.md": {
+  "disposition": "skipped_non_primary_record"
+ },
+ "va170-cozum3-k5a-en-guclu-pro.md": {
+  "disposition": "source",
+  "source_ids": [
+   "s_000310"
+  ],
+  "source_id": "s_000310"
+ },
+ "va170-cozum3-k5b-null.md": {
+  "disposition": "source",
+  "source_ids": [
+   "s_000311"
+  ],
+  "source_id": "s_000311"
+ },
+ "va170-cozum3-trend-pfas.md": {
+  "disposition": "skipped_non_primary_record"
+ },
+ "va170-cozum4-direnc-tekrar.md": {
+  "disposition": "skipped_non_primary_record"
+ },
+ "va170-cozum4-guncelleme.md": {
+  "disposition": "skipped_non_primary_record"
+ },
+ "va170-cozum4-ikame-tavan.md": {
+  "disposition": "source",
+  "source_ids": [
+   "s_000312"
+  ],
+  "source_id": "s_000312"
+ },
+ "va170-cozum4-k5a-en-guclu-pro.md": {
+  "disposition": "source",
+  "source_ids": [
+   "s_000313"
+  ],
+  "source_id": "s_000313"
+ },
+ "va170-cozum4-k5b-null.md": {
+  "disposition": "source",
+  "source_ids": [
+   "s_000314"
+  ],
+  "source_id": "s_000314"
+ },
+ "va170-cozum4-kohort-tekrar.md": {
+  "disposition": "skipped_non_primary_record"
+ },
+ "va170-cozum4-trend-pfas.md": {
+  "disposition": "skipped_non_primary_record"
+ },
+ "va170-cozum5-atfedilebilir-risk.md": {
+  "disposition": "skipped_non_primary_record"
+ },
+ "va170-cozum5-eklemli-trend.md": {
+  "disposition": "skipped_non_primary_record"
+ },
+ "va170-cozum5-k5-null.md": {
+  "disposition": "source",
+  "source_ids": [
+   "s_000311"
+  ],
+  "source_id": "s_000311"
+ },
+ "va170-cozum5-k5c-tavan.md": {
+  "disposition": "skipped_non_primary_record"
+ },
+ "va170-cozum5-prereg-tekrar.md": {
+  "disposition": "skipped_non_primary_record"
+ },
+ "va170-cozum5-yeni-nesil.md": {
+  "disposition": "source",
+  "source_ids": [
+   "s_000313"
+  ],
+  "source_id": "s_000313"
+ },
+ "va170-genx-yeni-nesil.md": {
+  "disposition": "skipped_non_primary_record"
+ },
+ "va170-k5a-aleyhte-en-guclu-aday.md": {
+  "disposition": "source",
+  "source_ids": [
+   "s_000315"
+  ],
+  "source_id": "s_000315"
+ },
+ "va170-pfas-prospektif-bag.md": {
+  "disposition": "skipped_non_primary_record"
+ },
+ "va170-pfas-serum-trend.md": {
+  "disposition": "skipped_non_primary_record"
+ },
+ "va170-registry-konfounder-takvim.md": {
+  "disposition": "skipped_non_primary_record"
+ },
+ "va171-2024-2026-guncelleme.md": {
+  "disposition": "skipped_non_primary_record"
+ },
+ "va171-antipsikotik-rct-meta.md": {
+  "disposition": "skipped_non_primary_record"
+ },
+ "va171-k5-null.md": {
+  "disposition": "source",
+  "source_ids": [
+   "s_000316"
+  ],
+  "source_id": "s_000316"
+ },
+ "va171-k5a-aleyhte-en-guclu-aday.md": {
+  "disposition": "source",
+  "source_ids": [
+   "s_000317"
+  ],
+  "source_id": "s_000317"
+ },
+ "va171-k5c-tavan.md": {
+  "disposition": "skipped_non_primary_record"
+ },
+ "va171-recete-trend-eklemli.md": {
+  "disposition": "skipped_non_primary_record"
+ },
+ "va171-registry-konfounder-tavan.md": {
+  "disposition": "skipped_non_primary_record"
+ },
+ "va171-seri-avi.md": {
+  "disposition": "source",
+  "source_ids": [
+   "s_000318"
+  ],
+  "source_id": "s_000318"
+ },
+ "va171-sinif-kilo.md": {
+  "disposition": "source",
+  "source_ids": [
+   "s_000317"
+  ],
+  "source_id": "s_000317"
+ },
+ "va172-2024-2026-guncelleme.md": {
+  "disposition": "skipped_non_primary_record"
+ },
+ "va172-k5-null.md": {
+  "disposition": "source",
+  "source_ids": [
+   "s_000508",
+   "s_000509"
+  ],
+  "source_id": "s_000508"
+ },
+ "va172-k5a-aleyhte-en-guclu-aday.md": {
+  "disposition": "skipped_non_primary_record"
+ },
+ "va172-k5c-tavan.md": {
+  "disposition": "skipped_non_primary_record"
+ },
+ "va172-nns-prospektif-bag.md": {
+  "disposition": "skipped_non_primary_record"
+ },
+ "va172-nns-tuketim-trend.md": {
+  "disposition": "skipped_non_primary_record"
+ },
+ "va172-rct-kohort.md": {
+  "disposition": "skipped_non_primary_record"
+ },
+ "va172-registry-konfounder-tavan.md": {
+  "disposition": "skipped_non_primary_record"
+ },
+ "va172-seri-avi.md": {
+  "disposition": "source",
+  "source_ids": [
+   "s_000319"
+  ],
+  "source_id": "s_000319"
+ },
+ "va173-2024-2026-guncelleme.md": {
+  "disposition": "skipped_non_primary_record"
+ },
+ "va173-cozum-erkek-tekrar.md": {
+  "disposition": "skipped_non_primary_record"
+ },
+ "va173-cozum-guncelleme.md": {
+  "disposition": "skipped_non_primary_record"
+ },
+ "va173-cozum-ikame-tavan.md": {
+  "disposition": "skipped_non_primary_record"
+ },
+ "va173-cozum-k5a-en-guclu-pro.md": {
+  "disposition": "source",
+  "source_ids": [
+   "s_000320"
+  ],
+  "source_id": "s_000320"
+ },
+ "va173-cozum-k5b-null.md": {
+  "disposition": "source",
+  "source_ids": [
+   "s_000321"
+  ],
+  "source_id": "s_000321"
+ },
+ "va173-cozum-trend-makas.md": {
+  "disposition": "skipped_non_primary_record"
+ },
+ "va173-cozum2-erkek-tekrar.md": {
+  "disposition": "skipped_non_primary_record"
+ },
+ "va173-cozum2-guncelleme.md": {
+  "disposition": "skipped_non_primary_record"
+ },
+ "va173-cozum2-ikame-tavan.md": {
+  "disposition": "skipped_non_primary_record"
+ },
+ "va173-cozum2-k5a-en-guclu-pro.md": {
+  "disposition": "source",
+  "source_ids": [
+   "s_000322"
+  ],
+  "source_id": "s_000322"
+ },
+ "va173-cozum2-k5b-null.md": {
+  "disposition": "skipped_non_primary_record"
+ },
+ "va173-cozum2-maruziyet-tavan.md": {
+  "disposition": "skipped_non_primary_record"
+ },
+ "va173-cozum2-trend-makas.md": {
+  "disposition": "skipped_non_primary_record"
+ },
+ "va173-cozum3-guncel-pestisit.md": {
+  "disposition": "skipped_non_primary_record"
+ },
+ "va173-cozum3-hu-warner-casas.md": {
+  "disposition": "skipped_non_primary_record"
+ },
+ "va173-cozum3-k5-pro-karsiti.md": {
+  "disposition": "source",
+  "source_ids": [
+   "s_000323"
+  ],
+  "source_id": "s_000323"
+ },
+ "va173-cozum3-k5c-tavan.md": {
+  "disposition": "skipped_non_primary_record"
+ },
+ "va173-cozum3-legacy-trend.md": {
+  "disposition": "skipped_non_primary_record"
+ },
+ "va173-cozum3-mesleki-genel.md": {
+  "disposition": "skipped_non_primary_record"
+ },
+ "va173-k5a-aleyhte-en-guclu-aday.md": {
+  "disposition": "source",
+  "source_ids": [
+   "s_000324"
+  ],
+  "source_id": "s_000324"
+ },
+ "va173-pop-prospektif-bag.md": {
+  "disposition": "skipped_non_primary_record"
+ },
+ "va173-pop-serum-trend.md": {
+  "disposition": "skipped_non_primary_record"
+ },
+ "va173-registry-konfounder-tavan.md": {
+  "disposition": "skipped_non_primary_record"
+ },
+ "va174-2024-2026-guncelleme.md": {
+  "disposition": "skipped_non_primary_record"
+ },
+ "va174-cozum-guncelleme.md": {
+  "disposition": "source",
+  "source_ids": [
+   "s_000325"
+  ],
+  "source_id": "s_000325"
+ },
+ "va174-cozum-k5a-en-guclu-pro.md": {
+  "disposition": "source",
+  "source_ids": [
+   "s_000326"
+  ],
+  "source_id": "s_000326"
+ },
+ "va174-cozum-k5b-null.md": {
+  "disposition": "source",
+  "source_ids": [
+   "s_000327"
+  ],
+  "source_id": "s_000327"
+ },
+ "va174-cozum-kohort-tekrar.md": {
+  "disposition": "skipped_non_primary_record"
+ },
+ "va174-cozum-maruziyet-tavan.md": {
+  "disposition": "skipped_non_primary_record"
+ },
+ "va174-cozum-trend-organotin.md": {
+  "disposition": "skipped_non_primary_record"
+ },
+ "va174-cozum2-guncelleme.md": {
+  "disposition": "skipped_non_primary_record"
+ },
+ "va174-cozum2-k5a-en-guclu-pro.md": {
+  "disposition": "source",
+  "source_ids": [
+   "s_000328"
+  ],
+  "source_id": "s_000328"
+ },
+ "va174-cozum2-k5b-null.md": {
+  "disposition": "skipped_non_primary_record"
+ },
+ "va174-cozum2-kohort-tekrar.md": {
+  "disposition": "skipped_non_primary_record"
+ },
+ "va174-cozum2-maruziyet-tavan.md": {
+  "disposition": "skipped_non_primary_record"
+ },
+ "va174-cozum2-mekanik-pro.md": {
+  "disposition": "skipped_non_primary_record"
+ },
+ "va174-cozum2-trend-organotin.md": {
+  "disposition": "skipped_non_primary_record"
+ },
+ "va174-cozum3-doz-pencere.md": {
+  "disposition": "skipped_non_primary_record"
+ },
+ "va174-cozum3-gadogbe-teyit.md": {
+  "disposition": "source",
+  "source_ids": [
+   "s_000327"
+  ],
+  "source_id": "s_000327"
+ },
+ "va174-cozum3-insan-prospektif.md": {
+  "disposition": "skipped_non_primary_record"
+ },
+ "va174-cozum3-k5-mekanik.md": {
+  "disposition": "source",
+  "source_ids": [
+   "s_000326"
+  ],
+  "source_id": "s_000326"
+ },
+ "va174-cozum3-k5c-tavan.md": {
+  "disposition": "skipped_non_primary_record"
+ },
+ "va174-cozum3-transgen-tekrar.md": {
+  "disposition": "skipped_non_primary_record"
+ },
+ "va174-k5-ban-v1.md": {
+  "disposition": "source",
+  "source_ids": [
+   "s_000329"
+  ],
+  "source_id": "s_000329"
+ },
+ "va174-k5-yerinegecen-v1.md": {
+  "disposition": "source",
+  "source_ids": [
+   "s_000330"
+  ],
+  "source_id": "s_000330"
+ },
+ "va174-k5a-aleyhte-en-guclu-aday.md": {
+  "disposition": "skipped_non_primary_record"
+ },
+ "va174-migrasyon-v1.md": {
+  "disposition": "source",
+  "source_ids": [
+   "s_000331"
+  ],
+  "source_id": "s_000331"
+ },
+ "va174-organotin-kohort-av.md": {
+  "disposition": "skipped_non_primary_record"
+ },
+ "va174-organotin-trend-v1.md": {
+  "disposition": "skipped_non_primary_record"
+ },
+ "va174-registry-vekil-tavani.md": {
+  "disposition": "skipped_non_primary_record"
+ },
+ "va174-tbt-seri-biyomonitoring.md": {
+  "disposition": "skipped_non_primary_record"
+ },
+ "va174-toz-serum-v1.md": {
+  "disposition": "source",
+  "source_ids": [
+   "s_000332"
+  ],
+  "source_id": "s_000332"
+ },
+ "va175-2024-2026-guncelleme.md": {
+  "disposition": "skipped_non_primary_record"
+ },
+ "va175-ad36-prospektif-bag.md": {
+  "disposition": "skipped_non_primary_record"
+ },
+ "va175-ad36-seroprevalans.md": {
+  "disposition": "skipped_non_primary_record"
+ },
+ "va175-k5-null-v1.md": {
+  "disposition": "source",
+  "source_ids": [
+   "s_000333"
+  ],
+  "source_id": "s_000333"
+ },
+ "va175-k5-null.md": {
+  "disposition": "source",
+  "source_ids": [
+   "s_000334"
+  ],
+  "source_id": "s_000334"
+ },
+ "va175-k5a-aleyhte-en-guclu-aday.md": {
+  "disposition": "skipped_non_primary_record"
+ },
+ "va175-k5c-tavan.md": {
+  "disposition": "skipped_non_primary_record"
+ },
+ "va175-kohort-titrasyon.md": {
+  "disposition": "source",
+  "source_ids": [
+   "s_000335"
+  ],
+  "source_id": "s_000335"
+ },
+ "va175-seri-avi.md": {
+  "disposition": "skipped_non_primary_record"
+ },
+ "va175-serobank-konfounder-tavan.md": {
+  "disposition": "skipped_non_primary_record"
+ },
+ "va176-2024-2026-guncelleme.md": {
+  "disposition": "skipped_non_primary_record"
+ },
+ "va176-biyobank-konfounder-tavan.md": {
+  "disposition": "skipped_non_primary_record"
+ },
+ "va176-cozum-adipozite.md": {
+  "disposition": "skipped_non_primary_record"
+ },
+ "va176-cozum-k5a-kv-pro.md": {
+  "disposition": "source",
+  "source_ids": [
+   "s_000336"
+  ],
+  "source_id": "s_000336"
+ },
+ "va176-cozum-k5b-null.md": {
+  "disposition": "source",
+  "source_ids": [
+   "s_000337"
+  ],
+  "source_id": "s_000337"
+ },
+ "va176-cozum-kv-tekrar.md": {
+  "disposition": "source",
+  "source_ids": [
+   "s_000338"
+  ],
+  "source_id": "s_000338"
+ },
+ "va176-cozum-maruziyet-tavan.md": {
+  "disposition": "skipped_non_primary_record"
+ },
+ "va176-cozum-trend-mnp.md": {
+  "disposition": "skipped_non_primary_record"
+ },
+ "va176-k5-katki-v1.md": {
+  "disposition": "source",
+  "source_ids": [
+   "s_000339"
+  ],
+  "source_id": "s_000339"
+ },
+ "va176-k5-null.md": {
+  "disposition": "source",
+  "source_ids": [
+   "s_000340"
+  ],
+  "source_id": "s_000340"
+ },
+ "va176-k5a-aleyhte-en-guclu-aday.md": {
+  "disposition": "skipped_non_primary_record"
+ },
+ "va176-k5c-tavan.md": {
+  "disposition": "skipped_non_primary_record"
+ },
+ "va176-kohort-matriks.md": {
+  "disposition": "skipped_non_primary_record"
+ },
+ "va176-mnp-adipozite-bag.md": {
+  "disposition": "skipped_non_primary_record"
+ },
+ "va176-mnp-doku-trend.md": {
+  "disposition": "skipped_non_primary_record"
+ },
+ "va176-mnp-dusukdoz-v1.md": {
+  "disposition": "source",
+  "source_ids": [
+   "s_000341"
+  ],
+  "source_id": "s_000341"
+ },
+ "va176-seri-avi.md": {
+  "disposition": "source",
+  "source_ids": [
+   "s_000342"
+  ],
+  "source_id": "s_000342"
+ },
+ "va177-2024-2026-guncelleme.md": {
+  "disposition": "skipped_non_primary_record"
+ },
+ "va177-emulgator-prospektif-bag.md": {
+  "disposition": "skipped_non_primary_record"
+ },
+ "va177-emulgator-tuketim-trend.md": {
+  "disposition": "skipped_non_primary_record"
+ },
+ "va177-k5-null.md": {
+  "disposition": "source",
+  "source_ids": [
+   "s_000343"
+  ],
+  "source_id": "s_000343"
+ },
+ "va177-k5a-aleyhte-en-guclu-aday.md": {
+  "disposition": "skipped_non_primary_record"
+ },
+ "va177-k5c-tavan.md": {
+  "disposition": "skipped_non_primary_record"
+ },
+ "va177-registry-konfounder-tavan.md": {
+  "disposition": "skipped_non_primary_record"
+ },
+ "va177-seri-avi.md": {
+  "disposition": "source",
+  "source_ids": [
+   "s_000344"
+  ],
+  "source_id": "s_000344"
+ },
+ "va177-tuketim-kohort.md": {
+  "disposition": "source",
+  "source_ids": [
+   "s_000345"
+  ],
+  "source_id": "s_000345"
+ },
+ "va178-2024-2026-guncelleme.md": {
+  "disposition": "skipped_non_primary_record"
+ },
+ "va178-birakma-kilo-prospektif.md": {
+  "disposition": "skipped_non_primary_record"
+ },
+ "va178-birakma-nikotin.md": {
+  "disposition": "skipped_non_primary_record"
+ },
+ "va178-birakma-trend-eklemli.md": {
+  "disposition": "skipped_non_primary_record"
+ },
+ "va178-k5-null.md": {
+  "disposition": "source",
+  "source_ids": [
+   "s_000346"
+  ],
+  "source_id": "s_000346"
+ },
+ "va178-k5a-aleyhte-en-guclu-aday.md": {
+  "disposition": "skipped_non_primary_record"
+ },
+ "va178-k5c-tavan.md": {
+  "disposition": "skipped_non_primary_record"
+ },
+ "va178-registry-konfounder-tavan.md": {
+  "disposition": "skipped_non_primary_record"
+ },
+ "va178-seri-avi.md": {
+  "disposition": "source",
+  "source_ids": [
+   "s_000347"
+  ],
+  "source_id": "s_000347"
+ },
+ "va179-2024-2026-guncelleme.md": {
+  "disposition": "skipped_non_primary_record"
+ },
+ "va179-dogum-u-egrisi.md": {
+  "disposition": "skipped_non_primary_record"
+ },
+ "va179-k5-null.md": {
+  "disposition": "source",
+  "source_ids": [
+   "s_000348"
+  ],
+  "source_id": "s_000348"
+ },
+ "va179-k5a-aleyhte-en-guclu-aday.md": {
+  "disposition": "skipped_non_primary_record"
+ },
+ "va179-k5c-tavan.md": {
+  "disposition": "skipped_non_primary_record"
+ },
+ "va179-makrozomi-trend.md": {
+  "disposition": "skipped_non_primary_record"
+ },
+ "va179-registry-konfounder-tavan.md": {
+  "disposition": "skipped_non_primary_record"
+ },
+ "va179-seri-avi.md": {
+  "disposition": "source",
+  "source_ids": [
+   "s_000349"
+  ],
+  "source_id": "s_000349"
+ },
+ "va179-u-egrisi.md": {
+  "disposition": "source",
+  "source_ids": [
+   "s_000350"
+  ],
+  "source_id": "s_000350"
+ },
+ "va180-beslay-hall.md": {
+  "disposition": "source",
+  "source_ids": [
+   "s_000345"
+  ],
+  "source_id": "s_000345"
+ },
+ "va180-k5-null.md": {
+  "disposition": "source",
+  "source_ids": [
+   "s_000351"
+  ],
+  "source_id": "s_000351"
+ },
+ "va180-k5c-tavan.md": {
+  "disposition": "skipped_non_primary_record"
+ },
+ "va180-seri-avi.md": {
+  "disposition": "source",
+  "source_ids": [
+   "s_000352"
+  ],
+  "source_id": "s_000352"
+ },
+ "va181-aktivite-kohort.md": {
+  "disposition": "source",
+  "source_ids": [
+   "s_000353"
+  ],
+  "source_id": "s_000353"
+ },
+ "va181-k5-null.md": {
+  "disposition": "source",
+  "source_ids": [
+   "s_000354"
+  ],
+  "source_id": "s_000354"
+ },
+ "va181-k5c-tavan.md": {
+  "disposition": "skipped_non_primary_record"
+ },
+ "va181-seri-avi.md": {
+  "disposition": "source",
+  "source_ids": [
+   "s_000355"
+  ],
+  "source_id": "s_000355"
+ },
+ "va182-2024-2026-guncelleme.md": {
+  "disposition": "skipped_non_primary_record"
+ },
+ "va182-cozum-guncelleme.md": {
+  "disposition": "source",
+  "source_ids": [
+   "s_000356"
+  ],
+  "source_id": "s_000356"
+ },
+ "va182-cozum-ikame-tavan.md": {
+  "disposition": "skipped_non_primary_record"
+ },
+ "va182-cozum-k5a-en-guclu-pro.md": {
+  "disposition": "source",
+  "source_ids": [
+   "s_000358"
+  ],
+  "source_id": "s_000358"
+ },
+ "va182-cozum-k5b-null.md": {
+  "disposition": "source",
+  "source_ids": [
+   "s_000359"
+  ],
+  "source_id": "s_000359"
+ },
+ "va182-cozum-kohort-tekrar.md": {
+  "disposition": "skipped_non_primary_record"
+ },
+ "va182-cozum-trend-ftalat.md": {
+  "disposition": "skipped_non_primary_record"
+ },
+ "va182-ftalat-prospektif-bag.md": {
+  "disposition": "skipped_non_primary_record"
+ },
+ "va182-ftalat-trend.md": {
+  "disposition": "skipped_non_primary_record"
+ },
+ "va182-k5-null.md": {
+  "disposition": "source",
+  "source_ids": [
+   "s_000360"
+  ],
+  "source_id": "s_000360"
+ },
+ "va182-k5a-aleyhte-en-guclu-aday.md": {
+  "disposition": "source",
+  "source_ids": [
+   "s_000361"
+  ],
+  "source_id": "s_000361"
+ },
+ "va182-k5c-tavan.md": {
+  "disposition": "skipped_non_primary_record"
+ },
+ "va182-metabolit-kohort.md": {
+  "disposition": "skipped_non_primary_record"
+ },
+ "va182-registry-konfounder-tavan.md": {
+  "disposition": "skipped_non_primary_record"
+ },
+ "va182-seri-avi.md": {
+  "disposition": "source",
+  "source_ids": [
+   "s_000362"
+  ],
+  "source_id": "s_000362"
+ },
+ "va183-2024-2026-guncelleme.md": {
+  "disposition": "skipped_non_primary_record"
+ },
+ "va183-bisfenol-prospektif-bag.md": {
+  "disposition": "skipped_non_primary_record"
+ },
+ "va183-bisfenol-trend-ikame.md": {
+  "disposition": "skipped_non_primary_record"
+ },
+ "va183-cozum-guncelleme.md": {
+  "disposition": "skipped_non_primary_record"
+ },
+ "va183-cozum-ikame-tavan.md": {
+  "disposition": "skipped_non_primary_record"
+ },
+ "va183-cozum-k5a-en-guclu-pro.md": {
+  "disposition": "source",
+  "source_ids": [
+   "s_000363"
+  ],
+  "source_id": "s_000363"
+ },
+ "va183-cozum-k5b-null.md": {
+  "disposition": "source",
+  "source_ids": [
+   "s_000364"
+  ],
+  "source_id": "s_000364"
+ },
+ "va183-cozum-kohort-tekrar.md": {
+  "disposition": "skipped_non_primary_record"
+ },
+ "va183-cozum-trend-bisfenol.md": {
+  "disposition": "skipped_non_primary_record"
+ },
+ "va183-k5-null.md": {
+  "disposition": "source",
+  "source_ids": [
+   "s_000365"
+  ],
+  "source_id": "s_000365"
+ },
+ "va183-k5a-aleyhte-en-guclu-aday.md": {
+  "disposition": "source",
+  "source_ids": [
+   "s_000366"
+  ],
+  "source_id": "s_000366"
+ },
+ "va183-k5c-tavan.md": {
+  "disposition": "skipped_non_primary_record"
+ },
+ "va183-metal-kohort.md": {
+  "disposition": "skipped_non_primary_record"
+ },
+ "va183-registry-konfounder-tavan.md": {
+  "disposition": "skipped_non_primary_record"
+ },
+ "va183-seri-avi.md": {
+  "disposition": "source",
+  "source_ids": [
+   "s_000367"
+  ],
+  "source_id": "s_000367"
+ },
+ "va184-2024-2026-guncelleme.md": {
+  "disposition": "skipped_non_primary_record"
+ },
+ "va184-k5-bpa-null.md": {
+  "disposition": "skipped_non_primary_record"
+ },
+ "va184-k5-null.md": {
+  "disposition": "source",
+  "source_ids": [
+   "s_000368"
+  ],
+  "source_id": "s_000368"
+ },
+ "va184-k5a-aleyhte-en-guclu-aday.md": {
+  "disposition": "source",
+  "source_ids": [
+   "s_000369"
+  ],
+  "source_id": "s_000369"
+ },
+ "va184-k5c-tavan.md": {
+  "disposition": "skipped_non_primary_record"
+ },
+ "va184-kohort-uclu.md": {
+  "disposition": "skipped_non_primary_record"
+ },
+ "va184-registry-konfounder-tavan.md": {
+  "disposition": "skipped_non_primary_record"
+ },
+ "va184-seri-avi.md": {
+  "disposition": "source",
+  "source_ids": [
+   "s_000370"
+  ],
+  "source_id": "s_000370"
+ },
+ "va184-stres-prospektif-bag.md": {
+  "disposition": "skipped_non_primary_record"
+ },
+ "va184-stres-trend-eklemli.md": {
+  "disposition": "skipped_non_primary_record"
+ },
+ "va184s-k5-null.md": {
+  "disposition": "source",
+  "source_ids": [
+   "s_000368"
+  ],
+  "source_id": "s_000368"
+ },
+ "va184s-k5c-tavan.md": {
+  "disposition": "skipped_non_primary_record"
+ },
+ "va184s-kohort-panel.md": {
+  "disposition": "source",
+  "source_ids": [
+   "s_000371"
+  ],
+  "source_id": "s_000371"
+ },
+ "va184s-seri-avi.md": {
+  "disposition": "source",
+  "source_ids": [
+   "s_000372"
+  ],
+  "source_id": "s_000372"
+ },
+ "va185-2024-2026-guncelleme.md": {
+  "disposition": "skipped_non_primary_record"
+ },
+ "va185-bmr-prospektif-adaptasyon.md": {
+  "disposition": "skipped_non_primary_record"
+ },
+ "va185-bmr-trend-eklemli.md": {
+  "disposition": "skipped_non_primary_record"
+ },
+ "va185-k5-null.md": {
+  "disposition": "skipped_non_primary_record"
+ },
+ "va185-k5a-aleyhte-en-guclu-aday.md": {
+  "disposition": "source",
+  "source_ids": [
+   "s_000373"
+  ],
+  "source_id": "s_000373"
+ },
+ "va185-k5a-ravussin-fig.md": {
+  "disposition": "source",
+  "source_ids": [
+   "s_000373"
+  ],
+  "source_id": "s_000373"
+ },
+ "va185-k5b-null-replikasyon.md": {
+  "disposition": "source",
+  "source_ids": [
+   "s_000374"
+  ],
+  "source_id": "s_000374"
+ },
+ "va185-k5c-tavan.md": {
+  "disposition": "skipped_non_primary_record"
+ },
+ "va185-karisim-kohort.md": {
+  "disposition": "source",
+  "source_ids": [
+   "s_000375"
+  ],
+  "source_id": "s_000375"
+ },
+ "va185-muller-minnesota-fig.md": {
+  "disposition": "source",
+  "source_ids": [
+   "s_000376"
+  ],
+  "source_id": "s_000376"
+ },
+ "va185-powell2-2026-fig.md": {
+  "disposition": "source",
+  "source_ids": [
+   "s_000133"
+  ],
+  "source_id": "s_000133"
+ },
+ "va185-registry-konfounder-tavan.md": {
+  "disposition": "skipped_non_primary_record"
+ },
+ "va185-rosenbaum-leptin-fig.md": {
+  "disposition": "source",
+  "source_ids": [
+   "s_000377"
+  ],
+  "source_id": "s_000377"
+ },
+ "va185-seri-avi.md": {
+  "disposition": "skipped_non_primary_record"
+ },
+ "va185-tre-2026-fig.md": {
+  "disposition": "source",
+  "source_ids": [
+   "s_000378"
+  ],
+  "source_id": "s_000378"
+ },
+ "va185s-k5-null.md": {
+  "disposition": "skipped_non_primary_record"
+ },
+ "va185s-k5c-tavan.md": {
+  "disposition": "skipped_non_primary_record"
+ },
+ "va185s-kohort-organ.md": {
+  "disposition": "source",
+  "source_ids": [
+   "s_000379"
+  ],
+  "source_id": "s_000379"
+ },
+ "va185s-seri-avi.md": {
+  "disposition": "source",
+  "source_ids": [
+   "s_000380"
+  ],
+  "source_id": "s_000380"
+ },
+ "va186-2024-2026-guncelleme.md": {
+  "disposition": "skipped_non_primary_record"
+ },
+ "va186-dayton-izokalorik.md": {
+  "disposition": "source",
+  "source_ids": [
+   "s_000381"
+  ],
+  "source_id": "s_000381"
+ },
+ "va186-k5-null.md": {
+  "disposition": "source",
+  "source_ids": [
+   "s_000382"
+  ],
+  "source_id": "s_000382"
+ },
+ "va186-k5a-aleyhte-en-guclu-aday.md": {
+  "disposition": "source",
+  "source_ids": [
+   "s_000383"
+  ],
+  "source_id": "s_000383"
+ },
+ "va186-k5a-ukbiobank-ters.md": {
+  "disposition": "source",
+  "source_ids": [
+   "s_000384"
+  ],
+  "source_id": "s_000384"
+ },
+ "va186-k5c-tavan.md": {
+  "disposition": "skipped_non_primary_record"
+ },
+ "va186-kohort-uclu.md": {
+  "disposition": "skipped_non_primary_record"
+ },
+ "va186-la-trend-eklemli.md": {
+  "disposition": "skipped_non_primary_record"
+ },
+ "va186-oksilipin-prospektif-bag.md": {
+  "disposition": "skipped_non_primary_record"
+ },
+ "va186-oksilipin-prospektif.md": {
+  "disposition": "skipped_non_primary_record"
+ },
+ "va186-registry-nonla-tavan.md": {
+  "disposition": "skipped_non_primary_record"
+ },
+ "va186-seri-avi.md": {
+  "disposition": "source",
+  "source_ids": [
+   "s_000385"
+  ],
+  "source_id": "s_000385"
+ },
+ "va186-tohumyagi-rct-2026.md": {
+  "disposition": "source",
+  "source_ids": [
+   "s_000386"
+  ],
+  "source_id": "s_000386"
+ },
+ "va186s-aki-kohort.md": {
+  "disposition": "skipped_non_primary_record"
+ },
+ "va186s-k5-null.md": {
+  "disposition": "source",
+  "source_ids": [
+   "s_000384"
+  ],
+  "source_id": "s_000384"
+ },
+ "va186s-k5c-tavan.md": {
+  "disposition": "skipped_non_primary_record"
+ },
+ "va186s-seri-avi.md": {
+  "disposition": "source",
+  "source_ids": [
+   "s_000387"
+  ],
+  "source_id": "s_000387"
+ },
+ "va187-dusuk-gi-rct-fig.md": {
+  "disposition": "source",
+  "source_ids": [
+   "s_000388"
+  ],
+  "source_id": "s_000388"
+ },
+ "va187-gi-trend-eklemli.md": {
+  "disposition": "skipped_non_primary_record"
+ },
+ "va187-k5-null.md": {
+  "disposition": "source",
+  "source_ids": [
+   "s_000389"
+  ],
+  "source_id": "s_000389"
+ },
+ "va187-k5a-en-guclu-pro.md": {
+  "disposition": "source",
+  "source_ids": [
+   "s_000390"
+  ],
+  "source_id": "s_000390"
+ },
+ "va187-k5b-cocuk-null.md": {
+  "disposition": "source",
+  "source_ids": [
+   "s_000391"
+  ],
+  "source_id": "s_000391"
+ },
+ "va187-k5c-tavan.md": {
+  "disposition": "skipped_non_primary_record"
+ },
+ "va187-kohort-uclu.md": {
+  "disposition": "skipped_non_primary_record"
+ },
+ "va187-prospektif-kohort.md": {
+  "disposition": "skipped_non_primary_record"
+ },
+ "va187-registry-h01-tavan.md": {
+  "disposition": "skipped_non_primary_record"
+ },
+ "va187-seri-avi.md": {
+  "disposition": "source",
+  "source_ids": [
+   "s_000392"
+  ],
+  "source_id": "s_000392"
+ },
+ "va187s-k5-null.md": {
+  "disposition": "source",
+  "source_ids": [
+   "s_000391"
+  ],
+  "source_id": "s_000391"
+ },
+ "va187s-k5c-tavan.md": {
+  "disposition": "skipped_non_primary_record"
+ },
+ "va187s-kohort-clamp.md": {
+  "disposition": "skipped_non_primary_record"
+ },
+ "va187s-seri-avi.md": {
+  "disposition": "source",
+  "source_ids": [
+   "s_000393"
+  ],
+  "source_id": "s_000393"
+ },
+ "va188-biyobelirtec-validasyon.md": {
+  "disposition": "source",
+  "source_ids": [
+   "s_000394"
+  ],
+  "source_id": "s_000394"
+ },
+ "va188-hfcs-trend-eklemli.md": {
+  "disposition": "skipped_non_primary_record"
+ },
+ "va188-izokalorik-rct-fig.md": {
+  "disposition": "source",
+  "source_ids": [
+   "s_000102"
+  ],
+  "source_id": "s_000102"
+ },
+ "va188-k5-null.md": {
+  "disposition": "source",
+  "source_ids": [
+   "s_000395"
+  ],
+  "source_id": "s_000395"
+ },
+ "va188-k5a-en-guclu-pro.md": {
+  "disposition": "source",
+  "source_ids": [
+   "s_000110"
+  ],
+  "source_id": "s_000110"
+ },
+ "va188-k5b-ozgulluk-tavani.md": {
+  "disposition": "source",
+  "source_ids": [
+   "s_000396"
+  ],
+  "source_id": "s_000396"
+ },
+ "va188-k5c-tavan.md": {
+  "disposition": "skipped_non_primary_record"
+ },
+ "va188-kohort-panel.md": {
+  "disposition": "source",
+  "source_ids": [
+   "s_000395"
+  ],
+  "source_id": "s_000395"
+ },
+ "va188-registry-fructokinase.md": {
+  "disposition": "skipped_non_primary_record"
+ },
+ "va188-seri-avi.md": {
+  "disposition": "source",
+  "source_ids": [
+   "s_000397"
+  ],
+  "source_id": "s_000397"
+ },
+ "va188s-izokalorik-ssb.md": {
+  "disposition": "skipped_non_primary_record"
+ },
+ "va188s-k5-null.md": {
+  "disposition": "source",
+  "source_ids": [
+   "s_000396"
+  ],
+  "source_id": "s_000396"
+ },
+ "va188s-k5c-tavan.md": {
+  "disposition": "skipped_non_primary_record"
+ },
+ "va188s-seri-avi.md": {
+  "disposition": "source",
+  "source_ids": [
+   "s_000398"
+  ],
+  "source_id": "s_000398"
+ },
+ "va189-izokalorik-rct-fig.md": {
+  "disposition": "source",
+  "source_ids": [
+   "s_000399"
+  ],
+  "source_id": "s_000399"
+ },
+ "va189-k5-null.md": {
+  "disposition": "source",
+  "source_ids": [
+   "s_000311"
+  ],
+  "source_id": "s_000311"
+ },
+ "va189-k5a-en-guclu-pro.md": {
+  "disposition": "source",
+  "source_ids": [
+   "s_000400"
+  ],
+  "source_id": "s_000400"
+ },
+ "va189-k5b-va18-ters.md": {
+  "disposition": "source",
+  "source_ids": [
+   "s_000401"
+  ],
+  "source_id": "s_000401"
+ },
+ "va189-k5c-tavan.md": {
+  "disposition": "skipped_non_primary_record"
+ },
+ "va189-kohort-panel.md": {
+  "disposition": "source",
+  "source_ids": [
+   "s_000315"
+  ],
+  "source_id": "s_000315"
+ },
+ "va189-prospektif-fgf21.md": {
+  "disposition": "skipped_non_primary_record"
+ },
+ "va189-protein-trend-eklemli.md": {
+  "disposition": "skipped_non_primary_record"
+ },
+ "va189-registry-upf-tavan.md": {
+  "disposition": "skipped_non_primary_record"
+ },
+ "va189-seri-avi.md": {
+  "disposition": "source",
+  "source_ids": [
+   "s_000402"
+  ],
+  "source_id": "s_000402"
+ },
+ "va189s-fgf21-kohort.md": {
+  "disposition": "source",
+  "source_ids": [
+   "s_000403"
+  ],
+  "source_id": "s_000403"
+ },
+ "va189s-k5-null.md": {
+  "disposition": "source",
+  "source_ids": [
+   "s_000399"
+  ],
+  "source_id": "s_000399"
+ },
+ "va189s-k5c-tavan.md": {
+  "disposition": "skipped_non_primary_record"
+ },
+ "va189s-seri-avi.md": {
+  "disposition": "source",
+  "source_ids": [
+   "s_000404"
+  ],
+  "source_id": "s_000404"
+ },
+ "va190-demir-trend-eklemli.md": {
+  "disposition": "skipped_non_primary_record"
+ },
+ "va190-donor-rct-fig.md": {
+  "disposition": "source",
+  "source_ids": [
+   "s_000405"
+  ],
+  "source_id": "s_000405"
+ },
+ "va190-k5a-en-guclu-pro.md": {
+  "disposition": "source",
+  "source_ids": [
+   "s_000406"
+  ],
+  "source_id": "s_000406"
+ },
+ "va190-k5b-crp-sonum.md": {
+  "disposition": "source",
+  "source_ids": [
+   "s_000407"
+  ],
+  "source_id": "s_000407"
+ },
+ "va190-prospektif-ferritin.md": {
+  "disposition": "skipped_non_primary_record"
+ },
+ "va190-registry-hem-tavan.md": {
+  "disposition": "skipped_non_primary_record"
+ },
+ "va190s-hepsidin-kohort.md": {
+  "disposition": "source",
+  "source_ids": [
+   "s_000408"
+  ],
+  "source_id": "s_000408"
+ },
+ "va190s-k5-null.md": {
+  "disposition": "source",
+  "source_ids": [
+   "s_000409"
+  ],
+  "source_id": "s_000409"
+ },
+ "va190s-k5c-tavan.md": {
+  "disposition": "skipped_non_primary_record"
+ },
+ "va190s-seri-avi.md": {
+  "disposition": "source",
+  "source_ids": [
+   "s_000410"
+  ],
+  "source_id": "s_000410"
+ },
+ "va191-k5a-en-guclu-pro.md": {
+  "disposition": "source",
+  "source_ids": [
+   "s_000411"
+  ],
+  "source_id": "s_000411"
+ },
+ "va191-k5b-fdc-tavan.md": {
+  "disposition": "source",
+  "source_ids": [
+   "s_000412"
+  ],
+  "source_id": "s_000412"
+ },
+ "va191-niasin-trend-eklemli.md": {
+  "disposition": "skipped_non_primary_record"
+ },
+ "va191-nnmt-yolak-fig.md": {
+  "disposition": "source",
+  "source_ids": [
+   "s_000413"
+  ],
+  "source_id": "s_000413"
+ },
+ "va191-prospektif-niasin.md": {
+  "disposition": "skipped_non_primary_record"
+ },
+ "va191-registry-pellagra-tavan.md": {
+  "disposition": "skipped_non_primary_record"
+ },
+ "va191s-k5-null.md": {
+  "disposition": "source",
+  "source_ids": [
+   "s_000412"
+  ],
+  "source_id": "s_000412"
+ },
+ "va191s-k5c-tavan.md": {
+  "disposition": "skipped_non_primary_record"
+ },
+ "va191s-nnmt-kohort.md": {
+  "disposition": "source",
+  "source_ids": [
+   "s_000414"
+  ],
+  "source_id": "s_000414"
+ },
+ "va191s-seri-avi.md": {
+  "disposition": "source",
+  "source_ids": [
+   "s_000415"
+  ],
+  "source_id": "s_000415"
+ },
+ "va192-2019-daepp-wic-paket.md": {
+  "disposition": "source",
+  "source_ids": [
+   "s_000416"
+  ],
+  "source_id": "s_000416"
+ },
+ "va192-2020-benjaminneelon-gidaguvenlik.md": {
+  "disposition": "source",
+  "source_ids": [
+   "s_000417"
+  ],
+  "source_id": "s_000417"
+ },
+ "va192-2024-rerkasem-dxa-eriskin.md": {
+  "disposition": "source",
+  "source_ids": [
+   "s_000418"
+  ],
+  "source_id": "s_000418"
+ },
+ "va192-2025-emmerich-nhanes-bebek.md": {
+  "disposition": "source",
+  "source_ids": [
+   "s_000419"
+  ],
+  "source_id": "s_000419"
+ },
+ "va192-2026-huang-tayvan-adiposite.md": {
+  "disposition": "source",
+  "source_ids": [
+   "s_000420"
+  ],
+  "source_id": "s_000420"
+ },
+ "va192-2026-zeng-bebek-adiposite.md": {
+  "disposition": "source",
+  "source_ids": [
+   "s_000421"
+  ],
+  "source_id": "s_000421"
+ },
+ "va192-cozum2-k5a-en-guclu-pro.md": {
+  "disposition": "source",
+  "source_ids": [
+   "s_000422"
+  ],
+  "source_id": "s_000422"
+ },
+ "va192-cozum2-k5b-null.md": {
+  "disposition": "source",
+  "source_ids": [
+   "s_000423"
+  ],
+  "source_id": "s_000423"
+ },
+ "va192-cozum2-olcum-tavan.md": {
+  "disposition": "skipped_non_primary_record"
+ },
+ "va192-cozum2-sibling-tekrar.md": {
+  "disposition": "source",
+  "source_ids": [
+   "s_000424"
+  ],
+  "source_id": "s_000424"
+ },
+ "va192-cozum2-trend-bebeklik.md": {
+  "disposition": "skipped_non_primary_record"
+ },
+ "va192-cozum2-validasyon.md": {
+  "disposition": "skipped_non_primary_record"
+ },
+ "va192-cozum3-k5a-en-guclu-pro.md": {
+  "disposition": "source",
+  "source_ids": [
+   "s_000425"
+  ],
+  "source_id": "s_000425"
+ },
+ "va192-cozum3-k5b-null.md": {
+  "disposition": "source",
+  "source_ids": [
+   "s_000253"
+  ],
+  "source_id": "s_000253"
+ },
+ "va192-cozum3-olcum-tavan.md": {
+  "disposition": "skipped_non_primary_record"
+ },
+ "va192-cozum3-trend-bebeklik.md": {
+  "disposition": "skipped_non_primary_record"
+ },
+ "va192-cozum3-trio-tekrar.md": {
+  "disposition": "source",
+  "source_ids": [
+   "s_000426"
+  ],
+  "source_id": "s_000426"
+ },
+ "va192-cozum3-validasyon.md": {
+  "disposition": "skipped_non_primary_record"
+ },
+ "va192-cozum4-dabelea-erisim.md": {
+  "disposition": "source",
+  "source_ids": [
+   "s_000425"
+  ],
+  "source_id": "s_000425"
+ },
+ "va192-cozum4-k5a-en-guclu-pro.md": {
+  "disposition": "source",
+  "source_ids": [
+   "s_000427"
+  ],
+  "source_id": "s_000427"
+ },
+ "va192-cozum4-k5b-null.md": {
+  "disposition": "source",
+  "source_ids": [
+   "s_000252"
+  ],
+  "source_id": "s_000252"
+ },
+ "va192-cozum4-olcum-tavan.md": {
+  "disposition": "skipped_non_primary_record"
+ },
+ "va192-cozum4-sibling-tekrar.md": {
+  "disposition": "source",
+  "source_ids": [
+   "s_000428"
+  ],
+  "source_id": "s_000428"
+ },
+ "va192-cozum4-trend-bebeklik.md": {
+  "disposition": "skipped_non_primary_record"
+ },
+ "va192-cozum4-validasyon.md": {
+  "disposition": "skipped_non_primary_record"
+ },
+ "va192-cozum5-akinbami.md": {
+  "disposition": "source",
+  "source_ids": [
+   "s_000060"
+  ],
+  "source_id": "s_000060"
+ },
+ "va192-cozum5-cdc-jama.md": {
+  "disposition": "source",
+  "source_ids": [
+   "s_000419"
+  ],
+  "source_id": "s_000419"
+ },
+ "va192-cozum5-k5-aleyhte.md": {
+  "disposition": "skipped_non_primary_record"
+ },
+ "va192-cozum5-k5c-tavan.md": {
+  "disposition": "skipped_non_primary_record"
+ },
+ "va192-cozum5-kesintisiz-seri.md": {
+  "disposition": "skipped_non_primary_record"
+ },
+ "va192-cozum5-maternal-ayar.md": {
+  "disposition": "source",
+  "source_ids": [
+   "s_000244"
+  ],
+  "source_id": "s_000244"
+ },
+ "va192-cozum5-wic-paket.md": {
+  "disposition": "source",
+  "source_ids": [
+   "s_000061"
+  ],
+  "source_id": "s_000061"
+ },
+ "va192-k5a-2024-mao-aracilik-02y.md": {
+  "disposition": "source",
+  "source_ids": [
+   "s_000429"
+  ],
+  "source_id": "s_000429"
+ },
+ "va192-k5a-2024-maslin-interpregnancy-2y.md": {
+  "disposition": "source",
+  "source_ids": [
+   "s_000242"
+  ],
+  "source_id": "s_000242"
+ },
+ "va192-k5a-2024-osterroos-gwg-buyume.md": {
+  "disposition": "source",
+  "source_ids": [
+   "s_000430"
+  ],
+  "source_id": "s_000430"
+ },
+ "va192-k5b-2010-sekhobo-ny-wic-paket-oncesi-dusus.md": {
+  "disposition": "source",
+  "source_ids": [
+   "s_000431"
+  ],
+  "source_id": "s_000431"
+ },
+ "va192-k5b-2018-pan-siddetli-obezite-artis-plato.md": {
+  "disposition": "source",
+  "source_ids": [
+   "s_000432"
+  ],
+  "source_id": "s_000432"
+ },
+ "va192-k5b-2024-zhao-siddetli-obezite-rebound.md": {
+  "disposition": "source",
+  "source_ids": [
+   "s_000433"
+  ],
+  "source_id": "s_000433"
+ },
+ "va192-uniform-k5a-en-guclu-pro.md": {
+  "disposition": "source",
+  "source_ids": [
+   "s_000434"
+  ],
+  "source_id": "s_000434"
+ },
+ "va192-uniform-k5b-null.md": {
+  "disposition": "source",
+  "source_ids": [
+   "s_000217"
+  ],
+  "source_id": "s_000217"
+ },
+ "va192-uniform-maternal-ucgen.md": {
+  "disposition": "skipped_non_primary_record"
+ },
+ "va192-uniform-olcum-tavan.md": {
+  "disposition": "skipped_non_primary_record"
+ },
+ "va192-uniform-trend-eklemli.md": {
+  "disposition": "skipped_non_primary_record"
+ },
+ "va192-uniform-wic-guncelleme.md": {
+  "disposition": "skipped_non_primary_record"
+ },
+ "va193-2008-park-sure-bant.md": {
+  "disposition": "source",
+  "source_ids": [
+   "s_000435"
+  ],
+  "source_id": "s_000435"
+ },
+ "va193-2009-setia-kanada-yakinsama.md": {
+  "disposition": "source",
+  "source_ids": [
+   "s_000436"
+  ],
+  "source_id": "s_000436"
+ },
+ "va193-2012-creighton-sure-kusak.md": {
+  "disposition": "source",
+  "source_ids": [
+   "s_000437"
+  ],
+  "source_id": "s_000437"
+ },
+ "va193-2015-isasi-hchs-pozlanma.md": {
+  "disposition": "source",
+  "source_ids": [
+   "s_000438"
+  ],
+  "source_id": "s_000438"
+ },
+ "va193-2016-frisco-kusak-cinsiyet-yas.md": {
+  "disposition": "source",
+  "source_ids": [
+   "s_000439"
+  ],
+  "source_id": "s_000439"
+ },
+ "va193-2018-lee-vietnam-kohort.md": {
+  "disposition": "source",
+  "source_ids": [
+   "s_000440"
+  ],
+  "source_id": "s_000440"
+ },
+ "va193-cozum2-guncelleme.md": {
+  "disposition": "source",
+  "source_ids": [
+   "s_000441"
+  ],
+  "source_id": "s_000441"
+ },
+ "va193-cozum2-k5a-en-guclu-pro.md": {
+  "disposition": "source",
+  "source_ids": [
+   "s_000442"
+  ],
+  "source_id": "s_000442"
+ },
+ "va193-cozum2-k5b-null.md": {
+  "disposition": "source",
+  "source_ids": [
+   "s_000443"
+  ],
+  "source_id": "s_000443"
+ },
+ "va193-cozum2-olcum-tavan.md": {
+  "disposition": "skipped_non_primary_record"
+ },
+ "va193-cozum2-secim-tekrar.md": {
+  "disposition": "source",
+  "source_ids": [
+   "s_000444"
+  ],
+  "source_id": "s_000444"
+ },
+ "va193-cozum2-trend-gocmen.md": {
+  "disposition": "skipped_non_primary_record"
+ },
+ "va193-cozum3-guncelleme.md": {
+  "disposition": "skipped_non_primary_record"
+ },
+ "va193-cozum3-k5a-en-guclu-pro.md": {
+  "disposition": "source",
+  "source_ids": [
+   "s_000445"
+  ],
+  "source_id": "s_000445"
+ },
+ "va193-cozum3-k5b-null.md": {
+  "disposition": "source",
+  "source_ids": [
+   "s_000446"
+  ],
+  "source_id": "s_000446"
+ },
+ "va193-cozum3-olcum-tavan.md": {
+  "disposition": "skipped_non_primary_record"
+ },
+ "va193-cozum3-secim-tekrar.md": {
+  "disposition": "source",
+  "source_ids": [
+   "s_000447"
+  ],
+  "source_id": "s_000447"
+ },
+ "va193-cozum3-trend-gocmen.md": {
+  "disposition": "skipped_non_primary_record"
+ },
+ "va193-cozum4-guncelleme.md": {
+  "disposition": "skipped_non_primary_record"
+ },
+ "va193-cozum4-k5a-en-guclu-pro.md": {
+  "disposition": "source",
+  "source_ids": [
+   "s_000448"
+  ],
+  "source_id": "s_000448"
+ },
+ "va193-cozum4-k5b-null.md": {
+  "disposition": "source",
+  "source_ids": [
+   "s_000449"
+  ],
+  "source_id": "s_000449"
+ },
+ "va193-cozum4-olcum-tavan.md": {
+  "disposition": "skipped_non_primary_record"
+ },
+ "va193-cozum4-secim-tekrar.md": {
+  "disposition": "source",
+  "source_ids": [
+   "s_000447"
+  ],
+  "source_id": "s_000447"
+ },
+ "va193-cozum4-trend-gocmen.md": {
+  "disposition": "skipped_non_primary_record"
+ },
+ "va193-cozum5-genc-terslik.md": {
+  "disposition": "source",
+  "source_ids": [
+   "s_000056"
+  ],
+  "source_id": "s_000056"
+ },
+ "va193-cozum5-hiz-diverjans.md": {
+  "disposition": "skipped_non_primary_record"
+ },
+ "va193-cozum5-k5b-secim.md": {
+  "disposition": "source",
+  "source_ids": [
+   "s_000449"
+  ],
+  "source_id": "s_000449"
+ },
+ "va193-cozum5-k5c-tavan.md": {
+  "disposition": "skipped_non_primary_record"
+ },
+ "va193-cozum5-mumu-sibling.md": {
+  "disposition": "source",
+  "source_ids": [
+   "s_000448"
+  ],
+  "source_id": "s_000448"
+ },
+ "va193-cozum5-uc-eksen.md": {
+  "disposition": "skipped_non_primary_record"
+ },
+ "va193-k5a-2009-park-yakinsama-tersinimi.md": {
+  "disposition": "source",
+  "source_ids": [
+   "s_000450"
+  ],
+  "source_id": "s_000450"
+ },
+ "va193-k5a-2013-riosmena-binational-secim.md": {
+  "disposition": "source",
+  "source_ids": [
+   "s_000085"
+  ],
+  "source_id": "s_000085"
+ },
+ "va193-k5a-2014-ro-secim-degisimi-taslak.md": {
+  "disposition": "source",
+  "source_ids": [
+   "s_000451"
+  ],
+  "source_id": "s_000451"
+ },
+ "va193-k5b-2007-mejean-tunus-ters.md": {
+  "disposition": "source",
+  "source_ids": [
+   "s_000452"
+  ],
+  "source_id": "s_000452"
+ },
+ "va193-k5b-2015-isasi-hchs-akkulturasyon-null.md": {
+  "disposition": "source",
+  "source_ids": [
+   "s_000438"
+  ],
+  "source_id": "s_000438"
+ },
+ "va193-k5b-2017-dacosta-portekiz-null.md": {
+  "disposition": "source",
+  "source_ids": [
+   "s_000453"
+  ],
+  "source_id": "s_000453"
+ },
+ "va193-uniform-guncelleme.md": {
+  "disposition": "skipped_non_primary_record"
+ },
+ "va193-uniform-k5a-en-guclu-pro.md": {
+  "disposition": "source",
+  "source_ids": [
+   "s_000438"
+  ],
+  "source_id": "s_000438"
+ },
+ "va193-uniform-k5b-null.md": {
+  "disposition": "source",
+  "source_ids": [
+   "s_000454"
+  ],
+  "source_id": "s_000454"
+ },
+ "va193-uniform-prospektif-kusak.md": {
+  "disposition": "skipped_non_primary_record"
+ },
+ "va193-uniform-ses-olcum.md": {
+  "disposition": "skipped_non_primary_record"
+ },
+ "va193-uniform-trend-eklemli.md": {
+  "disposition": "skipped_non_primary_record"
+ },
+ "va194-cozum2-guncelleme.md": {
+  "disposition": "skipped_non_primary_record"
+ },
+ "va194-cozum2-k5a-en-guclu-pro.md": {
+  "disposition": "source",
+  "source_ids": [
+   "s_000455"
+  ],
+  "source_id": "s_000455"
+ },
+ "va194-cozum2-k5b-null.md": {
+  "disposition": "source",
+  "source_ids": [
+   "s_000456"
+  ],
+  "source_id": "s_000456"
+ },
+ "va194-cozum2-olcek-tavan.md": {
+  "disposition": "skipped_non_primary_record"
+ },
+ "va194-cozum2-trend-plato.md": {
+  "disposition": "skipped_non_primary_record"
+ },
+ "va194-cozum3-guncelleme.md": {
+  "disposition": "skipped_non_primary_record"
+ },
+ "va194-cozum3-k5a-en-guclu-pro.md": {
+  "disposition": "source",
+  "source_ids": [
+   "s_000457"
+  ],
+  "source_id": "s_000457"
+ },
+ "va194-cozum3-k5b-null.md": {
+  "disposition": "source",
+  "source_ids": [
+   "s_000458"
+  ],
+  "source_id": "s_000458"
+ },
+ "va194-cozum3-olcek-tavan.md": {
+  "disposition": "skipped_non_primary_record"
+ },
+ "va194-cozum3-trend-plato.md": {
+  "disposition": "source",
+  "source_ids": [
+   "s_000459"
+  ],
+  "source_id": "s_000459"
+ },
+ "va194-cozum4-guncelleme.md": {
+  "disposition": "skipped_non_primary_record"
+ },
+ "va194-cozum4-k5a-en-guclu-pro.md": {
+  "disposition": "source",
+  "source_ids": [
+   "s_000457"
+  ],
+  "source_id": "s_000457"
+ },
+ "va194-cozum4-k5b-null.md": {
+  "disposition": "source",
+  "source_ids": [
+   "s_000460"
+  ],
+  "source_id": "s_000460"
+ },
+ "va194-cozum4-olcek-tavan.md": {
+  "disposition": "skipped_non_primary_record"
+ },
+ "va194-cozum4-trend-plato.md": {
+  "disposition": "skipped_non_primary_record"
+ },
+ "va194-cozum5-flint-vas.md": {
+  "disposition": "source",
+  "source_ids": [
+   "s_000052"
+  ],
+  "source_id": "s_000052"
+ },
+ "va194-cozum5-hall-k.md": {
+  "disposition": "source",
+  "source_ids": [
+   "s_000074"
+  ],
+  "source_id": "s_000074"
+ },
+ "va194-cozum5-k5-trait-null.md": {
+  "disposition": "source",
+  "source_ids": [
+   "s_000071"
+  ],
+  "source_id": "s_000071"
+ },
+ "va194-cozum5-k5c-tavan.md": {
+  "disposition": "skipped_non_primary_record"
+ },
+ "va194-cozum5-niemeier-drapeau.md": {
+  "disposition": "source",
+  "source_ids": [
+   "s_000054"
+  ],
+  "source_id": "s_000054"
+ },
+ "va194-cozum5-olcum-seti.md": {
+  "disposition": "skipped_non_primary_record"
+ },
+ "va194-uniform-guncelleme.md": {
+  "disposition": "skipped_non_primary_record"
+ },
+ "va194-uniform-id-egim.md": {
+  "disposition": "skipped_non_primary_record"
+ },
+ "va194-uniform-k5a-en-guclu-pro.md": {
+  "disposition": "source",
+  "source_ids": [
+   "s_000461"
+  ],
+  "source_id": "s_000461"
+ },
+ "va194-uniform-k5b-null.md": {
+  "disposition": "source",
+  "source_ids": [
+   "s_000101"
+  ],
+  "source_id": "s_000101"
+ },
+ "va194-uniform-olcek-tavan.md": {
+  "disposition": "skipped_non_primary_record"
+ },
+ "va194-uniform-trend-eklemli.md": {
+  "disposition": "skipped_non_primary_record"
+ },
+ "va195-2011-thomas-bireysel-kilo.md": {
+  "disposition": "source",
+  "source_ids": [
+   "s_000462"
+  ],
+  "source_id": "s_000462"
+ },
+ "va195-2015-sanghvi-delta-ei-dogrulama.md": {
+  "disposition": "source",
+  "source_ids": [
+   "s_000132"
+  ],
+  "source_id": "s_000132"
+ },
+ "va195-2016-fothergill-biggestloser-6yil.md": {
+  "disposition": "source",
+  "source_ids": [
+   "s_000463"
+  ],
+  "source_id": "s_000463"
+ },
+ "va195-2017-bhutani-ikihafta-agirlik-bilesimi.md": {
+  "disposition": "source",
+  "source_ids": [
+   "s_000464"
+  ],
+  "source_id": "s_000464"
+ },
+ "va195-2018-guo-nih-bwp-calerie.md": {
+  "disposition": "source",
+  "source_ids": [
+   "s_000465"
+  ],
+  "source_id": "s_000465"
+ },
+ "va195-2022-rimbach-dlw-tekrarlanabilirlik.md": {
+  "disposition": "source",
+  "source_ids": [
+   "s_000466"
+  ],
+  "source_id": "s_000466"
+ },
+ "va195-cozum2-dagilim-tavan.md": {
+  "disposition": "skipped_non_primary_record"
+ },
+ "va195-cozum2-faz-tekrar.md": {
+  "disposition": "skipped_non_primary_record"
+ },
+ "va195-cozum2-guncelleme.md": {
+  "disposition": "skipped_non_primary_record"
+ },
+ "va195-cozum2-k5a-en-guclu-pro.md": {
+  "disposition": "source",
+  "source_ids": [
+   "s_000088"
+  ],
+  "source_id": "s_000088"
+ },
+ "va195-cozum2-k5b-null.md": {
+  "disposition": "source",
+  "source_ids": [
+   "s_000467"
+  ],
+  "source_id": "s_000467"
+ },
+ "va195-cozum2-trend-makro.md": {
+  "disposition": "skipped_non_primary_record"
+ },
+ "va195-cozum3-dagilim-tavan.md": {
+  "disposition": "skipped_non_primary_record"
+ },
+ "va195-cozum3-faz-tekrar.md": {
+  "disposition": "skipped_non_primary_record"
+ },
+ "va195-cozum3-guncelleme.md": {
+  "disposition": "skipped_non_primary_record"
+ },
+ "va195-cozum3-k5a-en-guclu-pro.md": {
+  "disposition": "source",
+  "source_ids": [
+   "s_000468"
+  ],
+  "source_id": "s_000468"
+ },
+ "va195-cozum3-k5b-null.md": {
+  "disposition": "source",
+  "source_ids": [
+   "s_000469"
+  ],
+  "source_id": "s_000469"
+ },
+ "va195-cozum3-trend-makro.md": {
+  "disposition": "skipped_non_primary_record"
+ },
+ "va195-cozum4-dagilim-tavan.md": {
+  "disposition": "source",
+  "source_ids": [
+   "s_000470"
+  ],
+  "source_id": "s_000470"
+ },
+ "va195-cozum4-faz-tekrar.md": {
+  "disposition": "skipped_non_primary_record"
+ },
+ "va195-cozum4-guncelleme.md": {
+  "disposition": "skipped_non_primary_record"
+ },
+ "va195-cozum4-k5a-en-guclu-pro.md": {
+  "disposition": "skipped_non_primary_record"
+ },
+ "va195-cozum4-k5b-null.md": {
+  "disposition": "source",
+  "source_ids": [
+   "s_000469"
+  ],
+  "source_id": "s_000469"
+ },
+ "va195-cozum4-trend-makro.md": {
+  "disposition": "skipped_non_primary_record"
+ },
+ "va195-cozum5-breit-bant.md": {
+  "disposition": "source",
+  "source_ids": [
+   "s_000078"
+  ],
+  "source_id": "s_000078"
+ },
+ "va195-cozum5-hall-fothergill.md": {
+  "disposition": "source",
+  "source_ids": [
+   "s_000074"
+  ],
+  "source_id": "s_000074"
+ },
+ "va195-cozum5-k5-whoosh.md": {
+  "disposition": "skipped_non_primary_record"
+ },
+ "va195-cozum5-k5c-tavan.md": {
+  "disposition": "skipped_non_primary_record"
+ },
+ "va195-cozum5-lichtman-heymsfield.md": {
+  "disposition": "source",
+  "source_ids": [
+   "s_000050"
+  ],
+  "source_id": "s_000050"
+ },
+ "va195-cozum5-siroux-powers.md": {
+  "disposition": "source",
+  "source_ids": [
+   "s_000133"
+  ],
+  "source_id": "s_000133"
+ },
+ "va195-k5a-1976-yang-ketojenik-su.md": {
+  "disposition": "source",
+  "source_ids": [
+   "s_000472"
+  ],
+  "source_id": "s_000472"
+ },
+ "va195-k5a-2003-powers-kreatin-su.md": {
+  "disposition": "source",
+  "source_ids": [
+   "s_000473"
+  ],
+  "source_id": "s_000473"
+ },
+ "va195-k5a-2015-hall-yag-su-ayrismasi.md": {
+  "disposition": "source",
+  "source_ids": [
+   "s_000474"
+  ],
+  "source_id": "s_000474"
+ },
+ "va195-k5b-2011-hall-bireysel-guven-araligi.md": {
+  "disposition": "source",
+  "source_ids": [
+   "s_000475"
+  ],
+  "source_id": "s_000475"
+ },
+ "va195-k5b-2020-turicchi-haftalik-dalgalanma.md": {
+  "disposition": "source",
+  "source_ids": [
+   "s_000476"
+  ],
+  "source_id": "s_000476"
+ },
+ "va195-k5b-2023-biltoftjensen-ozbildirim-dlw.md": {
+  "disposition": "source",
+  "source_ids": [
+   "s_000477"
+  ],
+  "source_id": "s_000477"
+ },
+ "va195-uniform-dagilim-tavan.md": {
+  "disposition": "skipped_non_primary_record"
+ },
+ "va195-uniform-guncelleme.md": {
+  "disposition": "skipped_non_primary_record"
+ },
+ "va195-uniform-k5a-en-guclu-pro.md": {
+  "disposition": "source",
+  "source_ids": [
+   "s_000081"
+  ],
+  "source_id": "s_000081"
+ },
+ "va195-uniform-k5b-null.md": {
+  "disposition": "source",
+  "source_ids": [
+   "s_000478"
+  ],
+  "source_id": "s_000478"
+ },
+ "va195-uniform-trend-eklemli.md": {
+  "disposition": "skipped_non_primary_record"
+ },
+ "va195-uniform-wanting.md": {
+  "disposition": "skipped_non_primary_record"
+ },
+ "va196-cozum2-esik-tavan.md": {
+  "disposition": "skipped_non_primary_record"
+ },
+ "va196-cozum2-k5a-en-guclu-pro.md": {
+  "disposition": "source",
+  "source_ids": [
+   "s_000067"
+  ],
+  "source_id": "s_000067"
+ },
+ "va196-cozum2-k5b-null.md": {
+  "disposition": "source",
+  "source_ids": [
+   "s_000067"
+  ],
+  "source_id": "s_000067"
+ },
+ "va196-cozum2-supplement-dagilim.md": {
+  "disposition": "source",
+  "source_ids": [
+   "s_000479"
+  ],
+  "source_id": "s_000479"
+ },
+ "va196-cozum2-trend-step.md": {
+  "disposition": "skipped_non_primary_record"
+ },
+ "va196-cozum2-withdrawal.md": {
+  "disposition": "skipped_non_primary_record"
+ },
+ "va196-cozum3-esik-tavan.md": {
+  "disposition": "skipped_non_primary_record"
+ },
+ "va196-cozum3-k5a-en-guclu-pro.md": {
+  "disposition": "source",
+  "source_ids": [
+   "s_000480"
+  ],
+  "source_id": "s_000480"
+ },
+ "va196-cozum3-k5b-null.md": {
+  "disposition": "source",
+  "source_ids": [
+   "s_000068"
+  ],
+  "source_id": "s_000068"
+ },
+ "va196-cozum3-supplement-dagilim.md": {
+  "disposition": "source",
+  "source_ids": [
+   "s_000481"
+  ],
+  "source_id": "s_000481"
+ },
+ "va196-cozum3-trend-step.md": {
+  "disposition": "skipped_non_primary_record"
+ },
+ "va196-cozum3-withdrawal.md": {
+  "disposition": "skipped_non_primary_record"
+ },
+ "va196-cozum4-esik-tavan.md": {
+  "disposition": "skipped_non_primary_record"
+ },
+ "va196-cozum4-guncelleme.md": {
+  "disposition": "skipped_non_primary_record"
+ },
+ "va196-cozum4-k5a-en-guclu-pro.md": {
+  "disposition": "source",
+  "source_ids": [
+   "s_000480"
+  ],
+  "source_id": "s_000480"
+ },
+ "va196-cozum4-k5b-null.md": {
+  "disposition": "source",
+  "source_ids": [
+   "s_000068"
+  ],
+  "source_id": "s_000068"
+ },
+ "va196-cozum4-supplement-dagilim.md": {
+  "disposition": "skipped_non_primary_record"
+ },
+ "va196-cozum4-trend-step.md": {
+  "disposition": "skipped_non_primary_record"
+ },
+ "va196-cozum4-withdrawal.md": {
+  "disposition": "skipped_non_primary_record"
+ },
+ "va196-cozum5-faz1-crave.md": {
+  "disposition": "source",
+  "source_ids": [
+   "s_000079"
+  ],
+  "source_id": "s_000079"
+ },
+ "va196-cozum5-ipd-waterfall.md": {
+  "disposition": "skipped_non_primary_record"
+ },
+ "va196-cozum5-k5-farr-gibbons.md": {
+  "disposition": "source",
+  "source_ids": [
+   "s_000062"
+  ],
+  "source_id": "s_000062"
+ },
+ "va196-cozum5-k5c-tavan.md": {
+  "disposition": "skipped_non_primary_record"
+ },
+ "va196-cozum5-sure-eslesme.md": {
+  "disposition": "source",
+  "source_ids": [
+   "s_000079"
+  ],
+  "source_id": "s_000079"
+ },
+ "va196-cozum5-tronieri-tzpdom.md": {
+  "disposition": "source",
+  "source_ids": [
+   "s_000127"
+  ],
+  "source_id": "s_000127"
+ },
+ "va196-uniform-esik-tavan.md": {
+  "disposition": "skipped_non_primary_record"
+ },
+ "va196-uniform-k5a-en-guclu-pro.md": {
+  "disposition": "source",
+  "source_ids": [
+   "s_000077"
+  ],
+  "source_id": "s_000077"
+ },
+ "va196-uniform-k5b-null.md": {
+  "disposition": "source",
+  "source_ids": [
+   "s_000077"
+  ],
+  "source_id": "s_000077"
+ },
+ "va196-uniform-supplement-dagilim.md": {
+  "disposition": "skipped_non_primary_record"
+ },
+ "va196-uniform-trend-eklemli.md": {
+  "disposition": "skipped_non_primary_record"
+ },
+ "va196-uniform-withdrawal.md": {
+  "disposition": "skipped_non_primary_record"
+ },
+ "va197-cozum2-esik-tavan.md": {
+  "disposition": "skipped_non_primary_record"
+ },
+ "va197-cozum2-k5a-en-guclu-pro.md": {
+  "disposition": "source",
+  "source_ids": [
+   "s_000482"
+  ],
+  "source_id": "s_000482"
+ },
+ "va197-cozum2-k5b-null.md": {
+  "disposition": "source",
+  "source_ids": [
+   "s_000075"
+  ],
+  "source_id": "s_000075"
+ },
+ "va197-cozum2-supplement-dagilim.md": {
+  "disposition": "source",
+  "source_ids": [
+   "s_000483"
+  ],
+  "source_id": "s_000483"
+ },
+ "va197-cozum2-trend-ikiz.md": {
+  "disposition": "skipped_non_primary_record"
+ },
+ "va197-cozum2-withdrawal.md": {
+  "disposition": "skipped_non_primary_record"
+ },
+ "va197-cozum3-esik-tavan.md": {
+  "disposition": "skipped_non_primary_record"
+ },
+ "va197-cozum3-k5a-en-guclu-pro.md": {
+  "disposition": "source",
+  "source_ids": [
+   "s_000484"
+  ],
+  "source_id": "s_000484"
+ },
+ "va197-cozum3-k5b-null.md": {
+  "disposition": "source",
+  "source_ids": [
+   "s_000067"
+  ],
+  "source_id": "s_000067"
+ },
+ "va197-cozum3-supplement-dagilim.md": {
+  "disposition": "source",
+  "source_ids": [
+   "s_000485"
+  ],
+  "source_id": "s_000485"
+ },
+ "va197-cozum3-trend-ikiz.md": {
+  "disposition": "skipped_non_primary_record"
+ },
+ "va197-cozum3-withdrawal.md": {
+  "disposition": "skipped_non_primary_record"
+ },
+ "va197-cozum4-esik-tavan.md": {
+  "disposition": "skipped_non_primary_record"
+ },
+ "va197-cozum4-guncelleme.md": {
+  "disposition": "skipped_non_primary_record"
+ },
+ "va197-cozum4-k5a-en-guclu-pro.md": {
+  "disposition": "source",
+  "source_ids": [
+   "s_000486"
+  ],
+  "source_id": "s_000486"
+ },
+ "va197-cozum4-k5b-null.md": {
+  "disposition": "source",
+  "source_ids": [
+   "s_000487"
+  ],
+  "source_id": "s_000487"
+ },
+ "va197-cozum4-supplement-dagilim.md": {
+  "disposition": "skipped_non_primary_record"
+ },
+ "va197-cozum4-trend-ikiz.md": {
+  "disposition": "skipped_non_primary_record"
+ },
+ "va197-cozum4-withdrawal.md": {
+  "disposition": "skipped_non_primary_record"
+ },
+ "va197-cozum5-alim-sabit-plato.md": {
+  "disposition": "skipped_non_primary_record"
+ },
+ "va197-cozum5-g11-eslesme.md": {
+  "disposition": "source",
+  "source_ids": [
+   "s_000051"
+  ],
+  "source_id": "s_000051"
+ },
+ "va197-cozum5-horn-slite-ikiz.md": {
+  "disposition": "source",
+  "source_ids": [
+   "s_000486"
+  ],
+  "source_id": "s_000486"
+ },
+ "va197-cozum5-k5c-tavan.md": {
+  "disposition": "skipped_non_primary_record"
+ },
+ "va197-cozum5-kesinti-ee.md": {
+  "disposition": "source",
+  "source_ids": [
+   "s_000067"
+  ],
+  "source_id": "s_000067"
+ },
+ "va197-cozum5-yapisma-doz.md": {
+  "disposition": "skipped_non_primary_record"
+ },
+ "va197-uniform-esik-tavan.md": {
+  "disposition": "skipped_non_primary_record"
+ },
+ "va197-uniform-k5a-en-guclu-pro.md": {
+  "disposition": "source",
+  "source_ids": [
+   "s_000067"
+  ],
+  "source_id": "s_000067"
+ },
+ "va197-uniform-k5b-null.md": {
+  "disposition": "source",
+  "source_ids": [
+   "s_000068"
+  ],
+  "source_id": "s_000068"
+ },
+ "va197-uniform-supplement-dagilim.md": {
+  "disposition": "source",
+  "source_ids": [
+   "s_000488"
+  ],
+  "source_id": "s_000488"
+ },
+ "va197-uniform-trend-eklemli.md": {
+  "disposition": "skipped_non_primary_record"
+ },
+ "va197-uniform-withdrawal.md": {
+  "disposition": "skipped_non_primary_record"
+ },
+ "va66b-erisim-gozlem.md": {
+  "disposition": "skipped_non_primary_record"
+ },
+ "va66b-k5b-emsal.md": {
+  "disposition": "skipped_non_primary_record"
+ },
+ "va77-k5b-emsal.md": {
+  "disposition": "skipped_non_primary_record"
+ },
+ "va77-kayit-taramasi.md": {
+  "disposition": "skipped_non_primary_record"
+ },
+ "va86-akomodasyon-v1.md": {
+  "disposition": "source",
+  "source_ids": [
+   "s_000489"
+  ],
+  "source_id": "s_000489"
+ },
+ "va86-ephys-k5-hfd-v1.md": {
+  "disposition": "source",
+  "source_ids": [
+   "s_000490"
+  ],
+  "source_id": "s_000490"
+ },
+ "va86-ephys-k5-null-v1.md": {
+  "disposition": "source",
+  "source_ids": [
+   "s_000491"
+  ],
+  "source_id": "s_000491"
+ },
+ "va86-k5-reseptor-v1.md": {
+  "disposition": "source",
+  "source_ids": [
+   "s_000492"
+  ],
+  "source_id": "s_000492"
+ },
+ "va86-vagal-afferent-v1.md": {
+  "disposition": "source",
+  "source_ids": [
+   "s_000493"
+  ],
+  "source_id": "s_000493"
+ },
+ "vaH-agrp-L3.md": {
+  "disposition": "source",
+  "source_ids": [
+   "s_000494"
+  ],
+  "source_id": "s_000494"
+ },
+ "vaH-agrp-kopru-L1.md": {
+  "disposition": "source",
+  "source_ids": [
+   "s_000495"
+  ],
+  "source_id": "s_000495"
+ },
+ "vaH-k5-dio3.md": {
+  "disposition": "source",
+  "source_ids": [
+   "s_000496"
+  ],
+  "source_id": "s_000496"
+ },
+ "vaH-k5-ghrelin.md": {
+  "disposition": "source",
+  "source_ids": [
+   "s_000497"
+  ],
+  "source_id": "s_000497"
+ },
+ "vaH-k5-yeni-null-v2.md": {
+  "disposition": "source",
+  "source_ids": [
+   "s_000498"
+  ],
+  "source_id": "s_000498"
+ },
+ "vaH-mc4r-L2.md": {
+  "disposition": "source",
+  "source_ids": [
+   "s_000499"
+  ],
+  "source_id": "s_000499"
+ },
+ "vaH-rapamisin-L4.md": {
+  "disposition": "source",
+  "source_ids": [
+   "s_000500"
+  ],
+  "source_id": "s_000500"
+ },
+ "vaH-tanisit-L1.md": {
+  "disposition": "source",
+  "source_ids": [
+   "s_000501"
+  ],
+  "source_id": "s_000501"
+ },
+ "vaH-yoke-briggs-v2.md": {
+  "disposition": "source",
+  "source_ids": [
+   "s_000502"
+  ],
+  "source_id": "s_000502"
+ }
+}

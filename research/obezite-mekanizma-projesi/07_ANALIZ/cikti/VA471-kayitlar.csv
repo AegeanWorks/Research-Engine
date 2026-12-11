@@ -1,4 +1,0 @@
-pmid,species,finding,attached
-38257088,MOUSE chronic high-sucrose diet with miglitol and intestinal transporter mRNA 2024 (Nutrients),high sucrose raised intestinal GLUT2 and GLUT5 mRNA without morphological change and delayed absorption normalised transporter expression,yes - EVIDENCE + PARTIAL + fructose bridge
-36049163,CELL murine microglia exposed to fructose and high glucose with GLUT5 blockade 2022 (Neuroreport),"fructose raised long-form Bdnf mRNA while GLUT5 blockade did not affect glucose-induced Bdnf, showing GLUT5 was not required",yes - EVIDENCE + PARTIAL + MEASUREMENT_ABSENT + counter-direction + fructose bridge
-36454516,CELL lung cancer cells with GLUT5 overexpression and CRISPR deletion plus metastasis model 2023 (Clinical and Translational Oncology),"GLUT5 enhanced migration and metastasis through glycolysis and AKT while deletion or 2,5-AM suppressed these effects",yes - ANIMAL_MECHANISM + EVIDENCE + PARTIAL + fructose bridge

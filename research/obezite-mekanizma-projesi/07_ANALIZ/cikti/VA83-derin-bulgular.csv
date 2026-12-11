@@ -1,4 +1,0 @@
-pmid,kind,claim,result,missing,ledger,edge,targets,citation
-23512943,"HUMAN PRIMARY (Obesity 2013, PMC3732502)","32 overweight/obese adult, 8 hafta ad libitum + 2 hafta standardize diet, %25 Ereq glukoz- veya fruktoz-sekerli icecek","24h leptin profili glukozda ARTTI, fruktozda AZALDI; 24h insulin ile korele; MeSH Leptin/blood, Humans",CNS YOK -> ucu degil,YOK (grep 0),EVIDENCE_LINK,mek:fruktoz;mek:leptin;iddia:2263,True
-23896654,REVIEW (Nutrients 2013),"omega-3 eksikligi + yuksek fruktoz alimi: metabolik sendrom, beyin metabolik anomali, NAFLD",derleme; fruktoz-beyin baglantisi,birincil olcum yok,?,REVIEW_LINK,mek:fruktoz,False
-23732284,REVIEW (Nat Rev Endocrinol 2013),early development high fructose obesogenic effect (hypothalamic programming),derleme; hipotalamik programlama,insan birincil yok,?,REVIEW_LINK,mek:hipotalamus,False

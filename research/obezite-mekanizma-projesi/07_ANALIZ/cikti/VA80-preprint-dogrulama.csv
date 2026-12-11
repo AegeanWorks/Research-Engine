@@ -1,7 +1,0 @@
-claim,section,tier,evidence
-KHK = unregulated stoichiometric ATP/Pi sink; dietary AND endogenous fructose converge,"1.4, 3.1",ESTABLISHED (KHK ADP/AMP/urate arm),Section 3.1 / Fig 1
-Human brain synthesizes fructose from glucose via polyol pathway (AR -> sorbitol -> SDH),3.2,"CITED PRIMARY (PMID 28239653, 13C NMR)","Section 3.2, ref [8]"
-Hypothalamic polyol flux creates localized endogenous fructose pulses -> endocrine triage,"3.2, 4.3",HYPOTHESIZED (tier 3),Section 3.8 confidence tiers
-Whether postprandial normoglycemic excursions meaningfully impair hypothalamic energy sensing,3.2,OPEN EMPIRICAL QUESTION,verbatim: 'remains an open empirical question'
-Leptin / same-protocol human triad measurement,(absent),NOT MEASURED,"no leptin arm; hypothesis paper, no primary protocol"
-Model scope limitation,6.3,SELF-LIMITED,'high-leverage energetic amplifier ... not the sole cause'; KHK-independent failures exist

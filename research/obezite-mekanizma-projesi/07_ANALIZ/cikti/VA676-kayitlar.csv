@@ -1,4 +1,0 @@
-pmid,species,finding,attached
-41390724,MOUSE uric acid and ammonia synergy in blood brain barrier loss 2025 (Journal Article),urate and ammonia jointly disrupted barrier integrity with inflammatory involvement,yes - EVIDENCE + ANIMAL_MECHANISM + inflammation bridge
-42321883,CELL acute amyloid beta exposing endothelial cells with insulin signalling disruption 2026 (Journal Article),amyloid beta acutely impaired insulin signalling in brain endothelial cells with partial barrier readout,yes - EVIDENCE + PARTIAL + MEASUREMENT_ABSENT
-43064339,RAT integrated serum metabolomics and hippocampal transcriptomics 2026 (Journal Article),metabolic and Transcriptomic shifts accompanied barrier change with no direct causal manipulation,yes - EVIDENCE + ANIMAL_MECHANISM + PARTIAL + MEASUREMENT_ABSENT

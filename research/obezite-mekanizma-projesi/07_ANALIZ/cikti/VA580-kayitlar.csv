@@ -1,4 +1,0 @@
-pmid,species,finding,attached
-37085901,MOUSE glycogen storage disease Ia with AAV shChREBP normalisation 2023 (Cancer Metabolism),reducing ChREBP induced dysplastic growth hepatomegaly inflammation YAP DNA damage and senescence so ChREBP activity limited disease,yes - ANIMAL_MECHANISM + EVIDENCE + MEASUREMENT_ABSENT + counter-direction
-36813915,MOUSE ChREBP knockout with high fructose diet and intestinal immune microenvironment 2023 (Inflammation Research),knockout caused fructose malabsorption diarrhoea lower IgA higher permeability and dysbiosis while antibiotics improved stool and IgA,yes - ANIMAL_MECHANISM + EVIDENCE + PARTIAL + fructose bridge
-38880168,MOUSE brown adipocyte specific Chrebp knockout under nutrient manipulation 2024 (Life Sciences),ChREBP was required for glucose and lipogenic gene expression in brown fat and its loss attenuated diet induced inflammatory genes,yes - ANIMAL_MECHANISM + EVIDENCE + PARTIAL + DNL bridge

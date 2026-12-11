@@ -1,4 +1,0 @@
-pmid,species,finding,attached
-39922455,MOUSE Mat1a-KO + primary hepatocytes 2025 (Metabolism),ALDOB R173 hypomethylation favours active tetramer and higher AMPK activation; fructose inhibited AMPK independently of glucose and accelerated steatohepatitis in Mat1a-KO mice,"yes - ANIMAL_MECHANISM + PARTIAL (liver, genetic model)"
-32492936,HUMAN islets + INS-1E cells 2020 (IJMS),"3-day fructose 5.5 mM did NOT change AMPK mRNA or six subunit transcripts in human islets, but chronic fructose favoured a fasting-like phenotype at the protein level (pAMPK activation)",yes - EVIDENCE + MEASUREMENT_ABSENT at transcript level
-43103266,MOUSE liver-specific FFAR2 KO 2026 (Tissue Cell),"high-fat/high-fructose diet; hepatic FFAR2 loss aggravated steatosis, lowered AMPK phosphorylation and raised ER stress; AICAR activation rescued the molecular changes","yes - ANIMAL_MECHANISM + PARTIAL (protective direction, liver)"

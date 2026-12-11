@@ -1,4 +1,0 @@
-pmid,species,finding,attached
-40432214,MOUSE RAF1 in AgRP neurons with MAPK and energy metabolism 2025 (Journal of Biomedical Research),AgRP specific Raf1 overexpression caused obesity while knockout protected and insulin potentiated the orexigenic axis,yes - ANIMAL_MECHANISM + EVIDENCE + PARTIAL + MEASUREMENT_ABSENT + counter-direction + hypothalamus bridge
-40857106,MOUSE incretin receptor agonism rapidly inhibiting AgRP neurons and food intake 2025 (Journal of Clinical Investigation),GIP rather than GLP1 mediated nutrient inhibition of AgRP neurons with inhibition magnitude tracking intake suppression,yes - ANIMAL_MECHANISM + EVIDENCE + PARTIAL + MEASUREMENT_ABSENT + appetite bridge
-41865318,RAT liraglutide with hypothalamic neuronal apoptosis and POMC NPY AgRP 2026 (Experimental Brain Research),liraglutide reduced apoptosis raised POMC lowered NPY AgRP and improved metabolic markers,yes - ANIMAL_MECHANISM + EVIDENCE + PARTIAL + hypothalamus/appetite bridges

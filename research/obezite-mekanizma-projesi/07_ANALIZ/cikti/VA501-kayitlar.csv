@@ -1,4 +1,0 @@
-pmid,species,finding,attached
-41702397,MOUSE Otp developmental POMC to AgRP fate switch and diet-induced obesity 2026 (Neuron),Otp loss shifted POMC versus AgRP fate in Pomc lineage and programmed adult obesity susceptibility,yes - ANIMAL_MECHANISM + EVIDENCE + MEASUREMENT_ABSENT + hypothalamus/appetite bridges
-41912889,MOUSE TonEBP haploinsufficiency with leptin STAT3 in POMC neurons 2026 (Cellular and Molecular Life Sciences),TonEBP reduction lowered SOCS3 raised POMC STAT3 enhanced leptin anorexia and protected from high-fat obesity,yes - ANIMAL_MECHANISM + EVIDENCE + PARTIAL + leptin/hypothalamus/appetite bridges
-41265140,CHICK intracerebroventricular bile acids with POMC MC4R AgRP mRNA 2026 (Poultry Science),distinct bile acids changed intake in opposite directions and some raised POMC MC4R while lowering AgRP,yes - ANIMAL_MECHANISM + EVIDENCE + PARTIAL + MEASUREMENT_ABSENT + counter-direction + hypothalamus/appetite bridges

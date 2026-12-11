@@ -1,4 +1,0 @@
-pmid,species,finding,attached
-43076930,"HUMAN n=29 T2D and n=46 controls, whole-body FDG PET/MR 2026 (Eur J Nucl Med)",intra-brain metabolic correlations and brain-peripheral couplings did not survive FDR correction; mediation provided no evidence that decoupling links T2DM to cognition,yes - EVIDENCE + MEASUREMENT_ABSENT (no FDR-significant group effect) + PARTIAL
-42889396,MOUSE and HUMAN metformin FDG-PET translational study 2026 (Front Radiol),"acute metformin induced hypermetabolism in mouse hippocampus and thalamus, chronic treatment only in cortex, and treated patients showed temporal-lobe hypermetabolism",yes - EVIDENCE + PARTIAL (region-dependent) + hippocampus bridge
-41334957,HUMAN n=35 glucose-loading FP-CIT and FDG PET 2025 (Hum Brain Mapp),"glucose loading raised striatal dopamine-transporter availability versus placebo, and this change correlated with sweet-food attitude questionnaires",yes - EVIDENCE + PARTIAL + appetite bridge

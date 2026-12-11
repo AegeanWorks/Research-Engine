@@ -1,5 +1,0 @@
-flag,detail,verdict
-11 MEASUREMENT_ABSENT on leptin,each from a distinct fructose/brain record that did not draw leptin,"FALSE POSITIVE at node level — source-specific absences, kept"
-5 REGISTERED_NO_RESULTS on leptin,NCT00651001/06671756/01797042/03032120/02876796,"registry-level absence; publication-venue issue (VA145), kept"
-counter-evidence already in graph,PMID 25941364 and 23280226 measured leptin in human fructose protocols,node-level absence claim is therefore untenable
-new search,fructose + leptin in one human protocol,NO NEW PROTOCOL FOUND

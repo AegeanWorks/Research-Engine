@@ -1,4 +1,0 @@
-pmid,species,finding,attached
-37693649,HUMAN NMR metabolomics of CSF in mild cognitive impairment and Alzheimer disease 2023 (Frontiers in Aging Neuroscience),"CSF fructose and 1,5-anhydrosorbitol distinguished Alzheimers from mild cognitive impairment with acetoacetate reduced",yes - EVIDENCE + PARTIAL + fructose bridge
-1903044,RAT in vivo 31P and 19F NMR of aged brain 1991 (NMR in Biomedicine),the sorbitol index resonance was higher in aged brain with elevated PDE and lower inorganic phosphate,yes - ANIMAL_MECHANISM + EVIDENCE + fructose bridge
-3108615,RAT in vivo 19F FDG NMR with sorbinil aldose reductase inhibition 1987 (Magnetic Resonance in Medicine),sorbinil reduced the aldose reductase sorbitol index resonance and raised the PMS to ARS ratio,yes - PARTIAL + counter + fructose bridge

@@ -1,5 +1,0 @@
-n,endpoint,result,verdict,note
-32,Europe PMC CITES:PMC4443321,0 hits,NON_ANSWER,PMID anahtariyla ayni sonuc (VA75 #30) — Europe PMC alinti indeksi bu makale icin bos
-33,Semantic Scholar /paper/PMID:25941364/citations,HTTP 429,RATE_LIMIT,"Oran siniri — alinti yoklugu degil, cevap alinamadi"
-34,OpenAlex /works/doi:10.1073/pnas.1503358112,W1854089373; cited_by_count=136,INDEX_CONFLICT_RESOLVED,Europe PMC CITES=0 iken OpenAlex 136 alinti gosteriyor → NON_ANSWER kismen cozuldu
-35,OpenAlex /works?filter=cites:W1854089373 (+leptin/hypothalamus),HTTP 429,RATE_LIMIT,136 alintinin icerigi incelenemedi — yokluk kaniti DEGIL

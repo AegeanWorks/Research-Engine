@@ -1,5 +1,0 @@
-pmid,kind,claim,result,missing,ledger,edge,target
-19064538,REVIEW (Annu Rev Nutr 2008),Endocrine and metabolic effects of beverages sweetened with fructose/glucose/sucrose/HFCS,derleme; insan fruktoz-leptin literaturu,birincil protokol yok,YOK,REVIEW_LINK,mek:leptin
-18703413,RAT PRIMARY (Endocrinology 2008),Fructose-induced leptin resistance exacerbates weight gain on high-fat diet,sican; fruktoz->leptin direnci,"insan, CNS olcumu yok",YOK,ANIMAL_MECHANISM,mek:leptin
-18784330,REVIEW (2008),Fructose-induced leptin resistance: discovery of an unsuspected form,derleme,birincil yok,YOK,REVIEW_LINK,mek:leptin
-29961406,ANIMAL (2018),"Maternal sucrose/HFCS -> CD36, leptin, ghrelin-mediated fetal programming",hayvan; fetal programlama,"insan, CNS",YOK,ANIMAL_MECHANISM,mek:leptin

@@ -1,4 +1,0 @@
-pmid,species,finding,attached
-30670942,MOUSE,"6-month 10/45/60% fat diet; 1H-MRS of hippocampus, cortex, hypothalamus; obesity, leptin, glucose, insulin",yes + TEMPORAL
-42216701,HUMAN n=30,3T deuterium metabolic imaging normative brain-glucose atlas varying by age and sex,yes - EVIDENCE + PARTIAL
-33445747,in vivo 13C-MRS,hypothalamus vs hippocampus show distinct regional glucose metabolism and GABAergic/astrocytic dependence,yes - brain-region dimension

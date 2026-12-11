@@ -1,8 +1,0 @@
-item,detail,verdict
-design,"24 healthy volunteers, 75g fructose vs glucose, double-blind random-order crossover, fMRI x2",CONFIRMED
-leptin arm,plasma leptin by Luminex multiplex at 0/30/60 min; AUC NOT different (null),MEASURED_NULL
-other hormones,"glucose, fructose, lactate, insulin, GLP-1, PYY, ghrelin also measured in same protocol",CONFIRMED
-brain,"whole-brain: visual cortex greater food-cue response under fructose; ROI: left OFC (p=0.008), marginal ventral striatum",CONFIRMED
-appetite/decision,greater hunger+desire under fructose (p=0.024); greater willingness to pay immediate food over delayed money (p=0.015),CONFIRMED
-hypothalamic ROI,no significant hypothalamic food vs nonfood cue reactivity in this study; small region/signal loss noted,NULL_HYPOTHALAMIC
-triad status,"all components in ONE protocol, but brain signal was cortical not hypothalamic — triad cell remains FILLED with this nuance",FILLED_WITH_NUANCE

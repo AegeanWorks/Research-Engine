@@ -1,4 +1,0 @@
-pmid,species,finding,attached
-42741836,HUMAN 527 adults with ASL perfusion and blood brain barrier imaging 2026 (Hypertension),higher blood pressure and diabetes tracked lower perfusion and water exchange while longer transit tracked smaller brain volumes,yes - EVIDENCE + MEASUREMENT_ABSENT + counter-direction
-42205008,HUMAN 11 adults with cerebral blood flow ultrasound and cross brain sampling after intranasal insulin 2026 (Journal of Neurochemistry),intranasal insulin had no resting effect on metabolism and exercise condition showed no differences while glucose metabolism rose with time,yes - EVIDENCE + MEASUREMENT_ABSENT + counter-direction
-40331380,HUMAN 23 type 2 diabetes and 23 controls with ASL perfusion 2025 (Acta Academiae Medicinae Sinicae),whole brain perfusion was null while regional flow rose in left temporal and insular regions,yes - EVIDENCE + PARTIAL + MEASUREMENT_ABSENT + counter-direction

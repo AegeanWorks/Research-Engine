@@ -1,4 +1,0 @@
-pmid,species,finding,attached
-41928890,HUMAN 34 adults in metformin fasting crossover with GDF15 and FGF21 2026 (Frontiers in Endocrinology),metformin raised GDF15 but left FGF21 unchanged,yes - EVIDENCE + MEASUREMENT_ABSENT + counter-direction
-41097237,HUMAN 98 adults with fasting FGF21 and hunger susceptibility 2025 (Nutrients),higher FGF21 tracked more hunger and disinhibition and mediated part of the decision making link,yes - EVIDENCE + counter-direction + appetite bridge
-37086297,RAT high fructose diet with quercetin and hepatic FGF21 2023 (Molecular Biology Reports),fructose lowered hepatic FGF21 and PGC1a while quercetin restored both,yes - ANIMAL_MECHANISM + EVIDENCE + PARTIAL + fructose bridge

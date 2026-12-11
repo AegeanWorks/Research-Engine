@@ -1,4 +1,0 @@
-pmid,species,finding,attached
-28911152,HUMAN 13 healthy subjects with hypoglycemia associated autonomic failure and hypothalamic MRS 2017 (Journal of Clinical Endocrinology and Metabolism),hypothalamic glucose transport did not differ after recurrent hypoglycaemia preconditioning despite autonomic failure,yes - EVIDENCE + PARTIAL + MEASUREMENT_ABSENT + counter-direction + hypothalamus bridge
-31468650,HUMAN 16 men in lactate infusion crossover with 31P MRS during euglycemia and hypoglycemia 2019 (NMR in Biomedicine),lactate raised brain energy ratios during euglycaemia but not hypoglycaemia with counterregulation suppressed,yes - EVIDENCE + MEASUREMENT_ABSENT + counter-direction
-21464446,HUMAN 8 subjects with acute hypoglycemia and 13C MRS cerebral glucose metabolism 2011 (Diabetes),moderate hypoglycaemia did not change cerebral glucose pathway fluxes despite counterregulatory hormone release,yes - EVIDENCE + MEASUREMENT_ABSENT + counter-direction

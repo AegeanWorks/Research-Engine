@@ -1,4 +1,0 @@
-pmid,species,finding,attached
-25892667,MOUSE isocaloric fructose vs glucose 2015 (Sci Rep),"fructose at 18% energy raised body/liver/fat mass and reduced physical activity with equal calorie intake, but NO differences in hippocampal neurogenesis or object-recognition, fear-conditioning and rotorod performance",yes - EVIDENCE + MEASUREMENT_ABSENT (hippocampal null)
-40926735,HUMAN 12 MZ twin pairs 2025 (Diabetes Obes Metab),"obesity associated with higher insulin-stimulated brain glucose uptake and resting-state activity but NOT higher TSPO availability; 6-month exercise changed VO2peak, insulin sensitivity and cognition but not BGU or TSPO",yes - EVIDENCE + MEASUREMENT_ABSENT (neuroinflammation) + PET bridge
-39049753,RAT intermittent fasting 2024 (Food Funct),"IF favoured hippocampal neurogenesis in females more than males, altered gut microbiota diversity and decreased fructose-1-phosphate synthesis","yes - ANIMAL + PARTIAL (sex-specific, IF) + gut-brain bridge"

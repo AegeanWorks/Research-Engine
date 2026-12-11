@@ -1,4 +1,0 @@
-pmid,species,finding,attached
-40909136,HUMAN OSA with type 2 diabetes and resting connectivity 2025 (Frontiers in Neuroscience),diabetes lowered occipital local activity while raising thalamic coupling with insulin resistance and HbA1c relations,yes - EVIDENCE + PARTIAL + MEASUREMENT_ABSENT + counter-direction
-39823163,HUMAN 36 sleeve gastrectomy patients with inflammation and longitudinal resting fMRI 2025 (Diabetes Obesity and Metabolism),inflammation linked to lower subcortical ALFF but higher cortical activity in opposite directions,yes - EVIDENCE + PARTIAL + MEASUREMENT_ABSENT + counter-direction
-40072905,HUMAN connectome with cerebellocerebral connectivity predicting BMI 2025 (GigaScience),resting connectivity predicted BMI less reliably than task connectivity with inverse overlap to cognition networks,yes - EVIDENCE + PARTIAL + MEASUREMENT_ABSENT + counter-direction

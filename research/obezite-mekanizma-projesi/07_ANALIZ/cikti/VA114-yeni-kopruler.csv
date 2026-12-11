@@ -1,6 +1,0 @@
-source,target,edge_type,evidence
-mek:endojen_fruktoz_yolu,mek:fruktoz,EVIDENCE_LINK,41998215: endogenous pathway makes fructose from glucose
-mek:bagirsak_beyin_ekseni,mek:fruktoz,EVIDENCE_LINK,31905727: peripheral and central effects of dietary sugars on gut-brain axis
-mek:bagirsak_beyin_ekseni,mek:hipotalamus,EVIDENCE_LINK,"34497431: brain-gut-liver axis, hypothalamic energy-homeostasis circuitry"
-mek:PET_beyin_metabolizma,mek:fruktoz,EVIDENCE_LINK,27583555: 18FDG PET after 7-month fructose vs glucose vs starch diet
-PMID:25131690,mek:RS_fMRI,EVIDENCE_LINK,25131690: human hypothalamic resting-state functional connectivity

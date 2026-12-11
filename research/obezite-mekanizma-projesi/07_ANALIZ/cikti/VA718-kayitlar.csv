@@ -1,4 +1,0 @@
-pmid,species,finding,attached
-30338119,HUMAN adults with oral fructose dose series and plasma FGF21 2018 (Obesity Science and Practice),fructose raised FGF21 dose dependently with no rise at 10 g and reproducible responses at higher doses,yes - EVIDENCE + PARTIAL + fructose bridge + null threshold
-28938434,HUMAN adults with OGTT and clamp studies of postprandial FGF21 2017 (Journal of Clinical Endocrinology and Metabolism),insulin rather than glucose accounted for the postprandial FGF21 rise with blunted response in type 2 diabetes,yes - EVIDENCE + counter-direction + MEASUREMENT_ABSENT
-32640184,MOUSE FGF21 signaling to VMH glutamatergic neurons and sugar intake 2020 (Cell Metabolism),"VMH FGF21 signaling suppressed sucrose intake and sweet preference but not non-nutritive sweet taste, body weight or energy expenditure",yes - ANIMAL_MECHANISM + EVIDENCE + MEASUREMENT_ABSENT + hypothalamus/appetite bridges

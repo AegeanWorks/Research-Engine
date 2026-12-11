@@ -1,4 +1,0 @@
-pmid,species,finding,attached
-42461954,HUMAN randomized jump training with vmPFC and pre-SMA fNIRS 2026 (PLoS ONE),"Bayesian analysis found evidence against any effect on effort value, willingness to exert effort or cortical activation",yes - EVIDENCE + MEASUREMENT_ABSENT + null
-42001989,HUMAN diabetic peripheral neuropathy with Tai Chi postural control fNIRS 2026 (Brain Research),Tai Chi reduced premotor and M1 activation in static task and raised M1 and S1 in dynamic task with no cortical to TUG correlation in dynamic task,yes - EVIDENCE + PARTIAL + counter-direction + null
-38170031,HUMAN functional dyspepsia with PFC fNIRS and food preference 2023 (Cureus),food preference with PFC hemodynamics classified dyspepsia at about 72 to 77 percent accuracy,yes - PARTIAL + appetite/food-cue bridges

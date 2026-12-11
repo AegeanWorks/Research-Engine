@@ -1,4 +1,0 @@
-pmid,species,finding,attached
-25685690,MOUSE inducible astrocytic NFkB inhibition with acute high fat diet and intake 2015 (Molecular Metabolism),blocking astrocyte activation increased 24 hour caloric intake revealing a protective brake on hyperphagia,yes - ANIMAL_MECHANISM + EVIDENCE + counter-direction + hypothalamus/astrocyte/inflammation bridges
-24848869,RAT ghrelin acylation with hypothalamic cytokines and gliosis 2014 (Endocrinology),cytokines rose without gliosis while leptin and insulin resistance signalling stayed unchanged,yes - MEASUREMENT_ABSENT + counter-direction + hypothalamus/astrocyte/inflammation/leptin bridges
-36095276,HUMAN children with gestational diabetes and mediobasal hypothalamic gliosis MRI 2022 (Diabetes),no overall group difference but early gestational diabetes showed higher MBH T2 while control region was null,yes - EVIDENCE + PARTIAL + MEASUREMENT_ABSENT + counter-direction + hypothalamus bridge

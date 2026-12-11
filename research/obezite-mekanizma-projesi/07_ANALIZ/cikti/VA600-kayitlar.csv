@@ -1,4 +1,0 @@
-pmid,species,finding,attached
-41862050,MOUSE and HUMAN ketogenic diet with hepatic BMAL1 FGF21 signalling 2026 (Life Sciences),ketogenic diet helped wild type but worsened db db mice while liver FGF21 knockdown or BMAL1 loss reproduced harm and FGF21 rescued lipids,yes - ANIMAL_MECHANISM + EVIDENCE + PARTIAL + MEASUREMENT_ABSENT + counter-direction
-42887446,HUMAN women with overweight in ketogenic randomised trial with FGF21 and GDF15 2026 (Clinical Nutrition),FGF21 and GDF15 trajectories differed within arms but randomised between diet contrasts were null and redox adaptation tracked weight loss not ketosis,yes - EVIDENCE + MEASUREMENT_ABSENT + null
-42097975,RAT chronic central leptin receptor antagonism with FGF21 and glucagon resistance 2026 (Journal of Physiology),central leptin attenuation raised intake adiposity hyperinsulinaemia glucagon resistance and circulating FGF21,yes - EVIDENCE + PARTIAL + counter-direction + leptin bridge

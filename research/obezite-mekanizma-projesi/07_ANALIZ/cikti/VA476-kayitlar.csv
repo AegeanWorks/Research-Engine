@@ -1,4 +1,0 @@
-pmid,species,finding,attached
-25685689,HUMAN 10 lean and 11 metabolic-syndrome adults with 75 g fructose or glucose load 2015 (Molecular Metabolism),fructose raised serum FGF21 3.4-fold at two hours while glucose did not in the first two hours and metabolic-syndrome subjects had higher baseline and stimulated levels,yes - EVIDENCE + PARTIAL + counter-direction + fructose bridge
-24733293,RAT primary hepatocytes with glucagon cAMP and PKA EPAC manipulation 2014 (PLoS One),glucagon raised FGF21 secretion three to four fold without increasing messenger RNA and PKA or EPAC inhibition suppressed the effect,yes - ANIMAL_MECHANISM + EVIDENCE + PARTIAL + AMPK bridge
-35303074,MOUSE acute hepatocyte FGF21 deletion with glucose and lipolysis endpoints 2022 (Endocrinology),deletion changed neither glucose tolerance insulin sensitivity nor adipocyte lipolysis,yes - EVIDENCE + MEASUREMENT_ABSENT + counter-direction + DNL-null bridge

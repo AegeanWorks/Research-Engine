@@ -1,4 +1,0 @@
-pmid,species,finding,attached
-42498078,HUMAN and MOUSE setmelanotide with ICAM1 JIP1 at BBB endothelium in diabetes 2026 (Metabolism),diabetic endothelium raised ICAM1 disrupting tight junctions while MC4R agonist blocked the binding and preserved barrier,yes - EVIDENCE + ANIMAL_MECHANISM + PARTIAL
-42083907,MOUSE senescent cell clearance with obesity neurovascular BBB function 2026 (Journal of Cerebral Blood Flow and Metabolism),high fat diet accelerated neurovascular senescence and cleared senescent cells partially restored barrier and coupling,yes - EVIDENCE + ANIMAL_MECHANISM + PARTIAL
-41478465,MOUSE central versus peripheral insulin receptor inhibition with BBB and inflammation 2026 (Brain Behavior and Immunity),antagonist alone did not alter barrier while central delivery reduced LPS leakage and peripheral raised cytokines,yes - EVIDENCE + ANIMAL_MECHANISM + MEASUREMENT_ABSENT + counter-direction

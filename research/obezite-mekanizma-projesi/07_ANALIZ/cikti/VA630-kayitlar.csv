@@ -1,4 +1,0 @@
-pmid,species,finding,attached
-42120179,MOUSE cholecystokinin with vagal afferents hypothalamic oxytocin and brown fat thermogenesis 2026 (Journal of Physiology),CCK raised thermogenesis through vagal afferents PVN oxytocin and sympathetic brown fat outflow with each blockade abolishing it,yes - ANIMAL_MECHANISM + EVIDENCE + hypothalamus bridge
-40991957,MOUSE subdiaphragmatic vagotomy after obesity induction with brown fat and steatosis 2025 (Applied Physiology Nutrition and Metabolism),vagotomy lowered body weight without changing intake and improved brown fat glucose tolerance and fatty liver,yes - ANIMAL_MECHANISM + MEASUREMENT_ABSENT + counter-direction
-42367812,MOUSE deoxycholic acid with indole propionic acid and behaviour via gut barrier 2026 (Frontiers in Immunology),high fat diet raised DCA lowered IPA and caused anxiety behaviour with barrier damage microglia and transplant transferable effects,yes - ANIMAL_MECHANISM + PARTIAL + inflammation bridge

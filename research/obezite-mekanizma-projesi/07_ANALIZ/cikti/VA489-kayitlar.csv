@@ -1,4 +1,0 @@
-pmid,species,finding,attached
-36373585,MOUSE high-fructose diet with nicotinamide riboside and FGF21 resistance 2022 (Food and Function),fructose raised FGF21 with resistance and NR restored KLB FGFR ERK signalling lowered SREBP1c lipogenesis and raised adipose lipolysis,yes - ANIMAL_MECHANISM + EVIDENCE + PARTIAL + MEASUREMENT_ABSENT + counter-direction + fructose/DNL bridges
-41516073,MOUSE aged female liver-specific FGF21 knockout 2025 (IJMS),knockout lowered weight and improved glucose tolerance while circulating FGF21 and liver triglycerides were unchanged and lipogenic genes fell,yes - ANIMAL_MECHANISM + EVIDENCE + PARTIAL + MEASUREMENT_ABSENT + counter-direction + DNL bridge
-40050437,HUMAN lean men with eucaloric protein restriction and FGF21 with knockout mice 2025 (Nature Metabolism),protein restriction raised FGF21 and energy needs to maintain weight through adipose mitochondrial changes,yes - EVIDENCE + PARTIAL + MEASUREMENT_ABSENT + counter-direction

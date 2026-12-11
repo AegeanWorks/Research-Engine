@@ -1,6 +1,0 @@
-pmid,species,finding,attached
-42356398,MOUSE,muscle-specific ChREBP knockout: DISPENSABLE for myofiber type switch but promotes regeneration; high-fructose model used,yes - ANIMAL + PARTIAL
-42653001,REVIEW,fructose-glucose-ChREBP pathway in hepatic lipogenesis,yes
-41625241,REVIEW,"Mondo family proteins (ChREBP, MLX, MondoA) couple sugar to metabolism",yes
-42626966,MOUSE/HEK293,BHLHE40 and ChREBP share hepatic enhancer clusters; Bhlhe40 depletion potentiates fructose responsiveness,yes
-41238906,HUMAN+MOUSE,G3P activates ChREBP to transcribe FGF21; already linked to FGF21 node,"yes - re-used source, new node edge"

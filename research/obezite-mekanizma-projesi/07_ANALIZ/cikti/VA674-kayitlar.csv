@@ -1,4 +1,0 @@
-pmid,species,finding,attached
-23112875,HUMAN and MOUSE uric acid with fructokinase ChREBP and fatty liver 2012 (PLoS One),urate raised KHK through ChREBP and blocking production prevented fructose triglyceride accumulation,yes - ANIMAL_MECHANISM + EVIDENCE + KHK/fructose bridges
-23035112,MOUSE uric acid with mitochondrial oxidative stress and hepatic DNL 2012 (Journal of Biological Chemistry),urate raised DNL through citrate ACL and FAS while blockade prevented fructose lipogenesis,yes - ANIMAL_MECHANISM + EVIDENCE + DNL/fructose bridges
-28214020,HUMAN 271 obese children with serum urate fructose and NASH 2017 (Journal of Hepatology),urate and fructose independently tracked NASH without urate mediating the fructose effect,yes - PARTIAL + MEASUREMENT_ABSENT + counter-direction + fructose bridge

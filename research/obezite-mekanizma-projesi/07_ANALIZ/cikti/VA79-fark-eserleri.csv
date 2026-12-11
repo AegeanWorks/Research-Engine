@@ -1,7 +1,0 @@
-pmid,side,title,kind,verdict,target,note
-34182019,EPMC_ONLY,Neural mechanisms underlying the role of fructose in overfeeding,"REVIEW (NBCI, 2021)",REVIEW_LINK,mek:fruktoz,"insan+hayvan derlemesi; birincil ucu olcumu yok, K12g"
-29772560,SS_ONLY,"Impact of sugar on the body, brain, and behavior","REVIEW (Front Biosci, 2018)",REVIEW_LINK,mek:fruktoz,seker+beyin+davranis derlemesi; birincil ucu yok
-30576726,SS_ONLY,Memory-game with vegetable images and children's vegetable intake,"RCT (Appetite, 2019)",IRRELEVANT_CITATION,,"fruktoz/CNS/leptin icermez; alinti baglami artefakti, grafe eklenmedi"
-42221942,SS_ONLY,US infant formulas contain primarily added sugars,"ANALYSIS (J Food Compost Anal, 2025)",IRRELEVANT_CITATION,,bebek mamasi seker analizi; fruktoz+CNS+leptin uculusu yok
-42269609,SS_ONLY,"Attenuated hypothalamic response to fructose (AgRP, mice)","ANIMAL PRIMARY (Neuron, 2026)",ALREADY_LINKED_VA77,,VA77'de zaten ANIMAL_MECHANISM olarak bagli
-PPR1155779,EPMC_ONLY_PREPRINT,The KHK-Polyol Axis as a Convergent Energetic Bottleneck,Qeios preprint,PREPRINT_UNVERIFIED,,"DOI 10.32388/r2nfg9 yalnizca kunstu; tam metin erisilemedi, VA78'de mevcut"

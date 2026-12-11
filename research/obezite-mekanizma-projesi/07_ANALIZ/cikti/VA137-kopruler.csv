@@ -1,4 +1,0 @@
-source,target,edge_type,evidence
-mek:FGF21,mek:istah_davranis,EVIDENCE_LINK,"42570698: FGF21 acts on brain, stimulating protein intake and suppressing sugar preference"
-mek:FGF21,mek:fruktoz,EVIDENCE_LINK,42570698: high simple-sugar diets strongly stimulate FGF21
-mek:AMPK,iplik:A_purinergik_ATP_adenozin,EVIDENCE_LINK,42934234: AMPK senses ATP:AMP/ADP ratio

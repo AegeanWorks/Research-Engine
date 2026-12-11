@@ -1,4 +1,0 @@
-pmid,species,finding,attached
-36971349,MOUSE deuterium MRS of beta hydroxybutyrate metabolism in brain 2023 (Magnetic Resonance in Medicine),labelled ketone entered glutamate through the TCA cycle with HDO rising over time,yes - ANIMAL_MECHANISM + EVIDENCE + PARTIAL + MEASUREMENT_ABSENT + counter-direction
-38901423,HUMAN 40 insulin resistant adults in fasting and healthy diet trial with brain MRS 2024 (Cell Metabolism),both diets improved insulin signalling and cognition while brain glucose on MRS fell,yes - EVIDENCE + PARTIAL + MEASUREMENT_ABSENT + counter-direction
-41732018,RAT diabetic retinopathy with longitudinal visual cortex proton MRS 2026 (NMR in Biomedicine),metabolite changes progressed with gliosis and homeostatic dysregulation over eight weeks,yes - ANIMAL_MECHANISM + EVIDENCE + PARTIAL + MEASUREMENT_ABSENT

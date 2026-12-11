@@ -1,4 +1,0 @@
-pmid,species,finding,attached
-35995971,HUMAN healthy adults with 7T 1H-MRS before and after ketone ester or glucose 2023 (Neuropsychopharmacology),ketone ester lowered cingulate GABA and glutamate while glucose control had no effect,yes - EVIDENCE + PARTIAL + MEASUREMENT_ABSENT + counter-direction + imaging bridge
-34484102,HUMAN six type 1 diabetes patients at clamps with 7T MRS of prefrontal cortex and hypothalamus 2021 (Frontiers in Neurology),brain glucose fell under hypoglycaemia in both voxels while glutamate trended lower,yes - EVIDENCE + PARTIAL + MEASUREMENT_ABSENT + hypothalamus/imaging bridges
-37727922,MOUSE type 2 diabetes with hyperpolarised 13C pyruvate MRS and agmatine 2023 (Yonsei Medical Journal),agmatine raised lactate flux despite a diabetic null,yes - ANIMAL_MECHANISM + EVIDENCE + PARTIAL + MEASUREMENT_ABSENT + counter-direction + imaging/perfusion bridges

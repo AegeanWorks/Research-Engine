@@ -1,9 +1,0 @@
-pmid,species,window,hours,category,result,detail,source
-25941364,HUMAN,1h,1,SHORT,NULL,0/30/60 dk; leptin AUC fruktoz-glukoz fark yok,VA69/VA100 tam metin
-23280226,HUMAN,1h,1,SHORT,NULL,0-60 dk/10; yazar: leptin 4-6h'da degisir,VA101 tam metin
-28287413,HUMAN,1h,1,SHORT,NULL,0-60 dk Luminex; iAUC fark yok,VA89 tam metin
-23746558,HUMAN,7h,7,SHORT,NULL,0/1/4/7h RIA; yazar: uzun izlemde ayrisma olabilirdi,VA90/VA93 tam metin
-15181085,HUMAN,24h,24,LONG,POSITIVE,"24h 30-60 dk aralik; 12h AUC -33%, 24h AUC -21%",VA72 tam metin
-33352724,HUMAN,2 hafta,336,LONG,POSITIVE,2 hafta sekerli icecek; 24h leptin AUC -14 ng/mL*24h,VA81 tam metin
-23512943,HUMAN,8 hafta,1344,LONG,POSITIVE,8 hafta + 7h ogun; fruktoz 24h leptin AUC dususu,VA82/VA90
-29507217,MOUSE,30 hafta,5040,LONG,POSITIVE,hiperleptinemi 24.3 vs 6.3 ng/mL + hipotalamik direnc,VA99 tam metin

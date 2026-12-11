@@ -1,8 +1,0 @@
-item,detail,verdict
-design,"20 healthy adults, 75g fructose/glucose, blinded random-order crossover, pulsed ASL CBF",CONFIRMED
-hypothalamic CBF,"glucose reduced -5.45 vs fructose +2.84 mL/g/min; mean difference 8.3 (95%CI 1.87-14.70), p=0.01",CONFIRMED
-connectivity,glucose increased hypothalamus-thalamus/caudate/putamen connectivity; fructose only hypothalamus-thalamus,CONFIRMED
-leptin,"plasma leptin and ghrelin NOT different; authors: leptin typically changes 4-6 h, observation too short",MEASURED_NULL
-appetite,"glucose increased fullness/satiety, fructose did not; no direct fructose-glucose difference in VAS",CONFIRMED
-animal complement,peripheral fructose raised ventromedial hypothalamic microdialysate fructose; GLUT5 and KHK mRNA in hypothalamus,CONFIRMED
-link to VA100,"triad study (25941364) found cortical fMRI with null hypothalamic ROI; this study found hypothalamic CBF difference — same lab, different endpoint",COMPLEMENTARY

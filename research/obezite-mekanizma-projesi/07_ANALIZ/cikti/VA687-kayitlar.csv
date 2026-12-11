@@ -1,4 +1,0 @@
-pmid,species,finding,attached
-28194018,MOUSE fructokinase blockade in acute kidney injury 2017 (Nature Communications),polyol pathway raised endogenous fructose and wild type but not knockout mice developed injury while luteolin helped,yes - ANIMAL_MECHANISM + EVIDENCE + PARTIAL + fructose/endogenous bridges
-27088854,CELL KHK C to A splicing switch in hepatocellular carcinoma 2016 (Nature Cell Biology),KHK A acted as protein kinase driving nucleic acid synthesis while DNL was not measured,yes - ANIMAL_MECHANISM + EVIDENCE + MEASUREMENT_ABSENT + fructose bridge
-22371574,MOUSE opposing effects of KHK C and A isoforms on fructose metabolic syndrome 2012 (PNAS),double knockout prevented syndrome while KHK A loss exacerbated it,yes - EVIDENCE + PARTIAL + counter-direction + fructose bridge

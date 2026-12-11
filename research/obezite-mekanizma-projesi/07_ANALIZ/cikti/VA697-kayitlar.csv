@@ -1,4 +1,0 @@
-pmid,species,finding,attached
-40456821,MOUSE transcutaneous vagus stimulation with orexin circuit and food intake 2025 (Scientific Reports),taVNS cut intake and weight gain through a PVN lateral hypothalamus orexin circuit,yes - ANIMAL_MECHANISM + EVIDENCE + hypothalamus bridge
-41817170,MOUSE fecal transplant from obese donors with olfactory circuitry null 2026 (Journal of Neurochemistry),donor microbiota shifted recipients but weight glucose and olfactory glomerulus volume were unchanged,yes - ANIMAL_MECHANISM + MEASUREMENT_ABSENT + counter-direction
-43061587,MOUSE Hericium polysaccharide with high fat high sucrose barrier and memory 2026 (Frontiers in Nutrition),polysaccharide partly alleviated barrier damage hippocampal inflammation and memory deficits,yes - ANIMAL_MECHANISM + PARTIAL + inflammation bridge

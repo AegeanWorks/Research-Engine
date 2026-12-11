@@ -1,4 +1,0 @@
-pmid,species,finding,attached
-37542717,MOUSE hypothalamic astrocytic BMAL1 with sex dependent energy homeostasis 2023 (Cell Reports),astrocyte BMAL1 knockdown altered lipogenesis and BAT with female mice showing male like obese phenotype,yes - ANIMAL_MECHANISM + EVIDENCE + counter-direction + hypothalamus/astrocyte bridges
-36919670,MOUSE astrocytic circadian clock in ventromedial hypothalamus 2023 (Glia),Bmal1 ablation had no chow phenotype but under HFD unmasked energy expenditure and UPR transcriptome,yes - ANIMAL_MECHANISM + EVIDENCE + MEASUREMENT_ABSENT + null + hypothalamus/astrocyte bridges
-39010139,MOUSE sex specific high fat diet and stress on ventromedial hypothalamus glia 2024 (Biology of Sex Differences),microglia activated in HFD females while astrocytes activated in HFD plus stress males,yes - EVIDENCE + PARTIAL + counter-direction + hypothalamus/astrocyte/microglia/inflammation bridges

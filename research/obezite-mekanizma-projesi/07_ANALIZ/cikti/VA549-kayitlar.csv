@@ -1,4 +1,0 @@
-pmid,species,finding,attached
-40438392,HUMAN 30 type 2 diabetes patients with 3D-ASL perfusion and mild cognitive impairment 2025 (Frontiers in Endocrinology),temporal parietal occipital and hippocampal perfusion fell in the MCI group while white matter hyperintensity volume was unchanged,yes - EVIDENCE + PARTIAL + MEASUREMENT_ABSENT + null
-41243261,HUMAN early Alzheimer patients in PREVENTION trial with multimodal lifestyle intervention and ASL perfusion 2025 (Journal of Alzheimer's Disease),regional perfusion rose in the active arm while global perfusion QUICKI and adherence were null,yes - EVIDENCE + PARTIAL + MEASUREMENT_ABSENT + null
-40844193,HUMAN 79 younger and older adults with simultaneous MR and PET perfusion and glucose metabolism 2025 (Human Brain Mapping),older adults weakened CBF glucose coupling and older females showed negative network coupling that tracked worse cognition,yes - EVIDENCE + PARTIAL + counter-direction + PET bridge

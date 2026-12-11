@@ -1,4 +1,0 @@
-pmid,species,finding,attached
-39780483,MOUSE arcuate-nucleus astrocyte ablation 2025 (Glia),"region-selective astrocyte loss augmented body weight on chow and high-fat diet, reduced adipose-tissue norepinephrine, and chemogenetic sympathetic stimulation reversed the weight gain",yes - ANIMAL + PARTIAL (protective direction)
-40541637,MOUSE chow/HFD male and female 2025 (Physiol Behav),"GFAP labelling was sparse in chow-fed brains and HFD increased it only in males; S100B labelled more cells in every region and was unchanged by diet or sex, making it the more reliable marker",yes - EVIDENCE + PARTIAL + MEASUREMENT_ABSENT (GFAP marker limit)
-39251668,RAT hippocampal astrocytes 2024 (Sci Rep),"neuronal extracellular-vesicle cargo reduced Fbp2 mRNA, promoted Fbp2 degradation and shifted oligomeric state, accompanied by increased glucose uptake and lactate release in astrocytes",yes - EVIDENCE + PARTIAL + hippocampus bridge

@@ -1,4 +1,0 @@
-pmid,species,finding,attached
-39958650,HUMAN ABCD children with resting-state connectivity and cardiometabolic mediation 2025 (Journal of Cellular Neuroscience),a connectivity factor tracked socioeconomic status and partially mediated effects on BMI and blood pressure,yes - EVIDENCE + MEASUREMENT_ABSENT
-41685355,HUMAN 82 T2DM and 79 controls with static and dynamic network connectivity 2026 (Frontiers in Neuroscience),basal forebrain to default-mode connectivity fell and tracked disease duration and cognition,yes - EVIDENCE + MEASUREMENT_ABSENT
-43004566,HUMAN 117 anorexia nervosa and 117 controls before and after weight restoration with resting connectivity and leptin 2026 (Journal of Child Psychology and Psychiatry),elevated cingulo-occipito-cerebellar connectivity fell after weight restoration and changes correlated negatively with leptin,yes - EVIDENCE + PARTIAL + MEASUREMENT_ABSENT + counter-direction + leptin bridge

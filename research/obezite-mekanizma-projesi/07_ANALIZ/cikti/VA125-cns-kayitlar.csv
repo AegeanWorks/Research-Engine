@@ -1,9 +1,0 @@
-pmid,edges,detail
-42519336,2,mek:mikroglia:EVIDENCE_LINK;mek:GLUT5:EVIDENCE_LINK
-41843684,2,mek:mikroglia:ANIMAL_MECHANISM;mek:GLUT5:ANIMAL_MECHANISM
-40089786,2,mek:mikroglia:REVIEW_LINK;mek:hipokampus:REVIEW_LINK
-42429375,3,mek:mikroglia:EVIDENCE_LINK;mek:hipokampus:EVIDENCE_LINK;mek:fruktoz:EVIDENCE_LINK
-42658300,2,mek:astrosit:ANIMAL_MECHANISM;mek:fruktoz:ANIMAL_MECHANISM
-42589311,2,mek:hipokampus:ANIMAL_MECHANISM;mek:astrosit:ANIMAL_MECHANISM
-40297675,2,mek:istah_davranis:REVIEW_LINK;mek:fruktoz:REVIEW_LINK
-43043510,2,mek:hipokampus:REVIEW_LINK;mek:endojen_fruktoz_yolu:REVIEW_LINK
