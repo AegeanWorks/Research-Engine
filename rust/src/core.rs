@@ -190,6 +190,152 @@ pub fn add_source(
     get_source(conn, &id)
 }
 
+fn source_import_key(title: &str, year: Option<i64>, doi: &str) -> String {
+    let doi = doi.trim().to_lowercase();
+    if !doi.is_empty() {
+        return format!("doi:{doi}");
+    }
+    let normalized: String = title
+        .to_lowercase()
+        .chars()
+        .map(|c| if c.is_alphanumeric() { c } else { ' ' })
+        .collect();
+    let collapsed = normalized.split_whitespace().collect::<Vec<_>>().join(" ");
+    format!("title:{collapsed}|{}", year.unwrap_or(0))
+}
+
+/// Batch-import sources from JSONL-shaped records in one process (ADR-128).
+///
+/// Each record is an object with title (required), authors, year, doi, url
+/// and kind (default paper). A record whose DOI, or normalized title+year,
+/// is already registered in the program is reused, never duplicated. When a
+/// checkpoint path is given and `apply` is true, every completed record is
+/// appended (and synced) as {"key", "source_id", "status"} so a killed run
+/// resumes by skipping completed keys; failed records are not checkpointed
+/// and are retried on the next run. With `apply` false (dry run) nothing is
+/// written, to the database or the checkpoint.
+pub fn import_sources(
+    conn: &Connection,
+    research_ref: &str,
+    records: &[Value],
+    checkpoint: Option<&std::path::Path>,
+    apply: bool,
+) -> Result<Value> {
+    use std::collections::HashMap;
+    use std::io::Write as _;
+    let research = get_research(conn, research_ref)?;
+    let rid = text(&research, "id");
+    let mut by_doi: HashMap<String, String> = HashMap::new();
+    let mut by_title: HashMap<String, String> = HashMap::new();
+    for row in query_json(conn, "SELECT id, title, year, doi FROM source WHERE research_id=?1", params![rid])? {
+        let id = text(&row, "id");
+        let doi = text(&row, "doi");
+        if !doi.trim().is_empty() {
+            by_doi.insert(doi.trim().to_lowercase(), id.clone());
+        }
+        let year = row.get("year").and_then(Value::as_i64);
+        by_title.insert(source_import_key(&text(&row, "title"), year, ""), id);
+    }
+    // Keys completed by a PREVIOUS run (loaded from the checkpoint file).
+    // Keys completed during THIS run are not skips: a duplicate row later
+    // in the same file counts as reused, via the identity maps below.
+    let mut resumed: HashMap<String, String> = HashMap::new();
+    if let Some(path) = checkpoint {
+        if path.exists() {
+            let content = std::fs::read_to_string(path)?;
+            for line in content.lines() {
+                if line.trim().is_empty() {
+                    continue;
+                }
+                if let Ok(v) = serde_json::from_str::<Value>(line) {
+                    let key = text(&v, "key");
+                    let sid = text(&v, "source_id");
+                    if !key.is_empty() && !sid.is_empty() {
+                        resumed.insert(key, sid);
+                    }
+                }
+            }
+        }
+    }
+    let mut ckpt_file = match (checkpoint, apply) {
+        (Some(path), true) => Some(
+            std::fs::OpenOptions::new().create(true).append(true).open(path)?,
+        ),
+        _ => None,
+    };
+    let (mut added, mut reused, mut skipped) = (0i64, 0i64, 0i64);
+    let mut failures: Vec<Value> = Vec::new();
+    for (idx, record) in records.iter().enumerate() {
+        let title = text(record, "title");
+        let authors = text(record, "authors");
+        let doi = text(record, "doi");
+        let url = text(record, "url");
+        let kind_raw = text(record, "kind");
+        let kind = if kind_raw.trim().is_empty() { "paper" } else { kind_raw.trim() };
+        let year = record.get("year").and_then(Value::as_i64);
+        let key = source_import_key(&title, year, &doi);
+        if resumed.contains_key(&key) {
+            skipped += 1;
+            continue;
+        }
+        let existing = if !doi.trim().is_empty() {
+            by_doi.get(&doi.trim().to_lowercase()).cloned()
+        } else {
+            by_title.get(&key).cloned()
+        };
+        let (sid, status) = match existing {
+            Some(id) => {
+                reused += 1;
+                (id, "reused")
+            }
+            None => {
+                if !apply {
+                    if title.trim().is_empty() || (doi.trim().is_empty() && url.trim().is_empty() && year.is_none()) {
+                        failures.push(json!({"index": idx, "title": title, "error": "no identifier (dry-run validation)"}));
+                        continue;
+                    }
+                    added += 1;
+                    let placeholder = format!("dry:{idx}:{key}");
+                    if !doi.trim().is_empty() {
+                        by_doi.insert(doi.trim().to_lowercase(), placeholder.clone());
+                    }
+                    by_title.insert(source_import_key(&title, year, ""), placeholder);
+                    continue;
+                }
+                match add_source(conn, &rid, &title, year, &doi, &url, &authors, kind) {
+                    Ok(row) => {
+                        added += 1;
+                        (text(&row, "id"), "added")
+                    }
+                    Err(e) => {
+                        failures.push(json!({"index": idx, "title": title, "error": e.what}));
+                        continue;
+                    }
+                }
+            }
+        };
+        if !doi.trim().is_empty() {
+            by_doi.insert(doi.trim().to_lowercase(), sid.clone());
+        }
+        by_title.insert(source_import_key(&title, year, ""), sid.clone());
+        if let Some(f) = ckpt_file.as_mut() {
+            let line = json!({"key": key, "source_id": sid, "status": status});
+            writeln!(f, "{line}")?;
+            f.flush()?;
+            f.sync_data()?;
+        }
+    }
+    Ok(json!({
+        "research_id": rid,
+        "dry_run": !apply,
+        "total": records.len(),
+        "added": added,
+        "reused": reused,
+        "skipped_checkpoint": skipped,
+        "failed": failures,
+    }))
+}
+
 pub fn list_sources(conn: &Connection, research_ref: Option<&str>) -> Result<Vec<Value>> {
     if let Some(reference) = research_ref {
         let research = get_research(conn, reference)?;

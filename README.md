@@ -178,7 +178,7 @@ research-engine [--db PATH] [--json] init | demo | check | inventory | report | 
 research-engine [--db PATH] [--json] search QUERY [--research REF] [--kind KIND]...
 research-engine [--db PATH] research add LIST | show REF
 research-engine [--db PATH] question add | list | close | reopen
-research-engine [--db PATH] source add | list | show | status | screen | retract | prisma | duplicates
+research-engine [--db PATH] source add | import | list | show | status | screen | retract | prisma | duplicates
 research-engine [--db PATH] protocol add | list | amend
 research-engine [--db PATH] observation add | list | void | import-csv
 research-engine [--db PATH] claim add | list | show | revise | merge | link | link-question | verdict | history | context | invalidate
@@ -191,6 +191,9 @@ research-engine [--db PATH] ai sweep | extract | idea | propose-test | draft | a
 research-engine [--db PATH] experiment ...
 ```
 
+Batch-import sources from a JSONL file (one object per line: title, authors, year, doi, url, kind) with "source import REF --file sources.jsonl --checkpoint import.checkpoint.jsonl". The import runs in one process, reuses works already registered by DOI or normalized title instead of duplicating them, and appends every completed record to the checkpoint (synced per record) so a killed run resumes by skipping finished keys; "--dry-run" reports the plan without writing. Exit code is 1 when any record failed.
+
+Back up a database only with "db backup PATH" (SQLite VACUUM INTO, WAL-safe). Never copy research.db / -wal / -shm files by hand: a copy missing the WAL can open as a malformed database even though the live database is healthy.
 The unified `run` entry point carries the engine's important capabilities:
 
 ```text

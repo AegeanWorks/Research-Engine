@@ -104,6 +104,12 @@ pub enum SourceAction {
         #[arg(long, default_value = "")] authors: String,
         #[arg(long, default_value = "paper")] kind: String,
     },
+    Import {
+        research: String,
+        #[arg(long, required = true)] file: String,
+        #[arg(long)] checkpoint: Option<String>,
+        #[arg(long)] dry_run: bool,
+    },
     List { #[arg(long)] research: Option<String> },
     Show { reference: String },
     Prisma { #[arg(long)] research: Option<String> },
@@ -582,6 +588,13 @@ pub fn exit_code(cli: &Cli, output: &Output) -> i32 {
                 0
             } else { 1 }
         }
+        Commands::Source { action: SourceAction::Import { .. } } => {
+            if output.json.get("failed").and_then(Value::as_array).is_some_and(|failed| failed.is_empty()) {
+                0
+            } else {
+                1
+            }
+        }
         Commands::Test { action: TestAction::VerifyAll { .. } } => {
             if output.json.get("failed").and_then(Value::as_array).is_some_and(|failed| failed.is_empty()) {
                 0
@@ -960,7 +973,35 @@ fn run_source(conn: &Connection, action: &SourceAction) -> Result<Output> {
             let record = core::add_source(conn, research, title, *year, doi, url, authors, kind)?;
             emit_record(record.clone(), format!("{} {}", field(&record, "id"), field(&record, "title")))
         }
-        SourceAction::List { research } => {
+        SourceAction::Import { research, file, checkpoint, dry_run } => {
+            let raw = std::fs::read_to_string(file).map_err(|e| EngineError::new(
+                format!("cannot read import file {file}: {e}"),
+                "the batch input has to exist before any record is imported.",
+                "pass --file <path-to.jsonl> with one JSON object per line."))?;
+            let mut records: Vec<Value> = Vec::new();
+            for (i, line) in raw.lines().enumerate() {
+                if line.trim().is_empty() {
+                    continue;
+                }
+                let value: Value = serde_json::from_str(line).map_err(|e| EngineError::new(
+                    format!("import file line {} is not JSON: {e}", i + 1),
+                    "every non-empty line must be one JSON object.",
+                    "fix the line, or regenerate the file; nothing was imported from a malformed file."))?;
+                records.push(value);
+            }
+            let ckpt = checkpoint.as_deref().map(std::path::Path::new);
+            let result = core::import_sources(conn, research, &records, ckpt, !*dry_run)?;
+            let failed = result.get("failed").and_then(Value::as_array).map(|a| a.len()).unwrap_or(0);
+            let text = format!(
+                "import {}: {} added, {} reused, {} skipped via checkpoint, {} failed{}\n",
+                field(&result, "research_id"),
+                result.get("added").and_then(Value::as_i64).unwrap_or(0),
+                result.get("reused").and_then(Value::as_i64).unwrap_or(0),
+                result.get("skipped_checkpoint").and_then(Value::as_i64).unwrap_or(0),
+                failed,
+                if *dry_run { " (dry run)" } else { "" });
+            emit(result.clone(), text)
+        }        SourceAction::List { research } => {
             let rows = core::list_sources(conn, research.as_deref())?;
             let text = if rows.is_empty() { "no sources\n".to_string() } else {
                 rows.iter().map(|s| format!("{}  {:<4}  {:<20} {:<12} {}\n",
