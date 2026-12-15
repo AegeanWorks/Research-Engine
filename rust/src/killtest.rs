@@ -82,7 +82,9 @@ pub fn add_test(
         return Err(EngineError::new("timeout must be positive",
             "a test needs a bounded run time.", "pass --timeout 120."));
     }
-    let declared = provenance::resolve_inputs(inputs)?;
+    // Commands run in the current directory, so relative inputs resolve there too.
+    let base = std::env::current_dir()?;
+    let declared = provenance::declare_inputs(inputs, &base)?;
     let tx = conn.unchecked_transaction()?;
     let id = next_id(&tx, "t")?;
     tx.execute(

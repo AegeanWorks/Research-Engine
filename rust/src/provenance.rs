@@ -71,6 +71,53 @@ pub fn code_sha256() -> Result<(String, usize)> {
     Ok((digest_entries(&entries), count))
 }
 
+fn directory_error(raw: &str) -> EngineError {
+    EngineError::new(
+        format!("declared input is a directory: {raw}"),
+        "a directory has no stable content, so binding it would hash nothing.",
+        "declare each file the test reads with its own --input.",
+    )
+}
+
+/// Canonicalise `--input` declarations when a test is created.
+///
+/// A relative path is resolved against `base`, the directory the test command
+/// runs in, and stored as an absolute path, so the fingerprint hashes the same
+/// file the command reads. A declaration that does not name an existing file
+/// is refused: a missing file hashes to a constant, so a later edit to the
+/// file the command actually reads would never retire the evidence.
+pub fn declare_inputs(declarations: &[String], base: &Path) -> Result<Vec<String>> {
+    let mut names: Vec<String> = Vec::new();
+    for raw in declarations {
+        let raw = raw.trim();
+        if raw.is_empty() { continue; }
+        let joined = if Path::new(raw).is_absolute() { PathBuf::from(raw) } else { base.join(raw) };
+        let path = std::path::absolute(&joined).unwrap_or(joined);
+        if path.is_dir() {
+            return Err(directory_error(raw));
+        }
+        if !path.is_file() {
+            return Err(EngineError::new(
+                format!("declared input not found: {raw} (resolved to {})", path.display()),
+                "a missing input hashes to a constant, so the test would never notice the file it reads changing.",
+                "run `test add` from the directory the command runs in, or pass an absolute path; globs are not expanded.",
+            ));
+        }
+        names.push(display_name(&path));
+    }
+    names.sort();
+    names.dedup();
+    Ok(names)
+}
+
+fn display_name(path: &Path) -> String {
+    let name = path.to_string_lossy().into_owned();
+    if cfg!(windows) { name.replace('\\', "/") } else { name }
+}
+
+/// Resolve stored declarations for hashing. Absolute names are used as they
+/// are; relative names (tests recorded before `declare_inputs`) keep their
+/// original project-root resolution so existing run bindings stay valid.
 pub fn resolve_inputs(declarations: &[String]) -> Result<Vec<String>> {
     let root = project_root();
     let mut names: Vec<String> = Vec::new();
@@ -85,11 +132,7 @@ pub fn resolve_inputs(declarations: &[String]) -> Result<Vec<String>> {
         // Only literal file paths are expanded: glob expansion requires a glob
         // dependency, and a literal declaration is the common case.
         if path.is_dir() {
-            return Err(EngineError::new(
-                format!("declared input is a directory: {raw}"),
-                "a directory has no stable content, so binding it would hash nothing.",
-                "declare the files with a glob such as `--input data/*.csv`, or declare each file.",
-            ));
+            return Err(directory_error(raw));
         }
         let name = if path.exists() {
             path.strip_prefix(&root).map(|p| p.to_string_lossy().replace('\\', "/"))

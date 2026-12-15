@@ -114,11 +114,13 @@ expected exit, the timeout, the engine code or a
 declared input therefore retires the evidence instead of silently reusing it. Files a test reads
 without declaring them are outside the guarantee; that limit is stated in the README.
 
-Declarations are canonicalised by `provenance.resolve_inputs`: globs are expanded and sorted, names
-are de-duplicated, and a directory is refused. Hashing is injective — each entry contributes a
-length-prefixed name, a typed kind tag (`file` or `missing`) and length-prefixed content — so an
-absent declaration cannot collide with a file whose bytes happen to be the word `missing`, and a
-new file appearing under a declared glob changes the digest.
+Declarations are canonicalised by `provenance::declare_inputs` when the test is created: a relative
+path resolves against the directory the command runs in and is stored as an absolute path, names are
+sorted and de-duplicated, and a directory or a missing file is refused (globs are not expanded).
+Hashing is injective — each entry contributes a length-prefixed name, a typed kind tag (`file` or
+`missing`) and length-prefixed content — so a declared file deleted after registration changes the
+digest instead of colliding with a file whose bytes happen to be the word `missing`. Tests recorded
+before this rule keep their project-root-relative names, so their existing run bindings stay valid.
 
 The binding excludes `git_dirty`, the Python version and the platform: a durable result should not
 die because the worktree has an unrelated edit or the reviewer upgraded Python. Those fields are

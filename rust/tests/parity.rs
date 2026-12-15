@@ -232,6 +232,71 @@ fn provenance_hashes_the_rust_runtime() {
     assert!(block["code_sha256"].as_str().unwrap() == digest);
 }
 
+fn temp_dir(name: &str) -> PathBuf {
+    let n = COUNTER.fetch_add(1, Ordering::Relaxed);
+    let mut path = std::env::temp_dir();
+    path.push(format!("re-rust-{name}-{}-{n}", std::process::id()));
+    let _ = std::fs::remove_dir_all(&path);
+    std::fs::create_dir_all(&path).unwrap();
+    path
+}
+
+#[test]
+fn relative_inputs_resolve_against_the_command_directory() {
+    use research_engine::provenance;
+    let dir = temp_dir("inputs-relative");
+    std::fs::write(dir.join("data.csv"), "x\n1\n").unwrap();
+
+    let declared = provenance::declare_inputs(&["data.csv".to_string()], &dir).unwrap();
+    assert_eq!(declared.len(), 1);
+    assert!(std::path::Path::new(&declared[0]).is_absolute(), "stored as absolute: {}", declared[0]);
+    assert!(declared[0].ends_with("data.csv"));
+
+    let before = provenance::inputs_sha256(&declared).unwrap().0;
+    std::fs::write(dir.join("data.csv"), "x\n2\n").unwrap();
+    let after = provenance::inputs_sha256(&declared).unwrap().0;
+    assert_ne!(before, after, "editing the declared file must change the input digest");
+}
+
+#[test]
+fn missing_or_directory_inputs_are_refused() {
+    use research_engine::provenance;
+    let dir = temp_dir("inputs-missing");
+    let missing = provenance::declare_inputs(&["absent.csv".to_string()], &dir).unwrap_err();
+    assert!(missing.to_string().contains("declared input not found"), "{missing}");
+    let glob = provenance::declare_inputs(&["*.csv".to_string()], &dir).unwrap_err();
+    assert!(glob.to_string().contains("declared input not found"), "{glob}");
+    let directory = provenance::declare_inputs(&[".".to_string()], &dir).unwrap_err();
+    assert!(directory.to_string().contains("is a directory"), "{directory}");
+}
+
+#[test]
+fn editing_a_declared_input_retires_test_evidence() {
+    use research_engine::killtest;
+    let path = temp_db("inputs-binding");
+    let conn = open(path.to_str().unwrap()).unwrap();
+    initialize(&conn).unwrap();
+    let dir = temp_dir("inputs-binding");
+    let data = dir.join("data.csv");
+    std::fs::write(&data, "x\n1\n").unwrap();
+
+    let research = core::add_research(&conn, "Binding", "", None).unwrap();
+    let source = core::add_source(&conn, &field(&research, "id"), "Data", Some(2026), "", "", "", "paper").unwrap();
+    let claim = core::add_claim(&conn, &field(&research, "id"), "Mean is one", "empirical",
+        Some(&field(&source, "id")), "1", "data.csv", 0.5, "mean differs", "", &[]).unwrap();
+    let test = killtest::add_test(&conn, &field(&research, "id"), "mean", "python -c pass",
+        Some(&field(&claim, "id")), None, 0, 120, &[data.to_string_lossy().into_owned()], "").unwrap();
+
+    let before = killtest::binding(&test).unwrap();
+    std::fs::write(&data, "x\n2\n").unwrap();
+    let after = killtest::binding(&test).unwrap();
+    assert_ne!(before["inputs_sha256"], after["inputs_sha256"]);
+
+    let refused = killtest::add_test(&conn, &field(&research, "id"), "ghost", "python -c pass",
+        Some(&field(&claim, "id")), None, 0, 120, &[dir.join("ghost.csv").to_string_lossy().into_owned()], "");
+    assert!(refused.is_err(), "a test declaring a missing input must be refused");
+}
+
 #[test]
 fn screening_decision_rules() {
     let path = temp_db("screening_rules");
