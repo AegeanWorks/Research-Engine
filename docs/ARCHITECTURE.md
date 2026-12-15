@@ -114,8 +114,12 @@ expected exit, the timeout, the engine code or a
 declared input therefore retires the evidence instead of silently reusing it. Files a test reads
 without declaring them are outside the guarantee; that limit is stated in the README.
 
-Declarations are canonicalised by `provenance::declare_inputs` when the test is created: a relative
-path resolves against the directory the command runs in and is stored as an absolute path, names are
+A test records the directory it was registered from in `killtest.workdir`, and `test run`/`test
+verify` always execute its command there (refusing if the directory is gone), so the command reads
+the files the binding hashes no matter where the engine is invoked. Declarations are canonicalised
+by `provenance::declare_inputs` when the test is created: a relative path resolves against that
+directory and is stored as an absolute path; a path that is not valid UTF-8 is refused rather than
+stored lossily, names are
 sorted and de-duplicated, and a directory or a missing file is refused (globs are not expanded).
 Hashing is injective — each entry contributes a length-prefixed name, a typed kind tag (`file` or
 `missing`) and length-prefixed content — so a declared file deleted after registration changes the
@@ -213,7 +217,8 @@ Version 12 adds the `analysis_plan` and `amendment` tables; version 13 records o
 provenance classes; version 14 adds the lattice paper metadata columns on `source`, the N1
 experiment tables (`experiment_intervention`, `experiment_metric_definition`,
 `experiment_metric`, `experiment_event`), the `domain_pack` registry and the `migration_run`
-ledger. Each version step is separate, so
+ledger; version 15 adds `killtest.workdir`, empty for existing tests, which keep running in the
+caller's directory. Each version step is separate, so
 a version-1 database passes through the version-2 step and then the version-3 step. A version
 newer than the build is refused without modification, and the migration preserves existing rows,
 including legacy runs whose binding columns are empty.

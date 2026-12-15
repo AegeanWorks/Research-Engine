@@ -45,8 +45,9 @@ and per-domain surfaces were consolidated into cohesive subsystems behind `run`;
 5. **Kill tests are executable and bound.** A test binds a command, declared inputs and the
    engine code to a claim or hypothesis; `test verify` requires two agreeing runs. Each run
    records command, code and input hashes, git commit and runtime, so stale evidence is
-   detectable. Relative `--input` paths resolve against the directory the command runs in;
-   a missing file or a directory is refused, so declare each file.
+   detectable. A test records the directory it was registered from and its command always runs
+   there; relative `--input` paths resolve against it, and a missing file or a directory is
+   refused, so declare each file.
 6. **Verdicts are append-only and tied to evidence.** `claim verdict` records `previous -> new`,
    evidence, note, actor, time and — for `NUMERIC` — the authoritative run group it cites. A
    `NUMERIC` promotion is refused unless the claim has a test whose earliest non-replaceable
@@ -176,7 +177,7 @@ Warnings are research hygiene; errors block a trustworthy report.
 
 ## Data Model
 
-One SQLite file (default `research.db`), schema version 14. Tables: `research`, `source`,
+One SQLite file (default `research.db`), schema version 15. Tables: `research`, `source`,
 `question`, `claim`, `edge`, `hypothesis`, `killtest`, `test_run`, `test_attempt`, `verdict`,
 `invalidation`, `observation`, `protocol`, `ai_artifact`, `event`, `analysis_plan`,
 `amendment`, `experiment_intervention`, `experiment_metric_definition`, `experiment_metric`,
@@ -236,7 +237,7 @@ research-engine/
 `rust/` is the canonical implementation of every command: schema and migrations, integrity,
 provenance, verdicts, cascade, screening, analysis, statistics, AI artifacts, the lattice catalog
 and the four consolidated engine subsystems. The Python runtime and its tests were removed under
-ADR-064; the binary writes the same schema-14 graph and takes the same global `--db`/`--json`
+ADR-064; the binary writes the schema-15 graph and takes the same global `--db`/`--json`
 flags. Build with `cd rust && cargo build`, test with `cargo test`. See
 [rust/README.md](rust/README.md).
 

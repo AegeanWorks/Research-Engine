@@ -1,7 +1,7 @@
 //! SQLite connection, schema versioning and atomic transactions.
 //!
-//! The schema is a byte-for-byte port of `engine/database.py`'s v14 schema so a
-//! Rust-built database is readable by the Python engine and vice versa.
+//! The schema began as a byte-for-byte port of `engine/database.py`'s v14 schema;
+//! v15 adds `killtest.workdir`, the directory a test's command runs in.
 
 use std::path::Path;
 
@@ -52,7 +52,8 @@ CREATE TABLE IF NOT EXISTS killtest (
     claim_id TEXT REFERENCES claim(id), hypothesis_id TEXT REFERENCES hypothesis(id),
     name TEXT NOT NULL, command TEXT NOT NULL, expect_exit INTEGER NOT NULL DEFAULT 0,
     timeout_seconds INTEGER NOT NULL DEFAULT 120, created_at TEXT NOT NULL,
-    inputs_json TEXT NOT NULL DEFAULT '[]', control_command TEXT NOT NULL DEFAULT '');
+    inputs_json TEXT NOT NULL DEFAULT '[]', control_command TEXT NOT NULL DEFAULT '',
+    workdir TEXT NOT NULL DEFAULT '');
 CREATE TABLE IF NOT EXISTS test_run (
     id TEXT PRIMARY KEY, test_id TEXT NOT NULL REFERENCES killtest(id), run_group TEXT NOT NULL,
     run_tag TEXT NOT NULL, started_at TEXT NOT NULL, duration_ms INTEGER NOT NULL,
@@ -225,6 +226,7 @@ const MIGRATIONS: &[(i64, &[(&str, &str, &str)])] = &[
         ("source", "tags", "TEXT NOT NULL DEFAULT ''"),
         ("source", "study_type", "TEXT NOT NULL DEFAULT ''"),
     ]),
+    (14, &[("killtest", "workdir", "TEXT NOT NULL DEFAULT ''")]),
 ];
 
 pub fn utc_now() -> String {

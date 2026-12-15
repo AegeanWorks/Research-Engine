@@ -1,6 +1,6 @@
 //! Core contract tests for the Rust engine.
 //!
-//! Each test builds a fresh schema-14 graph and checks the invariants the Python
+//! Each test builds a fresh schema graph and checks the invariants the Python
 //! engine enforces: provenance rules, append-only verdicts, a verifiable event
 //! ledger and cross-implementation readability.
 
@@ -31,7 +31,7 @@ fn field(row: &serde_json::Value, key: &str) -> String {
 }
 
 #[test]
-fn init_writes_schema_14() {
+fn init_writes_current_schema() {
     let path = temp_db("schema");
     let conn = open(path.to_str().unwrap()).unwrap();
     assert!(initialize(&conn).unwrap().is_none());
@@ -40,7 +40,7 @@ fn init_writes_schema_14() {
     let tables: i64 = conn.query_row(
         "SELECT COUNT(*) FROM sqlite_master WHERE type='table' AND name NOT LIKE 'sqlite_%'",
         [], |r| r.get(0)).unwrap();
-    assert_eq!(tables, 25, "schema has {tables} tables, expected the 25 v14 tables");
+    assert_eq!(tables, 25, "schema has {tables} tables, expected 25");
 }
 
 #[test]
@@ -295,6 +295,69 @@ fn editing_a_declared_input_retires_test_evidence() {
     let refused = killtest::add_test(&conn, &field(&research, "id"), "ghost", "python -c pass",
         Some(&field(&claim, "id")), None, 0, 120, &[dir.join("ghost.csv").to_string_lossy().into_owned()], "");
     assert!(refused.is_err(), "a test declaring a missing input must be refused");
+}
+
+fn binding_fixture(name: &str) -> (rusqlite::Connection, String, String, PathBuf) {
+    let path = temp_db(name);
+    let conn = open(path.to_str().unwrap()).unwrap();
+    initialize(&conn).unwrap();
+    let dir = temp_dir(name);
+    std::fs::write(dir.join("data.csv"), "x\n1\n").unwrap();
+    let research = core::add_research(&conn, "Workdir", "", None).unwrap();
+    let source = core::add_source(&conn, &field(&research, "id"), "Data", Some(2026), "", "", "", "paper").unwrap();
+    let claim = core::add_claim(&conn, &field(&research, "id"), "Data has one row", "empirical",
+        Some(&field(&source, "id")), "1", "data.csv", 0.5, "row count differs", "", &[]).unwrap();
+    (conn, field(&research, "id"), field(&claim, "id"), dir)
+}
+
+#[test]
+fn test_command_runs_in_its_registration_directory() {
+    use research_engine::killtest;
+    let (conn, research, claim, dir) = binding_fixture("workdir-run");
+    let read = if cfg!(windows) { "type data.csv" } else { "cat data.csv" };
+    let test = killtest::add_test_from(&conn, &research, "reads", read, Some(&claim), None, 0, 30,
+        &["data.csv".to_string()], "", &dir).unwrap();
+    assert_eq!(std::path::Path::new(&field(&test, "workdir")), std::path::absolute(&dir).unwrap());
+
+    // The test process runs elsewhere (the crate directory), yet the command reads dir/data.csv.
+    assert_ne!(std::env::current_dir().unwrap(), dir);
+    let result = killtest::run_test(&conn, &field(&test, "id"), 2).unwrap();
+    assert_eq!(result["passed"], Value::Bool(true), "{result}");
+    let runs = killtest::list_runs(&conn, Some(&field(&test, "id")), 10).unwrap();
+    assert!(runs.iter().all(|r| field(r, "output_tail").contains("x")), "{runs:?}");
+}
+
+#[test]
+fn test_with_a_missing_working_directory_is_refused() {
+    use research_engine::killtest;
+    let (conn, research, claim, dir) = binding_fixture("workdir-missing");
+    let test = killtest::add_test_from(&conn, &research, "gone", "exit 0", Some(&claim), None, 0, 30,
+        &[], "", &dir).unwrap();
+    std::fs::remove_dir_all(&dir).unwrap();
+    let error = killtest::run_test(&conn, &field(&test, "id"), 2).unwrap_err();
+    assert!(error.to_string().contains("working directory no longer exists"), "{error}");
+}
+
+#[test]
+fn schema_14_database_migrates_killtest_workdir() {
+    let path = temp_db("migrate-15");
+    let conn = open(path.to_str().unwrap()).unwrap();
+    initialize(&conn).unwrap();
+    conn.execute_batch("ALTER TABLE killtest DROP COLUMN workdir; UPDATE schema_meta SET version = 14;").unwrap();
+    let migrated = initialize(&conn).unwrap();
+    assert_eq!(migrated.as_deref(), Some(format!("schema 14 -> {SCHEMA_VERSION}").as_str()));
+    let has_workdir: i64 = conn.query_row(
+        "SELECT COUNT(*) FROM pragma_table_info('killtest') WHERE name='workdir'", [], |r| r.get(0)).unwrap();
+    assert_eq!(has_workdir, 1);
+}
+
+#[cfg(unix)]
+#[test]
+fn non_utf8_paths_are_refused_not_rewritten() {
+    use std::os::unix::ffi::OsStrExt;
+    let path = std::path::Path::new(std::ffi::OsStr::from_bytes(b"/tmp/bad-\xff/data.csv"));
+    let error = research_engine::provenance::path_text(path).unwrap_err();
+    assert!(error.to_string().contains("not valid UTF-8"), "{error}");
 }
 
 #[test]

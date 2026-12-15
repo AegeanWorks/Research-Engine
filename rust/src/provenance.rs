@@ -103,16 +103,24 @@ pub fn declare_inputs(declarations: &[String], base: &Path) -> Result<Vec<String
                 "run `test add` from the directory the command runs in, or pass an absolute path; globs are not expanded.",
             ));
         }
-        names.push(display_name(&path));
+        names.push(path_text(&path)?);
     }
     names.sort();
     names.dedup();
     Ok(names)
 }
 
-fn display_name(path: &Path) -> String {
-    let name = path.to_string_lossy().into_owned();
-    if cfg!(windows) { name.replace('\\', "/") } else { name }
+/// The exact text of `path`, or an error when it is not valid UTF-8.
+///
+/// A lossy conversion would store a different path than the one validated,
+/// and that path would later hash as `missing`.
+pub fn path_text(path: &Path) -> Result<String> {
+    let name = path.to_str().ok_or_else(|| EngineError::new(
+        format!("path is not valid UTF-8: {}", path.display()),
+        "the engine stores paths as text; a lossy copy would name a different file.",
+        "rename the file or directory so its path is valid UTF-8.",
+    ))?;
+    Ok(if cfg!(windows) { name.replace('\\', "/") } else { name.to_string() })
 }
 
 /// Resolve stored declarations for hashing. Absolute names are used as they

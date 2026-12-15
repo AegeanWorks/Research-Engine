@@ -44,6 +44,26 @@ pub fn add_test(
     inputs: &[String],
     control: &str,
 ) -> Result<Value> {
+    let base = std::env::current_dir()?;
+    add_test_from(conn, research_ref, name, command, claim_ref, hypothesis_ref, expect_exit,
+        timeout, inputs, control, &base)
+}
+
+/// Register a test whose command runs in `base` and whose relative inputs resolve there.
+#[allow(clippy::too_many_arguments)]
+pub fn add_test_from(
+    conn: &Connection,
+    research_ref: &str,
+    name: &str,
+    command: &str,
+    claim_ref: Option<&str>,
+    hypothesis_ref: Option<&str>,
+    expect_exit: i64,
+    timeout: i64,
+    inputs: &[String],
+    control: &str,
+    base: &std::path::Path,
+) -> Result<Value> {
     let research = get_research(conn, research_ref)?;
     if name.trim().is_empty() || command.trim().is_empty() {
         return Err(EngineError::new("test needs a name and a command",
@@ -82,15 +102,17 @@ pub fn add_test(
         return Err(EngineError::new("timeout must be positive",
             "a test needs a bounded run time.", "pass --timeout 120."));
     }
-    // Commands run in the current directory, so relative inputs resolve there too.
-    let base = std::env::current_dir()?;
+    // The command always runs in the directory the test was registered from,
+    // so relative inputs resolve there and the binding hashes what it reads.
+    let base = std::path::absolute(base)?;
+    let workdir = provenance::path_text(&base)?;
     let declared = provenance::declare_inputs(inputs, &base)?;
     let tx = conn.unchecked_transaction()?;
     let id = next_id(&tx, "t")?;
     tx.execute(
-        "INSERT INTO killtest(id, research_id, claim_id, hypothesis_id, name, command, expect_exit, timeout_seconds, created_at, inputs_json, control_command) VALUES (?1,?2,?3,?4,?5,?6,?7,?8,?9,?10,?11)",
+        "INSERT INTO killtest(id, research_id, claim_id, hypothesis_id, name, command, expect_exit, timeout_seconds, created_at, inputs_json, control_command, workdir) VALUES (?1,?2,?3,?4,?5,?6,?7,?8,?9,?10,?11,?12)",
         params![id, field(&research, "id"), claim_id, hypothesis_id, name.trim(), command.trim(),
-            expect_exit, timeout, utc_now(), serde_json::to_string(&declared)?, control.trim()],
+            expect_exit, timeout, utc_now(), serde_json::to_string(&declared)?, control.trim(), workdir],
     )?;
     tx.commit()?;
     get_test(conn, &id)
@@ -126,10 +148,10 @@ struct RunOutcome {
 /// Capture one bounded command's stdout, used to resolve the local interpreter
 /// for the fixed AI test templates without an untimed subprocess.
 pub fn capture(command: &str, timeout_seconds: i64) -> Result<String> {
-    Ok(run_once(command, timeout_seconds).stdout.trim().to_string())
+    Ok(run_once(command, timeout_seconds, None).stdout.trim().to_string())
 }
 
-fn run_once(command: &str, timeout_seconds: i64) -> RunOutcome {
+fn run_once(command: &str, timeout_seconds: i64, workdir: Option<&std::path::Path>) -> RunOutcome {
     use std::process::Stdio;
     use std::time::{Duration, Instant};
 
@@ -137,13 +159,17 @@ fn run_once(command: &str, timeout_seconds: i64) -> RunOutcome {
     let child = {
         #[cfg(windows)]
         {
-            std::process::Command::new("cmd").args(["/C", command])
-                .stdout(Stdio::piped()).stderr(Stdio::piped()).spawn()
+            let mut process = std::process::Command::new("cmd");
+            process.args(["/C", command]);
+            if let Some(dir) = workdir { process.current_dir(dir); }
+            process.stdout(Stdio::piped()).stderr(Stdio::piped()).spawn()
         }
         #[cfg(not(windows))]
         {
-            std::process::Command::new("sh").args(["-c", command])
-                .stdout(Stdio::piped()).stderr(Stdio::piped()).spawn()
+            let mut process = std::process::Command::new("sh");
+            process.args(["-c", command]);
+            if let Some(dir) = workdir { process.current_dir(dir); }
+            process.stdout(Stdio::piped()).stderr(Stdio::piped()).spawn()
         }
     };
     let mut child = match child {
@@ -212,9 +238,11 @@ fn execute(
     let expect_exit = test.get("expect_exit").and_then(Value::as_i64).unwrap_or(0);
     let timeout = test.get("timeout_seconds").and_then(Value::as_i64).unwrap_or(120);
     let tx = conn.unchecked_transaction()?;
+    let workdir = field(test, "workdir");
+    let workdir = (!workdir.is_empty()).then(|| std::path::PathBuf::from(workdir));
     let mut results = Vec::new();
     for index in 0..runs {
-        let outcome = run_once(command, timeout);
+        let outcome = run_once(command, timeout, workdir.as_deref());
         let passed = !outcome.timed_out && outcome.exit_code == expect_exit;
         let stdout_hash = sha256_text(&outcome.stdout);
         let stderr_hash = sha256_text(&outcome.stderr);
@@ -259,6 +287,14 @@ pub fn run_test(conn: &Connection, reference: &str, runs: i64) -> Result<Value> 
         return Err(EngineError::new(format!("unsupported run count: {runs}"),
             "the engine records between one and five runs per invocation.",
             "pass --runs 2 for the independent verification standard."));
+    }
+    let workdir = field(&test, "workdir");
+    if !workdir.is_empty() && !std::path::Path::new(&workdir).is_dir() {
+        return Err(EngineError::new(
+            format!("test {} working directory no longer exists: {workdir}", field(&test, "id")),
+            "the command must run where it was registered, or its relative paths would read different files.",
+            "restore the directory, or register a new test from the directory the command should run in.",
+        ));
     }
     let current = binding(&test)?;
     let group = next_id(conn, "g")?;

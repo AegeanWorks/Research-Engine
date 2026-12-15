@@ -576,8 +576,8 @@ pub fn run(cli: &Cli) -> Result<Output> {
         },
         Commands::Init => {
             let report = initialize(&conn)?;
-            let value = json!({"ok": true, "schema_version": 14, "migration": report});
-            emit(value, format!("initialized schema 14 at {}\n", cli.db))
+            let value = json!({"ok": true, "schema_version": crate::vocab::SCHEMA_VERSION, "migration": report});
+            emit(value, format!("initialized schema {} at {}\n", crate::vocab::SCHEMA_VERSION, cli.db))
         }
         Commands::Demo => {
             initialize(&conn)?;

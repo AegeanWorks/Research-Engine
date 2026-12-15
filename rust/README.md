@@ -2,7 +2,7 @@
 
 This crate is the complete Research Engine. The Python runtime and its parity scripts were
 removed under ADR-064; every command and capability is implemented here. The engine writes a
-schema-14 SQLite graph and exposes one CLI.
+schema-15 SQLite graph and exposes one CLI.
 
 ## Build and test
 
