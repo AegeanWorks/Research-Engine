@@ -1,5 +1,7 @@
 //! Executable kill tests: two agreeing runs, bound to code, inputs and command.
 
+use std::path::{Path, PathBuf};
+
 use rusqlite::{params, Connection};
 use serde_json::{json, Value};
 
@@ -82,13 +84,17 @@ pub fn add_test(
         return Err(EngineError::new("timeout must be positive",
             "a test needs a bounded run time.", "pass --timeout 120."));
     }
-    let declared = provenance::resolve_inputs(inputs)?;
+    // Anchor relative inputs and future runs to the registration directory so
+    // the fingerprint always hashes the exact file the command reads.
+    let base = std::env::current_dir()?;
+    let working_dir = provenance::display_path(&base)?;
+    let declared = provenance::declare_inputs(inputs, &base)?;
     let tx = conn.unchecked_transaction()?;
     let id = next_id(&tx, "t")?;
     tx.execute(
-        "INSERT INTO killtest(id, research_id, claim_id, hypothesis_id, name, command, expect_exit, timeout_seconds, created_at, inputs_json, control_command) VALUES (?1,?2,?3,?4,?5,?6,?7,?8,?9,?10,?11)",
+        "INSERT INTO killtest(id, research_id, claim_id, hypothesis_id, name, command, expect_exit, timeout_seconds, created_at, inputs_json, control_command, working_dir) VALUES (?1,?2,?3,?4,?5,?6,?7,?8,?9,?10,?11,?12)",
         params![id, field(&research, "id"), claim_id, hypothesis_id, name.trim(), command.trim(),
-            expect_exit, timeout, utc_now(), serde_json::to_string(&declared)?, control.trim()],
+            expect_exit, timeout, utc_now(), serde_json::to_string(&declared)?, control.trim(), working_dir],
     )?;
     tx.commit()?;
     get_test(conn, &id)
@@ -147,7 +153,9 @@ pub fn amend_test(
         changes.push("negative control declared");
     }
     if let Some(inputs) = inputs {
-        let declared = provenance::resolve_inputs(inputs)?;
+        let wd = field(&test, "working_dir");
+        let base = if wd.is_empty() { std::env::current_dir()? } else { PathBuf::from(&wd) };
+        let declared = provenance::declare_inputs(inputs, &base)?;
         tx.execute("UPDATE killtest SET inputs_json = ?1 WHERE id = ?2",
             params![serde_json::to_string(&declared)?, id])?;
         changes.push("input binding replaced");
@@ -213,25 +221,31 @@ struct RunOutcome {
 /// Capture one bounded command's stdout, used to resolve the local interpreter
 /// for the fixed AI test templates without an untimed subprocess.
 pub fn capture(command: &str, timeout_seconds: i64) -> Result<String> {
-    Ok(run_once(command, timeout_seconds).stdout.trim().to_string())
+    Ok(run_once(command, timeout_seconds, None).stdout.trim().to_string())
 }
 
-fn run_once(command: &str, timeout_seconds: i64) -> RunOutcome {
+fn run_once(command: &str, timeout_seconds: i64, working_dir: Option<&Path>) -> RunOutcome {
     use std::process::Stdio;
     use std::time::{Duration, Instant};
 
     let started = Instant::now();
     let child = {
         #[cfg(windows)]
-        {
-            std::process::Command::new("cmd").args(["/C", command])
-                .stdout(Stdio::piped()).stderr(Stdio::piped()).spawn()
-        }
+        let mut cmd = {
+            let mut c = std::process::Command::new("cmd");
+            c.args(["/C", command]);
+            c
+        };
         #[cfg(not(windows))]
-        {
-            std::process::Command::new("sh").args(["-c", command])
-                .stdout(Stdio::piped()).stderr(Stdio::piped()).spawn()
+        let mut cmd = {
+            let mut c = std::process::Command::new("sh");
+            c.args(["-c", command]);
+            c
+        };
+        if let Some(dir) = working_dir {
+            cmd.current_dir(dir);
         }
+        cmd.stdout(Stdio::piped()).stderr(Stdio::piped()).spawn()
     };
     let child = match child {
         Ok(child) => child,
@@ -288,13 +302,14 @@ fn execute(
     current: &Value,
     commit: &str,
     dirty: bool,
+    working_dir: Option<&Path>,
 ) -> Result<Vec<Value>> {
     let expect_exit = test.get("expect_exit").and_then(Value::as_i64).unwrap_or(0);
     let timeout = test.get("timeout_seconds").and_then(Value::as_i64).unwrap_or(120);
     let tx = conn.unchecked_transaction()?;
     let mut results = Vec::new();
     for index in 0..runs {
-        let outcome = run_once(command, timeout);
+        let outcome = run_once(command, timeout, working_dir);
         let passed = !outcome.timed_out && outcome.exit_code == expect_exit;
         let stdout_hash = sha256_text(&outcome.stdout);
         let stderr_hash = sha256_text(&outcome.stderr);
@@ -341,14 +356,28 @@ pub fn run_test(conn: &Connection, reference: &str, runs: i64) -> Result<Value> 
             "pass --runs 2 for the independent verification standard."));
     }
     let current = binding(&test)?;
+    let wd = field(&test, "working_dir");
+    let working_dir = if wd.is_empty() {
+        None
+    } else {
+        let dir = PathBuf::from(&wd);
+        if !dir.is_dir() {
+            return Err(EngineError::new(
+                format!("test working directory not found: {wd}"),
+                "this test was registered in that directory so relative commands and inputs resolve identically.",
+                "restore the directory, or register a new test from the current location.",
+            ));
+        }
+        Some(dir)
+    };
     let group = next_id(conn, "g")?;
     let (commit, dirty) = provenance::git_state();
     let results = execute(conn, &test, &field(&test, "command"), &group, runs,
-        "main", "run", &current, &commit, dirty)?;
+        "main", "run", &current, &commit, dirty, working_dir.as_deref())?;
     let mut control = Value::Null;
     let control_ok = if !field(&test, "control_command").is_empty() {
         let control_results = execute(conn, &test, &field(&test, "control_command"), &group, runs,
-            "control", "control", &current, &commit, dirty)?;
+            "control", "control", &current, &commit, dirty, working_dir.as_deref())?;
         let falsified = control_results.len() as i64 >= MIN_BINDING_RUNS
             && control_results.iter().all(|r| r.get("passed").and_then(Value::as_bool) == Some(false))
             && fingerprints_unique(&control_results);

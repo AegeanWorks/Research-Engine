@@ -4,7 +4,7 @@
 //! boundary, exactly as argparse choices refuse it in the Python implementation.
 
 pub const VERSION: &str = "0.2.0";
-pub const SCHEMA_VERSION: i64 = 14;
+pub const SCHEMA_VERSION: i64 = 15;
 
 pub const CLAIM_STATUSES: &[&str] = &[
     "UNVERIFIED", "PROVEN", "NUMERIC", "UNKNOWN", "FALSIFIED", "RETRACTED", "INVALIDATED",

@@ -123,11 +123,13 @@ fn test_amend_declares_control_and_binds_inputs() {
 
     let amended = killtest::amend_test(&conn, &tid,
         Some("python -c \"import sys; sys.exit(1)\""),
-        Some(&["rust/Cargo.toml".to_string()]), None, false, "agent").unwrap();
+        Some(&["Cargo.toml".to_string()]), None, false, "agent").unwrap();
     assert_eq!(field(&amended, "control_command"), "python -c \"import sys; sys.exit(1)\"");
     let inputs: Vec<String> = serde_json::from_str(
         amended.get("inputs_json").and_then(Value::as_str).unwrap_or("[]")).unwrap();
-    assert_eq!(inputs, vec!["rust/Cargo.toml".to_string()]);
+    assert_eq!(inputs.len(), 1);
+    assert!(std::path::Path::new(&inputs[0]).is_absolute(), "stored as absolute: {}", inputs[0]);
+    assert!(inputs[0].ends_with("/Cargo.toml"), "unexpected input path: {}", inputs[0]);
     assert!(killtest::amend_test(&conn, &tid, None, None, None, false, "agent").is_err());
     assert!(killtest::amend_test(&conn, &tid, Some("  "), None, None, false, "agent").is_err());
 
@@ -3061,4 +3063,134 @@ fn integrity_reports_an_absence_claim_whose_question_gained_evidence() {
     assert!(!integrity::check(&conn).unwrap().iter()
             .any(|finding| field(finding, "code") == "GAP-006" && field(finding, "subject") == uid),
         "a source on a different question must not make an absence claim stale");
+}
+
+fn temp_dir(name: &str) -> PathBuf {
+    let n = COUNTER.fetch_add(1, Ordering::Relaxed);
+    let mut path = std::env::temp_dir();
+    path.push(format!("re-rust-{name}-{}-{n}", std::process::id()));
+    let _ = std::fs::remove_dir_all(&path);
+    std::fs::create_dir_all(&path).unwrap();
+    path
+}
+
+#[test]
+fn relative_inputs_resolve_against_the_command_directory() {
+    use research_engine::provenance;
+    let dir = temp_dir("inputs-relative");
+    std::fs::write(dir.join("data.csv"), "x\n1\n").unwrap();
+
+    let declared = provenance::declare_inputs(&["data.csv".to_string()], &dir).unwrap();
+    assert_eq!(declared.len(), 1);
+    assert!(std::path::Path::new(&declared[0]).is_absolute(), "stored as absolute: {}", declared[0]);
+    assert!(declared[0].ends_with("data.csv"));
+
+    let before = provenance::inputs_sha256(&declared).unwrap().0;
+    std::fs::write(dir.join("data.csv"), "x\n2\n").unwrap();
+    let after = provenance::inputs_sha256(&declared).unwrap().0;
+    assert_ne!(before, after, "editing the declared file must change the input digest");
+    let _ = std::fs::remove_dir_all(&dir);
+}
+
+#[test]
+fn missing_or_directory_inputs_are_refused() {
+    use research_engine::provenance;
+    let dir = temp_dir("inputs-missing");
+    let missing = provenance::declare_inputs(&["absent.csv".to_string()], &dir).unwrap_err();
+    assert!(missing.to_string().contains("declared input not found"), "{missing}");
+    let glob = provenance::declare_inputs(&["*.csv".to_string()], &dir).unwrap_err();
+    assert!(glob.to_string().contains("declared input not found"), "{glob}");
+    let directory = provenance::declare_inputs(&[".".to_string()], &dir).unwrap_err();
+    assert!(directory.to_string().contains("is a directory"), "{directory}");
+    let _ = std::fs::remove_dir_all(&dir);
+}
+
+#[test]
+fn editing_or_replacing_declared_input_retires_evidence_without_aborting_check() {
+    let path = temp_db("inputs-binding");
+    let conn = open(path.to_str().unwrap()).unwrap();
+    initialize(&conn).unwrap();
+    let dir = temp_dir("inputs-binding");
+    let data = dir.join("data.csv");
+    std::fs::write(&data, "x\n1\n").unwrap();
+
+    let research = core::add_research(&conn, "Binding", "", None).unwrap();
+    let rid = field(&research, "id");
+    let source = core::add_source(&conn, &rid, "Data", Some(2026), "", "", "", "paper").unwrap();
+    let claim = core::add_claim(&conn, &rid, "Mean is one", "empirical",
+        Some(&field(&source, "id")), "1", "data.csv", 0.5, "mean differs", "", &[]).unwrap();
+    let cid = field(&claim, "id");
+    let test = killtest::add_test(&conn, &rid, "mean", "python -c pass",
+        Some(&cid), None, 0, 120, &[data.to_string_lossy().into_owned()], "").unwrap();
+
+    let before = killtest::binding(&test).unwrap();
+    std::fs::write(&data, "x\n2\n").unwrap();
+    let after = killtest::binding(&test).unwrap();
+    assert_ne!(before["inputs_sha256"], after["inputs_sha256"]);
+
+    let refused = killtest::add_test(&conn, &rid, "ghost", "python -c pass",
+        Some(&cid), None, 0, 120, &[dir.join("ghost.csv").to_string_lossy().into_owned()], "");
+    assert!(refused.is_err(), "a test declaring a missing input must be refused");
+
+    // Replacing the declared file with a directory must retire evidence cleanly
+    // instead of causing `integrity::check` to return an error.
+    std::fs::remove_file(&data).unwrap();
+    std::fs::create_dir(&data).unwrap();
+    let replaced = killtest::binding(&test).unwrap();
+    assert_ne!(after["inputs_sha256"], replaced["inputs_sha256"]);
+    assert!(integrity::check(&conn).is_ok(), "check must report findings rather than aborting");
+    let _ = std::fs::remove_dir_all(&dir);
+}
+
+#[test]
+fn run_test_executes_in_stored_working_directory() {
+    let path = temp_db("working-dir-exec");
+    let conn = open(path.to_str().unwrap()).unwrap();
+    initialize(&conn).unwrap();
+    let dir = temp_dir("working-dir-exec");
+    let marker = dir.join("marker.txt");
+    std::fs::write(&marker, "hello-from-reg-dir").unwrap();
+    let script = dir.join("check.py");
+    std::fs::write(&script, "import pathlib, sys\nsys.exit(0 if pathlib.Path('marker.txt').read_text() == 'hello-from-reg-dir' else 1)\n").unwrap();
+
+    let research = core::add_research(&conn, "WorkingDir", "", None).unwrap();
+    let rid = field(&research, "id");
+    let claim = core::add_claim(&conn, &rid, "Reads marker", "derived",
+        None, "", "", 0.5, "marker missing", "basis", &[]).unwrap();
+    let cid = field(&claim, "id");
+    let test = killtest::add_test(&conn, &rid, "check-marker", "python check.py",
+        Some(&cid), None, 0, 60, &[marker.to_string_lossy().into_owned()], "").unwrap();
+    let tid = field(&test, "id");
+    // Simulate a test registered in `dir` even when invoked from another cwd.
+    let dir_str = research_engine::provenance::display_path(&dir).unwrap();
+    conn.execute("UPDATE killtest SET working_dir = ?1 WHERE id = ?2", params![dir_str, tid]).unwrap();
+
+    let out = killtest::run_test(&conn, &tid, 2).unwrap();
+    assert_eq!(out["verification_complete"].as_bool(), Some(true), "test must execute inside its stored working_dir: {out}");
+    let _ = std::fs::remove_dir_all(&dir);
+}
+
+#[test]
+fn numeric_promotion_with_bound_killtest_and_empty_text_passes_evid_001() {
+    let path = temp_db("issue5-numeric-bound");
+    let conn = open(path.to_str().unwrap()).unwrap();
+    initialize(&conn).unwrap();
+    let research = core::add_research(&conn, "NumericBound", "", None).unwrap();
+    let rid = field(&research, "id");
+    let source = core::add_source(&conn, &rid, "Study", Some(2026), "10.1/num", "", "", "paper").unwrap();
+    let sid = field(&source, "id");
+    core::set_screening(&conn, &sid, "included", "").unwrap();
+    let claim = core::add_claim(&conn, &rid, "Value is 42", "empirical",
+        Some(&sid), "42", "Table 1", 0.9, "", "", &[]).unwrap();
+    let cid = field(&claim, "id");
+    let test = killtest::add_test(&conn, &rid, "check-42", "python -c \"print(42)\"",
+        Some(&cid), None, 0, 60, &[], "").unwrap();
+    let verified = killtest::run_test(&conn, &field(&test, "id"), 2).unwrap();
+    assert_eq!(verified["verification_complete"].as_bool(), Some(true), "{verified}");
+    let group = field(&verified, "run_group");
+
+    core::set_verdict(&conn, &cid, "NUMERIC", "verified output", "", &group, "agent").unwrap();
+    let findings = integrity::check(&conn).unwrap();
+    assert!(!findings.iter().any(|f| field(f, "code") == "EVID-001" && field(f, "subject") == cid),
+        "bound killtest satisfies EVID-001 for NUMERIC claims: {findings:?}");
 }

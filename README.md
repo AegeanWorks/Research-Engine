@@ -56,7 +56,8 @@ and per-domain surfaces were consolidated into cohesive subsystems behind `run`;
 5. **Kill tests are executable and bound.** A test binds a command, declared inputs and the
    engine code to a claim or hypothesis; `test verify` requires two agreeing runs. Each run
    records command, code and input hashes, git commit and runtime, so stale evidence is
-   detectable; directories are refused, declare files or globs.
+   detectable. Relative `--input` paths resolve against the registration working directory,
+   where the command also executes; a missing file or a directory is refused, so declare each file.
 6. **Verdicts are append-only and tied to evidence.** `claim verdict` records `previous -> new`,
    evidence, note, actor, time and — for `NUMERIC` — the authoritative run group it cites. A
    `NUMERIC` promotion is refused unless the claim has a test whose earliest non-replaceable

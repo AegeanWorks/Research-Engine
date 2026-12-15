@@ -106,19 +106,24 @@ them.
 ## Evidence Binding
 
 Each run records four identities: `command_sha256` of the command string (folding in the
-negative control, the expected exit code and the timeout), `code_sha256` over
-`engine/**.py`, `inputs_sha256` over the test's declared `--input` paths, and the git commit plus
-runtime for diagnosis. `current_verified_groups` accepts only groups whose two runs agree and whose
-three binding hashes equal the values computed now. Editing the command, the control, the
-expected exit, the timeout, the engine code or a
-declared input therefore retires the evidence instead of silently reusing it. Files a test reads
-without declaring them are outside the guarantee; that limit is stated in the README.
+negative control, the expected exit code and the timeout), `code_sha256` embedded at compile time
+over `rust/src/**/*.rs`, `Cargo.toml` and `Cargo.lock` so the binding identifies the running
+binary rather than a source checkout on disk, `inputs_sha256` over the test's declared `--input`
+paths, and the git commit plus runtime for diagnosis. `current_verified_groups` accepts only groups
+whose two runs agree and whose three binding hashes equal the values computed now. Editing the
+command, the control, the expected exit, the timeout, the engine code or a declared input therefore
+retires the evidence instead of silently reusing it. Files a test reads without declaring them are
+outside the guarantee; that limit is stated in the README.
 
-Declarations are canonicalised by `provenance.resolve_inputs`: globs are expanded and sorted, names
-are de-duplicated, and a directory is refused. Hashing is injective — each entry contributes a
-length-prefixed name, a typed kind tag (`file` or `missing`) and length-prefixed content — so an
-absent declaration cannot collide with a file whose bytes happen to be the word `missing`, and a
-new file appearing under a declared glob changes the digest.
+Declarations are canonicalised by `provenance::declare_inputs` when the test is created or amended:
+a relative path resolves against the registration working directory (which is stored on the test so
+subsequent runs execute in that same directory) and is stored as an absolute UTF-8 path, names are
+sorted and de-duplicated, and a directory or a missing file is refused (globs are not expanded).
+Hashing is injective — each entry contributes a length-prefixed name, a typed kind tag (`file`,
+`dir` or `missing`) and length-prefixed content — so a declared file deleted or replaced by a
+directory after registration changes the digest cleanly instead of colliding with file bytes or
+aborting `check`. Tests recorded before this rule keep their project-root-relative names and empty
+`working_dir`, so their existing run bindings stay valid.
 
 The binding excludes `git_dirty`, the Python version and the platform: a durable result should not
 die because the worktree has an unrelated edit or the reviewer upgraded Python. Those fields are
