@@ -232,8 +232,12 @@ fn run_once(command: &str, timeout_seconds: i64, working_dir: Option<&Path>) -> 
     let child = {
         #[cfg(windows)]
         let mut cmd = {
+            // cmd.exe does not understand the backslash escaping std applies to
+            // quoted arguments, so pass the command line verbatim under /S /C
+            // with one outer quote pair that cmd strips before execution.
+            use std::os::windows::process::CommandExt;
             let mut c = std::process::Command::new("cmd");
-            c.args(["/C", command]);
+            c.raw_arg(format!("/S /C \"{command}\""));
             c
         };
         #[cfg(not(windows))]
@@ -320,8 +324,10 @@ fn execute(
             "role": role,
             "exit_code": outcome.exit_code,
             "passed": passed,
+            "duration_ms": outcome.duration_ms,
             "stdout_sha256": stdout_hash,
             "stderr_sha256": stderr_hash,
+            "output_tail": tail.clone(),
         });
         let id = next_id(&tx, "u")?;
         tx.execute(
@@ -423,6 +429,7 @@ pub fn run_test(conn: &Connection, reference: &str, runs: i64) -> Result<Value> 
     Ok(json!({
         "test": field(&test, "id"),
         "run_group": group,
+        "expected_exit": test.get("expect_exit").and_then(Value::as_i64).unwrap_or(0),
         "runs": results,
         "control": control,
         "binding": current,

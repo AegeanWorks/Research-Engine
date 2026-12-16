@@ -1,8 +1,8 @@
 //! Research Engine: provenance-backed claims, pre-registered hypotheses, executable kill tests.
 //!
 //! This crate is the Rust implementation of the host lifecycle. It reads and writes
-//! the same schema-14 SQLite graph as the Python engine, so migration is incremental
-//! and evidence is never discarded.
+//! the current schema SQLite graph, so migration is incremental and evidence is never
+//! discarded.
 
 pub mod ai;
 pub mod analysis;

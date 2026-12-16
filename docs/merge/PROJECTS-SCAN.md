@@ -178,3 +178,9 @@ still names every top-level and archived directory.
 | `forgebench` | out of scope - model-edit reasoning/coding benchmark, not a research primitive |
 | `reelwright` | out of scope - local-first video production engine, not a research primitive |
 | `thinking-core` | out of scope - weighted recursive thinking core runtime, not a research primitive |
+| `Buddy` | out of scope - Go autonomous software organism simulator, not a research primitive |
+| `ChannelDeck` | out of scope - Android TV IPTV player, not a research primitive |
+| `gguf-run` | out of scope - GGUF model runner tooling, not a research primitive |
+| `llamacpp` | out of scope - upstream llama.cpp inference checkout, not a research primitive |
+| `tr-iptv` | out of scope - Turkish IPTV channel list, not a research primitive |
+| `reports` | out of scope - workspace report output directory, not a project |

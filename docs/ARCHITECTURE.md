@@ -156,11 +156,13 @@ observations, tests, edges and prerequisites; only the head is live.
 
 ## Discovery, Deduplication and Calibration
 
-Three read models share one rule: propose, never mutate. `engine/search.py` scans the rows in
+Three read models share one rule: propose, never mutate. `rust/src/search.rs` scans the rows in
 identifier order and ranks an exact phrase before scattered terms; it keeps no index and therefore
-cannot disagree with the database. `engine/duplicates.py` normalizes DOI resolver prefixes and
-title accents before grouping sources, and `DUP-002` is a warning rather than an automatic merge.
-`engine/calibration.py` scores the confidence already recorded on a hypothesis against its recorded
+cannot disagree with the database. Source rows are searched across title, abstract, authors, venue,
+tags, study type, DOI, URL, arXiv id and kind, with title as the primary field.
+`rust/src/runtime_sources.rs` normalizes DOI resolver prefixes and title accents before grouping
+sources, and `DUP-002` is a warning rather than an automatic merge.
+`rust/src/calibration.rs` scores the confidence already recorded on a hypothesis against its recorded
 outcome; `analysis calibration` appends one `hypothesis.calibration` event, and `report` includes
 the scorecard when a resolved hypothesis exists.
 
@@ -282,20 +284,23 @@ evidence. `EVID-008` warns when an evidence-bearing test has no control; `EVID-0
 a declared control never failed.
 
 `source.screening` moves a source through `identified`, `screened_in`, `screened_out`, `included`
-and `excluded`, with a reason drawn from a closed taxonomy and defaulted to `other` when an
-out-status omits it. `prisma_flow` aggregates counts, reasons and the included fraction, and the
-report renders it as a table. A live claim citing an excluded source yields `SCREEN-001` (warning);
-retraction remains the hard error.
+and `excluded`. Terminal exclusions (`screened_out`, `excluded`) take a reason from a closed
+taxonomy, defaulted to `other` when omitted; other states keep a free-text inclusion rationale.
+`prisma_flow` returns the current-state buckets, a cumulative `funnel` (`identified` = every
+registered source, `screened`, `excluded`, `included`), exclusion reasons and the included fraction;
+the report prints the funnel line before the bucket table. A live claim citing an excluded source
+yields `SCREEN-001` (warning); retraction remains the hard error.
 
 ## Event Log
 
 `event` is append-only: `id`, `at`, `research_id`, `kind`, `subject`, `detail`, `actor`, `seq`,
-`root_id` and `parent_id`. It records the actions verdicts do not: `source.status`,
-`source.screening`, `claim.merge`, `claim.revise`, `report.write` and `db.migrate`. Writers append
-inside their own transaction, so an event never exists for an action that rolled back. A parent
-must already exist in the same program; the child inherits the parent's root and gets the next
-per-program sequence. `events` reads newest first, `events --tree` renders a root and its
-descendants breadth-first, and `events --path` renders one root-to-event chain.
+`root_id`, `parent_id`, `prev_hash` and `event_hash`. It records the actions verdicts do not:
+`source.status`, `source.screening`, `claim.merge`, `claim.revise`, `report.write` and
+`db.migrate`. Writers append inside their own transaction (or open an immediate transaction when
+they have none), so an event never exists for an action that rolled back and concurrent writers
+cannot fork the chain. Each event chains to its predecessor by `prev_hash`, inherits the chain
+root and gets the next global sequence. `events` reads newest first, and `events --verify`
+recomputes every row's hash, flags missing or mismatched hashes and checks continuity.
 
 ## Observations and Statistics
 
@@ -316,13 +321,13 @@ measurement is voided so the record keeps its history. `analysis stats` compares
 | Quantity | Method | Notes |
 |---|---|---|
 | location/spread | sample mean, sample SD | – |
-| effect size | Cohen's d, pooled SD | 0 when the pooled SD is 0 |
-| parametric | Welch t, Satterthwaite df | zero-variance groups handled explicitly |
+| effect size | Cohen's d, pooled SD | null when a group has < 2 values or pooled SD is 0 |
+| parametric | Welch t, Satterthwaite df | null when a group has < 2 values or zero variance |
 | p-value | regularized incomplete beta | matches reference values to 1e-10 |
 | rank test | Mann-Whitney U | exact DP for untied n1·n2 ≤ 400, tie-corrected normal otherwise |
-| interval | percentile bootstrap, seeded | the seed and resample count are recorded |
-| trend | least squares, t-based p | needs ≥ 3 points |
-| correlation | Pearson r, stdlib-only | paired by recording order, needs ≥ 3 pairs, 0 on degenerate variance |
+| interval | percentile bootstrap, seeded | null for an empty group or zero resamples; seed and count recorded |
+| trend | least squares, t-based p | null with fewer than 3 points or zero variance |
+| correlation | Pearson r, stdlib-only | paired by recording order, null with fewer than 3 pairs or zero variance |
 
 `compare_groups` returns the numbers, `tests_agree`, `significant`, and warnings: fewer than three
 observations, degenerate zero variance, the asymptotic rank method, and parametric/rank

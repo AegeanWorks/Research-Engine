@@ -66,7 +66,9 @@ and per-domain surfaces were consolidated into cohesive subsystems behind `run`;
    `INVALIDATED`, preserving the reason in the invalidation record. `--preview-digest` binds
    the action to a `cascade preview`.
 8. **Reports are generated and verifiable.** `report` and `scorecard` compute consensus,
-   contradictions, gaps and audit findings. A contradiction pair is listed only for live claims
+   contradictions, gaps and audit findings. Consensus counts only explicit `supports` and
+   `contradicts` stances: `answers` states a conclusion and carries no polarity, so a null answer
+   is not scored as positive support. A contradiction pair is listed only for live claims
    whose assertions share a topic (at least two content words), so a support claim is not paired
    with every unrelated contradicting claim in its question. Pairs are ordered by how many content
    words they share and the inline list stops at eight, naming how many weaker pairs remain for
@@ -80,7 +82,11 @@ and per-domain surfaces were consolidated into cohesive subsystems behind `run`;
    `active` is labelled in the same row (`included; status: retracted`), so an expression of
    concern or a retraction is visible beside the citation. Each question row then names the
    source behind an empirical quote (`s_000010 quote at Results`), so a claim can be traced to the
-   bibliography in the same document. The kill-test table marks a latest run `stale` when its
+   bibliography in the same document. The `## Source screening` section prints a cumulative
+   PRISMA flow (`identified`, `screened`, `excluded`, `included`) before the current-state bucket
+   table, so `identified` stays the total registered corpus once sources move states. A resolved
+   hypothesis whose `--note` was left empty shows its latest verdict evidence on the outcome-note
+   line instead of a bare `-`. The kill-test table marks a latest run `stale` when its
    command, code or input fingerprint no longer matches the test's current binding, so a PASS is
    never shown for evidence that a code change has invalidated. `report --out` writes a manifest
    with content and record digests;
@@ -128,26 +134,35 @@ and per-domain surfaces were consolidated into cohesive subsystems behind `run`;
     rebuild is distinguishable from changed evidence without reading the run history.
     When a shared input changes and invalidates many bindings at once, `test verify-all
     [--research REF] [--stale]` re-verifies every affected test in one pass, reports each
-    failure and exits `1` unless every attempted test completes.
-14. **Sources are screened.** `source screen` moves a source through the lifecycle with a
-    closed-taxonomy reason; `source prisma` shows the flow, and citing an excluded source
-    warns (`SCREEN-001`).
+    failure and exits `1` unless every attempted test completes. `test verify --json` returns
+    `expected_exit` and each run's `exit_code`, `duration_ms`, bounded `output_tail` and hashes,
+    so a failing command is diagnosable without opening the database.
+14. **Sources are screened.** `source screen` moves a source through the lifecycle;
+    `excluded` and `screened_out` require a reason from the closed exclusion taxonomy, while
+    other states keep an optional free-text inclusion rationale. `source prisma` returns the
+    current-state buckets, a cumulative `funnel` (`identified`, `screened`, `excluded`, `included`),
+    exclusion reasons and the included fraction, and citing an excluded source warns (`SCREEN-001`).
 15. **Measurements are recorded, not retyped.** `observation add` stores each value in a named
    group with instrument, rater, protocol and unit. Incomparable groups need
    `--allow-incomparable`; `--provenance-class self_reported` quarantines a system number.
    `observation void` retires one with a reason (`OBS-001`..`OBS-004` warn). A statistic that
-   cannot be estimated is `null`, never a sentinel zero: `analysis stats` reports `cohens_d` and
-   `sd` as `null` with a warning when a group has fewer than two values or no pooled spread, so
-   an unmeasurable effect cannot read as "no effect".
+   cannot be estimated is `null`, never a sentinel zero: `analysis stats` reports `cohens_d`,
+   `sd`, Welch, bootstrap and regression results as `null` with a warning when a group has fewer
+   than two values, no pooled spread, too few pairs or zero variance, so an unmeasurable result
+   cannot read as "no effect" or "no difference".
 16. **Material state changes are logged.** Revisions, merges, hypothesis amendments, question
     close/reopen, test amendments, analysis plans, report writes and migrations append to a
-    hash-chained log with an actor and timestamp; `events --verify` checks continuity,
-    `events --tree`/`--path` render causality. Registration and screening carry their own
-    timestamps in their rows, and verdicts and runs are append-only tables.
+    hash-chained log with an actor and timestamp; `events --verify` checks continuity and rejects
+    unhashed rows. Registration and screening carry their own timestamps in their rows, and
+    verdicts and runs are append-only tables.
 17. **Discovery is lexical and bounded.** `search` ranks records by exact phrase then matched
-    terms and packs text to `--budget`; `source duplicates` groups DOI/title matches and
-    `DUP-002` warns on a hard duplicate. `source add` refuses a DOI that is already registered
-    in the program, and a retracted duplicate row stops counting as a live duplicate.
+    terms and packs text to `--budget`; source hits cover title, abstract, venue, tags and the
+    identifiers. `source duplicates` groups normalized DOI/title matches and `DUP-002` warns on
+    a hard duplicate. `source add` refuses a DOI that is already registered in the program
+    (case and resolver prefix normalized) and fills missing metadata when a reused row is
+    imported with richer fields; a retracted duplicate row stops counting as a live duplicate.
+    `claim history` returns the revision chain oldest first; verdicts stay in the append-only
+    verdict history via `claim show` and the `verdict` table.
 18. **Confidence is scored, not just stored.** `analysis calibration` computes Brier, log loss,
     reliability bins, coverage and a baseline skill score from preregistered confidence and
     recorded outcomes; a small resolved set is labelled descriptive.
@@ -182,7 +197,7 @@ research-engine [--db PATH] question add | list | close | reopen
 research-engine [--db PATH] source add | import | list | show | status | screen | retract | prisma | duplicates
 research-engine [--db PATH] protocol add | list | amend
 research-engine [--db PATH] observation add | list | void | import-csv
-research-engine [--db PATH] claim add | list | show | revise | merge | link | link-question | verdict | history | context | invalidate
+research-engine [--db PATH] claim add | list | show | revise | merge | link | link-question | unlink-question | verdict | history | context | invalidate
 research-engine [--db PATH] hypothesis add | list | card | amend | outcome
 research-engine [--db PATH] test add | list | show | run | verify | verify-all | amend | runs | attempts
 research-engine [--db PATH] cascade preview
@@ -192,7 +207,7 @@ research-engine [--db PATH] ai sweep | extract | idea | propose-test | draft | a
 research-engine [--db PATH] experiment ...
 ```
 
-Batch-import sources from a JSONL file (one object per line: title, authors, year, doi, url, kind) with "source import REF --file sources.jsonl --checkpoint import.checkpoint.jsonl". The import runs in one process, reuses works already registered by DOI or normalized title instead of duplicating them, and appends every completed record to the checkpoint (synced per record) so a killed run resumes by skipping finished keys; "--dry-run" reports the plan without writing. Exit code is 1 when any record failed.
+Batch-import sources from a JSONL file (one object per line: title, authors, year, doi, url, kind; optional arxiv, venue, abstract, tags, study_type are stored) with "source import REF --file sources.jsonl --checkpoint import.checkpoint.jsonl". The import runs in one process, matches works by normalized DOI or normalized title (falling back to title when only one side carries a DOI or year) so the same paper from two providers is reused rather than duplicated, fills missing metadata on reused rows, and appends every completed record to the checkpoint (synced per record) so a killed run resumes by skipping finished keys; "--dry-run" reports the plan without writing and runs the same field validation as a real import. A malformed JSON line rejects the whole file before any write; records that fail validation are listed in the summary (text and JSON), leave valid records committed, and exit 1. `source add` accepts the same optional `--arxiv`, `--venue`, `--abstract`, `--tags` and `--study-type` flags.
 
 Back up a database only with "db backup PATH" (SQLite VACUUM INTO, WAL-safe). Never copy research.db / -wal / -shm files by hand: a copy missing the WAL can open as a malformed database even though the live database is healthy.
 The unified `run` entry point carries the engine's important capabilities:
@@ -299,6 +314,7 @@ Verdicts, runs, events, observations and amendments are append-only. See
 research-engine/
 ├── .aikit/             <- project memory: ledger, decisions, guidelines
 ├── .gitattributes      <- LF line endings for tracked text
+├── .github/            <- Dependabot dependency configuration
 ├── .gitignore
 ├── ASSETS.md           <- data and asset manifest
 ├── COMMERCIAL.md
@@ -319,8 +335,9 @@ research-engine/
 `rust/` is the canonical implementation of every command: schema and migrations, integrity,
 provenance, verdicts, cascade, screening, analysis, statistics, AI artifacts, the lattice catalog
 and the four consolidated engine subsystems. The Python runtime and its tests were removed under
-ADR-064; the binary writes the same schema-14 graph and takes the same global `--db`/`--json`
-flags, before or after the subcommand (`check --json` works like `--json check`). Build with
+ADR-064; the binary writes the current schema-15 graph and takes the same global `--db`/`--json`
+flags, before or after the subcommand (`check --json` works like `--json check`). A failing command
+under `--json` prints `{"ok": false, "error": {"what", "why", "fix"}}` on stdout and exits 1. Build with
 `cd rust && cargo build`, test with `cargo test`. See
 [rust/README.md](rust/README.md).
 
@@ -328,7 +345,7 @@ flags, before or after the subcommand (`check --json` works like `--json check`)
 
 - **No literature crawling.** Sources are registered explicitly.
 - **Single writer.** One researcher or agent at a time.
-- **Consensus is a display heuristic, not a posterior; UNKNOWN contributes zero.**
+- **Consensus is a display heuristic, not a posterior; only explicit supports/contradicts count and UNKNOWN contributes zero.**
 - **Search is lexical.** Exact phrase first, then matched terms.
 - **Calibration is descriptive.** Small resolved sets read descriptive.
 - **Discovery is advisory; only `claim link` records a relation.**

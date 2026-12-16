@@ -71,9 +71,10 @@
   ],
   "topics_reviewed_at": "2026-10-28",
   "topics_source": "ai:kilo:2026-10-27",
-  "ui_checked_at": "2026-11-26",
+  "ui_checked_at": "2026-12-11",
   "ui_evidence": [
-    "research/endogenous-fructose/check_evidence.py"
+    "research/endogenous-fructose/check_evidence.py",
+    "research/tr-mevzuat-2026/check_kanun.py"
   ],
   "ui_kind": "cli",
   "ui_required": false,

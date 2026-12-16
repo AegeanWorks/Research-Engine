@@ -9,7 +9,7 @@ use crate::db::{initialize, next_id, open, utc_now};
 use crate::error::{EngineError, Result};
 use crate::integrity;
 use crate::util::{query_json, to_stable_json};
-use crate::vocab::VERSION;
+use crate::vocab::{SCHEMA_VERSION, VERSION};
 
 #[derive(Debug, Parser)]
 #[command(name = "research-engine", version = VERSION,
@@ -103,6 +103,11 @@ pub enum SourceAction {
         #[arg(long, default_value = "")] url: String,
         #[arg(long, default_value = "")] authors: String,
         #[arg(long, default_value = "paper")] kind: String,
+        #[arg(long, default_value = "")] arxiv: String,
+        #[arg(long, default_value = "")] venue: String,
+        #[arg(long = "abstract", default_value = "")] abstract_text: String,
+        #[arg(long, default_value = "")] tags: String,
+        #[arg(long, default_value = "")] study_type: String,
     },
     Import {
         research: String,
@@ -125,7 +130,8 @@ pub enum SourceAction {
     Screen {
         reference: String,
         #[arg(long)] status: String,
-        #[arg(long, default_value = "")] reason: String,
+        #[arg(long, default_value = "", help = "closed-taxonomy exclusion reason for excluded/screened_out; free-text inclusion rationale for other statuses")]
+        reason: String,
     },
     Retract {
         reference: String,
@@ -192,12 +198,22 @@ pub enum ClaimAction {
         question: String,
         #[arg(long, required = true)] stance: String,
     },
+    UnlinkQuestion {
+        claim: String,
+        question: String,
+        #[arg(long, help = "remove only this stance; omit to remove every stance between the pair")]
+        stance: Option<String>,
+        #[arg(long, default_value = "", help = "optional note recorded on the claim.unlink_question event")]
+        reason: String,
+        #[arg(long, default_value = "agent")] actor: String,
+    },
     Verdict {
         reference: String,
         #[arg(long, required = true)] status: String,
         #[arg(long, required = true)] evidence: String,
         #[arg(long, default_value = "")] note: String,
-        #[arg(long, default_value = "")] group: String,
+        #[arg(long, default_value = "", help = "verified run group a NUMERIC verdict cites (from `test verify` output)")]
+        group: String,
         #[arg(long, default_value = "agent")] actor: String,
     },
     History { reference: String },
@@ -683,7 +699,7 @@ pub fn run(cli: &Cli) -> Result<Output> {
             "check the path, or create it first with `init` or an authoring command."));
     }
     let conn = open(&cli.db)?;
-    if !matches!(cli.command, Commands::Run { .. } | Commands::Init) {
+    if !matches!(cli.command, Commands::Init) {
         initialize(&conn)?;
     }
     match &cli.command {
@@ -709,8 +725,8 @@ pub fn run(cli: &Cli) -> Result<Output> {
         },
         Commands::Init => {
             let report = initialize(&conn)?;
-            let value = json!({"ok": true, "schema_version": 14, "migration": report});
-            emit(value, format!("initialized schema 14 at {}\n", cli.db))
+            let value = json!({"ok": true, "schema_version": SCHEMA_VERSION, "migration": report});
+            emit(value, format!("initialized schema {SCHEMA_VERSION} at {}\n", cli.db))
         }
         Commands::Demo => {
             initialize(&conn)?;
@@ -856,8 +872,15 @@ pub fn run(cli: &Cli) -> Result<Output> {
                     field(&result, "manifest"), field(&result, "graph_sha256"));
                 return emit(result, text);
             }
-            let text = crate::synthesis::report(&conn, reference)?;
-            emit(json!({"report": text.clone()}), text)
+            let bundle = crate::synthesis::report_bundle(&conn, reference)?;
+            let value = json!({
+                "report": bundle.text,
+                "research": bundle.research,
+                "counts": bundle.counts,
+                "findings": bundle.findings,
+            });
+            let text = value.get("report").and_then(Value::as_str).unwrap_or("").to_string();
+            emit(value, text)
         }
         Commands::Scorecard { reference } => {
             let text = crate::synthesis::scorecard(&conn, reference)?;
@@ -969,8 +992,17 @@ fn run_question(conn: &Connection, action: &QuestionAction) -> Result<Output> {
 
 fn run_source(conn: &Connection, action: &SourceAction) -> Result<Output> {
     match action {
-        SourceAction::Add { research, title, year, doi, url, authors, kind } => {
-            let record = core::add_source(conn, research, title, *year, doi, url, authors, kind)?;
+        SourceAction::Add { research, title, year, doi, url, authors, kind, arxiv, venue,
+            abstract_text, tags, study_type } => {
+            let extras = core::SourceExtras {
+                arxiv: arxiv.clone(),
+                venue: venue.clone(),
+                abstract_text: abstract_text.clone(),
+                tags: tags.clone(),
+                study_type: study_type.clone(),
+            };
+            let record = core::add_source_with_extras(conn, research, title, *year, doi, url,
+                authors, kind, &extras)?;
             emit_record(record.clone(), format!("{} {}", field(&record, "id"), field(&record, "title")))
         }
         SourceAction::Import { research, file, checkpoint, dry_run } => {
@@ -992,7 +1024,7 @@ fn run_source(conn: &Connection, action: &SourceAction) -> Result<Output> {
             let ckpt = checkpoint.as_deref().map(std::path::Path::new);
             let result = core::import_sources(conn, research, &records, ckpt, !*dry_run)?;
             let failed = result.get("failed").and_then(Value::as_array).map(|a| a.len()).unwrap_or(0);
-            let text = format!(
+            let mut text = format!(
                 "import {}: {} added, {} reused, {} skipped via checkpoint, {} failed{}\n",
                 field(&result, "research_id"),
                 result.get("added").and_then(Value::as_i64).unwrap_or(0),
@@ -1000,6 +1032,14 @@ fn run_source(conn: &Connection, action: &SourceAction) -> Result<Output> {
                 result.get("skipped_checkpoint").and_then(Value::as_i64).unwrap_or(0),
                 failed,
                 if *dry_run { " (dry run)" } else { "" });
+            if let Some(failures) = result.get("failed").and_then(Value::as_array) {
+                for failure in failures {
+                    let index = failure.get("index").and_then(Value::as_u64).unwrap_or(0);
+                    let title = field(failure, "title");
+                    let suffix = if title.is_empty() { String::new() } else { format!(" ({title})") };
+                    text.push_str(&format!("  record {index}: {}{suffix}\n", field(failure, "error")));
+                }
+            }
             emit(result.clone(), text)
         }        SourceAction::List { research } => {
             let rows = core::list_sources(conn, research.as_deref())?;
@@ -1176,10 +1216,17 @@ fn run_claim(conn: &Connection, action: &ClaimAction) -> Result<Output> {
             emit(json!({"id": id, "src": src, "dst": dst, "rel": rel}), format!("{src} -> {dst} ({rel})\n"))
         }
         ClaimAction::LinkQuestion { claim, question, stance } => {
-            let c = core::get_claim(conn, claim)?;
-            let q = core::get_question(conn, question)?;
-            let id = core::record_edge(conn, "claim", &field(&c, "id"), "question", &field(&q, "id"), stance)?;
-            emit(json!({"id": id}), format!("{claim} -> {question} ({stance})\n"))
+            let stance = stance.trim().to_lowercase();
+            let id = core::link_question(conn, claim, question, &stance)?;
+            let record = json!({"id": id, "claim": claim, "question": question, "stance": stance});
+            emit_record(record, format!("{claim} -> {question} ({stance})"))
+        }
+        ClaimAction::UnlinkQuestion { claim, question, stance, reason, actor } => {
+            let result = core::unlink_question(conn, claim, question, stance.as_deref(), reason, actor)?;
+            let removed = result.get("removed").and_then(Value::as_array)
+                .map(|rows| rows.iter().filter_map(Value::as_str).collect::<Vec<_>>().join(", "))
+                .unwrap_or_default();
+            emit_record(result, format!("{claim} -/-> {question} (removed {removed})"))
         }
         ClaimAction::Verdict { reference, status, evidence, note, group, actor } => {
             let record = core::set_verdict(conn, reference, status, evidence, note, group, actor)?;
@@ -1195,11 +1242,12 @@ fn run_claim(conn: &Connection, action: &ClaimAction) -> Result<Output> {
             emit(view.clone(), field(&view, "text"))
         }
         ClaimAction::History { reference } => {
-            let claim = core::get_claim(conn, reference)?;
-            let rows = query_json(conn,
-                "SELECT * FROM verdict WHERE subject_kind='claim' AND subject_id=?1 ORDER BY id",
-                params![field(&claim, "id")])?;
-            emit(Value::Array(rows.clone()), list_text(&rows))
+            let chain = core::revision_chain(conn, reference)?;
+            let text = chain.iter().map(|claim| format!("{}  {:<11} {}  {}\n",
+                field(claim, "id"), field(claim, "status"),
+                if field(claim, "superseded_by").is_empty() { "head" } else { "superseded" },
+                field(claim, "text"))).collect::<String>();
+            emit(Value::Array(chain), text)
         }
     }
 }

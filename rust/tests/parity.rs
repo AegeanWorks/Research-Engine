@@ -1,6 +1,6 @@
 //! Core contract tests for the Rust engine.
 //!
-//! Each test builds a fresh schema-14 graph and checks the invariants the Python
+//! Each test builds a fresh current-schema graph and checks the invariants the
 //! engine enforces: provenance rules, append-only verdicts, a verifiable event
 //! ledger and cross-implementation readability.
 
@@ -34,7 +34,7 @@ fn field(row: &serde_json::Value, key: &str) -> String {
 }
 
 #[test]
-fn init_writes_schema_14() {
+fn init_writes_the_current_schema() {
     let path = temp_db("schema");
     let conn = open(path.to_str().unwrap()).unwrap();
     assert!(initialize(&conn).unwrap().is_none());
@@ -43,7 +43,7 @@ fn init_writes_schema_14() {
     let tables: i64 = conn.query_row(
         "SELECT COUNT(*) FROM sqlite_master WHERE type='table' AND name NOT LIKE 'sqlite_%'",
         [], |r| r.get(0)).unwrap();
-    assert_eq!(tables, 25, "schema has {tables} tables, expected the 25 v14 tables");
+    assert_eq!(tables, 25, "schema has {tables} tables, expected the 25 current tables");
 }
 
 #[test]
@@ -446,6 +446,8 @@ fn report_screening_table_has_labels_and_counts() {
         "screening header is missing labels: {report}");
     assert!(report.contains("| --- | --- | --- | --- | --- | --- |\n| 1 | 0 | 1 | 1 | 0 | 33.33% |"),
         "screening table separator or counts are wrong: {report}");
+    assert!(report.contains("PRISMA flow: identified 3 -> screened 2 -> excluded 1 -> included 1 (33.33%)."),
+        "screening funnel must show cumulative identified total and stages: {report}");
 }
 
 #[test]
@@ -713,13 +715,18 @@ fn screening_decision_rules() {
 
     let out = core::set_screening(&conn, sid, "screened_out", "").unwrap();
     assert_eq!(field(&out, "screening_reason"), "other");
-    let out = core::set_screening(&conn, sid, "SCREENED_IN", " Not_Relevant ").unwrap();
+    assert!(core::set_screening(&conn, sid, "screened_out", "bogus").is_err(),
+        "exclusion reasons stay on the closed taxonomy");
+    let out = core::set_screening(&conn, sid, "SCREENED_IN", " Met scope: adult RCTs ").unwrap();
     assert_eq!(field(&out, "screening"), "screened_in");
-    assert_eq!(field(&out, "screening_reason"), "");
-    assert!(core::set_screening(&conn, sid, "screened_in", "bogus").is_err());
-    assert!(core::set_screening(&conn, sid, "screened_in", "").is_err());
+    assert_eq!(field(&out, "screening_reason"), "Met scope: adult RCTs");
+    assert!(core::set_screening(&conn, sid, "screened_in", "Met scope: adult RCTs").is_err(),
+        "an unchanged screening decision is refused");
+    let out = core::set_screening(&conn, sid, "included", "met population and design").unwrap();
+    assert_eq!(field(&out, "screening_reason"), "met population and design");
     let out = core::set_screening(&conn, sid, "excluded", "DUPLICATE").unwrap();
     assert_eq!(field(&out, "screening_reason"), "duplicate");
+    assert!(core::set_screening(&conn, sid, "excluded", "bogus").is_err());
 }
 
 #[test]
@@ -742,6 +749,11 @@ fn runtime_prisma_flow() {
     assert_eq!(flow["included"].as_i64(), Some(1));
     assert_eq!(flow["reasons"]["duplicate"].as_i64(), Some(2));
     assert!((flow["included_fraction"].as_f64().unwrap() - 0.25).abs() < 1e-9);
+    assert_eq!(flow["funnel"]["identified"].as_i64(), Some(4),
+        "identified counts every registered source, not only the current bucket: {flow}");
+    assert_eq!(flow["funnel"]["screened"].as_i64(), Some(4));
+    assert_eq!(flow["funnel"]["excluded"].as_i64(), Some(2));
+    assert_eq!(flow["funnel"]["included"].as_i64(), Some(1));
 }
 
 #[test]
@@ -1614,6 +1626,8 @@ fn effect_size_is_null_when_it_cannot_be_estimated() {
     let warnings = result.get("warnings").and_then(Value::as_array).cloned().unwrap_or_default();
     let named = warnings.iter().any(|w| w.as_str().unwrap_or("").contains("effect size"));
     assert!(named, "the result must say why the effect size is missing: {warnings:?}");
+    assert!(result.get("welch").and_then(|w| w.get("p")).map(|v| v.is_null()).unwrap_or(false),
+        "one value per group cannot support a Welch test: {:?}", result.get("welch"));
 
     // Three values per group with real spread: the effect size is estimable.
     for _ in 0..3 { conn.execute("DELETE FROM observation", []).unwrap(); }
@@ -1862,8 +1876,10 @@ fn integrity_reports_all_consolidated_finding_codes() {
     let c2 = core::add_claim(&conn, &rid, "Same assertion", "assumption", None, "", "",
         0.5, "", "b", &[]).unwrap();
     core::add_source(&conn, &rid, "Paper One", Some(2020), "10.1/same", "", "", "paper").unwrap();
-    core::add_source(&conn, &rid, "Paper One", Some(2020), "https://doi.org/10.1/same",
+    let twin = core::add_source(&conn, &rid, "Paper One", Some(2020), "10.1/same-copy",
         "", "", "paper").unwrap();
+    conn.execute("UPDATE source SET doi='https://doi.org/10.1/same' WHERE id=?1",
+        rusqlite::params![field(&twin, "id")]).unwrap();
     let cid2 = field(&c2, "id");
     conn.execute("UPDATE claim SET quote='the and of or', kind='empirical', \
         source_id=(SELECT id FROM source LIMIT 1), locator='p1' WHERE id=?1",
@@ -2519,6 +2535,9 @@ fn bounded_views_and_manifest_digests() {
         research_engine::bundle::content_sha256(&conn, Some(&field(&research, "id"))).unwrap());
     assert_eq!(field(&manifest, "graph_sha256"),
         research_engine::bundle::graph_sha256(&conn, Some(&field(&research, "id"))).unwrap());
+    let license = manifest.get("license").unwrap();
+    assert_eq!(field(license, "id"), "ASL-1.1");
+    assert_eq!(field(license, "sha256").len(), 64, "license digest must be embedded: {license}");
 }
 
 #[test]
@@ -3102,6 +3121,8 @@ fn missing_or_directory_inputs_are_refused() {
     assert!(glob.to_string().contains("declared input not found"), "{glob}");
     let directory = provenance::declare_inputs(&[".".to_string()], &dir).unwrap_err();
     assert!(directory.to_string().contains("is a directory"), "{directory}");
+    assert!(missing.fix.contains("test add") && missing.fix.contains("test amend"),
+        "fix names both registration and amendment: {}", missing.fix);
     let _ = std::fs::remove_dir_all(&dir);
 }
 
@@ -3171,6 +3192,32 @@ fn run_test_executes_in_stored_working_directory() {
 }
 
 #[test]
+fn cli_init_reports_the_current_schema_version() {
+    use research_engine::cli::{run, Cli, Commands};
+    let path = temp_db("cli-init-schema");
+    let cli = Cli {
+        db: path.to_string_lossy().into_owned(),
+        json: true,
+        command: Commands::Init,
+    };
+    let output = run(&cli).unwrap();
+    assert_eq!(output.json["ok"].as_bool(), Some(true));
+    assert_eq!(output.json["schema_version"].as_i64(), Some(SCHEMA_VERSION), "{}", output.json);
+    assert!(output.json["migration"].is_null(), "{}", output.json);
+    assert!(output.text.contains(&format!("initialized schema {SCHEMA_VERSION} at")), "{}", output.text);
+    let conn = open(path.to_str().unwrap()).unwrap();
+    let version: i64 = conn.query_row("SELECT version FROM schema_meta", [], |r| r.get(0)).unwrap();
+    assert_eq!(version, SCHEMA_VERSION);
+    let again = Cli { db: path.to_string_lossy().into_owned(), json: false, command: Commands::Init };
+    let second = run(&again).unwrap();
+    assert_eq!(second.json["schema_version"].as_i64(), Some(SCHEMA_VERSION));
+    assert!(second.text.contains(&format!("initialized schema {SCHEMA_VERSION} at")), "{}", second.text);
+    let _ = std::fs::remove_file(&path);
+    let _ = std::fs::remove_file(path.with_extension("db-wal"));
+    let _ = std::fs::remove_file(path.with_extension("db-shm"));
+}
+
+#[test]
 fn numeric_promotion_with_bound_killtest_and_empty_text_passes_evid_001() {
     let path = temp_db("issue5-numeric-bound");
     let conn = open(path.to_str().unwrap()).unwrap();
@@ -3193,4 +3240,563 @@ fn numeric_promotion_with_bound_killtest_and_empty_text_passes_evid_001() {
     let findings = integrity::check(&conn).unwrap();
     assert!(!findings.iter().any(|f| field(f, "code") == "EVID-001" && field(f, "subject") == cid),
         "bound killtest satisfies EVID-001 for NUMERIC claims: {findings:?}");
+}
+
+#[test]
+fn search_snippets_stay_on_char_boundaries() {
+    let path = temp_db("search_unicode");
+    let conn = open(path.to_str().unwrap()).unwrap();
+    initialize(&conn).unwrap();
+    let research = core::add_research(&conn, "Unicode Search", "", None).unwrap();
+    let rid = field(&research, "id");
+    core::add_claim(&conn, &rid, &format!("{} keyword {}", "é".repeat(30), "ü".repeat(100)),
+        "derived", None, "", "", 0.5, "", "basis", &[]).unwrap();
+    let result = research_engine::search::search(&conn, "keyword", Some(&rid), None, 5, false, 800).unwrap();
+    assert_eq!(result["counts"]["claim"]["hits"].as_u64(), Some(1), "{result}");
+    let hit = &result["results"][0];
+    assert!(field(hit, "snippet").contains("keyword"), "snippet lost the match: {hit}");
+}
+
+#[test]
+fn analyze_gates_on_fail_safety_and_handles_unknown_species() {
+    use research_engine::engine;
+    let hed = engine::execute("candidate.noael-hed",
+        &serde_json::json!({"noael": 10.0, "species": "rat"})).unwrap();
+    let value = hed["value"].as_f64().unwrap();
+    assert!((value - 10.0 * 6.0 / 37.0).abs() < 1e-12, "human K_m must default to 37: {hed}");
+    let compound = serde_json::json!({
+        "compound_id": "C1", "mw": 345.5, "logp": 2.6, "tpsa": 58.0,
+        "hbd": 2, "hba": 5, "rotatable_bonds": 4, "pka": 8.2, "charge": "basic",
+        "logbb": -0.3, "brain_plasma_ratio": 0.45, "oral_bioavailability": 24.0,
+        "cyp3a4_inhibition": 18.0, "herg_liability": 8.0, "pnn_ec50_nm": 42.0,
+    });
+    let failed = engine::analyze(&serde_json::json!({
+        "program": {"title": "Fail"},
+        "compound": compound.clone(),
+        "tox_studies": [{"compound_id": "C1", "species": "rat", "study_type": "subchronic", "noael_mg_kg": 50.0}],
+        "pharm": {"C1": {"herg_ic50_um": 30.0, "free_cmax_um": 0.5,
+            "cyp3a4_inhibition_pct": 20.0, "ames_positive": true,
+            "respiratory_noael_mg_kg": 100.0, "cns_noael_mg_kg": 80.0}},
+    })).unwrap();
+    assert_eq!(failed["safety"][0]["status"].as_str(), Some("FAIL_SAFETY"), "{failed}");
+    assert_eq!(failed["summary"]["verdict"].as_str(), Some("REJECT"), "{failed}");
+    let alien = engine::analyze(&serde_json::json!({
+        "program": {"title": "Alien"},
+        "compound": compound,
+        "tox_studies": [{"compound_id": "C1", "species": "alien", "study_type": "subchronic", "noael_mg_kg": 10.0}],
+    })).unwrap();
+    assert_eq!(alien["safety"][0]["status"].as_str(), Some("CAUTION"), "{alien}");
+    assert!(alien["safety"][0]["noael_hed_mg_kg"].is_null(), "{alien}");
+    assert!(field(&alien["safety"][0], "findings").contains("NOAEL HED not calculable"), "{alien}");
+}
+
+#[test]
+fn run_execute_initializes_a_missing_database() {
+    use clap::Parser;
+    let dir = temp_db("run_init");
+    let db = dir.with_file_name("run_fresh.db");
+    for suffix in ["", "-wal", "-shm"] {
+        let _ = std::fs::remove_file(format!("{}{suffix}", db.display()));
+    }
+    let db_text = db.to_str().unwrap();
+    let cli = research_engine::cli::Cli::try_parse_from([
+        "research-engine", "--db", db_text, "run", "execute", "catalog.normalize",
+        "--input", "{\"text\": \"  Hello   World \"}"]).unwrap();
+    let output = research_engine::cli::run(&cli).unwrap();
+    assert_eq!(research_engine::cli::exit_code(&cli, &output), 0);
+    assert!(output.json["value"].is_string(), "{}", output.json);
+    let conn = open(db_text).unwrap();
+    let version: i64 = conn.query_row("SELECT version FROM schema_meta", [], |r| r.get(0)).unwrap();
+    assert_eq!(version, SCHEMA_VERSION);
+    let tables: i64 = conn.query_row(
+        "SELECT COUNT(*) FROM sqlite_master WHERE type='table' AND name NOT LIKE 'sqlite_%'",
+        [], |r| r.get(0)).unwrap();
+    assert_eq!(tables, 25, "run must initialize a real schema, not leave a 0-table file");
+}
+
+#[test]
+fn events_verify_rejects_unhashed_rows() {
+    let path = temp_db("event_unhashed");
+    let conn = open(path.to_str().unwrap()).unwrap();
+    initialize(&conn).unwrap();
+    core::add_research(&conn, "Ledger", "", None).unwrap();
+    conn.execute(
+        "INSERT INTO event(id, at, research_id, kind, subject, detail, actor, seq, root_id, parent_id, prev_hash, event_hash) \
+         VALUES ('ev_999999', '2026-01-01T00:00:00+00:00', '', 'forged.insert', '', '', 'agent', 9999, '', '', '', '')",
+        []).unwrap();
+    let checked = core::verify_events(&conn).unwrap();
+    assert_eq!(checked["ok"].as_bool(), Some(false), "{checked}");
+    let errors: Vec<String> = checked["errors"].as_array().unwrap().iter()
+        .map(|v| v.as_str().unwrap_or("").to_string()).collect();
+    assert!(errors.iter().any(|e| e.contains("missing event_hash")), "{errors:?}");
+}
+
+#[test]
+fn group_values_rejects_non_numeric_observation() {
+    let path = temp_db("obs_non_numeric");
+    let conn = open(path.to_str().unwrap()).unwrap();
+    initialize(&conn).unwrap();
+    let research = core::add_research(&conn, "Observations", "", None).unwrap();
+    let claim = core::add_claim(&conn, &field(&research, "id"), "Measured", "derived",
+        None, "", "", 0.5, "", "basis", &[]).unwrap();
+    let cid = field(&claim, "id");
+    let observation = research_engine::observations::add(&conn, &cid, "baseline", 1.0,
+        "", "", "", "", "", "", "", "", 1, "raw", "", "unclassified", "", "").unwrap();
+    conn.execute("UPDATE observation SET value='not-a-number' WHERE id=?1",
+        params![field(&observation, "id")]).unwrap();
+    let error = research_engine::observations::group_values(&conn, &cid, None, None).unwrap_err();
+    assert!(error.what.contains("no finite numeric value"), "{}", error.what);
+}
+
+#[test]
+fn integrity_reports_all_ai001_and_stale_ai002() {
+    use research_engine::ai;
+    let path = temp_db("ai_integrity");
+    let conn = open(path.to_str().unwrap()).unwrap();
+    initialize(&conn).unwrap();
+    let research = core::add_research(&conn, "AI Integrity", "", None).unwrap();
+    let rid = field(&research, "id");
+    let source = core::add_source(&conn, &rid, "Paper", Some(2024), "", "", "", "paper").unwrap();
+    let bad = ai::record(&conn, &rid, "extraction", "local:test", "prompt", "output", &[
+        serde_json::json!({"source_id": "s_999991", "locator": "p. 1"}),
+        serde_json::json!({"source_id": "s_999992", "locator": "p. 2"}),
+    ]).unwrap();
+    let bad_id = field(&bad, "id");
+    let findings = integrity::check(&conn).unwrap();
+    let ai001: Vec<&Value> = findings.iter()
+        .filter(|f| field(f, "code") == "AI-001" && field(f, "subject") == bad_id).collect();
+    assert_eq!(ai001.len(), 2, "every unresolvable citation must be reported: {ai001:?}");
+
+    let cited = vec![serde_json::json!({"source_id": field(&source, "id"), "locator": "p. 3"})];
+    let good = ai::record(&conn, &rid, "extraction", "local:test", "prompt", "output", &cited).unwrap();
+    let claim = ai::ingest_claim(&conn, &field(&good, "id"), "AI derived claim", "derived",
+        None, "", "", 0.5, "", "basis", &[], None, "supports", "agent").unwrap();
+    let cid = field(&claim, "id");
+    let test = killtest::add_test(&conn, &rid, "ai-probe", "echo ok", Some(&cid),
+        None, 0, 60, &[], "exit /b 1").unwrap();
+    let tid = field(&test, "id");
+    core::set_verdict(&conn, &cid, "PROVEN", "evidence", "", "", "agent").unwrap();
+    let mut old = killtest::binding(&test).unwrap();
+    old["code_sha256"] = Value::String("0".repeat(64));
+    insert_test_run(&conn, &tid, "g_old", "main", "a", true, &old);
+    insert_test_run(&conn, &tid, "g_old", "main", "b", true, &old);
+    let stale = integrity::check(&conn).unwrap();
+    assert!(stale.iter().any(|f| field(f, "code") == "AI-002" && field(f, "subject") == cid),
+        "a historical run no longer matching the binding must not satisfy AI-002: {stale:?}");
+    let current = killtest::binding(&test).unwrap();
+    insert_test_run(&conn, &tid, "g_new", "main", "a", true, &current);
+    insert_test_run(&conn, &tid, "g_new", "main", "b", true, &current);
+    let fresh = integrity::check(&conn).unwrap();
+    assert!(!fresh.iter().any(|f| field(f, "code") == "AI-002" && field(f, "subject") == cid),
+        "a currently verified group must satisfy AI-002: {fresh:?}");
+}
+
+#[test]
+fn retract_source_retracts_direct_claims_and_invalidates_dependents() {
+    use research_engine::cascade;
+    let path = temp_db("retract_cascade");
+    let conn = open(path.to_str().unwrap()).unwrap();
+    initialize(&conn).unwrap();
+    let research = core::add_research(&conn, "Retraction", "", None).unwrap();
+    let rid = field(&research, "id");
+    let root_source = core::add_source(&conn, &rid, "Retracted paper", Some(2024),
+        "https://doi.org/10.1000/ABC", "", "", "paper").unwrap();
+    let sibling = core::add_source(&conn, &rid, "Mirrored record", Some(2024),
+        "10.1000/abc-legacy", "", "", "paper").unwrap();
+    conn.execute("UPDATE source SET doi='10.1000/abc' WHERE id=?1",
+        rusqlite::params![field(&sibling, "id")]).unwrap();
+    let bare = core::add_source(&conn, &rid, "Undocumented report", Some(2024),
+        "", "", "", "report").unwrap();
+    let rs = field(&root_source, "id");
+    let ss = field(&sibling, "id");
+    let bs = field(&bare, "id");
+    let direct = core::add_claim(&conn, &rid, "Direct root claim", "empirical",
+        Some(&rs), "quoted result", "p. 1", 0.8, "", "", &[]).unwrap();
+    let mirror = core::add_claim(&conn, &rid, "Direct mirror claim", "empirical",
+        Some(&ss), "quoted result", "p. 1", 0.8, "", "", &[]).unwrap();
+    let dependents_of_direct = core::add_claim(&conn, &rid, "Depends on root",
+        "derived", None, "", "", 0.6, "", "reasoning", &[field(&direct, "id")]).unwrap();
+    let shared = core::add_claim(&conn, &rid, "Depends on both", "derived",
+        None, "", "", 0.6, "", "reasoning", &[field(&direct, "id"), field(&mirror, "id")]).unwrap();
+
+    let preview = cascade::preview(&conn, &rs).unwrap();
+    let ids: Vec<String> = preview["affected"].as_array().unwrap().iter()
+        .map(|row| field(row, "id")).collect();
+    let unique: std::collections::BTreeSet<&String> = ids.iter().collect();
+    assert_eq!(unique.len(), ids.len(), "preview duplicates affected claims: {ids:?}");
+    for expected in [&field(&direct, "id"), &field(&dependents_of_direct, "id"),
+        &field(&shared, "id"), &field(&mirror, "id")] {
+        assert!(ids.iter().any(|id| id == expected), "preview misses {expected}: {ids:?}");
+    }
+
+    let result = cascade::retract_source(&conn, &rs, "fraud", "retraction notice",
+        "agent", false, &field(&preview, "digest")).unwrap();
+    assert_eq!(result["siblings"], serde_json::json!([ss]), "{result}");
+    let source_status = |id: &str| -> String {
+        let row = core::get_source(&conn, id).unwrap();
+        field(&row, "status")
+    };
+    assert_eq!(source_status(&rs), "retracted");
+    assert_eq!(source_status(&ss), "retracted", "DOI sibling source must be retracted too");
+    assert_eq!(source_status(&bs), "active");
+    let status = |id: &str| -> String { field(&core::get_claim(&conn, id).unwrap(), "status") };
+    assert_eq!(status(&field(&direct, "id")), "RETRACTED");
+    assert_eq!(status(&field(&mirror, "id")), "RETRACTED");
+    assert_eq!(status(&field(&dependents_of_direct, "id")), "INVALIDATED");
+    assert_eq!(status(&field(&shared, "id")), "INVALIDATED");
+    let affected = result["affected"].as_array().unwrap();
+    assert_eq!(affected.len(), 2, "one entry per source-citing claim: {affected:?}");
+    let root_entry = affected.iter().find(|row| field(row, "id") == field(&direct, "id")).unwrap();
+    let cascade_ids: Vec<String> = root_entry["cascade"].as_array().unwrap().iter()
+        .map(|v| v.as_str().unwrap_or("").to_string()).collect();
+    assert!(cascade_ids.contains(&field(&dependents_of_direct, "id")), "{root_entry}");
+    assert!(cascade_ids.contains(&field(&shared, "id")), "{root_entry}");
+    assert!(cascade::retract_source(&conn, &rs, "again", "notice", "agent", false, "").is_err());
+
+    let bare_claim = core::add_claim(&conn, &rid, "Bare sourced claim", "empirical",
+        Some(&bs), "quoted result", "p. 2", 0.8, "", "", &[]).unwrap();
+    let bare_dependent = core::add_claim(&conn, &rid, "Depends on bare claim",
+        "derived", None, "", "", 0.6, "", "reasoning", &[field(&bare_claim, "id")]).unwrap();
+    let bare_result = cascade::retract_source(&conn, &bs, "withdrawn", "withdrawal notice",
+        "agent", false, "").unwrap();
+    assert_eq!(bare_result["siblings"], serde_json::json!([]), "{bare_result}");
+    assert_eq!(source_status(&bs), "retracted", "a source without DOI must still be retracted");
+    assert_eq!(status(&field(&bare_claim, "id")), "RETRACTED");
+    assert_eq!(status(&field(&bare_dependent, "id")), "INVALIDATED");
+}
+
+#[test]
+fn unknown_claim_is_not_failed_and_invalidates_as_a_dependent() {
+    use research_engine::cascade;
+    let path = temp_db("cascade_unknown");
+    let conn = open(path.to_str().unwrap()).unwrap();
+    initialize(&conn).unwrap();
+    let research = core::add_research(&conn, "Unknown Cascade", "", None).unwrap();
+    let rid = field(&research, "id");
+    let root = core::add_claim(&conn, &rid, "Premise", "derived",
+        None, "", "", 0.5, "", "basis", &[]).unwrap();
+    let unknown = core::add_claim(&conn, &rid, "Unmeasured implication", "derived",
+        None, "", "", 0.4, "", "no study found", &[field(&root, "id")]).unwrap();
+    let uid = field(&unknown, "id");
+    core::set_verdict(&conn, &uid, "UNKNOWN", "no human trial exists", "", "", "agent").unwrap();
+    let preview = cascade::preview(&conn, &field(&root, "id")).unwrap();
+    let entry = preview["affected"].as_array().unwrap().iter()
+        .find(|row| field(row, "id") == uid).unwrap_or_else(|| panic!("unknown dependent missing: {preview}"));
+    assert_eq!(entry["would_invalidate"].as_bool(), Some(true),
+        "UNKNOWN is not a failed status, so a premise collapse still invalidates it: {entry}");
+    let refused = cascade::invalidate(&conn, &field(&root, "id"), "UNKNOWN", "reason", "evidence",
+        "agent", false, "").unwrap_err();
+    assert!(refused.what.contains("invalid status for a collapse"), "{}", refused.what);
+    cascade::invalidate(&conn, &field(&root, "id"), "FALSIFIED", "bad premise", "experiment x",
+        "agent", false, &field(&preview, "digest")).unwrap();
+    assert_eq!(field(&core::get_claim(&conn, &uid).unwrap(), "status"), "INVALIDATED");
+}
+
+#[test]
+fn quoted_command_paths_with_spaces_verify() {
+    let path = temp_db("quoted_command");
+    let conn = open(path.to_str().unwrap()).unwrap();
+    initialize(&conn).unwrap();
+    let research = core::add_research(&conn, "Quoted Command", "", None).unwrap();
+    let rid = field(&research, "id");
+    let claim = core::add_claim(&conn, &rid, "Quoted path works", "assumption",
+        None, "", "", 0.5, "", "basis", &[]).unwrap();
+    let dir = std::env::temp_dir().join(format!("re cmd space {}", std::process::id()));
+    std::fs::create_dir_all(&dir).unwrap();
+    let script = dir.join("probe script.py");
+    std::fs::write(&script, "print('quoted ok')\n").unwrap();
+    let command = format!("python \"{}\"", script.display());
+    let test = killtest::add_test(&conn, &rid, "quoted", &command, Some(&field(&claim, "id")),
+        None, 0, 60, &[], "python -c \"import sys;sys.exit(1)\"").unwrap();
+    let result = killtest::run_test(&conn, &field(&test, "id"), 2).unwrap();
+    assert_eq!(result["verification_complete"].as_bool(), Some(true), "{result}");
+    assert!(field(&result["runs"][0], "output_tail").contains("quoted ok"), "{result}");
+    let _ = std::fs::remove_dir_all(&dir);
+}
+
+#[test]
+fn verify_failure_exposes_expected_exit_and_output_tail() {
+    let path = temp_db("verify_diagnostics");
+    let conn = open(path.to_str().unwrap()).unwrap();
+    initialize(&conn).unwrap();
+    let research = core::add_research(&conn, "Verify Diagnostics", "", None).unwrap();
+    let rid = field(&research, "id");
+    let claim = core::add_claim(&conn, &rid, "Fails clearly", "assumption",
+        None, "", "", 0.5, "", "basis", &[]).unwrap();
+    let test = killtest::add_test(&conn, &rid, "failing",
+        "python -c \"import sys;sys.stderr.write('boom-detail');sys.exit(3)\"",
+        Some(&field(&claim, "id")), None, 0, 60, &[], "").unwrap();
+    let result = killtest::run_test(&conn, &field(&test, "id"), 2).unwrap();
+    assert_eq!(result["verification_complete"].as_bool(), Some(false), "{result}");
+    assert_eq!(result["expected_exit"].as_i64(), Some(0), "{result}");
+    let run = &result["runs"][0];
+    assert_eq!(run["exit_code"].as_i64(), Some(3), "{result}");
+    assert!(field(run, "output_tail").contains("boom-detail"), "failure output must be visible: {result}");
+}
+
+#[test]
+fn claim_history_renders_the_revision_chain_oldest_first() {
+    use research_engine::cli::{run, ClaimAction, Cli, Commands};
+    use research_engine::runtime_claims;
+    let path = temp_db("claim_history");
+    let conn = open(path.to_str().unwrap()).unwrap();
+    initialize(&conn).unwrap();
+    let research = core::add_research(&conn, "History", "", None).unwrap();
+    let rid = field(&research, "id");
+    let first = core::add_claim(&conn, &rid, "Original text", "assumption",
+        None, "", "", 0.5, "", "basis", &[]).unwrap();
+    let first_id = field(&first, "id");
+    let second = runtime_claims::revise_claim(&conn, &first_id, "Narrowed text", "tighter scope",
+        None, "", "", 0.6, "", "", &[], "agent").unwrap();
+    let second_id = field(&second, "id");
+    let third = runtime_claims::revise_claim(&conn, &second_id, "Final text", "new evidence",
+        None, "", "", 0.7, "", "", &[], "agent").unwrap();
+    let third_id = field(&third, "id");
+    for reference in [&first_id, &second_id, &third_id] {
+        let chain = core::revision_chain(&conn, reference).unwrap();
+        let ids: Vec<String> = chain.iter().map(|row| field(row, "id")).collect();
+        assert_eq!(ids, vec![first_id.clone(), second_id.clone(), third_id.clone()],
+            "history must render the chain oldest first from any revision: {chain:?}");
+        assert_eq!(field(&chain[0], "superseded_by"), second_id);
+        assert!(field(&chain[2], "superseded_by").is_empty());
+    }
+    for reference in [&first_id, &third_id] {
+        let cli = Cli {
+            db: path.to_string_lossy().into_owned(),
+            json: true,
+            command: Commands::Claim { action: ClaimAction::History { reference: reference.clone() } },
+        };
+        let output = run(&cli).unwrap();
+        let rows = output.json.as_array().expect("history JSON is an array");
+        assert_eq!(rows.len(), 3, "{}", output.json);
+        assert_eq!(field(&rows[0], "id"), first_id);
+        assert_eq!(field(&rows[2], "id"), third_id);
+    }
+    let text_cli = Cli {
+        db: path.to_string_lossy().into_owned(),
+        json: false,
+        command: Commands::Claim { action: ClaimAction::History { reference: first_id.clone() } },
+    };
+    let text = run(&text_cli).unwrap();
+    assert!(text.text.contains("superseded"), "{}", text.text);
+    assert!(text.text.contains("head"), "{}", text.text);
+    assert!(text.text.find(&first_id).unwrap() < text.text.find(&third_id).unwrap(),
+        "text history must be oldest first: {}", text.text);
+}
+
+#[test]
+fn capabilities_validate_inputs_and_accept_aliases() {
+    use research_engine::engine;
+    use serde_json::json;
+    assert_eq!(engine::execute("catalog.normalize-doi",
+        &json!({"doi": "https://doi.org/10.1000/ABC"})).unwrap()["value"], "10.1000/abc");
+    assert_eq!(engine::execute("catalog.normalize-title",
+        &json!({"title": "A Résumé: Study!"})).unwrap()["value"], "a resume study");
+    assert_eq!(engine::execute("catalog.study-type",
+        &json!({"study_type": "rct"})).unwrap()["value"], "Randomized Controlled Trial");
+    assert_eq!(engine::execute("catalog.study-type",
+        &json!({"title": "A randomized controlled trial of vitamin D"})).unwrap()["value"],
+        "Randomized Controlled Trial");
+    for (capability, input) in [
+        ("catalog.normalize", json!({"text": "  "})),
+        ("catalog.study-type", json!({})),
+        ("catalog.normalize-doi", json!({"wrong": "x"})),
+        ("catalog.normalize-title", json!({"wrong": "x"})),
+        ("candidate.screen", json!({})),
+        ("candidate.noael-hed", json!({"species": "rat"})),
+        ("corpus.citations", json!({})),
+        ("corpus.duplicates", json!({"wrong": []})),
+    ] {
+        let error = engine::execute(capability, &input).unwrap_err();
+        assert!(error.what.contains(capability), "{capability}: {}", error.what);
+        assert!(!error.fix.is_empty(), "{capability} error lacks a fix");
+    }
+    let duplicates = engine::execute("corpus.duplicates", &json!({
+        "records": [{"doi": "10.1/a"}, {"doi": "https://doi.org/10.1/A"}, {"doi": "10.1/b"}]
+    })).unwrap();
+    assert_eq!(duplicates["total"].as_u64(), Some(1), "{duplicates}");
+}
+
+#[test]
+fn statistics_reason_admits_missing_provenance() {
+    let path = temp_db("unprovenanced_reason");
+    let conn = open(path.to_str().unwrap()).unwrap();
+    initialize(&conn).unwrap();
+    let research = core::add_research(&conn, "Stats", "", None).unwrap();
+    let rid = field(&research, "id");
+    let claim = core::add_claim(&conn, &rid, "Measured", "derived",
+        None, "", "", 0.5, "", "basis", &[]).unwrap();
+    let cid = field(&claim, "id");
+    for (group, value) in [("baseline", 1.0), ("baseline", 2.0), ("baseline", 3.0),
+        ("treatment", 2.0), ("treatment", 3.0), ("treatment", 4.0)] {
+        research_engine::observations::add(&conn, &cid, group, value, "", "", "", "",
+            "", "", "", "", 1, "raw", "", "unclassified", "", "").unwrap();
+    }
+    let result = research_engine::analysis::claim_statistics(&conn, &cid, "baseline",
+        "treatment", 0, 200, false, false, "agent", "", "", "").unwrap();
+    let comparability = &result["comparability"];
+    assert_eq!(comparability["comparable"].as_bool(), Some(true), "{result}");
+    assert_eq!(comparability["unprovenanced"].as_bool(), Some(true), "{result}");
+    assert!(field(comparability, "reason").contains("unverified"),
+        "blank provenance must not claim identical protocol and unit: {result}");
+}
+
+#[test]
+fn question_links_validate_stance_and_can_be_unlinked() {
+    use clap::Parser;
+    let path = temp_db("question_links");
+    let conn = open(path.to_str().unwrap()).unwrap();
+    initialize(&conn).unwrap();
+    let research = core::add_research(&conn, "Links", "", None).unwrap();
+    let rid = field(&research, "id");
+    let question = core::add_question(&conn, &rid, "Does the intervention work?").unwrap();
+    let qid = field(&question, "id");
+    let claim = core::add_claim(&conn, &rid, "It works", "derived", None, "", "", 0.5, "", "basis", &[]).unwrap();
+    let cid = field(&claim, "id");
+    let count = |rel: &str| -> i64 {
+        conn.query_row(
+            "SELECT COUNT(*) FROM edge WHERE src_kind='claim' AND src_id=?1 AND dst_kind='question' AND dst_id=?2 AND rel=?3",
+            params![cid, qid, rel], |row| row.get(0)).unwrap()
+    };
+
+    assert!(core::link_question(&conn, &cid, &qid, "bogus").is_err(),
+        "link-question must reject stances outside the closed vocabulary");
+    assert_eq!(count("bogus"), 0, "a rejected stance must not be recorded");
+    let edge_id = core::link_question(&conn, &cid, &qid, "answers").unwrap();
+    assert_eq!(core::link_question(&conn, &cid, &qid, "ANSWERS").unwrap(), edge_id,
+        "re-linking the same stance is idempotent and case-folded");
+    core::link_question(&conn, &cid, &qid, "contradicts").unwrap();
+
+    let removed = core::unlink_question(&conn, &cid, &qid, Some("contradicts"), "erroneous stance", "tester").unwrap();
+    assert_eq!(removed["removed"], serde_json::json!(["contradicts"]));
+    assert_eq!(count("contradicts"), 0);
+    assert_eq!(count("answers"), 1, "removing one stance leaves the other in place");
+    assert!(core::unlink_question(&conn, &cid, &qid, Some("contradicts"), "", "tester").is_err(),
+        "unlinking an absent stance is an error rather than a silent no-op");
+    let all = core::unlink_question(&conn, &cid, &qid, None, "", "tester").unwrap();
+    assert_eq!(all["removed"], serde_json::json!(["answers"]));
+    assert_eq!(count("answers"), 0);
+    assert!(core::unlink_question(&conn, &cid, &qid, None, "", "tester").is_err());
+    let events: i64 = conn.query_row(
+        "SELECT COUNT(*) FROM event WHERE kind='claim.unlink_question' AND subject=?1",
+        params![cid], |row| row.get(0)).unwrap();
+    assert_eq!(events, 2, "each unlink is recorded in the event ledger");
+    drop(conn);
+
+    let db = path.to_str().unwrap();
+    let parse = |args: Vec<&str>| research_engine::cli::Cli::try_parse_from(args).unwrap();
+    let bad = parse(vec!["research-engine", "--db", db, "claim", "link-question", &cid, &qid, "--stance", "bogus"]);
+    assert!(research_engine::cli::run(&bad).is_err(), "CLI link-question must reject an unknown stance");
+    let link = parse(vec!["research-engine", "--db", db, "claim", "link-question", &cid, &qid, "--stance", "mentions"]);
+    let linked = research_engine::cli::run(&link).expect("link-question must succeed with a valid stance");
+    assert_eq!(linked.json["stance"], "mentions");
+    let unlink = parse(vec!["research-engine", "--db", db, "claim", "unlink-question", &cid, &qid,
+        "--stance", "mentions", "--reason", "cleanup"]);
+    let unlinked = research_engine::cli::run(&unlink).expect("unlink-question must remove an existing edge");
+    assert_eq!(unlinked.json["removed"], serde_json::json!(["mentions"]));
+}
+
+#[test]
+fn report_json_exposes_structured_counts_and_findings() {
+    use clap::Parser;
+    let path = temp_db("report_json_structured");
+    let conn = open(path.to_str().unwrap()).unwrap();
+    initialize(&conn).unwrap();
+    let research = core::add_research(&conn, "Structured Report", "", None).unwrap();
+    let rid = field(&research, "id");
+    let claim = core::add_claim(&conn, &rid, "A claim without a question", "derived", None, "", "", 0.5, "", "basis", &[]).unwrap();
+    let cid = field(&claim, "id");
+    core::set_verdict(&conn, &cid, "PROVEN", "evidence", "", "", "agent").unwrap();
+    let text = synthesis::report(&conn, &rid).unwrap();
+    drop(conn);
+
+    let db = path.to_str().unwrap();
+    let cli = research_engine::cli::Cli::try_parse_from(
+        vec!["research-engine", "--db", db, "report", &rid]).unwrap();
+    let out = research_engine::cli::run(&cli).unwrap();
+    assert_eq!(out.json["report"].as_str(), Some(text.as_str()),
+        "structured report keeps the rendered markdown");
+    assert_eq!(out.json["research"]["id"].as_str(), Some(rid.as_str()));
+    assert_eq!(out.json["counts"]["claim"].as_i64(), Some(1));
+    let findings = out.json["findings"].as_array().expect("findings must be an array");
+    assert!(findings.iter().any(|finding| finding["code"].as_str() == Some("GAP-002")),
+        "structured findings expose integrity codes without parsing markdown: {:?}", out.json["findings"]);
+}
+
+#[test]
+fn consensus_does_not_count_answers_as_support() {
+    let path = temp_db("consensus_answers");
+    let conn = open(path.to_str().unwrap()).unwrap();
+    initialize(&conn).unwrap();
+    let research = core::add_research(&conn, "Consensus", "", None).unwrap();
+    let rid = field(&research, "id");
+    let question = core::add_question(&conn, &rid, "Does it work?").unwrap();
+    let qid = field(&question, "id");
+    let answer = core::add_claim(&conn, &rid, "No significant effect observed", "derived",
+        None, "", "", 0.8, "", "basis", &[]).unwrap();
+    core::record_edge(&conn, "claim", &field(&answer, "id"), "question", &qid, "answers").unwrap();
+    core::set_verdict(&conn, &field(&answer, "id"), "PROVEN", "evidence", "", "", "agent").unwrap();
+    assert_eq!(synthesis::consensus(&conn, &qid), 0.0,
+        "an answers-only question has no positive support weight");
+    let support = core::add_claim(&conn, &rid, "A supporting result", "derived",
+        None, "", "", 0.5, "", "basis", &[]).unwrap();
+    core::record_edge(&conn, "claim", &field(&support, "id"), "question", &qid, "supports").unwrap();
+    core::set_verdict(&conn, &field(&support, "id"), "PROVEN", "evidence", "", "", "agent").unwrap();
+    assert_eq!(synthesis::consensus(&conn, &qid), 1.0);
+    let contra = core::add_claim(&conn, &rid, "A contradicting result", "derived",
+        None, "", "", 0.5, "", "basis", &[]).unwrap();
+    core::record_edge(&conn, "claim", &field(&contra, "id"), "question", &qid, "contradicts").unwrap();
+    core::set_verdict(&conn, &field(&contra, "id"), "PROVEN", "evidence", "", "", "agent").unwrap();
+    assert_eq!(synthesis::consensus(&conn, &qid), 0.0);
+}
+
+#[test]
+fn report_falls_back_to_outcome_evidence_when_note_is_empty() {
+    let path = temp_db("hypothesis_evidence_note");
+    let conn = open(path.to_str().unwrap()).unwrap();
+    initialize(&conn).unwrap();
+    let research = core::add_research(&conn, "Hypotheses", "", None).unwrap();
+    let rid = field(&research, "id");
+    let hypothesis = core::add_hypothesis(&conn, &rid, "The effect is real",
+        "Refuted if null", 0.5, None).unwrap();
+    let hid = field(&hypothesis, "id");
+    core::record_outcome(&conn, &hid, "SUPPORTED", "s_000050", "", "agent").unwrap();
+    let report = synthesis::report(&conn, &rid).unwrap();
+    assert!(report.contains("- outcome note: s_000050"),
+        "an empty --note must fall back to the recorded outcome evidence: {report}");
+    assert!(!report.contains("- outcome evidence: s_000050"),
+        "evidence used as the note must not be printed twice: {report}");
+}
+
+#[test]
+fn mann_whitney_exact_p_matches_enumeration_and_clamps_at_mean() {
+    use research_engine::stats::mann_whitney;
+    let separated = mann_whitney(&[1.0, 2.0, 3.0], &[4.0, 5.0, 6.0]);
+    assert_eq!(field(&separated, "method"), "exact");
+    assert!((separated["p"].as_f64().unwrap() - 0.1).abs() < 1e-12, "{separated}");
+    let partial = mann_whitney(&[1.0, 2.0], &[3.0, 4.0]);
+    assert!((partial["p"].as_f64().unwrap() - 1.0 / 3.0).abs() < 1e-12, "{partial}");
+    let at_mean = mann_whitney(&[1.0, 4.0], &[2.0, 3.0]);
+    assert_eq!(at_mean["p"].as_f64(), Some(1.0), "boundary at the mean clamps to one: {at_mean}");
+}
+
+#[test]
+fn cli_json_errors_emit_a_parseable_json_object() {
+    let path = temp_db("cli_json_error");
+    let conn = open(path.to_str().unwrap()).unwrap();
+    initialize(&conn).unwrap();
+    drop(conn);
+    let output = std::process::Command::new(env!("CARGO_BIN_EXE_research-engine"))
+        .args(["--db", path.to_str().unwrap(), "claim", "show", "c_999", "--json"])
+        .output().unwrap();
+    assert_eq!(output.status.code(), Some(1));
+    let value: Value = serde_json::from_slice(&output.stdout)
+        .expect("--json failures must print a JSON object on stdout");
+    assert_eq!(value["ok"].as_bool(), Some(false), "{value}");
+    assert!(field(&value["error"], "what").contains("claim not found"), "{value}");
+    assert!(!field(&value["error"], "why").is_empty(), "{value}");
+    assert!(!field(&value["error"], "fix").is_empty(), "{value}");
+    for suffix in ["", "-wal", "-shm"] {
+        let _ = std::fs::remove_file(format!("{}{suffix}", path.display()));
+    }
 }

@@ -73,4 +73,23 @@ fn main() {
     // hygiene: allow durable-write -- Cargo build script writes generated OUT_DIR artefact
     fs::write(out_dir.join("code_provenance.rs"), generated)
         .expect("write code_provenance.rs");
+
+    let license_path = manifest_dir.parent().unwrap_or(Path::new(".")).join("LICENSE");
+    println!("cargo:rerun-if-changed={}", license_path.display());
+    let license_digest = match fs::read(&license_path) {
+        Ok(raw) => {
+            let normalized = String::from_utf8_lossy(&raw).replace("\r\n", "\n").replace('\r', "\n");
+            let mut hasher = Sha256::new();
+            hasher.update(b"license/1\n");
+            hasher.update(normalized.as_bytes());
+            format!("{:x}", hasher.finalize())
+        }
+        Err(_) => String::new(),
+    };
+    let license_generated = format!(
+        "pub const BUILD_LICENSE_SHA256: &str = \"{license_digest}\";\n"
+    );
+    // hygiene: allow durable-write -- Cargo build script writes generated OUT_DIR artefact
+    fs::write(out_dir.join("license_provenance.rs"), license_generated)
+        .expect("write license_provenance.rs");
 }

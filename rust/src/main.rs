@@ -17,9 +17,17 @@ fn main() {
             }
         }
         Err(error) => {
-            eprintln!("{}", error.what);
-            eprintln!("Why: {}", error.why);
-            eprintln!("Fix: {}", error.fix);
+            if cli.json {
+                let payload = serde_json::json!({
+                    "ok": false,
+                    "error": {"what": error.what, "why": error.why, "fix": error.fix}
+                });
+                println!("{}", to_stable_json(&payload));
+            } else {
+                eprintln!("{}", error.what);
+                eprintln!("Why: {}", error.why);
+                eprintln!("Fix: {}", error.fix);
+            }
             std::process::exit(1);
         }
     }

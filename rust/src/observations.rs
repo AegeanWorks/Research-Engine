@@ -213,7 +213,7 @@ pub fn group_values(
     until: Option<&str>,
 ) -> Result<Vec<(String, Vec<f64>)>> {
     let claim = get_claim(conn, claim_ref)?;
-    let mut sql = String::from("SELECT group_label, value FROM observation WHERE claim_id=?1 AND voided=0");
+    let mut sql = String::from("SELECT id, group_label, value FROM observation WHERE claim_id=?1 AND voided=0");
     let mut bindings: Vec<Box<dyn rusqlite::ToSql>> = vec![Box::new(field(&claim, "id"))];
     if let Some(since) = since { if !since.is_empty() { sql.push_str(" AND at>=?2"); bindings.push(Box::new(since.to_string())); } }
     if let Some(until) = until { if !until.is_empty() { sql.push_str(" AND at<=?3"); bindings.push(Box::new(until.to_string())); } }
@@ -223,7 +223,13 @@ pub fn group_values(
     let mut groups: Vec<(String, Vec<f64>)> = Vec::new();
     for row in rows {
         let label = field(&row, "group_label");
-        let value = row.get("value").and_then(Value::as_f64).unwrap_or(0.0);
+        let value = match row.get("value").and_then(Value::as_f64) {
+            Some(value) if value.is_finite() => value,
+            _ => return Err(EngineError::new(
+                format!("observation {} has no finite numeric value", field(&row, "id")),
+                "statistics only operate on finite recorded numbers.",
+                "void or correct the malformed observation, or re-import it with `observation add`.")),
+        };
         if let Some((_, values)) = groups.iter_mut().find(|(name, _)| *name == label) {
             values.push(value);
         } else {

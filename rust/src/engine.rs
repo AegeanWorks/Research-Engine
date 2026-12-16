@@ -50,7 +50,7 @@ pub fn analyze(input: &Value) -> Result<Value> {
     };
 
     let safety_ok = tox.iter().all(|row| {
-        row.get("status").and_then(Value::as_str) != Some("FAIL")
+        !matches!(row.get("status").and_then(Value::as_str), Some("FAIL") | Some("FAIL_SAFETY"))
     });
     let verdict = if failures > 0 || !safety_ok { "REJECT" }
         else if unknowns > 0 { "UNVERIFIED" }
@@ -80,14 +80,73 @@ pub const CAPABILITIES: &[&str] = &[
     "bridge.primitives", "corpus.citations", "corpus.duplicates",
 ];
 
+fn input_text(input: &Value, capability: &str, keys: &[&str]) -> Result<String> {
+    for key in keys {
+        if let Some(value) = input.get(*key) {
+            if let Some(text) = value.as_str() {
+                if !text.trim().is_empty() {
+                    return Ok(text.to_string());
+                }
+            }
+        }
+    }
+    let names = keys.iter().map(|key| format!("`{key}`")).collect::<Vec<_>>().join(" or ");
+    Err(EngineError::new(
+        format!("{capability} needs a non-empty {names} input"),
+        format!("accepted input field(s): {}. An absent or empty field would silently return an empty result.", keys.join(", ")),
+        format!("pass --input '{{\"{}\": \"...\"}}'", keys[0])))
+}
+
+fn input_array<'a>(input: &'a Value, capability: &str, keys: &[&str]) -> Result<&'a Vec<Value>> {
+    for key in keys {
+        if let Some(value) = input.get(*key) {
+            if let Some(items) = value.as_array() {
+                return Ok(items);
+            }
+        }
+    }
+    let names = keys.iter().map(|key| format!("`{key}`")).collect::<Vec<_>>().join(" or ");
+    Err(EngineError::new(
+        format!("{capability} needs an array input named {names}"),
+        format!("accepted input field(s): {}. Other field names are ignored.", keys.join(", ")),
+        format!("pass --input '{{\"{}\": [...]}}'", keys[0])))
+}
+
 /// Execute one retained capability through the single engine entry point.
 pub fn execute(capability: &str, input: &Value) -> Result<Value> {
     match capability {
         // catalog — literature identity rules
-        "catalog.normalize" => Ok(json!({"value": lattice::normalize_text(&field(input, "text"))})),
-        "catalog.study-type" => Ok(json!({"value": lattice::normalize_study_type(&field(input, "text"))})),
-        "catalog.normalize-doi" => Ok(json!({"value": runtime_sources::normalize_doi(&field(input, "text"))})),
-        "catalog.normalize-title" => Ok(json!({"value": runtime_sources::normalize_title(&field(input, "text"))})),
+        "catalog.normalize" => {
+            let value = input_text(input, capability, &["text"])?;
+            Ok(json!({"value": lattice::normalize_text(&value)}))
+        }
+        "catalog.study-type" => {
+            let explicit = input.get("study_type").and_then(Value::as_str)
+                .filter(|value| !value.trim().is_empty())
+                .or_else(|| input.get("text").and_then(Value::as_str)
+                    .filter(|value| !value.trim().is_empty()));
+            let title = field(input, "title");
+            let abstract_text = field(input, "abstract");
+            let value = if let Some(raw) = explicit {
+                lattice::normalize_study_type(raw)
+            } else if !title.trim().is_empty() || !abstract_text.trim().is_empty() {
+                lattice::infer_study_type(&title, &abstract_text)
+            } else {
+                return Err(EngineError::new(
+                    "catalog.study-type needs a non-empty `study_type`, `text`, `title` or `abstract` input",
+                    "normalize a label with `study_type`/`text`, or classify a paper from its `title`/`abstract`.",
+                    "pass --input '{\"text\": \"rct\"}' or --input '{\"title\": \"A randomized controlled trial ...\"}'"));
+            };
+            Ok(json!({"value": value}))
+        }
+        "catalog.normalize-doi" => {
+            let value = input_text(input, capability, &["text", "doi"])?;
+            Ok(json!({"value": runtime_sources::normalize_doi(&value)}))
+        }
+        "catalog.normalize-title" => {
+            let value = input_text(input, capability, &["text", "title"])?;
+            Ok(json!({"value": runtime_sources::normalize_title(&value)}))
+        }
         "catalog.paper-id" => Ok(json!({"value": lattice::paper_id(
             &field(input, "title"), &field(input, "doi"), &field(input, "arxiv"))?})),
         // candidate — design, safety and screen verdicts
@@ -96,30 +155,37 @@ pub fn execute(capability: &str, input: &Value) -> Result<Value> {
             Ok(Value::Array(rules::evaluate(compound)))
         }
         "candidate.screen" => {
-            let compounds: Vec<Value> = input.get("compounds").and_then(Value::as_array)
-                .cloned().unwrap_or_default();
-            Ok(json!({"screen": screen::screen_compounds(&compounds),
-                "summary": screen::summarize(&screen::screen_compounds(&compounds))}))
+            let compounds = input_array(input, capability, &["compounds", "items"])?;
+            let ranked = screen::screen_compounds(compounds);
+            let summary = screen::summarize(&ranked);
+            Ok(json!({"screen": ranked, "summary": summary}))
         }
-        "candidate.noael-hed" => Ok(json!({"value": safety::noael_hed(
-            number(input, "noael", 0.0), &field(input, "species"), number(input, "km", 3.0))?})),
+        "candidate.noael-hed" => {
+            let noael = input.get("noael").and_then(Value::as_f64).ok_or_else(|| EngineError::new(
+                "candidate.noael-hed needs a numeric `noael` input",
+                "the NOAEL in mg/kg is the basis of the human equivalent dose.",
+                "pass --input '{\"noael\": 10, \"species\": \"rat\"}'"))?;
+            Ok(json!({"value": safety::noael_hed(
+                noael, &field(input, "species"), number(input, "km", safety::HUMAN_KM))?}))
+        }
         // bridge — Gaussian/fluid primitives
         "bridge.primitives" | "fluid-bridge" => Ok(json!({
             "diffusivity": bridge::diffusivity(number(input, "hbar", 1.0), number(input, "mass", 1.0))?,
             "horizon": bridge::horizon(number(input, "omega", 1.0))?,
         })),
         // corpus — bibliography parsing helpers
-        "corpus.citations" | "obezite-atiflar" => Ok(Value::Array(
-            obezite::atiflar(&field(input, "text")).into_iter().map(Value::from).collect())),
+        "corpus.citations" | "obezite-atiflar" => {
+            let value = input_text(input, capability, &["text"])?;
+            Ok(Value::Array(obezite::atiflar(&value).into_iter().map(Value::from).collect()))
+        }
         "corpus.duplicates" => {
-            let sources: Vec<Value> = input.get("sources").and_then(Value::as_array)
-                .cloned().unwrap_or_default();
+            let sources = input_array(input, capability, &["sources", "records", "items"])?;
             let limit = input.get("limit").and_then(Value::as_u64).map(|v| v as usize);
-            Ok(runtime_sources::duplicate_sources(&sources, limit)?)
+            Ok(runtime_sources::duplicate_sources(sources, limit)?)
         }
         other => Err(EngineError::new(format!("unknown capability: {other}"),
             "capabilities are a closed vocabulary",
-            "pass one of catalog.*, candidate.*, bridge.primitives or corpus.citations")),
+            "pass one of catalog.*, candidate.*, bridge.primitives or corpus.*")),
     }
 }
 

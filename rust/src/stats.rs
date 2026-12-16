@@ -88,15 +88,13 @@ pub fn t_two_sided_p(t: f64, df: f64) -> f64 {
 pub fn welch_t(baseline: &[f64], treatment: &[f64]) -> serde_json::Value {
     use serde_json::json;
     if baseline.len() < 2 || treatment.len() < 2 {
-        return json!({"t": 0.0, "df": 0.0, "p": 1.0});
+        return json!({"t": null, "df": null, "p": null});
     }
     let first = variance(baseline) / baseline.len() as f64;
     let second = variance(treatment) / treatment.len() as f64;
     let denominator = first + second;
     if denominator == 0.0 {
-        let difference = mean(treatment) - mean(baseline);
-        let t = if difference == 0.0 { 0.0 } else { difference.signum() * f64::INFINITY };
-        return json!({"t": t, "df": 0.0, "p": if difference == 0.0 { 1.0 } else { 0.0 }});
+        return json!({"t": null, "df": null, "p": null});
     }
     let t = (mean(treatment) - mean(baseline)) / denominator.sqrt();
     let df = denominator.powi(2)
@@ -296,7 +294,7 @@ impl PyRandom {
 pub fn bootstrap_ci(baseline: &[f64], treatment: &[f64], seed: i64, resamples: usize) -> serde_json::Value {
     use serde_json::json;
     if baseline.is_empty() || treatment.is_empty() || resamples < 1 {
-        return json!({"low": 0.0, "high": 0.0, "resamples": 0, "seed": seed});
+        return json!({"low": null, "high": null, "resamples": 0, "seed": seed});
     }
     let mut rng = PyRandom::new(seed);
     let mut differences = Vec::with_capacity(resamples);
@@ -320,12 +318,12 @@ pub fn pearson(xs: &[f64], ys: &[f64]) -> serde_json::Value {
         .filter(|(x, y)| x.is_finite() && y.is_finite())
         .map(|(x, y)| (*x, *y)).collect();
     let n = pairs.len();
-    if n < MIN_GROUP { return json!({"r": 0.0, "n": n}); }
+    if n < MIN_GROUP { return json!({"r": null, "n": n}); }
     let xm = mean(&pairs.iter().map(|p| p.0).collect::<Vec<_>>());
     let ym = mean(&pairs.iter().map(|p| p.1).collect::<Vec<_>>());
     let sxx: f64 = pairs.iter().map(|p| (p.0 - xm).powi(2)).sum();
     let syy: f64 = pairs.iter().map(|p| (p.1 - ym).powi(2)).sum();
-    if sxx == 0.0 || syy == 0.0 { return json!({"r": 0.0, "n": n}); }
+    if sxx == 0.0 || syy == 0.0 { return json!({"r": null, "n": n}); }
     let sxy: f64 = pairs.iter().map(|p| (p.0 - xm) * (p.1 - ym)).sum();
     json!({"r": (sxy / (sxx * syy).sqrt()).clamp(-1.0, 1.0), "n": n})
 }
@@ -336,14 +334,14 @@ pub fn linregress(xs: &[f64], ys: &[f64]) -> serde_json::Value {
         .filter(|(x, y)| x.is_finite() && y.is_finite())
         .map(|(x, y)| (*x, *y)).collect();
     let n = pairs.len();
-    if n < 3 { return json!({"slope": 0.0, "intercept": 0.0, "r": 0.0, "p": 1.0, "n": n}); }
+    if n < 3 { return json!({"slope": null, "intercept": null, "r": null, "p": null, "n": n}); }
     let xm = mean(&pairs.iter().map(|p| p.0).collect::<Vec<_>>());
     let ym = mean(&pairs.iter().map(|p| p.1).collect::<Vec<_>>());
     let sxx: f64 = pairs.iter().map(|p| (p.0 - xm).powi(2)).sum();
     let syy: f64 = pairs.iter().map(|p| (p.1 - ym).powi(2)).sum();
     let sxy: f64 = pairs.iter().map(|p| (p.0 - xm) * (p.1 - ym)).sum();
     if sxx == 0.0 || syy == 0.0 {
-        return json!({"slope": 0.0, "intercept": ym, "r": 0.0, "p": 1.0, "n": n});
+        return json!({"slope": null, "intercept": null, "r": null, "p": null, "n": n});
     }
     let slope = sxy / sxx;
     let intercept = ym - slope * xm;
@@ -356,9 +354,10 @@ pub fn linregress(xs: &[f64], ys: &[f64]) -> serde_json::Value {
 }
 
 pub fn compare_groups(baseline: &[f64], treatment: &[f64], seed: i64, resamples: usize) -> serde_json::Value {
-    use serde_json::json;
-    let difference = if baseline.is_empty() || treatment.is_empty() { 0.0 }
-        else { mean(treatment) - mean(baseline) };
+    use serde_json::{json, Value};
+    let difference = if baseline.is_empty() || treatment.is_empty() { Value::Null }
+        else { json!(mean(treatment) - mean(baseline)) };
+    let mean_value = |values: &[f64]| if values.is_empty() { Value::Null } else { json!(mean(values)) };
     let parametric = welch_t(baseline, treatment);
     let nonparametric = mann_whitney(baseline, treatment);
     let interval = bootstrap_ci(baseline, treatment, seed, resamples);
@@ -384,8 +383,8 @@ pub fn compare_groups(baseline: &[f64], treatment: &[f64], seed: i64, resamples:
         warnings.push("parametric and non-parametric tests disagree at alpha=0.05".to_string());
     }
     json!({
-        "baseline": {"n": baseline.len(), "mean": mean(baseline), "sd": sample_sd(baseline)},
-        "treatment": {"n": treatment.len(), "mean": mean(treatment), "sd": sample_sd(treatment)},
+        "baseline": {"n": baseline.len(), "mean": mean_value(baseline), "sd": sample_sd(baseline)},
+        "treatment": {"n": treatment.len(), "mean": mean_value(treatment), "sd": sample_sd(treatment)},
         "difference": difference,
         "cohens_d": effect,
         "welch": parametric,
@@ -423,6 +422,30 @@ mod tests {
         let trend = linregress(&[1.0, 2.0, 3.0, 4.0], &[2.0, 4.0, 5.0, 7.0]);
         approx(trend["slope"].as_f64().unwrap(), 1.6);
         approx(trend["p"].as_f64().unwrap(), 0.007722123286332234);
+    }
+
+    #[test]
+    fn unestimable_statistics_are_null_not_zero() {
+        let small = welch_t(&[1.0], &[2.0]);
+        assert!(small["t"].is_null() && small["df"].is_null() && small["p"].is_null(), "{small}");
+        let flat = welch_t(&[1.0, 1.0], &[2.0, 2.0]);
+        assert!(flat["t"].is_null() && flat["df"].is_null() && flat["p"].is_null(), "{flat}");
+        let empty_interval = bootstrap_ci(&[], &[1.0, 2.0], 0, 100);
+        assert!(empty_interval["low"].is_null() && empty_interval["high"].is_null(), "{empty_interval}");
+        let no_resamples = bootstrap_ci(&[1.0, 2.0], &[2.0, 3.0], 0, 0);
+        assert!(no_resamples["low"].is_null() && no_resamples["high"].is_null(), "{no_resamples}");
+        assert!(pearson(&[1.0, 2.0], &[1.0, 2.0])["r"].is_null());
+        assert!(pearson(&[1.0, 1.0, 1.0], &[1.0, 2.0, 3.0])["r"].is_null());
+        let short_trend = linregress(&[1.0, 2.0], &[1.0, 2.0]);
+        assert!(short_trend["slope"].is_null() && short_trend["intercept"].is_null()
+            && short_trend["r"].is_null() && short_trend["p"].is_null(), "{short_trend}");
+        let flat_x = linregress(&[1.0, 1.0, 1.0], &[1.0, 2.0, 3.0]);
+        assert!(flat_x["slope"].is_null() && flat_x["r"].is_null() && flat_x["p"].is_null(), "{flat_x}");
+        let flat_y = linregress(&[1.0, 2.0, 3.0], &[5.0, 5.0, 5.0]);
+        assert!(flat_y["slope"].is_null() && flat_y["r"].is_null() && flat_y["p"].is_null(), "{flat_y}");
+        let empty = compare_groups(&[], &[1.0, 2.0], 0, 100);
+        assert!(empty["difference"].is_null() && empty["baseline"]["mean"].is_null(), "{empty}");
+        assert!(empty["welch"]["p"].is_null() && empty["bootstrap"]["low"].is_null(), "{empty}");
     }
 
     #[test]

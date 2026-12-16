@@ -1,7 +1,8 @@
 //! SQLite connection, schema versioning and atomic transactions.
 //!
-//! The schema is a byte-for-byte port of `engine/database.py`'s v14 schema so a
-//! Rust-built database is readable by the Python engine and vice versa.
+//! The schema is a byte-for-byte port of the original `engine/database.py`
+//! schema (current version in `vocab::SCHEMA_VERSION`) so a Rust-built database
+//! is readable by the historical Python engine and vice versa.
 
 use std::path::Path;
 

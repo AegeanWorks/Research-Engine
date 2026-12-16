@@ -29,6 +29,21 @@ fn normalize_doi(value: &str) -> String {
     stripped.trim().to_lowercase()
 }
 
+fn doi_siblings(conn: &Connection, source: &Value) -> Result<Vec<String>> {
+    let work = normalize_doi(&field(source, "doi"));
+    if work.is_empty() {
+        return Ok(Vec::new());
+    }
+    let rows = query_json(conn,
+        "SELECT id, doi, status FROM source WHERE research_id=?1 AND id<>?2 ORDER BY id",
+        params![field(source, "research_id"), field(source, "id")])?;
+    Ok(rows.into_iter()
+        .filter(|row| normalize_doi(&field(row, "doi")) == work
+            && field(row, "status") != "retracted")
+        .map(|row| field(&row, "id"))
+        .collect())
+}
+
 pub fn dependents(conn: &Connection, claim_id: &str) -> Vec<(String, usize)> {
     let mut seen = vec![claim_id.to_string()];
     let mut frontier = vec![claim_id.to_string()];
@@ -92,15 +107,7 @@ pub fn preview(conn: &Connection, reference: &str) -> Result<Value> {
     }
     let source = get_source(conn, reference)?;
     let mut sources = vec![field(&source, "id")];
-    let work = normalize_doi(&field(&source, "doi"));
-    if !work.is_empty() {
-        for row in query_json(conn, "SELECT id, doi, status FROM source WHERE research_id=?1 AND id<>?2 ORDER BY id",
-            params![field(&source, "research_id"), field(&source, "id")])? {
-            if normalize_doi(&field(&row, "doi")) == work && field(&row, "status") != "retracted" {
-                sources.push(field(&row, "id"));
-            }
-        }
-    }
+    sources.extend(doi_siblings(conn, &source)?);
     let mut claim_ids = Vec::new();
     let mut affected = Vec::new();
     for source_id in &sources {
@@ -109,7 +116,8 @@ pub fn preview(conn: &Connection, reference: &str) -> Result<Value> {
             params![source_id])? {
             let claim = get_claim(conn, &field(&row, "id"))?;
             for (id, depth) in dependents(conn, &field(&claim, "id")) {
-                if !claim_ids.contains(&id) { claim_ids.push(id.clone()); }
+                if claim_ids.contains(&id) { continue; }
+                claim_ids.push(id.clone());
                 let dependent = get_claim(conn, &id)?;
                 affected.push(json!({"id": id, "depth": depth, "status": field(&dependent, "status"),
                     "would_invalidate": !FAILED_STATUSES.contains(&field(&dependent, "status").as_str()),
@@ -214,10 +222,18 @@ pub fn retract_source(
             "the source or its claims changed after `cascade preview` ran.",
             "re-run `cascade preview` and repeat with the fresh digest."));
     }
+    let siblings = doi_siblings(conn, &source)?;
+    let mut sources = vec![field(&source, "id")];
+    sources.extend(siblings.iter().cloned());
     let tx = conn.unchecked_transaction()?;
     let mut affected = Vec::new();
+    let mut seen = Vec::new();
     for entry in &affected_view {
         let id = field(entry, "id");
+        if seen.contains(&id) { continue; }
+        seen.push(id.clone());
+        let depth = entry.get("depth").and_then(Value::as_u64).unwrap_or(0);
+        if depth > 0 { continue; }
         let claim = get_claim(&tx, &id)?;
         if FAILED_STATUSES.contains(&field(&claim, "status").as_str()) { continue; }
         let previous = field(&claim, "status");
@@ -232,16 +248,10 @@ pub fn retract_source(
         }
         affected.push(json!({"id": id, "previous_status": previous, "cascade": cascade}));
     }
-    let work = normalize_doi(&field(&source, "doi"));
-    if !work.is_empty() {
-        for row in query_json(&tx, "SELECT id, doi, status FROM source WHERE research_id=?1 ORDER BY id",
-            params![field(&source, "research_id")])? {
-            if normalize_doi(&field(&row, "doi")) == work && field(&row, "status") != "retracted" {
-                tx.execute("UPDATE source SET status='retracted', status_note=?1, status_at=?2 WHERE id=?3",
-                    params![reason.trim(), utc_now(), field(&row, "id")])?;
-            }
-        }
+    for id in &sources {
+        tx.execute("UPDATE source SET status='retracted', status_note=?1, status_at=?2 WHERE id=?3",
+            params![reason.trim(), utc_now(), id])?;
     }
     tx.commit()?;
-    Ok(json!({"source": field(&source, "id"), "affected": affected, "siblings": []}))
+    Ok(json!({"source": field(&source, "id"), "affected": affected, "siblings": siblings}))
 }

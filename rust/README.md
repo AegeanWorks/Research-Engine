@@ -2,7 +2,7 @@
 
 This crate is the complete Research Engine. The Python runtime and its parity scripts were
 removed under ADR-064; every command and capability is implemented here. The engine writes a
-schema-14 SQLite graph and exposes one CLI.
+schema-15 SQLite graph and exposes one CLI.
 
 ## Build and test
 
@@ -16,7 +16,7 @@ cargo test
 
 `rust-toolchain.toml` and `.cargo/config.toml` select `stable-x86_64-pc-windows-gnu` and `gcc`;
 `Cargo.lock` pins every dependency. Declared dependencies: `rusqlite` (bundled SQLite), `clap`,
-`chrono`, `serde_json`, `regex`, `sha1`, `sha2`, `unicode-normalization` (NFKD title folding).
+`chrono`, `libm`, `serde_json`, `regex`, `sha1`, `sha2`, `unicode-normalization` (NFKD title folding).
 
 Run the binary through the project launchers (`research-engine` / `research-engine.cmd`) or
 directly:
@@ -27,7 +27,9 @@ target/x86_64-pc-windows-gnu/debug/research-engine.exe --db research.db demo
 target/x86_64-pc-windows-gnu/debug/research-engine.exe --db research.db check
 ```
 
-`--json` is a global flag and must precede the subcommand.
+`--json` is a global flag and works before or after the subcommand. When a command fails, `--json`
+prints `{"ok": false, "error": {"what", "why", "fix"}}` on stdout and exits 1 instead of writing
+plain text to stderr.
 
 ## Command surface
 
@@ -57,9 +59,16 @@ research-engine run execute <capability> --input '{"text": "..."}'
 
 Old capability names (`pnn-rules`, `fluid-bridge`, `obezite-atiflar`) remain aliases.
 
+Inputs are validated. `catalog.normalize`, `catalog.normalize-doi` (accepts `text` or `doi`),
+`catalog.normalize-title` (accepts `text` or `title`) and `corpus.citations` require a non-empty
+text input; `catalog.study-type` normalizes `study_type`/`text` and classifies a paper from
+`title`/`abstract` when no label is given; `corpus.duplicates` accepts `sources`, `records` or
+`items`; `candidate.screen` requires a `compounds` array; `candidate.noael-hed` requires numeric
+`noael`. Missing or empty fields return a What/Why/Fix error instead of an empty success.
+
 ## Subsystem layout
 
-- `core.rs`, `db.rs`, `migrations.rs` — schema, transactions and the shared graph.
+- `core.rs`, `db.rs` — schema, migrations, transactions and the shared graph.
 - `integrity.rs` — the `check` audit and its finding codes.
 - `analysis.rs`, `stats.rs`, `calibration.rs`, `cascade.rs`, `discovery.rs`, `search.rs`,
   `synthesis.rs`, `killtest.rs` — the research mechanics.

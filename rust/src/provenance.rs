@@ -90,7 +90,7 @@ pub fn declare_inputs(declarations: &[String], base: &Path) -> Result<Vec<String
             return Err(EngineError::new(
                 format!("declared input not found: {raw} (resolved to {})", path.display()),
                 "a missing input hashes to a constant, so the test would never notice the file it reads changing.",
-                "run `test add` from the directory the command runs in, or pass an absolute path; globs are not expanded.",
+                "run `test add` or `test amend` from the directory the command runs in, or pass an absolute path; globs are not expanded.",
             ));
         }
         names.push(display_path(&path)?);

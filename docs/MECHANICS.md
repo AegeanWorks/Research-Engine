@@ -241,9 +241,12 @@ convention and its per-row audit script stay in the source project.
 **Mechanic.** A source is not simply present or absent: it is identified, screened against stated
 criteria, then included or excluded for a recorded reason, and the flow is reported.
 
-**Rule here.** `source screen` uses the five-state lattice vocabulary and a closed reason taxonomy;
-`source prisma` and the report show counts, reasons and the included fraction. A claim citing an
-excluded source warns (`SCREEN-001`).
+**Rule here.** `source screen` uses the five-state lattice vocabulary. `excluded` and `screened_out`
+require a reason from the closed exclusion taxonomy; other states record an optional free-text
+inclusion rationale instead. `source prisma` and the report show current-state bucket counts, a
+cumulative funnel (`identified` = all registered sources, `screened`, `excluded`, `included`),
+exclusion reasons and the included fraction; the report prints the funnel before the bucket table.
+A claim citing an excluded source warns (`SCREEN-001`).
 
 **Merged copy.** Database search and the web screening UI live in dapters/lattice and
 studio/; the lifecycle keeps its own bounded search.
@@ -269,8 +272,9 @@ into place atomically; every mutation leaves an audit trail.
 
 **Rule here.** `db backup` uses `sqlite3.Connection.backup`, verifies the copy, fsyncs and renames;
 an existing target is refused. `event` records source status, screening, merges, revisions, report
-generation and migrations, inside the writer's transaction. Each event also carries a per-program
-sequence and an optional parent; `events --tree` and `events --path` render the causal chain.
+generation and migrations, inside the writer's transaction. Each event also carries a global
+sequence and predecessor hash; `events --verify` recomputes the chain and flags missing or
+mismatched hashes.
 
 **Deliberately not copied.** The commercial key store, issuance workflow and web console.
 
@@ -282,7 +286,7 @@ interval, with per-item errors isolated so one bad metric does not abort the bat
 against testing many metrics at once.
 
 **Rule here.** `observation add` records each value in a named group; `analysis stats` compares two
-groups with `engine/stats.py`: Cohen's d, Welch t with a beta-function p-value, Mann-Whitney U
+groups with `rust/src/stats.rs`: Cohen's d, Welch t with a beta-function p-value, Mann-Whitney U
 (exact for untied small samples, tie-corrected normal otherwise), and a seeded percentile bootstrap.
 The result states whether the two tests agree and carries explicit warnings for small groups,
 degenerate variance, the approximation, disagreement, and an uncorrected pairwise test among more

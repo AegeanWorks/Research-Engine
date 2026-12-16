@@ -300,7 +300,7 @@ pub fn group_correlations(
             if truncated < 3 {
                 warnings.push("fewer than 3 paired observations; no correlation is estimated".to_string());
                 pairs.push(json!({"claim": claim_id, "left": left, "right": right, "n": truncated,
-                    "r": 0.0, "comparable": comparable, "reason": display_reason, "warnings": warnings}));
+                    "r": Value::Null, "comparable": comparable, "reason": display_reason, "warnings": warnings}));
                 continue;
             }
             if !comparable { warnings.push(format!("incomparable comparison allowed: {reason}")); }
@@ -310,7 +310,7 @@ pub fn group_correlations(
             let outcome = stats::pearson(&first[..truncated], &second[..truncated]);
             pairs.push(json!({"claim": claim_id, "left": left, "right": right,
                 "n": outcome.get("n").and_then(Value::as_u64).unwrap_or(0),
-                "r": outcome.get("r").and_then(Value::as_f64).unwrap_or(0.0),
+                "r": outcome.get("r").cloned().unwrap_or(Value::Null),
                 "comparable": comparable, "reason": display_reason, "warnings": warnings}));
         }
     }

@@ -10,7 +10,7 @@ const KM_BY_SPECIES: &[(&str, f64)] = &[
     ("mouse", 3.0), ("rat", 6.0), ("hamster", 5.0), ("guinea pig", 7.0), ("rabbit", 12.0),
     ("dog", 20.0), ("monkey", 12.0), ("marmoset", 12.0), ("human", 37.0),
 ];
-const HUMAN_KM: f64 = 37.0;
+pub const HUMAN_KM: f64 = 37.0;
 
 fn field(value: &Value, name: &str) -> String {
     value.get(name).and_then(Value::as_str).unwrap_or("").to_string()
@@ -101,9 +101,16 @@ pub fn assess(
         let mut mrsd = None;
         if let Some(study) = &sensitive {
             let raw = num(study, "noael_mg_kg").unwrap_or(0.0);
-            hed = Some(noael_hed(raw, &species, HUMAN_KM)?);
-            mrsd = Some(hed.unwrap() / safety_factor * human_weight_kg);
-            evidence.push(format!("Most sensitive NOAEL {raw:.1} mg/kg in {species} (HED {:.3} mg/kg)", hed.unwrap()));
+            match noael_hed(raw, &species, HUMAN_KM) {
+                Ok(value) => {
+                    hed = Some(value);
+                    mrsd = Some(value / safety_factor * human_weight_kg);
+                    evidence.push(format!("Most sensitive NOAEL {raw:.1} mg/kg in {species} (HED {value:.3} mg/kg)"));
+                }
+                Err(error) => {
+                    cautions.push(format!("NOAEL HED not calculable: {}", error.what));
+                }
+            }
         } else {
             cautions.push("No repeat-dose toxicology study submitted".to_string());
         }

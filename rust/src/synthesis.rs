@@ -50,7 +50,10 @@ pub fn consensus(conn: &Connection, question_id: &str) -> f64 {
         let status = field(&row, "status");
         let weight = WEIGHTS.iter().find(|(s, _)| *s == status).map(|(_, w)| *w).unwrap_or(0.0)
             * row.get("confidence").and_then(Value::as_f64).unwrap_or(0.0);
-        if rel == "supports" || rel == "answers" { support += weight; }
+        // `answers` states the conclusion but carries no polarity of its own: a
+        // null answer ("no significant effect") is common, so only an explicit
+        // `supports` stance counts toward positive consensus.
+        if rel == "supports" { support += weight; }
         if rel == "contradicts" { against += weight; }
     }
     let total = support + against;
@@ -177,8 +180,21 @@ const MAX_CONTRADICTION_PAIRS: usize = 8;
 /// listed; supporting rows beyond the remaining budget are counted, not shown.
 const MAX_QUESTION_ROWS: usize = 12;
 
+/// A rendered report together with the structured fields it was generated from,
+/// so `report --json` consumers do not have to parse the markdown.
+pub struct ReportBundle {
+    pub text: String,
+    pub research: Value,
+    pub counts: Value,
+    pub findings: Vec<Value>,
+}
+
 /// Render a reproducible report; every number comes from the graph.
 pub fn report(conn: &Connection, research_ref: &str) -> Result<String> {
+    Ok(report_bundle(conn, research_ref)?.text)
+}
+
+pub fn report_bundle(conn: &Connection, research_ref: &str) -> Result<ReportBundle> {
     let research = get_research(conn, research_ref)?;
     let rid = field(&research, "id");
     let counts = research_counts(conn, &rid)?;
@@ -245,6 +261,16 @@ pub fn report(conn: &Connection, research_ref: &str) -> Result<String> {
     let flow = crate::context::prisma_flow(conn, Some(&rid))?;
     if flow.get("total").and_then(Value::as_i64).unwrap_or(0) > 0 {
         lines.extend(["## Source screening".to_string(), String::new()]);
+        // PRISMA counts are cumulative: `identified` is every registered source,
+        // not just those still sitting in the identified bucket.
+        let funnel = flow.get("funnel").cloned().unwrap_or(Value::Null);
+        let funnel_count = |key: &str| funnel.get(key).and_then(Value::as_i64).unwrap_or(0);
+        lines.push(format!(
+            "PRISMA flow: identified {} -> screened {} -> excluded {} -> included {} ({:.2}%).",
+            funnel_count("identified"), funnel_count("screened"), funnel_count("excluded"),
+            funnel_count("included"),
+            flow.get("included_fraction").and_then(Value::as_f64).unwrap_or(0.0) * 100.0));
+        lines.push(String::new());
         let counts = flow.get("counts").and_then(Value::as_object).cloned().unwrap_or_default();
         let headers: Vec<&str> = SCREENING_STATUSES.to_vec();
         lines.push(format!("| {} | included fraction |", headers.join(" | ")));
@@ -402,7 +428,7 @@ for length; every claim is listed by `outline {rid}` and `claim list --research 
         let resolved = matches!(field(row, "status").as_str(), "REFUTED" | "SUPPORTED");
         // A resolved hypothesis states its decisive rationale in full; an open one
         // is capped so the report stays readable while the register is large.
-        let note = if resolved {
+        let recorded_note = if resolved {
             field(row, "outcome_note")
         } else {
             bullet(&field(row, "outcome_note"), 400)
@@ -412,6 +438,11 @@ for length; every claim is listed by `outline {rid}` and `claim list --research 
              AND trim(evidence)<>'' ORDER BY id DESC LIMIT 1", params![hid])?
             .into_iter().next().map(|row| field(&row, "evidence"))
             .unwrap_or_default();
+        // Agents often record the rationale as verdict evidence without --note.
+        // Show that evidence on the note line instead of a bare "-" and avoid
+        // printing the same text twice.
+        let evidence_is_note = recorded_note.is_empty() && !evidence.is_empty();
+        let note = if evidence_is_note { cell(&evidence, 400) } else { recorded_note };
         lines.extend([
             format!("### {}: {}", hid, bullet(&field(row, "statement"), 160)),
             String::new(),
@@ -425,7 +456,7 @@ for length; every claim is listed by `outline {rid}` and `claim list --research 
             format!("- verification criterion: {}", bullet(&field(row, "criterion"), 400)),
             format!("- outcome note: {}", if note.is_empty() { "-".to_string() } else { note }),
         ]);
-        if !evidence.is_empty() {
+        if !evidence.is_empty() && !evidence_is_note {
             lines.push(format!("- outcome evidence: {}", cell(&evidence, 400)));
         }
         lines.push(String::new());
@@ -545,7 +576,7 @@ for length; every claim is listed by `outline {rid}` and `claim list --research 
     }
     lines.extend(["".to_string(), "## Limits".to_string(), String::new()]);
     for limit in LIMITS { lines.push(format!("- {limit}")); }
-    Ok(lines.join("\n") + "\n")
+    Ok(ReportBundle { text: lines.join("\n") + "\n", research, counts, findings })
 }
 
 fn measurement_row(row: &Value, self_reported: bool) -> String {

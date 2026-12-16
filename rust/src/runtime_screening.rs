@@ -57,9 +57,20 @@ pub fn prisma_flow(conn: &Connection, research_ref: Option<&str>) -> Result<Valu
     }
     let total: i64 = counts.values().filter_map(Value::as_i64).sum();
     let included = counts.get("included").and_then(Value::as_i64).unwrap_or(0);
+    let identified_bucket = counts.get("identified").and_then(Value::as_i64).unwrap_or(0);
+    let excluded_bucket = counts.get("screened_out").and_then(Value::as_i64).unwrap_or(0)
+        + counts.get("excluded").and_then(Value::as_i64).unwrap_or(0);
     let fraction = if total > 0 { round4(included as f64 / total as f64) } else { 0.0 };
+    // Cumulative PRISMA funnel; `counts` above remains the current-state buckets.
+    let funnel = json!({
+        "identified": total,
+        "screened": total - identified_bucket,
+        "excluded": excluded_bucket,
+        "included": included,
+    });
     Ok(json!({
         "counts": Value::Object(counts),
+        "funnel": funnel,
         "reasons": Value::Object(reasons),
         "total": total,
         "included": included,

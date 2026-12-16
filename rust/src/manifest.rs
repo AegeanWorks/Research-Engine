@@ -18,14 +18,13 @@ pub const REPORT_SCHEMA: &str = "research-engine.report/3";
 pub const LICENSE_ID: &str = "ASL-1.1";
 pub const MANIFEST_SUFFIX: &str = ".manifest.json";
 
+include!(concat!(env!("OUT_DIR"), "/license_provenance.rs"));
+
 pub fn license_block() -> Value {
-    let path = Path::new(env!("CARGO_MANIFEST_DIR")).parent().unwrap_or(Path::new(".")).join("LICENSE");
-    match std::fs::read(&path) {
-        Ok(raw) => {
-            let normalized = String::from_utf8_lossy(&raw).replace("\r\n", "\n").replace('\r', "\n");
-            json!({"id": LICENSE_ID, "sha256": digest("license/1", normalized.as_bytes())})
-        }
-        Err(_) => json!({"id": "unknown", "sha256": ""}),
+    if BUILD_LICENSE_SHA256.is_empty() {
+        json!({"id": "unknown", "sha256": ""})
+    } else {
+        json!({"id": LICENSE_ID, "sha256": BUILD_LICENSE_SHA256})
     }
 }
 

@@ -9,7 +9,7 @@ document records the deliberate narrowing.
 
 ## Important parts kept
 
-The cohesive engine is the schema-14 evidence graph and its lifecycle rules:
+The cohesive engine is the schema-15 evidence graph and its lifecycle rules:
 
 - provenance-backed claims, pre-registered hypotheses and executable kill tests;
 - append-only verdicts, cascades and hash-chained events;
@@ -49,9 +49,9 @@ lifecycle commands and `run analyze` / `run execute`.
 The remaining imported-surface CLI namespaces (`lattice`, `lattice-repo`,
 `lattice-snap`, `lattice-query`, `meta`, `discovery`, `studio`, `atlas`,
 `pnn-safety`, `mcp`, `web`, `client`) were retired in the same way. `run` now
-carries eight capabilities grouped into four subsystems: `catalog.*` (literature
-identity), `candidate.*` (design, screen, safety), `bridge.primitives` and
-`corpus.citations`. The standalone `obezite-mekanizma-projesi` checkout was
+carries eleven capabilities grouped into four subsystems: `catalog.*` (five
+literature identity rules), `candidate.*` (design, screen, safety),
+`bridge.primitives` and `corpus.*` (`corpus.citations` and `corpus.duplicates`). The standalone `obezite-mekanizma-projesi` checkout was
 removed from the workspace; it was fully merged and referenced only by string
 fixtures.
 

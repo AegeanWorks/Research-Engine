@@ -4,7 +4,7 @@
 //! compared against the Python engine in the parity tests.
 
 use std::borrow::Borrow;
-use std::collections::{HashMap, HashSet};
+use std::collections::{BTreeMap, HashMap, HashSet};
 
 use rusqlite::{params, Connection};
 use serde_json::{json, Value};
@@ -100,18 +100,19 @@ fn info_words(text: &str) -> Vec<String> {
 }
 
 /// Information-quality classes for a stored claim quote (engine/information.py).
-fn information_classes(quote: &str, questions: &[String], others: &[String]) -> Vec<&'static str> {
+/// `duplicate_quote` is precomputed by the caller: another stored quote in the
+/// same program normalizes to the same words while differing as raw text.
+fn information_classes(quote: &str, questions: &[String], duplicate_quote: bool) -> Vec<&'static str> {
     let words = info_words(quote);
     let normalized = words.join(" ");
     let content: Vec<&String> = words.iter().filter(|w| !INFO_STOPWORDS.contains(&w.as_str())).collect();
     let mut classes = Vec::new();
     if content.len() >= 2 && questions.iter().any(|q| {
-        let needle = normalized.clone();
-        !needle.is_empty() && info_words(q).join(" ").contains(&needle)
+        !normalized.is_empty() && info_words(q).join(" ").contains(&normalized)
     }) {
         classes.push("restates_question");
     }
-    if !normalized.is_empty() && others.iter().any(|o| info_words(o).join(" ") == normalized) {
+    if !normalized.is_empty() && duplicate_quote {
         classes.push("duplicate_quote");
     }
     if content.is_empty() {
@@ -629,15 +630,25 @@ pub fn check(conn: &Connection) -> Result<Vec<Value>> {
     let quote_rows = query_json(conn, "SELECT id, research_id, quote FROM claim WHERE \
         trim(quote) <> '' AND status NOT IN ('RETRACTED','INVALIDATED') \
         AND (superseded_by IS NULL OR superseded_by = '') ORDER BY id", [])?;
-    let mut quotes_by_research: std::collections::BTreeMap<String, Vec<String>> =
-        std::collections::BTreeMap::new();
+    // O(n) duplicate-quote index: per (research, normalized words), remember the
+    // first raw quote and whether a different raw quote normalized to the same
+    // words. Previously every quote rescanned every sibling quote, which made
+    // EVID-010 quadratic on corpora with thousands of sourced claims (20+ s per
+    // report on the shared database).
+    let mut quote_forms: BTreeMap<(String, String), (String, bool)> = BTreeMap::new();
+    let mut normalized_by_claim: BTreeMap<String, String> = BTreeMap::new();
     for row in &quote_rows {
-        quotes_by_research.entry(field(row, "research_id")).or_default().push(field(row, "quote"));
+        let claim_id = field(row, "id");
+        let research_id = field(row, "research_id");
+        let quote = field(row, "quote");
+        let normalized = info_words(&quote).join(" ");
+        normalized_by_claim.insert(claim_id, normalized.clone());
+        let entry = quote_forms.entry((research_id, normalized)).or_insert_with(|| (quote.clone(), false));
+        if entry.0 != quote { entry.1 = true; }
     }
     let question_rows = query_json(conn, "SELECT e.src_id, q.text FROM edge e JOIN question q \
         ON q.id=e.dst_id WHERE e.src_kind='claim' AND e.dst_kind='question'", [])?;
-    let mut questions_by_claim: std::collections::BTreeMap<String, Vec<String>> =
-        std::collections::BTreeMap::new();
+    let mut questions_by_claim: BTreeMap<String, Vec<String>> = BTreeMap::new();
     for row in &question_rows {
         questions_by_claim.entry(field(row, "src_id")).or_default().push(field(row, "text"));
     }
@@ -645,10 +656,11 @@ pub fn check(conn: &Connection) -> Result<Vec<Value>> {
         let claim_id = field(row, "id");
         let research_id = field(row, "research_id");
         let quote = field(row, "quote");
-        let others: Vec<String> = quotes_by_research.get(&research_id).unwrap_or(&Vec::new())
-            .iter().filter(|q| *q != &quote).cloned().collect();
+        let normalized = normalized_by_claim.get(&claim_id).cloned().unwrap_or_default();
+        let duplicate = quote_forms.get(&(research_id, normalized))
+            .map(|(_, distinct)| *distinct).unwrap_or(false);
         let classes = information_classes(&quote,
-            questions_by_claim.get(&claim_id).unwrap_or(&Vec::new()), &others);
+            questions_by_claim.get(&claim_id).unwrap_or(&Vec::new()), duplicate);
         if !classes.is_empty() {
             findings.push(finding("EVID-010", "warning", &claim_id,
                 format!("claim quote is information-poor: {}", classes.join(", ")),
@@ -839,24 +851,23 @@ pub fn check(conn: &Connection) -> Result<Vec<Value>> {
                     format!("AI {} artifact cites unresolvable source {}", field(&row, "kind"),
                         if source_id.is_empty() { "(none)" } else { &source_id }),
                     "cite a source registered in this program with a locator, or leave the claim UNVERIFIED and unlinked."));
-                break;
             }
         }
     }
 
-    // AI-002 — AI-origin claim promoted without any test that ever verified.
+    // AI-002 — AI-origin claim promoted without a currently verified test.
     let sql = "SELECT c.id FROM claim c JOIN ai_artifact a ON a.claim_id=c.id \
                WHERE a.kind IN ('extraction','idea') AND c.status='PROVEN' ORDER BY c.id";
     for row in query_json(conn, sql, [])? {
         let claim_id = field(&row, "id");
-        let tests = query_json(conn, "SELECT id FROM killtest WHERE claim_id=?1", params![claim_id])?;
-        let historical = tests.iter().any(|t| {
-            verified_groups_any(conn, &field(t, "id")).map(|g| !g.is_empty()).unwrap_or(false)
+        let tests = query_json(conn, "SELECT * FROM killtest WHERE claim_id=?1", params![claim_id])?;
+        let current = tests.iter().any(|t| {
+            crate::killtest::current_verified_groups(conn, t).map(|g| !g.is_empty()).unwrap_or(false)
         });
-        if !historical {
+        if !current {
             findings.push(finding("AI-002", "error", &claim_id,
-                "AI-origin claim is PROVEN with no test that ever passed twice",
-                "bind a kill test, run `test verify`, and re-promote on the verified group, or downgrade the claim."));
+                "AI-origin claim is PROVEN with no currently verified test",
+                "bind a kill test, run `test verify` against the current binding, and re-promote on the verified group, or downgrade the claim."));
         }
     }
 

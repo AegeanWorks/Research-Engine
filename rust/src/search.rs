@@ -51,35 +51,50 @@ fn score(needle: &str, terms: &[String], blob: &str, primary: &str) -> (i64, Vec
 fn snippet(text: &str, needle: &str, terms: &[String]) -> String {
     let flat = text.split_whitespace().collect::<Vec<_>>().join(" ");
     if flat.is_empty() { return String::new(); }
-    let lower = flat.to_lowercase();
+    let original: Vec<char> = flat.chars().collect();
+    let mut lower: Vec<char> = Vec::with_capacity(original.len());
+    let mut lower_index: Vec<usize> = Vec::with_capacity(original.len());
+    for (index, c) in original.iter().enumerate() {
+        for lowered in c.to_lowercase() {
+            lower.push(lowered);
+            lower_index.push(index);
+        }
+    }
     let mut positions = Vec::new();
     for candidate in std::iter::once(needle).chain(terms.iter().map(String::as_str)) {
         if candidate.is_empty() { continue; }
-        if let Some(index) = lower.find(candidate) { positions.push(index); }
+        let needle_chars: Vec<char> = candidate.chars().collect();
+        if needle_chars.len() > lower.len() { continue; }
+        if let Some(offset) = lower.windows(needle_chars.len())
+            .position(|window| window == needle_chars.as_slice()) {
+            positions.push(lower_index[offset]);
+        }
     }
     let position = positions.iter().copied().min().unwrap_or(0);
     let mut start = position.saturating_sub(120 / 3);
-    let mut end = (start + 120).min(flat.len());
+    let mut end = (start + 120).min(original.len());
     if start > 0 {
-        if let Some(space) = flat[..start].rfind(' ') {
+        if let Some(space) = original[..start].iter().rposition(|c| *c == ' ') {
             if start - space <= 20 { start = space + 1; }
         }
     }
-    if end < flat.len() {
-        if let Some(space) = flat[end..].find(' ') {
+    if end < original.len() {
+        if let Some(space) = original[end..].iter().position(|c| *c == ' ') {
             if space <= 20 { end += space; }
         }
     }
     let prefix = if start > 0 { "…" } else { "" };
-    let suffix = if end < flat.len() { "…" } else { "" };
-    sanitize(&format!("{prefix}{}{suffix}", &flat[start..end]), 122)
+    let suffix = if end < original.len() { "…" } else { "" };
+    let body: String = original[start..end].iter().collect();
+    sanitize(&format!("{prefix}{body}{suffix}"), 122)
 }
 
 fn fields(kind: &str, row: &Value) -> Vec<(String, String)> {
     let pair = |name: &str| (name.to_string(), field(row, name));
     match kind {
         "claim" => vec![pair("text"), pair("quote"), pair("basis"), pair("kill_test"), pair("locator")],
-        "source" => vec![pair("title"), pair("authors"), pair("doi"), pair("url"), pair("kind")],
+        "source" => vec![pair("title"), pair("abstract"), pair("authors"), pair("venue"),
+            pair("tags"), pair("study_type"), pair("doi"), pair("url"), pair("arxiv"), pair("kind")],
         "question" => vec![pair("text")],
         _ => vec![pair("statement"), pair("criterion"), pair("outcome_note")],
     }

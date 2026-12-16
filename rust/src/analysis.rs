@@ -145,14 +145,24 @@ pub(crate) fn comparability(
         else if all_classes.iter().any(|c| c == "self_reported") { "self_reported" }
         else if all_classes.iter().any(|c| c == "independent") { "independent" }
         else { "unclassified" };
+    let unprovenanced = bp.is_empty() || tp.is_empty();
+    let reason_text = if !reason.is_empty() {
+        reason.clone()
+    } else if unprovenanced {
+        "no measurement protocol recorded; comparability is unverified".to_string()
+    } else if b_units.is_empty() || t_units.is_empty() {
+        "no unit recorded; comparability is unverified".to_string()
+    } else {
+        "same protocol, instrument and unit".to_string()
+    };
     let details = json!({
         "comparable": comparable,
-        "reason": if reason.is_empty() { "same protocol, instrument and unit".to_string() } else { reason.clone() },
+        "reason": reason_text,
         "baseline_protocol": bp,
         "treatment_protocol": tp,
         "baseline_unit": if b_units.len() == 1 { as_text(&b_units[0]) } else { String::new() },
         "treatment_unit": if t_units.len() == 1 { as_text(&t_units[0]) } else { String::new() },
-        "unprovenanced": bp.is_empty() || tp.is_empty(),
+        "unprovenanced": unprovenanced,
         "provenance_class": provenance_class,
         "self_reported": self_reported,
     });
@@ -254,10 +264,12 @@ pub fn claim_statistics(
     }
     let effect = result.get("cohens_d").and_then(Value::as_f64)
         .map(|d| format!("{d:.3}")).unwrap_or_else(|| "n/a".to_string());
-    let detail = format!("{}->{} n={}/{} d={} welch_p={:.4} mwu_p={:.4}", baseline, treatment,
-        b_values.len(), t_values.len(), effect,
-        result.get("welch").and_then(|w| w.get("p")).and_then(Value::as_f64).unwrap_or(1.0),
-        result.get("mann_whitney").and_then(|w| w.get("p")).and_then(Value::as_f64).unwrap_or(1.0));
+    let welch_p = result.get("welch").and_then(|w| w.get("p")).and_then(Value::as_f64)
+        .map(|p| format!("{p:.4}")).unwrap_or_else(|| "n/a".to_string());
+    let mwu_p = result.get("mann_whitney").and_then(|w| w.get("p")).and_then(Value::as_f64)
+        .map(|p| format!("{p:.4}")).unwrap_or_else(|| "n/a".to_string());
+    let detail = format!("{}->{} n={}/{} d={} welch_p={} mwu_p={}",
+        baseline, treatment, b_values.len(), t_values.len(), effect, welch_p, mwu_p);
     record_event(conn, &field(&claim, "research_id"), "claim.stats", &field(&claim, "id"), &detail, actor)?;
     Ok(result)
 }
@@ -278,15 +290,21 @@ pub fn claim_trend(conn: &Connection, claim_ref: &str, group: &str, actor: &str,
         })?;
     let xs: Vec<f64> = (1..=values.len()).map(|i| i as f64).collect();
     let mut result = stats::linregress(&xs, &values);
+    let slope_missing = result.get("slope").and_then(Value::as_f64).is_none();
     let object = result.as_object_mut().expect("regression object");
     let mut warnings = Vec::new();
     if values.len() < 3 { warnings.push("fewer than 3 observations; no trend is estimated".to_string()); }
+    else if slope_missing {
+        warnings.push("observations have no variance; no trend is estimated".to_string());
+    }
     object.insert("claim".to_string(), json!(field(&claim, "id")));
     object.insert("group".to_string(), json!(group));
     object.insert("warnings".to_string(), json!(warnings));
     object.insert("window".to_string(), json!({"since": since, "until": until}));
     let detail = if values.len() < 3 {
         format!("{group} n={} insufficient for a trend", values.len())
+    } else if slope_missing {
+        format!("{group} n={} no variance for a trend", values.len())
     } else {
         format!("{group} n={} slope={:.6} r={:.3} p={:.4}", values.len(),
             result.get("slope").and_then(Value::as_f64).unwrap_or(0.0),
