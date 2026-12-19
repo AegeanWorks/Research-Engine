@@ -152,8 +152,10 @@ fn contradictions(_conn: &Connection, _question_id: &str, stances: &[(String, St
         let status = field(row, "status");
         field(row, "superseded_by").is_empty() && status != "RETRACTED" && status != "INVALIDATED"
     };
+    // `answers` carries no polarity (see consensus): only explicit `supports`
+    // claims can form a contradiction pair with a `contradicts` claim.
     let supports: Vec<&(String, String, Value)> = stances.iter()
-        .filter(|(_, rel, row)| (rel == "supports" || rel == "answers") && live(row))
+        .filter(|(_, rel, row)| rel == "supports" && live(row))
         .collect();
     let against: Vec<&(String, String, Value)> = stances.iter()
         .filter(|(_, rel, row)| rel == "contradicts" && live(row))

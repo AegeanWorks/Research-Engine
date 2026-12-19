@@ -39,12 +39,110 @@ fn optional_int(args: &Value, name: &str, default: i64) -> i64 {
     args.get(name).and_then(Value::as_i64).unwrap_or(default)
 }
 
+fn required(args: &Value, name: &str) -> Result<String, EngineError> {
+    required_text(args, name).map_err(|message| EngineError::new(
+        message.clone(),
+        "tool arguments declare required string fields",
+        format!("pass a non-empty string for '{name}'")))
+}
+
 pub fn dispatch(conn: &Connection, name: &str, args: &Value) -> Result<Value, EngineError> {
     match name {
         "search" => {
-            let query_text = required_text(args, "query").map_err(|m| EngineError::new(m.clone(), m.clone(), m))?;
-            let found = repo::search(conn, &query_text, optional_int(args, "limit", 20))?;
+            let query_text = required(args, "query")?;
+            let stance = args.get("stance").and_then(Value::as_str);
+            let min_confidence = args.get("min_confidence").and_then(Value::as_f64);
+            let year = match args.get("year") {
+                Some(Value::String(text)) => Some(text.clone()),
+                Some(Value::Number(number)) => Some(number.to_string()),
+                _ => None,
+            };
+            let found = repo::search_filtered(conn, &query_text, optional_int(args, "limit", 20),
+                stance, min_confidence, year.as_deref())?;
             query::compact_search(&found, optional_int(args, "tokens", 800))
+        }
+        "subgraph" => {
+            let reference = required(args, "ref")?;
+            let graph = repo::subgraph(conn, &reference, optional_int(args, "depth", 1))?;
+            query::compact_subgraph(&graph, optional_int(args, "tokens", 800))
+        }
+        "find_path" => {
+            let src = required(args, "src")?;
+            let dst = required(args, "dst")?;
+            let edge_kinds: Option<Vec<String>> = match args.get("edge_kinds") {
+                Some(Value::Array(list)) => Some(list.iter().filter_map(Value::as_str)
+                    .map(|item| item.to_string()).collect()),
+                Some(Value::String(text)) => Some(text.split(',').map(|item| item.trim().to_string())
+                    .filter(|item| !item.is_empty()).collect()),
+                _ => None,
+            };
+            repo::find_path(conn, &src, &dst, optional_int(args, "max_depth", 5),
+                args.get("directed").and_then(Value::as_bool).unwrap_or(false),
+                edge_kinds.as_deref())
+        }
+        "set_question_status" => {
+            let question = required(args, "question")?;
+            let status = required(args, "status")?;
+            Ok(json!({"question": repo::set_question_status(conn, &question, &status)?}))
+        }
+        "screen_paper" => {
+            let paper = match args.get("paper_id").and_then(Value::as_str) {
+                Some(value) if !value.trim().is_empty() => value.to_string(),
+                _ => required(args, "paper_id")?,
+            };
+            let status = required(args, "status")?;
+            let decision = crate::screening::record_screening_decision(conn, &paper, &status,
+                &field(args, "reason"), &field(args, "notes"))?;
+            Ok(json!({"decision": decision}))
+        }
+        "get_prisma_flow" => {
+            let flow = crate::screening::compute_prisma_flow(conn)?;
+            let mut out = json!({"flow": flow});
+            let format = field(args, "format").to_lowercase();
+            if format == "svg" {
+                out.as_object_mut().unwrap().insert("svg".to_string(),
+                    json!(crate::screening::render_prisma_svg(&flow)));
+            } else if format == "markdown" {
+                out.as_object_mut().unwrap().insert("markdown".to_string(),
+                    json!(crate::screening::render_prisma_markdown(&flow)));
+            }
+            Ok(out)
+        }
+        "export_snapshot" => {
+            let raw_path = required(args, "path")?;
+            let target = std::path::PathBuf::from(&raw_path);
+            let mut format = field(args, "format").to_lowercase();
+            if format.is_empty() {
+                format = match target.extension().and_then(|ext| ext.to_str())
+                    .map(|ext| ext.to_lowercase()).as_deref() {
+                    Some("graphml") | Some("xml") => "graphml".to_string(),
+                    Some("cyjs") | Some("cytoscape") => "cytoscape".to_string(),
+                    Some("bib") | Some("bibtex") => "bibtex".to_string(),
+                    _ => "jsonl".to_string(),
+                };
+            }
+            match format.as_str() {
+                "graphml" => {
+                    let body = crate::lattice_snapshots::graphml_string(conn)?;
+                    crate::util::atomic_write_text(&target, &body)?;
+                    Ok(json!({"path": raw_path, "format": "graphml", "bytes": body.len()}))
+                }
+                "cytoscape" => {
+                    let data = crate::lattice_snapshots::cytoscape_data(conn)?;
+                    let body = serde_json::to_string_pretty(&data)?;
+                    crate::util::atomic_write_text(&target, &body)?;
+                    Ok(json!({"path": raw_path, "format": "cytoscape", "bytes": body.len()}))
+                }
+                "bibtex" => {
+                    let body = crate::lattice_snapshots::format_bibtex(conn)?;
+                    crate::util::atomic_write_text(&target, &body)?;
+                    Ok(json!({"path": raw_path, "format": "bibtex", "bytes": body.len()}))
+                }
+                "jsonl" | "snapshot" => crate::lattice_snapshots::export_snapshot(conn, &target),
+                other => Err(EngineError::new(format!("unknown snapshot format '{other}'"),
+                    "supported formats are jsonl, graphml, cytoscape and bibtex",
+                    "pass format with one of the supported values")),
+            }
         }
         "outline" => query::outline(conn, optional_int(args, "tokens", 400)),
         "stats" => repo::stats(conn),
@@ -53,8 +151,9 @@ pub fn dispatch(conn: &Connection, name: &str, args: &Value) -> Result<Value, En
             repo::get(conn, &reference)
         }
         "neighbors" => {
-            let reference = required_text(args, "ref").map_err(|m| EngineError::new(m.clone(), m.clone(), m))?;
-            Ok(Value::Array(repo::neighbors(conn, &reference)?))
+            let reference = required(args, "ref")?;
+            let kind = args.get("kind").and_then(Value::as_str);
+            Ok(Value::Array(repo::neighbors_filtered(conn, &reference, kind)?))
         }
         "detect_contradictions" => {
             let pairs = query::detect_contradictions(conn, args.get("auto_link").and_then(Value::as_bool).unwrap_or(false))?;
@@ -121,11 +220,12 @@ pub fn dispatch(conn: &Connection, name: &str, args: &Value) -> Result<Value, En
         "analyze_graph" => {
             let auto_link = args.get("auto_link").and_then(Value::as_bool).unwrap_or(false);
             let pairs = query::detect_contradictions(conn, auto_link)?;
+            let limit = optional_int(args, "limit", 10).max(1);
             Ok(json!({
                 "contradictions": pairs,
                 "related_pairs": 0,
                 "related_links_created": 0,
-                "keystone": [],
+                "keystone": query::rank_influential_entities(conn, limit)?,
                 "matrix": studio_api::build_evidence_matrix(conn)?,
             }))
         }

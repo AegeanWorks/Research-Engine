@@ -45,6 +45,7 @@ pub mod meta;
 pub mod observations;
 pub mod protocols;
 pub mod provenance;
+pub mod screening;
 pub mod search;
 pub mod series;
 pub mod stats;

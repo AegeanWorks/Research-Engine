@@ -46,6 +46,27 @@ pub fn add_test(
     inputs: &[String],
     control: &str,
 ) -> Result<Value> {
+    let tx = conn.unchecked_transaction()?;
+    let test = add_test_in(&tx, research_ref, name, command, claim_ref, hypothesis_ref,
+        expect_exit, timeout, inputs, control)?;
+    tx.commit()?;
+    Ok(test)
+}
+
+/// Insert a kill test inside an existing transaction (no commit of its own).
+#[allow(clippy::too_many_arguments)]
+pub fn add_test_in(
+    conn: &Connection,
+    research_ref: &str,
+    name: &str,
+    command: &str,
+    claim_ref: Option<&str>,
+    hypothesis_ref: Option<&str>,
+    expect_exit: i64,
+    timeout: i64,
+    inputs: &[String],
+    control: &str,
+) -> Result<Value> {
     let research = get_research(conn, research_ref)?;
     if name.trim().is_empty() || command.trim().is_empty() {
         return Err(EngineError::new("test needs a name and a command",
@@ -89,14 +110,12 @@ pub fn add_test(
     let base = std::env::current_dir()?;
     let working_dir = provenance::display_path(&base)?;
     let declared = provenance::declare_inputs(inputs, &base)?;
-    let tx = conn.unchecked_transaction()?;
-    let id = next_id(&tx, "t")?;
-    tx.execute(
+    let id = next_id(conn, "t")?;
+    conn.execute(
         "INSERT INTO killtest(id, research_id, claim_id, hypothesis_id, name, command, expect_exit, timeout_seconds, created_at, inputs_json, control_command, working_dir) VALUES (?1,?2,?3,?4,?5,?6,?7,?8,?9,?10,?11,?12)",
         params![id, field(&research, "id"), claim_id, hypothesis_id, name.trim(), command.trim(),
             expect_exit, timeout, utc_now(), serde_json::to_string(&declared)?, control.trim(), working_dir],
     )?;
-    tx.commit()?;
     get_test(conn, &id)
 }
 

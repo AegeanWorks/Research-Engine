@@ -392,17 +392,31 @@ pub fn adapt_import_record(record: &Value) -> Value {
 
 /// Read either a JSONL record stream, a JSON array of records, or an
 /// article-writer `article-citations/1` seed (`{entries: [...]}`).
+fn ensure_import_objects<'a>(items: &'a [Value], label: &str) -> Result<Vec<Value>> {
+    let mut records = Vec::with_capacity(items.len());
+    for (index, item) in items.iter().enumerate() {
+        if !item.is_object() {
+            return Err(EngineError::new(
+                format!("import file {label} {} is not a JSON object", index + 1),
+                "every source record must be a JSON object.",
+                "fix the record, or regenerate the file; nothing was imported."));
+        }
+        records.push(adapt_import_record(item));
+    }
+    Ok(records)
+}
+
 pub fn parse_import_records(raw: &str) -> Result<Vec<Value>> {
     if let Ok(value) = serde_json::from_str::<Value>(raw) {
         match value {
-            Value::Array(items) => return Ok(items.iter().map(adapt_import_record).collect()),
+            Value::Array(items) => return ensure_import_objects(&items, "record"),
             Value::Object(map) => {
                 if let Some(entries) = map.get("entries") {
                     let array = entries.as_array().ok_or_else(|| EngineError::new(
                         "import file has an `entries` field that is not an array",
                         "an article-citations/1 seed carries its source records in `entries`.",
                         "regenerate the seed, or pass a JSONL file with one object per line."))?;
-                    return Ok(array.iter().map(adapt_import_record).collect());
+                    return ensure_import_objects(array, "entry");
                 }
                 return Ok(vec![adapt_import_record(&Value::Object(map))]);
             }
@@ -419,6 +433,12 @@ pub fn parse_import_records(raw: &str) -> Result<Vec<Value>> {
             format!("import file line {} is not JSON: {error}", index + 1),
             "every non-empty line must be one JSON object.",
             "fix the line, or regenerate the file; nothing was imported from a malformed file."))?;
+        if !value.is_object() {
+            return Err(EngineError::new(
+                format!("import file line {} is not a JSON object", index + 1),
+                "every non-empty line must be one JSON object.",
+                "fix the line, or regenerate the file; nothing was imported from a malformed file."));
+        }
         records.push(adapt_import_record(&value));
     }
     Ok(records)
@@ -602,11 +622,31 @@ pub fn list_sources(conn: &Connection, research_ref: Option<&str>) -> Result<Vec
 pub fn set_source_status(conn: &Connection, id: &str, status: &str, note: &str) -> Result<Value> {
     validate_choice(status, SOURCE_STATUSES, &format!("unknown source status: {status}"), "pass one of the listed statuses with --status.")?;
     let source = get_source(conn, id)?;
+    let source_id = text(&source, "id");
+    let previous = text(&source, "status");
+    if status == "retracted" && previous != "retracted" {
+        let live: i64 = conn.query_row(
+            "SELECT COUNT(*) FROM claim WHERE source_id = ?1 \
+             AND status NOT IN ('RETRACTED','INVALIDATED','FALSIFIED') \
+             AND (superseded_by IS NULL OR superseded_by = '')",
+            params![source_id], |row| row.get(0))?;
+        if live > 0 {
+            return Err(EngineError::new(
+                format!("source {source_id} still supports {live} live claim(s); retract it through the cascade"),
+                "marking the source retracted directly would leave citing claims looking live and skip the cascade record.",
+                format!("run `cascade preview {source_id}`, then `source retract {source_id} --reason ... --evidence ...`.")));
+        }
+    }
     let tx = conn.unchecked_transaction()?;
     tx.execute(
         "UPDATE source SET status = ?1, status_note = ?2, status_at = ?3 WHERE id = ?4",
-        params![status, note.trim(), utc_now(), text(&source, "id")],
+        params![status, note.trim(), utc_now(), source_id],
     )?;
+    if previous != status || text(&source, "status_note") != note.trim() {
+        record_event(&tx, &text(&source, "research_id"), "source.status", &source_id,
+            &format!("status {previous} -> {status}{}", if note.trim().is_empty() { String::new() }
+                else { format!(": {}", note.trim()) }), "agent")?;
+    }
     tx.commit()?;
     get_source(conn, id)
 }
@@ -640,6 +680,12 @@ pub fn set_screening(conn: &Connection, id: &str, status: &str, reason: &str) ->
         "UPDATE source SET screening = ?1, screening_reason = ?2, screening_at = ?3 WHERE id = ?4",
         params![status, reason, utc_now(), text(&source, "id")],
     )?;
+    let previous_status = text(&source, "screening");
+    let previous_reason = text(&source, "screening_reason");
+    record_event(&tx, &text(&source, "research_id"), "source.screening", &text(&source, "id"),
+        &format!("{} -> {status}{}", if previous_reason.is_empty() { previous_status }
+            else { format!("{previous_status} ({previous_reason})") },
+            if reason.is_empty() { String::new() } else { format!(" ({reason})") }), "agent")?;
     tx.commit()?;
     get_source(conn, id)
 }
@@ -1035,6 +1081,21 @@ pub fn add_hypothesis(
     confidence: f64,
     question_ref: Option<&str>,
 ) -> Result<Value> {
+    let tx = conn.unchecked_transaction()?;
+    let hypothesis = add_hypothesis_in(&tx, research_ref, statement, criterion, confidence, question_ref)?;
+    tx.commit()?;
+    Ok(hypothesis)
+}
+
+/// Insert a hypothesis inside an existing transaction (no commit of its own).
+pub fn add_hypothesis_in(
+    conn: &Connection,
+    research_ref: &str,
+    statement: &str,
+    criterion: &str,
+    confidence: f64,
+    question_ref: Option<&str>,
+) -> Result<Value> {
     let research = get_research(conn, research_ref)?;
     if statement.trim().is_empty() {
         return Err(EngineError::new("hypothesis statement is empty", "a hypothesis needs a claim to test.", "pass --statement."));
@@ -1055,15 +1116,13 @@ pub fn add_hypothesis(
         }
         None => None,
     };
-    let tx = conn.unchecked_transaction()?;
-    let id = next_id(&tx, "h")?;
+    let id = next_id(conn, "h")?;
     let stamp = utc_now();
-    tx.execute(&(
+    conn.execute(&(
         "INSERT INTO hypothesis(id, research_id, question_id, statement, criterion, confidence, registered_at, status, updated_at)"
             .to_owned() + " VALUES (?1,?2,?3,?4,?5,?6,?7,'PREREGISTERED',?7)"),
         params![id, text(&research, "id"), question_id, statement.trim(), criterion.trim(), confidence, stamp],
     )?;
-    tx.commit()?;
     get_hypothesis(conn, &id)
 }
 
@@ -1079,6 +1138,13 @@ pub fn list_hypotheses(conn: &Connection, research_ref: Option<&str>) -> Result<
 pub fn record_outcome(conn: &Connection, id: &str, status: &str, evidence: &str, note: &str, actor: &str) -> Result<Value> {
     validate_choice(status, HYPOTHESIS_OUTCOMES, &format!("unknown outcome: {status}"), "pass one of the listed outcomes with --status.")?;
     let hypothesis = get_hypothesis(conn, id)?;
+    let current = text(&hypothesis, "status");
+    if current == "SUPPORTED" || current == "REFUTED" {
+        return Err(EngineError::new(
+            format!("hypothesis {id} already has decided outcome {current}"),
+            "a decided outcome is final; overwriting it would rewrite the preregistered verdict",
+            "register a new hypothesis for a different prediction instead."));
+    }
     let tx = conn.unchecked_transaction()?;
     let vid = next_id(&tx, "v")?;
     tx.execute(&(
@@ -1124,8 +1190,11 @@ fn record_event_inner(
 ) -> Result<String> {
     let id = next_id(conn, "ev")?;
     let at = utc_now();
+    // Link to the immediately preceding row in ledger order. A grandfathered
+    // pre-hash row has an empty hash, so the chain restarts after it (prev_hash
+    // empty), matching `integrity::check`; skipping it would break continuity.
     let previous: Option<(String, String)> = conn
-        .query_row("SELECT id, event_hash FROM event WHERE event_hash <> '' ORDER BY seq DESC, id DESC LIMIT 1", [], |r| Ok((r.get(0)?, r.get(1)?)))
+        .query_row("SELECT id, event_hash FROM event ORDER BY seq DESC, id DESC LIMIT 1", [], |r| Ok((r.get(0)?, r.get(1)?)))
         .optional()?;
     let (prev_id, prev_hash) = previous.unwrap_or_default();
     let seq: i64 = conn.query_row("SELECT COALESCE(MAX(seq), 0) + 1 FROM event", [], |r| r.get(0))?;

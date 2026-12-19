@@ -63,29 +63,45 @@ pub fn export_snapshot(conn: &Connection, path: &std::path::Path) -> Result<Valu
     Ok(Value::Object(result))
 }
 
-pub fn format_bibtex(conn: &Connection) -> Result<String> {
-    let records = collect_records(conn)?;
-    let papers: Vec<&Value> = records.iter().filter(|r| field(r, "record_type") == "paper").collect();
+/// Sanitize a field value for a balanced BibTeX brace group: collapse
+/// whitespace/newlines and escape literal braces so one record cannot break
+/// the next or inject a new entry.
+fn bibtex_value(value: &str) -> String {
+    value.split_whitespace().collect::<Vec<_>>().join(" ")
+        .replace('\\', "\\textbackslash ")
+        .replace('{', "\\{").replace('}', "\\}")
+}
+
+/// Format paper dictionaries (with an `id` and metadata fields) as BibTeX.
+pub fn format_bibtex_papers(papers: &[&Value]) -> String {
     let mut entries = Vec::new();
     for paper in papers {
+        let clean = |name: &str| bibtex_value(&field(paper, name));
         let mut lines = vec![format!("@article{{{},", field(paper, "id"))];
-        lines.push(format!("  title = {{{}}},", field(paper, "title")));
-        let authors = field(paper, "authors");
+        lines.push(format!("  title = {{{}}},", clean("title")));
+        let authors = clean("authors");
         if !authors.is_empty() { lines.push(format!("  author = {{{}}},", authors.replace(';', " and"))); }
-        let year = field(paper, "year");
-        if !year.is_empty() { lines.push(format!("  year = {{{year}}},")); }
-        let venue = field(paper, "venue");
-        if !venue.is_empty() { lines.push(format!("  journal = {{{venue}}},")); }
-        let doi = field(paper, "doi");
-        if !doi.is_empty() { lines.push(format!("  doi = {{{doi}}},")); }
-        let arxiv = field(paper, "arxiv");
-        if !arxiv.is_empty() { lines.push(format!("  eprint = {{{arxiv}}},")); }
-        let url = field(paper, "url");
-        if !url.is_empty() { lines.push(format!("  url = {{{url}}},")); }
+        for (key, name) in [("year", "year"), ("journal", "venue"), ("doi", "doi"),
+            ("eprint", "arxiv"), ("url", "url")] {
+            let value = clean(name);
+            if !value.is_empty() { lines.push(format!("  {key} = {{{value}}},")); }
+        }
         lines.push("}".to_string());
         entries.push(lines.join("\n"));
     }
-    Ok(entries.join("\n\n"))
+    entries.join("\n\n")
+}
+
+pub fn format_bibtex(conn: &Connection) -> Result<String> {
+    let records = collect_records(conn)?;
+    let papers: Vec<&Value> = records.iter().filter(|r| field(r, "record_type") == "paper").collect();
+    Ok(format_bibtex_papers(&papers))
+}
+
+/// Claim assertion text: the column is `text`; legacy snapshots called it `assertion`.
+fn claim_label(record: &Value) -> String {
+    let text = field(record, "text");
+    if text.is_empty() { field(record, "assertion") } else { text }
 }
 
 pub fn cytoscape_data(conn: &Connection) -> Result<Value> {
@@ -115,7 +131,7 @@ pub fn cytoscape_data(conn: &Connection) -> Result<Value> {
                 }}));
             }
             "claim" => {
-                let assertion = field(record, "assertion");
+                let assertion = claim_label(record);
                 let paper_id = field(record, "paper_id");
                 nodes.push(json!({"data": {
                     "id": format!("claim:{id}"), "type": "claim",
@@ -143,6 +159,7 @@ pub fn cytoscape_data(conn: &Connection) -> Result<Value> {
 
 fn xml_escape(text: &str) -> String {
     text.replace('&', "&amp;").replace('<', "&lt;").replace('>', "&gt;")
+        .replace('"', "&quot;").replace('\'', "&apos;")
 }
 
 fn data(key: &str, value: &str) -> String {
@@ -199,7 +216,7 @@ pub fn graphml_string(conn: &Connection) -> Result<String> {
                 let node_id = format!("claim:{id}");
                 out.push_str(&format!("<ns0:node id=\"{}\">", xml_escape(&node_id)));
                 out.push_str(&data("d_type", "claim"));
-                let assertion = field(record, "assertion");
+                let assertion = claim_label(record);
                 out.push_str(&data("d_label", if assertion.is_empty() { &node_id } else { &assertion }));
                 let confidence = get(record, "confidence");
                 if !confidence.is_null() { out.push_str(&data("d_confidence", &confidence.to_string())); }

@@ -74,9 +74,9 @@ pub fn parse_arxiv(payload: &str, limit: i64) -> Vec<Value> {
         if title.is_empty() { continue; }
         let summary = xml_text(entry, "summary");
         let published = xml_text(entry, "published");
-        let year = if published.len() >= 4 && published[..4].chars().all(|c| c.is_ascii_digit()) {
-            published[..4].to_string()
-        } else { String::new() };
+        let year = published.get(..4)
+            .filter(|prefix| prefix.chars().all(|c| c.is_ascii_digit()))
+            .unwrap_or("").to_string();
         let raw_id = xml_text(entry, "id");
         let arxiv_id = if let Some(index) = raw_id.rfind("/abs/") { raw_id[index + 5..].to_string() } else { raw_id.clone() };
         let doi = xml_text(entry, "doi");

@@ -307,13 +307,12 @@ pub fn initialize(conn: &Connection) -> Result<Option<String>> {
             }
             tx.execute_batch(EXTRA_INDEXES)?;
             tx.execute("UPDATE schema_meta SET version = ?1", params![SCHEMA_VERSION])?;
-            let ev = next_id(&tx, "ev")?;
-            tx.execute(
-                "INSERT INTO event(id, at, research_id, kind, subject, detail, actor) VALUES (?1,?2,'','db.migrate','schema_meta',?3,'engine')",
-                params![ev, utc_now(), format!("schema {started} -> {SCHEMA_VERSION}")],
-            )?;
+            let detail = format!("schema {started} -> {SCHEMA_VERSION}");
+            // Record the migration through the hash-chained ledger writer so a
+            // migrated database passes `events --verify` (no empty-hash row).
+            crate::core::record_event(&tx, "", "db.migrate", "schema_meta", &detail, "engine")?;
             tx.commit()?;
-            return Ok(Some(format!("schema {started} -> {SCHEMA_VERSION}")));
+            return Ok(Some(detail));
         }
     }
 }

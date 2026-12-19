@@ -362,16 +362,181 @@ pub fn get_question(conn: &Connection, reference: &str) -> Result<Value> {
         format!("question '{reference}' does not exist"), "the graph has no such record", "use `search` or add it with the question command"))
 }
 
+/// Shortest chain of relations connecting two entities via BFS.
+pub fn find_path(
+    conn: &Connection,
+    src: &str,
+    dst: &str,
+    max_depth: i64,
+    directed: bool,
+    edge_kinds: Option<&[String]>,
+) -> Result<Value> {
+    if !(1..=10).contains(&max_depth) {
+        return Err(EngineError::new(format!("max_depth must be an integer between 1 and 10, received {max_depth}"),
+            "a bounded path search needs a small depth", "pass max_depth between 1 and 10"));
+    }
+    let source_ref = resolve(src)?;
+    let target_ref = resolve(dst)?;
+    for reference in [&source_ref, &target_ref] {
+        let kind = lattice::entity_type(reference)?;
+        let id = lattice::bare_id(reference)?;
+        let table = match kind { "paper" => "papers", "claim" => "claims", _ => "questions" };
+        if one(conn, table, &id).is_none() {
+            return Err(EngineError::new(format!("'{reference}' does not exist"),
+                "the graph has no such record", "use `search` to find an ingested record"));
+        }
+    }
+    let allowed: Option<BTreeSet<String>> = match edge_kinds {
+        Some(kinds) if !kinds.is_empty() => {
+            let mut set = BTreeSet::new();
+            for kind in kinds { set.insert(lattice::validate_edge_kind(kind)?); }
+            Some(set)
+        }
+        _ => None,
+    };
+    if source_ref == target_ref {
+        return Ok(json!({"found": true, "length": 0, "steps": [],
+            "nodes": [summary(conn, &source_ref)],
+            "narrative": format!("Source and target are the same entity ({source_ref}).")}));
+    }
+    let mut queue: std::collections::VecDeque<(String, Vec<Value>)> = std::collections::VecDeque::new();
+    queue.push_back((source_ref.clone(), Vec::new()));
+    let mut visited: BTreeSet<String> = BTreeSet::new();
+    visited.insert(source_ref.clone());
+    let mut found_steps: Option<Vec<Value>> = None;
+    while let Some((current, steps)) = queue.pop_front() {
+        if steps.len() as i64 >= max_depth { continue; }
+        let rows = if directed {
+            query_json(conn, "SELECT id, src, dst, kind, note FROM edges WHERE src=?1 ORDER BY id",
+                params![current])?
+        } else {
+            query_json(conn, "SELECT id, src, dst, kind, note FROM edges WHERE src=?1 OR dst=?2 ORDER BY id",
+                params![current, current])?
+        };
+        for row in rows {
+            let edge_kind = field(&row, "kind");
+            if let Some(allowed) = &allowed {
+                if !allowed.contains(&edge_kind) { continue; }
+            }
+            let edge_src = field(&row, "src");
+            let edge_dst = field(&row, "dst");
+            let (next, direction) = if edge_src == current {
+                (edge_dst.clone(), "forward")
+            } else {
+                (edge_src.clone(), "reverse")
+            };
+            let step = json!({
+                "from": current, "to": next, "kind": edge_kind,
+                "edge_id": row.get("id").cloned().unwrap_or(json!(0)),
+                "direction": direction, "note": field(&row, "note"),
+            });
+            let mut new_steps = steps.clone();
+            new_steps.push(step);
+            if next == target_ref {
+                found_steps = Some(new_steps);
+                break;
+            }
+            if !visited.contains(&next) {
+                visited.insert(next.clone());
+                queue.push_back((next.clone(), new_steps));
+            }
+        }
+        if found_steps.is_some() { break; }
+    }
+    let Some(steps) = found_steps else {
+        return Ok(json!({"found": false, "length": -1, "steps": [], "nodes": [],
+            "narrative": format!("No path found between {source_ref} and {target_ref} within {max_depth} hops.")}));
+    };
+    let mut node_refs: Vec<String> = vec![source_ref.clone()];
+    node_refs.extend(steps.iter().map(|step| field(step, "to")));
+    let nodes: Vec<Value> = node_refs.iter().map(|reference| summary(conn, reference)).collect();
+    let narrative = steps.iter().map(|step| {
+        let from = field(step, "from");
+        let to = field(step, "to");
+        let kind = field(step, "kind");
+        if field(step, "direction") == "forward" {
+            format!("{from} ({kind}) -> {to}")
+        } else {
+            format!("{from} <- ({kind}) {to}")
+        }
+    }).collect::<Vec<_>>().join(" then ");
+    Ok(json!({"found": true, "length": steps.len(), "steps": steps, "nodes": nodes, "narrative": narrative}))
+}
+
 pub fn neighbors(conn: &Connection, reference: &str) -> Result<Vec<Value>> {
+    neighbors_filtered(conn, reference, None)
+}
+
+pub fn neighbors_filtered(conn: &Connection, reference: &str, kind: Option<&str>) -> Result<Vec<Value>> {
     let resolved = resolve(reference)?;
-    let edges = query_json(conn, "SELECT * FROM edges WHERE src=?1 OR dst=?2 ORDER BY id",
-        params![resolved, resolved])?;
+    let kind_filter = match kind.map(str::trim).filter(|value| !value.is_empty()) {
+        Some(value) => Some(lattice::validate_edge_kind(value)?),
+        None => None,
+    };
+    let edges = match &kind_filter {
+        Some(kind) => query_json(conn,
+            "SELECT * FROM edges WHERE (src=?1 OR dst=?2) AND kind=?3 ORDER BY id",
+            params![resolved, resolved, kind])?,
+        None => query_json(conn, "SELECT * FROM edges WHERE src=?1 OR dst=?2 ORDER BY id",
+            params![resolved, resolved])?,
+    };
     Ok(edges.into_iter().map(|mut edge| {
         let other = if field(&edge, "src") == resolved { field(&edge, "dst") } else { field(&edge, "src") };
         let details = json!({"other": summary(conn, &other)});
         edge.as_object_mut().unwrap().insert("details".to_string(), details);
         edge
     }).collect())
+}
+
+/// Multi-hop neighborhood of nodes and edges around `reference`, depths 1 to 3.
+pub fn subgraph(conn: &Connection, reference: &str, depth: i64) -> Result<Value> {
+    if !(1..=3).contains(&depth) {
+        return Err(EngineError::new(format!("subgraph depth {depth} is out of range"),
+            "multi-hop traversal supports depths 1 to 3", "pass --depth 1, 2 or 3"));
+    }
+    let root = resolve(reference)?;
+    let root_kind = lattice::entity_type(&root)?;
+    let root_id = lattice::bare_id(&root)?;
+    let table = match root_kind { "paper" => "papers", "claim" => "claims", _ => "questions" };
+    if one(conn, table, &root_id).is_none() {
+        return Err(EngineError::new(format!("'{reference}' does not exist"),
+            "the graph has no such record", "use `search` to find an ingested record"));
+    }
+    let mut visited: BTreeSet<String> = BTreeSet::new();
+    visited.insert(root.clone());
+    let mut frontier: BTreeSet<String> = BTreeSet::new();
+    frontier.insert(root.clone());
+    let mut seen_edges: BTreeMap<i64, Value> = BTreeMap::new();
+    for _ in 0..depth {
+        let mut next: BTreeSet<String> = BTreeSet::new();
+        for current in &frontier {
+            for mut edge in neighbors(conn, current)? {
+                if let Some(object) = edge.as_object_mut() { object.remove("details"); }
+                let id = edge.get("id").and_then(Value::as_i64).unwrap_or(0);
+                let src = field(&edge, "src");
+                let dst = field(&edge, "dst");
+                let other = if src == *current { dst } else { src };
+                seen_edges.entry(id).or_insert(edge);
+                if !visited.contains(&other) {
+                    visited.insert(other.clone());
+                    next.insert(other);
+                }
+            }
+        }
+        frontier = next;
+        if frontier.is_empty() { break; }
+    }
+    let nodes: Vec<Value> = visited.iter().map(|node_ref| {
+        let mut node = summary(conn, node_ref);
+        if let Value::Object(map) = &mut node {
+            map.insert("ref".to_string(), json!(node_ref));
+            let has_text = map.get("study_type").and_then(Value::as_str).is_some();
+            if !has_text { map.insert("study_type".to_string(), json!("")); }
+        }
+        node
+    }).collect();
+    let edges: Vec<Value> = seen_edges.into_values().collect();
+    Ok(json!({"root": root, "depth": depth, "nodes": nodes, "edges": edges}))
 }
 
 fn summary(conn: &Connection, reference: &str) -> Value {
@@ -415,33 +580,68 @@ fn lexical_score(needle: &str, terms: &[String], blob: &str, primary: &str) -> i
     let mut score = 0;
     if blob.contains(needle) { score += 100; }
     if primary.contains(needle) { score += 50; }
-    if terms.len() > 1 {
-        let matched: Vec<&String> = terms.iter().filter(|term| blob.contains(term.as_str())).collect();
-        if matched.len() >= 2 || (terms.len() == 1 && !matched.is_empty()) {
-            score += matched.iter().map(|term| if primary.contains(term.as_str()) { 3 } else { 1 }).sum::<i64>();
-        }
-    }
+    let matched: Vec<&String> = terms.iter().filter(|term| blob.contains(term.as_str())).collect();
+    score += matched.iter().map(|term| if primary.contains(term.as_str()) { 3 } else { 1 }).sum::<i64>();
     score
 }
 
 pub fn search(conn: &Connection, query: &str, limit: i64) -> Result<Value> {
+    search_filtered(conn, query, limit, None, None, None)
+}
+
+/// Search with the optional filters the Studio UI and MCP schema advertise.
+pub fn search_filtered(
+    conn: &Connection,
+    query: &str,
+    limit: i64,
+    stance: Option<&str>,
+    min_confidence: Option<f64>,
+    year: Option<&str>,
+) -> Result<Value> {
     let value = query.trim();
     if value.is_empty() {
         return Err(EngineError::new("search needs a query", "an empty query would match everything", "pass a word or phrase"));
     }
+    if limit < 1 {
+        return Err(EngineError::new(format!("limit {limit} is not positive"),
+            "a result set needs at least one row", "pass --limit 1 or more"));
+    }
+    let stance_filter = match stance.map(str::trim).filter(|item| !item.is_empty()) {
+        Some(item) => Some(lattice::validate_stance(Some(item))?),
+        None => None,
+    };
+    let confidence_filter = match min_confidence {
+        Some(item) => Some(lattice::parse_confidence(Some(item))?),
+        None => None,
+    };
+    let year_filter = year.map(str::trim).filter(|item| !item.is_empty()).map(str::to_string);
     let terms: Vec<String> = lattice::normalize_text(value).split_whitespace()
         .filter(|word| word.len() >= 2).map(|s| s.to_string()).collect();
     let needle = value.to_lowercase();
     let mut papers: Vec<(i64, usize, Value)> = Vec::new();
     for (index, row) in query_json(conn, "SELECT * FROM papers ORDER BY year DESC, title", [])?.into_iter().enumerate() {
+        if let Some(filter) = &year_filter {
+            if field(&row, "year") != *filter { continue; }
+        }
         let blob = format!("{} {} {} {} {}", field(&row, "title"), field(&row, "authors"),
             field(&row, "abstract"), field(&row, "doi"), field(&row, "arxiv")).to_lowercase();
         let score = lexical_score(&needle, &terms, &blob, &field(&row, "title").to_lowercase());
         if score > 0 { papers.push((score, usize::MAX - index, paper_json(row))); }
     }
     papers.sort_by(|a, b| (b.0, b.1).cmp(&(a.0, a.1)));
+    let paper_years: BTreeMap<String, String> = query_json(conn, "SELECT id, year FROM papers", [])?
+        .into_iter().map(|row| (field(&row, "id"), field(&row, "year"))).collect();
     let mut claims: Vec<(i64, usize, Value)> = Vec::new();
     for (index, row) in query_json(conn, "SELECT * FROM claims ORDER BY id", [])?.into_iter().enumerate() {
+        if let Some(filter) = &stance_filter {
+            if field(&row, "stance") != *filter { continue; }
+        }
+        if let Some(minimum) = confidence_filter {
+            if row.get("confidence").and_then(Value::as_f64).unwrap_or(0.0) < minimum { continue; }
+        }
+        if let Some(filter) = &year_filter {
+            if paper_years.get(&field(&row, "paper_id")).map(|item| item != filter).unwrap_or(true) { continue; }
+        }
         let blob = format!("{} {}", field(&row, "text"), field(&row, "quote")).to_lowercase();
         let score = lexical_score(&needle, &terms, &blob, &field(&row, "text").to_lowercase());
         if score > 0 { claims.push((score, usize::MAX - index, claim_json(row))); }
@@ -454,7 +654,7 @@ pub fn search(conn: &Connection, query: &str, limit: i64) -> Result<Value> {
         if score > 0 { questions.push((score, usize::MAX - index, question_json(row))); }
     }
     questions.sort_by(|a, b| (b.0, b.1).cmp(&(a.0, a.1)));
-    let take = limit.max(0) as usize;
+    let take = limit as usize;
     let claim_rows: Vec<Value> = claims.into_iter().take(take).map(|(_, _, row)| {
         let paper = summary(conn, &format!("paper:{}", field(&row, "paper_id")));
         let mut value = row;

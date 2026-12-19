@@ -82,7 +82,7 @@ pub fn prisma_flow(conn: &Connection, reference: Option<&str>) -> Result<Value> 
 pub fn findings_for_research(conn: &Connection, research_id: &str) -> Result<Vec<Value>> {
     let mut ids: BTreeSet<String> = BTreeSet::new();
     ids.insert(research_id.to_string());
-    for table in ["claim", "question", "hypothesis", "source", "killtest", "ai_artifact"] {
+    for table in ["claim", "question", "hypothesis", "source", "killtest", "ai_artifact", "observation"] {
         for row in query_json(conn, &format!("SELECT id FROM {table} WHERE research_id=?1"), params![research_id])? {
             ids.insert(field(&row, "id"));
         }

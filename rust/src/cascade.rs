@@ -3,7 +3,7 @@
 use rusqlite::{params, Connection};
 use serde_json::{json, Value};
 
-use crate::core::{get_claim, get_source, set_verdict_inner};
+use crate::core::{get_claim, get_source, record_event, set_verdict_inner};
 use crate::db::{next_id, utc_now};
 use crate::error::{EngineError, Result};
 use crate::util::{query_json, sha256_text};
@@ -251,7 +251,16 @@ pub fn retract_source(
     for id in &sources {
         tx.execute("UPDATE source SET status='retracted', status_note=?1, status_at=?2 WHERE id=?3",
             params![reason.trim(), utc_now(), id])?;
+        let research_id: String = tx.query_row(
+            "SELECT research_id FROM source WHERE id=?1", params![id], |row| row.get(0))?;
+        record_event(&tx, &research_id, "source.status", id,
+            &format!("status -> retracted: {}", reason.trim()), actor)?;
     }
+    tx.execute(
+        "INSERT INTO invalidation(id, root_kind, root_id, reason, actor, at, affected_json) VALUES (?1,'source',?2,?3,?4,?5,?6)",
+        params![next_id(&tx, "x")?, field(&source, "id"), reason.trim(), actor, utc_now(),
+            serde_json::to_string(&affected)?],
+    )?;
     tx.commit()?;
     Ok(json!({"source": field(&source, "id"), "affected": affected, "siblings": siblings}))
 }

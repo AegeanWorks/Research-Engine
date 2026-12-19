@@ -151,7 +151,10 @@ six subsystems (`catalog.*`, `candidate.*`, `bridge.primitives`, `corpus.*`, `se
    than two values, no pooled spread, too few pairs or zero variance, so an unmeasurable result
    cannot read as "no effect" or "no difference". `analysis paired` requires one baseline and one
    treatment observation per matched calendar day (`at` date) and runs an exact sign-flip test on
-   the paired differences, adding exact McNemar and Wilson 95% intervals when every value is 0/1.
+   the paired differences (fixed-seed Monte Carlo with +1 smoothing above 20 nonzero differences),
+   adding exact McNemar and Wilson 95% intervals when every value is 0/1. Like `analysis stats`, it
+   refuses incomparable or self-reported groups unless `--allow-incomparable` or
+   `--allow-self-reported` is passed, and reports the `comparability` block and warnings.
 16. **Material state changes are logged.** Revisions, merges, hypothesis amendments, question
     close/reopen, test amendments, analysis plans, report writes and migrations append to a
     hash-chained log with an actor and timestamp; `events --verify` checks continuity and rejects
@@ -193,17 +196,18 @@ implemented in `rust/src`; there is no Python entry point. The command tree is a
 
 ```text
 research-engine [--db PATH] [--json] init | demo | check | inventory | report | scorecard | outline | brief | events | diff | export
-research-engine [--db PATH] [--json] search QUERY [--research REF] [--kind KIND]...
-research-engine [--db PATH] research add LIST | show REF
+research-engine [--db PATH] [--json] search QUERY [--research REF] [--kind KIND]... [--limit N] [--budget N] [--all]
+research-engine [--db PATH] research add | list | show
 research-engine [--db PATH] question add | list | close | reopen
 research-engine [--db PATH] source add | import | list | show | status | screen | retract | prisma | duplicates
 research-engine [--db PATH] protocol add | list | amend
 research-engine [--db PATH] observation add | list | void | import-csv
-research-engine [--db PATH] claim add | list | show | revise | merge | link | link-question | unlink-question | verdict | history | context | invalidate
-research-engine [--db PATH] hypothesis add | list | card | amend | outcome
+research-engine [--db PATH] claim add | list | show | revise | amend-basis | merge | link | link-question | unlink-question | verdict | history | context | invalidate
+research-engine [--db PATH] hypothesis add | list | card | amend | weigh | outcome
 research-engine [--db PATH] test add | list | show | run | verify | verify-all | amend | runs | attempts
 research-engine [--db PATH] cascade preview
 research-engine [--db PATH] analysis stats | stats-all | paired | trend | calibration | contradictions | matrix | keystone | expose | correlation | plan
+research-engine [--db PATH] run analyze | execute
 research-engine [--db PATH] db integrity | backup
 research-engine [--db PATH] ai sweep | extract | idea | propose-test | draft | artifacts
 research-engine [--db PATH] experiment ...
@@ -223,7 +227,8 @@ research-engine run execute <capability> --input '{...}'
 `candidate.*` (design rules, screening, safety), `bridge.primitives` (Gaussian/fluid primitives),
 `corpus.*` (bibliography parsing and duplicate-source detection), `series.*` (numeric summaries,
 histograms, box plots and terminal charts) and `audit.*` (exact-decimal GRIM/GRIMMER,
-rounding-aware statcheck, context classification and duplicate numeric-block detection). See
+rounding-aware statcheck, context classification and duplicate numeric-block detection; GRIMMER
+assumes a GRIM-consistent mean, so run `audit.grim` first). See
 [rust/README.md](rust/README.md) for the full capability vocabulary.
 
 ## Integrity Gate
@@ -268,6 +273,7 @@ rounding-aware statcheck, context classification and duplicate numeric-block det
 - observations not classified as independent or self-reported (`OBS-003`, warning), and self-reported observations quarantined from independent comparisons (`OBS-004`, warning);
 - a live claim citing a source that screening never included, whether screened out or still only identified (`SCREEN-001`, warning);
 - a test bound to a retired (`TEST-001`, warning) or superseded (`REV-002`, warning) claim, or a dependent pointing at a superseded claim (`REV-001`, warning);
+- a dangling or self-referential revision link (`revision_of` / `superseded_by`, `REV-003`, error);
 - a test created after another test on the same claim failed (`TEST-002`, warning);
 - an UNKNOWN claim with no recorded reason (`EVID-007`, warning).
 - AI provenance: an unresolvable AI citation (`AI-001`), an AI-origin claim proven without a twice-passing test (`AI-002`), an AI test off its fixed template (`AI-003`).
@@ -278,7 +284,7 @@ Warnings are research hygiene; errors block a trustworthy report.
 
 ## Data Model
 
-One SQLite file (default `research.db`), schema version 14. Tables: `research`, `source`,
+One SQLite file (default `research.db`), schema version 15. Tables: `research`, `source`,
 `question`, `claim`, `edge`, `hypothesis`, `killtest`, `test_run`, `test_attempt`, `verdict`,
 `invalidation`, `observation`, `protocol`, `ai_artifact`, `event`, `analysis_plan`,
 `amendment`, `experiment_intervention`, `experiment_metric_definition`, `experiment_metric`,

@@ -51,8 +51,16 @@ pub(crate) fn group_provenance(
 ) -> Result<Value> {
     let mut sql = String::from("SELECT protocol_id, instrument_id, instrument_digest, rater_id, rater_version, unit, provenance_class FROM observation WHERE claim_id=?1 AND group_label=?2 AND voided=0");
     let mut bindings: Vec<Box<dyn rusqlite::ToSql>> = vec![Box::new(claim_id.to_string()), Box::new(group.to_string())];
-    if !since.is_empty() { sql.push_str(" AND at>=?3"); bindings.push(Box::new(since.to_string())); }
-    if !until.is_empty() { sql.push_str(" AND at<=?4"); bindings.push(Box::new(until.to_string())); }
+    let mut placeholder = 3;
+    if !since.is_empty() {
+        sql.push_str(&format!(" AND at>=?{placeholder}"));
+        placeholder += 1;
+        bindings.push(Box::new(since.to_string()));
+    }
+    if !until.is_empty() {
+        sql.push_str(&format!(" AND at<=?{placeholder}"));
+        bindings.push(Box::new(until.to_string()));
+    }
     sql.push_str(" ORDER BY id");
     let args: Vec<&dyn rusqlite::ToSql> = bindings.iter().map(|b| b.as_ref()).collect();
     let rows = query_json(conn, &sql, args.as_slice())?;
@@ -318,7 +326,8 @@ pub fn claim_trend(conn: &Connection, claim_ref: &str, group: &str, actor: &str,
 
 /// Paired sign-flip analysis: one baseline and one treatment observation per
 /// matched calendar day (`at` date), with exact McNemar/Wilson companions for
-/// binary 0/1 outcomes.
+/// binary 0/1 outcomes. Uses the strict comparability policy (no incomparable
+/// or self-reported groups without an explicit opt-in flag).
 pub fn paired_statistics(
     conn: &Connection,
     claim_ref: &str,
@@ -326,6 +335,24 @@ pub fn paired_statistics(
     treatment: &str,
     since: &str,
     until: &str,
+    actor: &str,
+) -> Result<Value> {
+    paired_statistics_with_policy(conn, claim_ref, baseline, treatment, since, until,
+        false, false, actor)
+}
+
+/// Paired statistics with the same comparability/provenance policy as
+/// `analysis stats`.
+#[allow(clippy::too_many_arguments)]
+pub fn paired_statistics_with_policy(
+    conn: &Connection,
+    claim_ref: &str,
+    baseline: &str,
+    treatment: &str,
+    since: &str,
+    until: &str,
+    allow_incomparable: bool,
+    allow_self_reported: bool,
     actor: &str,
 ) -> Result<Value> {
     use std::collections::BTreeMap;
@@ -342,8 +369,16 @@ pub fn paired_statistics(
     let mut sql = String::from("SELECT id, group_label, value, at FROM observation WHERE claim_id=?1 AND voided=0 AND group_label IN (?2, ?3)");
     let mut bindings: Vec<Box<dyn rusqlite::ToSql>> = vec![
         Box::new(claim_id.clone()), Box::new(baseline.clone()), Box::new(treatment.clone())];
-    if !since.is_empty() { sql.push_str(" AND at>=?4"); bindings.push(Box::new(since.clone())); }
-    if !until.is_empty() { sql.push_str(" AND at<=?5"); bindings.push(Box::new(until.clone())); }
+    let mut placeholder = 4;
+    if !since.is_empty() {
+        sql.push_str(&format!(" AND at>=?{placeholder}"));
+        placeholder += 1;
+        bindings.push(Box::new(since.clone()));
+    }
+    if !until.is_empty() {
+        sql.push_str(&format!(" AND at<=?{placeholder}"));
+        bindings.push(Box::new(until.clone()));
+    }
     sql.push_str(" ORDER BY at, id");
     let args: Vec<&dyn rusqlite::ToSql> = bindings.iter().map(|binding| binding.as_ref()).collect();
     let rows = query_json(conn, &sql, args.as_slice())?;
@@ -357,14 +392,21 @@ pub fn paired_statistics(
             format!("record observations with `observation add`, or choose two of: {}.",
                 if available.is_empty() { "none".to_string() } else { available.join(", ") })));
     }
+    let bp = group_provenance(conn, &claim_id, &baseline, &since, &until)?;
+    let tp = group_provenance(conn, &claim_id, &treatment, &since, &until)?;
+    let (comparable, reason, comparability) = comparability(&bp, &tp, allow_incomparable, allow_self_reported)?;
     let mut maps: BTreeMap<String, BTreeMap<String, f64>> = BTreeMap::new();
     maps.insert(baseline.clone(), BTreeMap::new());
     maps.insert(treatment.clone(), BTreeMap::new());
     for row in &rows {
         let label = field(row, "group_label");
-        let value = row.get("value").and_then(Value::as_f64).ok_or_else(|| EngineError::new(
-            "observation value is missing or non-numeric", "paired tests need finite numbers.",
-            "re-record the observation with a numeric value."))?;
+        let value = match row.get("value").and_then(Value::as_f64) {
+            Some(value) if value.is_finite() => value,
+            _ => return Err(EngineError::new(
+                format!("observation {} has no finite numeric value", field(row, "id")),
+                "paired tests only operate on finite recorded numbers.",
+                "void or correct the malformed observation, or re-record it with `observation add`.")),
+        };
         let at = field(row, "at");
         let day: String = at.chars().take(10).collect();
         let day = if day.len() == 10 { day } else { at };
@@ -429,11 +471,16 @@ pub fn paired_statistics(
         (Value::Null, Value::Null)
     };
     let mut warnings: Vec<String> = Vec::new();
+    if !comparable {
+        warnings.push(format!("incomparable paired comparison allowed: {reason}"));
+    } else if comparability.get("unprovenanced").and_then(Value::as_bool) == Some(true) {
+        warnings.push("one or both paired groups have no measurement provenance; the comparison is unverified".to_string());
+    }
     if n < 5 {
         warnings.push("fewer than 5 matched pairs; the sign-flip test has low power".to_string());
     }
     if nonzero > 20 {
-        warnings.push(format!("{nonzero} nonzero differences use the seeded Monte Carlo path (10000 permutations)"));
+        warnings.push(format!("{nonzero} nonzero differences use the fixed-seed Monte Carlo path (seed 0x5EED, 10000 permutations, +1 smoothing)"));
     }
     let result = json!({
         "claim": claim_id,
@@ -446,9 +493,11 @@ pub fn paired_statistics(
         "sign_flip": {
             "p_two_sided": p_two, "p_one_sided": p_one,
             "exact": nonzero <= 20, "exact_limit": 20, "permutations": 10000,
+            "monte_carlo_seed": 0x5EED,
         },
         "mcnemar": mcnemar,
         "binary": binary_block,
+        "comparability": comparability,
         "window": {"since": since, "until": until},
         "warnings": warnings,
     });

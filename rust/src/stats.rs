@@ -234,8 +234,12 @@ fn exact_signed_sums(nonzero: &[f64]) -> (Vec<f64>, Vec<f64>) {
     (sums, weights)
 }
 
+/// Fixed LCG seed for the Monte Carlo sign-flip path, so outputs are
+/// reproducible across runs. Exposed in `analysis paired` output.
+pub const MONTE_CARLO_SEED: u32 = 0x5EED;
+
 fn monte_carlo_signed_sums(nonzero: &[f64], permutations: usize, mut visit: impl FnMut(f64)) {
-    let mut state: u32 = 0x5EED;
+    let mut state: u32 = MONTE_CARLO_SEED;
     for _ in 0..permutations {
         let mut sum = 0.0;
         for value in nonzero {
@@ -248,6 +252,10 @@ fn monte_carlo_signed_sums(nonzero: &[f64], permutations: usize, mut visit: impl
 }
 
 /// Two-sided sign-flip permutation test on paired differences.
+///
+/// Counts above `exact_limit` use the fixed-seed Monte Carlo approximation
+/// ([`MONTE_CARLO_SEED`]) with `(extreme + 1) / (permutations + 1)` smoothing,
+/// so the estimate is deterministic and never exactly zero.
 pub fn sign_flip_p_value(differences: &[f64], exact_limit: usize, permutations: usize) -> f64 {
     let nonzero: Vec<f64> = differences.iter().copied().filter(|value| *value != 0.0).collect();
     let count = nonzero.len();
@@ -266,14 +274,18 @@ pub fn sign_flip_p_value(differences: &[f64], exact_limit: usize, permutations: 
         }
         return extreme / 2f64.powi(count as i32);
     }
+    let permutations = permutations.max(1);
     let mut extreme = 0usize;
     monte_carlo_signed_sums(&nonzero, permutations, |sum| {
         if sum.abs() >= observed - 1e-12 { extreme += 1; }
     });
-    extreme as f64 / permutations as f64
+    (extreme as f64 + 1.0) / (permutations as f64 + 1.0)
 }
 
 /// One-sided (loss-tail) sign-flip permutation test on paired differences.
+///
+/// Monte Carlo mode uses the same fixed seed and `+1` smoothing as
+/// [`sign_flip_p_value`].
 pub fn sign_flip_one_sided(differences: &[f64], exact_limit: usize, permutations: usize) -> f64 {
     let nonzero: Vec<f64> = differences.iter().copied().filter(|value| *value != 0.0).collect();
     let count = nonzero.len();
@@ -292,11 +304,12 @@ pub fn sign_flip_one_sided(differences: &[f64], exact_limit: usize, permutations
         }
         return extreme / 2f64.powi(count as i32);
     }
+    let permutations = permutations.max(1);
     let mut extreme = 0usize;
     monte_carlo_signed_sums(&nonzero, permutations, |sum| {
         if sum <= observed + 1e-12 { extreme += 1; }
     });
-    extreme as f64 / permutations as f64
+    (extreme as f64 + 1.0) / (permutations as f64 + 1.0)
 }
 
 pub fn welch_t(baseline: &[f64], treatment: &[f64]) -> serde_json::Value {

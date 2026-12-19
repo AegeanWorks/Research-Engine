@@ -65,8 +65,9 @@ the existing run binding are the ledger.
 the search or experiment. This prevents post-hoc storytelling.
 
 **Rule here.** `hypothesis add` stores the statement, confidence, criterion and registration time.
-`hypothesis outcome` can close it once, with evidence. Integrity checks that the outcome is not
-dated before registration. `hypothesis card` renders the K13-style card.
+`hypothesis outcome` closes it with evidence; an `INCONCLUSIVE` assessment can be revisited, while a
+`SUPPORTED` or `REFUTED` outcome is final and cannot be overwritten. Integrity checks that the
+outcome is not dated before registration. `hypothesis card` renders the K13-style card.
 
 ## 4b. Claim revisions (extension of the same discipline)
 

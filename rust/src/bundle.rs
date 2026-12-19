@@ -225,10 +225,12 @@ pub fn verify_export(path: &std::path::Path) -> Result<Value> {
     let actual = export_digest(&records);
     let recorded_count = meta.get("records").and_then(Value::as_i64);
     let counts_match = recorded_count.map(|n| n == records.len() as i64).unwrap_or(true);
+    let digest_match = recorded.is_ascii() && recorded == actual;
     let schema = meta.get("schema").cloned().unwrap_or(Value::Null);
     Ok(json!({
         "path": path.to_string_lossy(),
-        "ok": recorded.is_ascii() && recorded == actual,
+        "ok": digest_match && counts_match,
+        "digest_match": digest_match,
         "digest": actual,
         "recorded_digest": recorded,
         "records": records.len(),

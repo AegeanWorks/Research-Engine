@@ -366,7 +366,16 @@ pub fn render_report(analysis: &Value) -> String {
         if !safety.is_empty() {
             lines.extend(vec![String::new(), "## Safety qualifications".to_string(), String::new()]);
             for row in safety {
-                lines.push(format!("- {}", field(row, "compound_id")));
+                let status = field(row, "status");
+                let findings = field(row, "findings");
+                let qualification = if status.is_empty() {
+                    "UNKNOWN".to_string()
+                } else if findings.is_empty() {
+                    status
+                } else {
+                    format!("{status} - {findings}")
+                };
+                lines.push(format!("- {}: {qualification}", field(row, "compound_id")));
             }
         }
     }

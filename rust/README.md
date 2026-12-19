@@ -83,7 +83,8 @@ Missing or empty fields return a What/Why/Fix error instead of an empty success.
 - `runtime_claims.rs`, `runtime_hypotheses.rs`, `runtime_plans.rs`, `runtime_screening.rs`,
   `runtime_sources.rs`, `runtime_analysis.rs` — the consolidated runtime behaviours formerly in
   `engine/`.
-- `lattice*.rs` — the literature catalog, parsers and discovery providers.
+- `lattice*.rs`, `screening.rs` — the literature catalog, parsers, discovery providers and
+  PRISMA screening flow.
 - `engine_*.rs`, `series.rs`, `forensics.rs` — the six capability subsystems behind `run`.
 - `ai.rs`, `experiments.rs`, `studio_*.rs` — AI provenance, N1 experiments and studio adapters.
 
@@ -91,6 +92,8 @@ Missing or empty fields return a What/Why/Fix error instead of an empty success.
 
 `cargo test` builds fresh graphs and checks provenance refusal, append-only verdicts, a verifiable
 event ledger, integrity findings and cross-subsystem behaviour. The integration suites in
-`tests/parity.rs`, `tests/batch_import.rs` and `tests/integration_ports.rs` also pin the event
-hash, the schema version, the article-citations seed import, the series/chart golden output,
-forensic numeric detectors and paired statistics. The gate runs `cd rust && cargo test`.
+`tests/parity.rs`, `tests/batch_import.rs`, `tests/integration_ports.rs` and `tests/audit_fixes.rs`
+also pin the event hash, the schema version, the article-citations seed import, the series/chart
+golden output, forensic numeric detectors, paired statistics, windowed analysis bindings, AI ingest
+atomicity, the Studio web/MCP walk and screening routes, and snapshot escaping. The gate runs
+`cd rust && cargo test`.

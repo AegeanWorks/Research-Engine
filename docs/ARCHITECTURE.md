@@ -43,9 +43,12 @@ SQLite with WAL, `synchronous=FULL` and `foreign_keys=ON`. The connection runs i
 BEGIN IMMEDIATE -> validate -> insert/update -> COMMIT
 ```
 
-`transaction()` is re-entrant: a nested call joins the outer transaction. That is what lets
-`cascade.invalidate` record the root verdict, every dependent verdict, and the invalidation record
-as one atomic unit. A crash leaves either the whole collapse or none of it.
+Public writes open one explicit `unchecked_transaction()` and commit once at the end. Helpers that
+may be called inside an outer transaction (for example `record_event` and the `*_in` variants of
+`add_claim`, `add_hypothesis` and `add_test`) inspect `Connection::is_autocommit()` and join the
+outer transaction instead of opening a nested one. That is what lets `cascade.invalidate` record
+the root verdict, every dependent verdict, and the invalidation record as one atomic unit. A crash
+leaves either the whole collapse or none of it.
 
 Identifiers come from a `counters` table inside the transaction, so `c000001`-style references are
 readable and gap-free without `AUTOINCREMENT` surprises.
@@ -199,25 +202,25 @@ path.
 
 ## Schema Versions
 
-`initialize` creates missing tables, then migrates an older `schema_meta.version` additively and
-raises the version, returning a report with the starting version and how many numeric claims lost
-their binding. `CREATE TABLE IF NOT EXISTS` alone would leave an older table without its new
-columns, so `_add_missing_columns` inspects `PRAGMA table_info` and adds each missing column inside
-the same transaction. Version 6 adds the `test_attempt` table; version 7 adds the claim revision
-columns; version 8 adds the `protocol` table and the observation provenance columns; version 9
-adds the event sequence and causal links; version 10 adds the observation provenance class and
-producer identity. Version 11 adds the `ai_artifact` table; existing graphs simply have
-no AI rows. Existing run groups are not backfilled and remain on the legacy path until they
-are re-run; existing claims are revision heads with empty links; existing observations are
-unclassified legacy rows and warn `OBS-002`/`OBS-003`; existing events keep `seq` 0 and no root.
-Version 12 adds the `analysis_plan` and `amendment` tables; version 13 records observation
-provenance classes; version 14 adds the lattice paper metadata columns on `source`, the N1
-experiment tables (`experiment_intervention`, `experiment_metric_definition`,
-`experiment_metric`, `experiment_event`), the `domain_pack` registry and the `migration_run`
-ledger. Each version step is separate, so
-a version-1 database passes through the version-2 step and then the version-3 step. A version
-newer than the build is refused without modification, and the migration preserves existing rows,
-including legacy runs whose binding columns are empty.
+`initialize` runs for every command that opens an existing database (`init` and `run` included)
+and is the only migration path. It creates missing tables with `CREATE TABLE IF NOT EXISTS`,
+refuses a `schema_meta.version` newer than `vocab::SCHEMA_VERSION` (currently 15) without touching
+the file, then in one transaction walks the additive `MIGRATIONS` steps keyed by the version being
+left: `PRAGMA table_info` is inspected and each missing column is added, `EXTRA_INDEXES` is
+applied, `schema_meta.version` is raised, and the migration is appended through `record_event` as
+a hash-chained `db.migrate` event. The function returns the migration detail when it upgraded an
+older schema. Because migration runs on open, a read or verification command against an older
+database migrates it in place first; use a consistent copy if the database must stay untouched.
+Each version step is separate, so an older database passes through every intermediate step; the
+migration preserves existing rows, including legacy runs whose binding columns are empty, and
+returns an error when the schema is corrupt rather than guessing.
+
+Legacy pre-hash events (empty `event_hash`) are grandfathered by `integrity::check`, which clears
+the chain cursor at such a row so the next hashed event must carry an empty `prev_hash`. The
+ledger writer links each new event to the immediately preceding row in `(seq, id)` order, so the
+first event after legacy rows restarts the chain exactly that way. `events --verify` is stricter
+and reports every empty-hash row, including legacy ones; every event written by the current
+engine, migrations included, is hashed.
 
 ## Generated Reports
 

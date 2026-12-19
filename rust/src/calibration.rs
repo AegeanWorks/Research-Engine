@@ -21,7 +21,7 @@ fn round(value: f64, places: i32) -> f64 {
 pub fn score(conn: &Connection, reference: &str, min_resolved: i64, actor: &str) -> Result<Value> {
     let result = summary(conn, reference, min_resolved)?;
     let rid = field(&result, "research");
-    let counts = result.get("counts").unwrap();
+    let counts = result.get("counts").cloned().unwrap_or_else(|| json!({}));
     let detail = if result.get("brier").and_then(Value::as_f64).is_none() {
         format!("n=0 coverage={:.4} no resolved outcome", result.get("coverage").and_then(Value::as_f64).unwrap_or(0.0))
     } else {

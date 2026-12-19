@@ -9,7 +9,7 @@ use crate::error::{EngineError, Result};
 use crate::killtest;
 use crate::markdown::sanitize;
 use crate::util::{query_json, sha256_text, to_python_json};
-use crate::vocab::AI_KINDS;
+use crate::vocab::{AI_KINDS, CLAIM_QUESTION_RELATIONS};
 
 pub const TEMPLATE_NAMES: &[&str] = &["constant-probe"];
 
@@ -181,19 +181,35 @@ pub fn ingest_claim(
             format!("a {} artifact may propose {}.", field(&artifact, "kind"), allowed.join(", ")),
             "record an artifact of the matching kind first."));
     }
+    let stance = stance.trim().to_lowercase();
+    if question_ref.is_some() && !CLAIM_QUESTION_RELATIONS.contains(&stance.as_str()) {
+        return Err(EngineError::new(
+            format!("unknown question stance: {stance}"),
+            format!("allowed stances are {}.", CLAIM_QUESTION_RELATIONS.join(", ")),
+            "pass one of the listed stances with --stance."));
+    }
     let result = (|| -> Result<Value> {
         ensure_cited_resolve(conn, &artifact, if kind == "empirical" { source_ref } else { None })?;
         let source_id = match source_ref {
             Some(reference) => Some(field(&get_source(conn, reference)?, "id")),
             None => None,
         };
-        let claim = crate::core::add_claim(conn, &field(&artifact, "research_id"), text, kind,
-            source_id.as_deref(), quote, locator, confidence, kill_test, basis, prerequisites)?;
+        // Claim creation, question linking and artifact update commit together:
+        // a failed link must not leave an orphan claim outside AI provenance.
         let tx = conn.unchecked_transaction()?;
+        let claim = crate::core::add_claim_in(&tx, &field(&artifact, "research_id"), text, kind,
+            source_id.as_deref(), quote, locator, confidence, kill_test, basis, prerequisites,
+            None, "")?;
         if let Some(reference) = question_ref {
             let question = crate::core::get_question(&tx, reference)?;
+            if field(&question, "research_id") != field(&artifact, "research_id") {
+                return Err(EngineError::new(
+                    "question belongs to another research program",
+                    "an ingested claim cannot cross program boundaries.",
+                    "pass a question from the artifact's program."));
+            }
             crate::core::record_edge(&tx, "claim", &field(&claim, "id"), "question",
-                &field(&question, "id"), stance)?;
+                &field(&question, "id"), &stance)?;
         }
         tx.execute("UPDATE ai_artifact SET claim_id=?1 WHERE id=?2",
             params![field(&claim, "id"), field(&artifact, "id")])?;
@@ -230,9 +246,9 @@ pub fn ingest_hypothesis(
     }
     let result = (|| -> Result<Value> {
         ensure_cited_resolve(conn, &artifact, None)?;
-        let hypothesis = crate::core::add_hypothesis(conn, &field(&artifact, "research_id"),
-            statement, criterion, confidence, question_ref)?;
         let tx = conn.unchecked_transaction()?;
+        let hypothesis = crate::core::add_hypothesis_in(&tx, &field(&artifact, "research_id"),
+            statement, criterion, confidence, question_ref)?;
         tx.execute("UPDATE ai_artifact SET hypothesis_id=?1 WHERE id=?2",
             params![field(&hypothesis, "id"), field(&artifact, "id")])?;
         record_event(&tx, &field(&artifact, "research_id"), "ai.ingest", &field(&hypothesis, "id"),
@@ -265,11 +281,11 @@ pub fn propose_test(
         format!("unknown test template: {template}"),
         "AI-proposed kill tests come from a fixed template list, never from free-form model text.",
         format!("pass one of: {}.", TEMPLATE_NAMES.join(", "))))?;
-    let test = crate::killtest::add_test(conn, &field(&artifact, "research_id"), name,
+    let tx = conn.unchecked_transaction()?;
+    let test = crate::killtest::add_test_in(&tx, &field(&artifact, "research_id"), name,
         &field(spec, "command"), claim_ref, hypothesis_ref,
         spec.get("expect_exit").and_then(Value::as_i64).unwrap_or(0), 120, &[],
         &field(spec, "control_command"))?;
-    let tx = conn.unchecked_transaction()?;
     tx.execute("UPDATE ai_artifact SET test_id=?1 WHERE id=?2",
         params![field(&test, "id"), field(&artifact, "id")])?;
     record_event(&tx, &field(&artifact, "research_id"), "ai.test", &field(&test, "id"),

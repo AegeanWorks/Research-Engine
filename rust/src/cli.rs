@@ -352,14 +352,16 @@ pub enum AnalysisAction {
         #[arg(long, default_value = "")] until: String,
         #[arg(long)] holm: bool,
     },
-    Paired {
-        claim: String,
-        #[arg(long, required = true)] baseline: String,
-        #[arg(long, required = true)] treatment: String,
-        #[arg(long, default_value = "")] since: String,
-        #[arg(long, default_value = "")] until: String,
-        #[arg(long, default_value = "agent")] actor: String,
-    },
+  Paired {
+  claim: String,
+  #[arg(long, required = true)] baseline: String,
+  #[arg(long, required = true)] treatment: String,
+  #[arg(long)] allow_incomparable: bool,
+  #[arg(long)] allow_self_reported: bool,
+  #[arg(long, default_value = "")] since: String,
+  #[arg(long, default_value = "")] until: String,
+  #[arg(long, default_value = "agent")] actor: String,
+  },
 }
 
 #[derive(Debug, Subcommand)]
@@ -796,9 +798,9 @@ pub fn run(cli: &Cli) -> Result<Output> {
                 let result = crate::analysis::claim_trend(&conn, claim, group, actor, since, until)?;
                 emit(result.clone(), to_stable_json(&result))
             }
-            AnalysisAction::Paired { claim, baseline, treatment, since, until, actor } => {
-                let result = crate::analysis::paired_statistics(&conn, claim, baseline, treatment,
-                    since, until, actor)?;
+            AnalysisAction::Paired { claim, baseline, treatment, allow_incomparable, allow_self_reported, since, until, actor } => {
+                let result = crate::analysis::paired_statistics_with_policy(&conn, claim, baseline,
+                    treatment, since, until, *allow_incomparable, *allow_self_reported, actor)?;
                 emit(result.clone(), to_stable_json(&result))
             }
             AnalysisAction::Calibration { reference, min_n } => {

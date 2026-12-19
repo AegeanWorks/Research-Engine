@@ -379,6 +379,28 @@ pub fn check(conn: &Connection) -> Result<Vec<Value>> {
             "bind the test to the revision head, or record why the old test is kept."));
     }
 
+    // REV-003 — revision links must point at existing, distinct claims.
+    for row in query_json(conn,
+        "SELECT id, revision_of, superseded_by, \
+         (trim(revision_of) <> '' AND (revision_of = id \
+            OR NOT EXISTS (SELECT 1 FROM claim r WHERE r.id = c.revision_of))) AS bad_revision, \
+         (trim(superseded_by) <> '' AND (superseded_by = id \
+            OR NOT EXISTS (SELECT 1 FROM claim s WHERE s.id = c.superseded_by))) AS bad_successor \
+         FROM claim c WHERE (trim(revision_of) <> '' AND (revision_of = id \
+            OR NOT EXISTS (SELECT 1 FROM claim r WHERE r.id = c.revision_of))) \
+         OR (trim(superseded_by) <> '' AND (superseded_by = id \
+            OR NOT EXISTS (SELECT 1 FROM claim s WHERE s.id = c.superseded_by))) ORDER BY id", [])? {
+        let id = field(&row, "id");
+        let link = if row.get("bad_revision").and_then(Value::as_i64) == Some(1) {
+            format!("revision_of {}", field(&row, "revision_of"))
+        } else {
+            format!("superseded_by {}", field(&row, "superseded_by"))
+        };
+        findings.push(finding("REV-003", "error", &id,
+            format!("claim revision link is dangling or self-referential: {link}"),
+            "restore the referenced claim or clear the broken revision link."));
+    }
+
     let sql = "SELECT q.* FROM question q WHERE q.status='open' AND NOT EXISTS (SELECT 1 FROM edge e WHERE e.dst_kind='question' AND e.dst_id=q.id AND e.src_kind='claim' AND e.rel IN ('supports','contradicts','answers'))";
     for row in query_json(conn, sql, [])? {
         findings.push(finding("GAP-001", "warning", &field(&row, "id"),

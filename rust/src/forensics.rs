@@ -116,14 +116,20 @@ pub fn normalize_p_value(raw: &str) -> String {
         Err(_) => return text,
     };
     let Some(parsed) = parse_exact_number(mantissa) else { return text; };
-    let digits = parsed.scaled.abs().to_string();
     if exponent >= 0 {
         let Some(scale) = pow10(exponent as usize) else { return text; };
         let Some(scaled) = parsed.scaled.checked_mul(scale) else { return text; };
         return format_scaled(scaled, parsed.decimals);
     }
-    let scale_places = parsed.decimals + (-exponent) as usize;
-    let _ = digits;
+    // A hostile exponent such as `1e-2147483648` must not overflow the
+    // negation or allocate gigabytes of zero padding; leave such inputs as
+    // the original text when they exceed a sane decimal precision.
+    const MAX_NEGATIVE_EXPONENT: i32 = 1000;
+    let Some(magnitude) = exponent.checked_neg() else { return text; };
+    if magnitude > MAX_NEGATIVE_EXPONENT {
+        return text;
+    }
+    let scale_places = parsed.decimals + magnitude as usize;
     format_scaled(parsed.scaled, scale_places)
 }
 
@@ -419,6 +425,10 @@ fn sd_w_interval(sd_int: i128, decimals: usize, n: i128) -> Option<(Frac, Frac)>
 }
 
 /// Exact GRIMMER SD-consistency test with SE and variance rescue checks.
+///
+/// GRIMMER needs candidate sums consistent with the reported mean; when the
+/// mean itself is GRIM-inconsistent there are none, so this returns `None`.
+/// Run `check_grim` (capability `audit.grim`) first to flag that mean.
 pub fn check_grimmer(mean_raw: &str, sd_raw: &str, n: i64, location: &str, n_explicit: bool) -> Option<Finding> {
     if n <= 0 {
         return None;
@@ -526,7 +536,9 @@ fn recompute_p_values(stat_type: &str, stat_val: f64, df1: f64, df2: Option<f64>
         "chi2" => {
             let p_up = crate::stats::chi2_sf(stat_val, df1);
             results.push(p_up);
-            if (df1 - 1.0).abs() < 1e-9 { results.push((2.0 * p_up).min(1.0)); }
+            // For df=1, chi2_sf is already the two-sided p (Z^2). A directional
+            // one-tailed report halves it; it is never doubled.
+            if one_tailed && (df1 - 1.0).abs() < 1e-9 { results.push(p_up / 2.0); }
         }
         "r" => {
             if stat_val.abs() < 1.0 {

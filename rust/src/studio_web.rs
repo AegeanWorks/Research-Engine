@@ -26,22 +26,36 @@ fn json_response(status: i64, payload: &Value) -> Value {
     })
 }
 
+fn bad_request(error: &EngineError) -> Value {
+    json_response(400, &json!({
+        "error": error.what, "message": error.what, "why": error.why, "fix": error.fix,
+    }))
+}
+
+/// Percent-decode a URL component as UTF-8. `+` means space, malformed escapes
+/// pass through literally, and multi-byte sequences never slice a char boundary.
 fn decode(value: &str) -> String {
-    let mut out = String::new();
     let bytes = value.as_bytes();
+    let mut out: Vec<u8> = Vec::with_capacity(bytes.len());
     let mut index = 0;
     while index < bytes.len() {
-        if bytes[index] == b'%' && index + 2 < bytes.len() {
-            if let Ok(byte) = u8::from_str_radix(&value[index + 1..index + 3], 16) {
-                out.push(byte as char);
-                index += 3;
-                continue;
+        match bytes[index] {
+            b'+' => { out.push(b' '); index += 1; }
+            b'%' if index + 2 < bytes.len() => {
+                let high = (bytes[index + 1] as char).to_digit(16);
+                let low = (bytes[index + 2] as char).to_digit(16);
+                if let (Some(high), Some(low)) = (high, low) {
+                    out.push((high * 16 + low) as u8);
+                    index += 3;
+                } else {
+                    out.push(bytes[index]);
+                    index += 1;
+                }
             }
+            byte => { out.push(byte); index += 1; }
         }
-        out.push(bytes[index] as char);
-        index += 1;
     }
-    out
+    String::from_utf8_lossy(&out).into_owned()
 }
 
 fn parse_query(query: &str) -> std::collections::BTreeMap<String, Vec<String>> {
@@ -129,6 +143,17 @@ fn post_dispatch(conn: &Connection, route: &str, payload: &Value) -> Result<Valu
             let edge = repo::add_edge(conn, &value("src"), &value("dst"), &value("kind"), &value("note"))?;
             Ok(json_response(200, &json!({"edge": edge})))
         }
+        "/api/screen" => {
+            let paper = {
+                let candidate = value("paper");
+                if candidate.is_empty() { value("paper_id") } else { candidate }
+            };
+            match crate::screening::record_screening_decision(conn, &paper, &value("status"),
+                &value("reason"), &value("notes")) {
+                Ok(decision) => Ok(json_response(200, &json!({"decision": decision}))),
+                Err(error) => Ok(bad_request(&error)),
+            }
+        }
         other => Ok(json_response(404, &json!({"error": format!("route not found: POST {other}")}))),
     }
 }
@@ -170,8 +195,66 @@ pub fn dispatch_web_request(conn: &Connection, method: &str, path: &str,
         "/api/search" => {
             let q = first(&query, "q");
             let limit = first(&query, "limit").parse::<i64>().unwrap_or(20);
-            let found = repo::search(conn, &q, limit)?;
+            let stance = {
+                let value = first(&query, "stance");
+                if value.is_empty() { None } else { Some(value) }
+            };
+            let min_confidence = {
+                let value = first(&query, "min_confidence");
+                if value.is_empty() { None } else {
+                    match value.parse::<f64>() {
+                        Ok(parsed) => Some(parsed),
+                        Err(_) => return Ok(bad_request(&EngineError::new(
+                            format!("min_confidence {value:?} is not a number"),
+                            "confidence is a number between 0 and 1",
+                            "pass --min_confidence 0.7"))),
+                    }
+                }
+            };
+            let year = {
+                let value = first(&query, "year");
+                if value.is_empty() { None } else { Some(value) }
+            };
+            let found = repo::search_filtered(conn, &q, limit, stance.as_deref(), min_confidence, year.as_deref())?;
             Ok(json_response(200, &found))
+        }
+        "/api/subgraph" => {
+            let reference = first(&query, "ref");
+            let depth = first(&query, "depth").parse::<i64>().unwrap_or(2);
+            match repo::subgraph(conn, &reference, depth) {
+                Ok(result) => Ok(json_response(200, &result)),
+                Err(error) => Ok(bad_request(&error)),
+            }
+        }
+        "/api/path" => {
+            let src = {
+                let value = first(&query, "src");
+                if value.is_empty() { first(&query, "from") } else { value }
+            };
+            let dst = {
+                let value = first(&query, "dst");
+                if value.is_empty() { first(&query, "to") } else { value }
+            };
+            let depth = {
+                let value = first(&query, "depth");
+                let value = if value.is_empty() { first(&query, "max_depth") } else { value };
+                value.parse::<i64>().unwrap_or(5)
+            };
+            let directed = matches!(first(&query, "directed").to_lowercase().as_str(), "true" | "1" | "yes");
+            let kinds_raw = first(&query, "kinds");
+            let kinds: Vec<String> = kinds_raw.split(',').map(|item| item.trim().to_string())
+                .filter(|item| !item.is_empty()).collect();
+            let edge_kinds = if kinds.is_empty() { None } else { Some(kinds) };
+            match repo::find_path(conn, &src, &dst, depth, directed, edge_kinds.as_deref()) {
+                Ok(result) => Ok(json_response(200, &result)),
+                Err(error) => Ok(bad_request(&error)),
+            }
+        }
+        "/api/prisma" => {
+            let flow = crate::screening::compute_prisma_flow(conn)?;
+            let svg = crate::screening::render_prisma_svg(&flow);
+            let markdown = crate::screening::render_prisma_markdown(&flow);
+            Ok(json_response(200, &json!({"flow": flow, "svg": svg, "markdown": markdown})))
         }
         "/api/literature" => {
             let q = first(&query, "q");
@@ -192,11 +275,32 @@ pub fn dispatch_web_request(conn: &Connection, method: &str, path: &str,
             let tokens = first(&query, "tokens").parse::<i64>().unwrap_or(400);
             Ok(json_response(200, &lattice_query::outline(conn, tokens)?))
         }
-        "/api/export-bibtex" => Ok(json!({
-            "status": 200, "content_type": "application/x-bibtex; charset=utf-8",
-            "body": snaps::format_bibtex(conn)?,
-            "headers": {"Content-Disposition": "attachment; filename=\"lattice-references.bib\""},
-        })),
+        "/api/export-bibtex" => {
+            let q = first(&query, "q");
+            let tags = query.get("tags").cloned().unwrap_or_default().into_iter()
+                .chain(query.get("tag").cloned().unwrap_or_default()).collect::<Vec<_>>().join(",");
+            let study_type = {
+                let value = first(&query, "study_type");
+                if value.is_empty() { first(&query, "type") } else { value }
+            };
+            let year = {
+                let value = first(&query, "year");
+                if value.is_empty() { None } else { Some(value) }
+            };
+            let body = if q.is_empty() && tags.trim().is_empty() && study_type.is_empty() && year.is_none() {
+                snaps::format_bibtex(conn)?
+            } else {
+                let found = repo::search_literature(conn, &q, &tags, &study_type, year.as_deref(), 1_000_000)?;
+                let papers = found.get("papers").and_then(Value::as_array).cloned().unwrap_or_default();
+                let refs: Vec<&Value> = papers.iter().collect();
+                snaps::format_bibtex_papers(&refs)
+            };
+            Ok(json!({
+                "status": 200, "content_type": "application/x-bibtex; charset=utf-8",
+                "body": body,
+                "headers": {"Content-Disposition": "attachment; filename=\"lattice-references.bib\""},
+            }))
+        }
         "/api/export-graphml" => Ok(json!({
             "status": 200, "content_type": "application/xml; charset=utf-8",
             "body": snaps::graphml_string(conn)?,

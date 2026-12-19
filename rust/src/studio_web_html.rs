@@ -885,7 +885,13 @@ async function api(method, path, body) {
 }
 
 function esc(str) {
-  return String(str || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+  return String(str == null ? '' : str).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+}
+
+// Safe JS literal for an inline HTML event attribute: JSON-encode the value,
+// then HTML-escape the result so quotes/entities cannot break out of the attribute.
+function jsq(value) {
+  return esc(JSON.stringify(String(value == null ? '' : value)));
 }
 
 async function refreshOverview() {
@@ -943,9 +949,9 @@ function renderQuestions(questions) {
         <span class="badge">${esc(q.status)}</span>
       </div>
       <div style="display:flex;gap:6px;margin-top:8px">
-        <button class="btn sm" onclick="synthesizeQuestion('${esc(q.id)}')">Synthesize</button>
-        <button class="btn secondary sm" onclick="inspectGraph('${esc(q.id)}')">Graph</button>
-        <button class="btn secondary sm" onclick="setQuestionStatus('${esc(q.id)}', '${q.status === 'open' ? 'answered' : 'open'}')">
+        <button class="btn sm" onclick="synthesizeQuestion(${jsq(q.id)})">Synthesize</button>
+        <button class="btn secondary sm" onclick="inspectGraph(${jsq(q.id)})">Graph</button>
+        <button class="btn secondary sm" onclick="setQuestionStatus(${jsq(q.id)}, '${q.status === 'open' ? 'answered' : 'open'}')">
           Mark ${q.status === 'open' ? 'Answered' : 'Open'}
         </button>
       </div>
@@ -1004,11 +1010,11 @@ function renderPapers(papers, total) {
         ${p.doi ? ' &middot; doi:' + esc(p.doi) : ''}
       </div>
       ${tags.length ? `<div class="tag-row">${tags.map(tag =>
-        `<button class="tag" onclick="filterByTag('${esc(tag)}')">${esc(tag)}</button>`).join('')}</div>` : ''}
+        `<button class="tag" onclick="filterByTag(${jsq(tag)})">${esc(tag)}</button>`).join('')}</div>` : ''}
       ${p.abstract ? `<div style="font-size:0.83rem;color:#cbd5e1;margin-bottom:8px">${esc(p.abstract)}</div>` : ''}
       <div style="display:flex;gap:6px">
-        <button class="btn secondary sm" onclick="extractPaper('${esc(p.id)}')">Extract Claims</button>
-        <button class="btn secondary sm" onclick="inspectGraph('${esc(p.id)}')">Subgraph</button>
+        <button class="btn secondary sm" onclick="extractPaper(${jsq(p.id)})">Extract Claims</button>
+        <button class="btn secondary sm" onclick="inspectGraph(${jsq(p.id)})">Subgraph</button>
       </div>
     </div>
   `; }).join('');
@@ -1061,7 +1067,7 @@ function renderClaims(claims) {
       </div>
       <div style="font-size:0.88rem;font-weight:500">${esc(c.text)}</div>
       <blockquote>&ldquo;${esc(c.quote)}&rdquo; <span style="color:var(--muted)">(${esc(c.locator || 'MISSING — fails check')})</span></blockquote>
-      <button class="btn secondary sm" onclick="inspectGraph('${esc(c.id)}')">Subgraph</button>
+      <button class="btn secondary sm" onclick="inspectGraph(${jsq(c.id)})">Subgraph</button>
     </div>
   `).join('');
 }
@@ -1118,7 +1124,7 @@ async function runSynthesis() {
     `).join('') || '<p style="color:var(--muted)">No quote-backed claims matched yet.</p>';
 
     const followHtml = (syn.follow_up_queries || []).map(q =>
-      `<li><a href="#" style="color:var(--accent)" onclick="document.getElementById('syn-target').value='${esc(q)}';runSynthesis();return false;">${esc(q)}</a></li>`
+      `<li><a href="#" style="color:var(--accent)" onclick="document.getElementById('syn-target').value=${jsq(q)};runSynthesis();return false;">${esc(q)}</a></li>`
     ).join('');
 
     document.getElementById('syn-output').innerHTML = `
@@ -1538,7 +1544,7 @@ function renderSvgGraph(data) {
     const title = (n.title || n.text || shortId).slice(0, 26);
     const studyType = n.study_type || (n.paper && n.paper.study_type) || '';
     const studyLabel = n.type === 'claim' && studyType ? `via ${studyType}` : studyType;
-    return `<g style="cursor:pointer" onclick="inspectGraph('${esc(n.ref)}')">
+    return `<g style="cursor:pointer" onclick="inspectGraph(${jsq(n.ref)})">
       <circle cx="${pos.x}" cy="${pos.y}" r="20" fill="${color}" stroke="#0f172a" stroke-width="3"/>
       <text x="${pos.x}" y="${pos.y + 4}" fill="#0f172a" font-size="10" font-weight="700" text-anchor="middle">${esc(shortId)}</text>
       <text x="${pos.x}" y="${pos.y + 34}" fill="#e2e8f0" font-size="11" text-anchor="middle">${esc(title)}</text>
@@ -1820,9 +1826,11 @@ async function openOutlineDrawer() {
   try {
     const res = await api('GET', '/api/outline?tokens=800');
     let studyTypesHtml = '';
-    if (res.study_types && Object.keys(res.study_types).length) {
+    const studyTypes = Array.isArray(res.study_types) ? res.study_types
+      : (res.study_types ? Object.entries(res.study_types).map(([k, v]) => ({study_type: k, papers: v})) : []);
+    if (studyTypes.length) {
       studyTypesHtml = '<div class="tag-row">' +
-        Object.entries(res.study_types).map(([k, v]) => `<span class="badge study">${esc(k)}: ${v}</span>`).join(' ') +
+        studyTypes.map(s => `<span class="badge study">${esc(s.study_type)}: ${esc(s.papers)}</span>`).join(' ') +
         '</div>';
     } else {
       studyTypesHtml = '<p style="color:var(--muted);font-size:0.8rem">No study types classified yet.</p>';
@@ -1847,11 +1855,13 @@ async function openOutlineDrawer() {
           </div>
           <div style="font-size:0.88rem;margin:4px 0">${esc(q.text)}</div>
           <div style="font-size:0.78rem;color:var(--muted)">
-            Supports: ${q.evidence.supports} &middot; Contradicts: ${q.evidence.contradicts} &middot; Answers: ${q.evidence.answers}
+            Evidence links: ${typeof q.evidence === 'object' && q.evidence !== null
+              ? `Supports: ${q.evidence.supports || 0} &middot; Contradicts: ${q.evidence.contradicts || 0} &middot; Answers: ${q.evidence.answers || 0}`
+              : (q.evidence || 0)}
           </div>
           <div style="margin-top:6px;display:flex;gap:6px">
-            <button class="btn sm" onclick="closeOutlineDrawer();synthesizeQuestion('${esc(q.ref)}')">Synthesize</button>
-            <button class="btn sm secondary" onclick="closeOutlineDrawer();inspectGraph('${esc(q.ref)}')">Explore Map</button>
+            <button class="btn sm" onclick="closeOutlineDrawer();synthesizeQuestion(${jsq(q.ref)})">Synthesize</button>
+            <button class="btn sm secondary" onclick="closeOutlineDrawer();inspectGraph(${jsq(q.ref)})">Explore Map</button>
           </div>
         </div>
       `).join('');
@@ -1861,7 +1871,7 @@ async function openOutlineDrawer() {
 
     document.getElementById('outline-content').innerHTML = `
       <div style="font-size:0.82rem;color:var(--muted);margin-bottom:12px">
-        Estimated orientation footprint: ~${res.used_tokens} tokens
+        Estimated orientation footprint: ~${res.used_tokens || res.budget_tokens || 0} tokens
       </div>
       <div class="card" style="margin-bottom:12px">
         <h3 style="margin:0 0 8px;font-size:0.95rem">Corpus Entities & Evidence Health</h3>

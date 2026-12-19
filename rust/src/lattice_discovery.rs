@@ -124,6 +124,11 @@ pub fn discover(conn: &Connection, query: &str, source: &str, limit: i64, ingest
     let mut raw = Vec::new();
     for source_name in &sources {
         if source_name != "offline" {
+            if PROVIDERS.contains(&source_name.as_str()) {
+                return Err(EngineError::new(format!("literature provider '{source_name}' needs a live network fetcher this engine does not run"),
+                    format!("registered live providers ({}) are parse-only here; discovery serves the built-in offline corpus.", PROVIDERS.join(", ")),
+                    "pass --source offline, or import fetched records with `snapshot import`."));
+            }
             return Err(EngineError::new(format!("unknown literature provider '{source_name}'"),
                 format!("registered providers are: {}.", PROVIDERS.join(", ")),
                 format!("pass --source with one of: {}", PROVIDERS.join(", "))));
