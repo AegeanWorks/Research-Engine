@@ -350,6 +350,80 @@ fn enrich_source(conn: &Connection, id: &str, authors: &str, year: Option<i64>,
     Ok(())
 }
 
+fn map_bib_type(raw: &str) -> &'static str {
+    match raw.trim().to_lowercase().as_str() {
+        "article" | "inproceedings" | "conference" | "proceedings" => "paper",
+        "book" | "inbook" | "incollection" | "booklet" => "book",
+        "phdthesis" | "mastersthesis" | "thesis" | "techreport" | "report" => "report",
+        "preprint" | "posted-content" => "preprint",
+        "dataset" | "data" => "dataset",
+        "online" | "electronic" | "webpage" | "web" => "web",
+        _ => "paper",
+    }
+}
+
+/// Adapt an article-writer `article-citations/1` seed entry to the host source record.
+pub fn adapt_import_record(record: &Value) -> Value {
+    let Some(source) = record.as_object() else { return record.clone(); };
+    let mut object = source.clone();
+    let kind_empty = object.get("kind").and_then(Value::as_str)
+        .map(|value| value.trim().is_empty()).unwrap_or(true);
+    if kind_empty {
+        let bib_type = object.get("type").and_then(Value::as_str).unwrap_or("");
+        object.insert("kind".to_string(), json!(map_bib_type(bib_type)));
+    }
+    let pmid = match object.get("pmid") {
+        Some(Value::String(value)) => value.trim().to_string(),
+        Some(Value::Number(value)) => value.to_string(),
+        _ => String::new(),
+    };
+    if !pmid.is_empty() {
+        let existing = import_tags(&Value::Object(object.clone()));
+        let mut parts: Vec<String> = existing.split(';')
+            .map(str::trim).filter(|part| !part.is_empty()).map(str::to_string).collect();
+        let tag = format!("pmid:{pmid}");
+        if !parts.iter().any(|part| part == &tag) {
+            parts.push(tag);
+            object.insert("tags".to_string(), json!(parts.join("; ")));
+        }
+    }
+    Value::Object(object)
+}
+
+/// Read either a JSONL record stream, a JSON array of records, or an
+/// article-writer `article-citations/1` seed (`{entries: [...]}`).
+pub fn parse_import_records(raw: &str) -> Result<Vec<Value>> {
+    if let Ok(value) = serde_json::from_str::<Value>(raw) {
+        match value {
+            Value::Array(items) => return Ok(items.iter().map(adapt_import_record).collect()),
+            Value::Object(map) => {
+                if let Some(entries) = map.get("entries") {
+                    let array = entries.as_array().ok_or_else(|| EngineError::new(
+                        "import file has an `entries` field that is not an array",
+                        "an article-citations/1 seed carries its source records in `entries`.",
+                        "regenerate the seed, or pass a JSONL file with one object per line."))?;
+                    return Ok(array.iter().map(adapt_import_record).collect());
+                }
+                return Ok(vec![adapt_import_record(&Value::Object(map))]);
+            }
+            _ => return Err(EngineError::new(
+                "import file top-level JSON must be an object or array",
+                "a JSONL stream is parsed line by line; a single JSON document must hold records.",
+                "pass a JSONL file, a JSON array of records, or an article-citations/1 seed.")),
+        }
+    }
+    let mut records = Vec::new();
+    for (index, line) in raw.lines().enumerate() {
+        if line.trim().is_empty() { continue; }
+        let value: Value = serde_json::from_str(line).map_err(|error| EngineError::new(
+            format!("import file line {} is not JSON: {error}", index + 1),
+            "every non-empty line must be one JSON object.",
+            "fix the line, or regenerate the file; nothing was imported from a malformed file."))?;
+        records.push(adapt_import_record(&value));
+    }
+    Ok(records)
+}
+
 /// Batch-import sources from JSONL-shaped records in one process (ADR-128).
 ///
 /// Each record is an object with title (required), authors, year, doi, url,

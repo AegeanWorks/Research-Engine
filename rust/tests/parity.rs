@@ -3585,7 +3585,7 @@ fn claim_history_renders_the_revision_chain_oldest_first() {
 }
 
 #[test]
-fn capabilities_validate_inputs_and_accept_aliases() {
+fn capabilities_validate_inputs_and_reject_legacy_aliases() {
     use research_engine::engine;
     use serde_json::json;
     assert_eq!(engine::execute("catalog.normalize-doi",
@@ -3610,6 +3610,10 @@ fn capabilities_validate_inputs_and_accept_aliases() {
         let error = engine::execute(capability, &input).unwrap_err();
         assert!(error.what.contains(capability), "{capability}: {}", error.what);
         assert!(!error.fix.is_empty(), "{capability} error lacks a fix");
+    }
+    for alias in ["pnn-rules", "fluid-bridge", "obezite-atiflar"] {
+        let error = engine::execute(alias, &json!({})).unwrap_err();
+        assert!(error.what.contains("unknown capability"), "{alias}: {}", error.what);
     }
     let duplicates = engine::execute("corpus.duplicates", &json!({
         "records": [{"doi": "10.1/a"}, {"doi": "https://doi.org/10.1/A"}, {"doi": "10.1/b"}]

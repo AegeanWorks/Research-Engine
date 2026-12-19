@@ -67,7 +67,7 @@ fn betacf(a: f64, b: f64, x: f64) -> f64 {
     h
 }
 
-fn betai(a: f64, b: f64, x: f64) -> f64 {
+pub(crate) fn betai(a: f64, b: f64, x: f64) -> f64 {
     if x <= 0.0 { return 0.0; }
     if x >= 1.0 { return 1.0; }
     let front = (libm::lgamma(a + b) - libm::lgamma(a) - libm::lgamma(b) + a * x.ln() + b * (1.0 - x).ln()).exp();
@@ -83,6 +83,220 @@ pub fn t_two_sided_p(t: f64, df: f64) -> f64 {
     if t.is_infinite() { return 0.0; }
     let x = df / (df + t * t);
     betai(df / 2.0, 0.5, x).clamp(0.0, 1.0)
+}
+
+fn gamma_p(a: f64, x: f64) -> f64 {
+    if x <= 0.0 { return 0.0; }
+    if a <= 0.0 { return f64::NAN; }
+    if x < a + 1.0 {
+        let mut ap = a;
+        let mut sum = 1.0 / a;
+        let mut del = sum;
+        for _ in 0..MAX_ITERATIONS {
+            ap += 1.0;
+            del *= x / ap;
+            sum += del;
+            if del.abs() < sum.abs() * EPS { break; }
+        }
+        sum * (-x + a * x.ln() - libm::lgamma(a)).exp()
+    } else {
+        let tiny = 1.0e-30;
+        let mut b = x + 1.0 - a;
+        let mut c = 1.0 / tiny;
+        let mut d = 1.0 / b;
+        let mut h = d;
+        for index in 1..=MAX_ITERATIONS {
+            let an = -(index as f64) * (index as f64 - a);
+            b += 2.0;
+            d = an * d + b;
+            if d.abs() < tiny { d = tiny; }
+            c = b + an / c;
+            if c.abs() < tiny { c = tiny; }
+            d = 1.0 / d;
+            let delta = d * c;
+            h *= delta;
+            if (delta - 1.0).abs() < EPS { break; }
+        }
+        1.0 - (-x + a * x.ln() - libm::lgamma(a)).exp() * h
+    }
+}
+
+/// Upper-tail chi-square survival function.
+pub fn chi2_sf(statistic: f64, df: f64) -> f64 {
+    if df <= 0.0 || statistic.is_nan() { return 1.0; }
+    if statistic <= 0.0 { return 1.0; }
+    if statistic.is_infinite() { return 0.0; }
+    (1.0 - gamma_p(df / 2.0, statistic / 2.0)).clamp(0.0, 1.0)
+}
+
+/// Upper-tail F distribution survival function.
+pub fn f_sf(statistic: f64, df1: f64, df2: f64) -> f64 {
+    if df1 <= 0.0 || df2 <= 0.0 || statistic.is_nan() { return 1.0; }
+    if statistic <= 0.0 { return 1.0; }
+    if statistic.is_infinite() { return 0.0; }
+    let x = df2 / (df2 + df1 * statistic);
+    betai(df2 / 2.0, df1 / 2.0, x).clamp(0.0, 1.0)
+}
+
+/// Two-sided standard-normal tail probability.
+pub fn normal_two_sided_p(z: f64) -> f64 {
+    if z.is_nan() { return 1.0; }
+    libm::erfc(z.abs() / std::f64::consts::SQRT_2).clamp(0.0, 1.0)
+}
+
+fn round1(value: f64) -> f64 {
+    (value * 10.0).round() / 10.0
+}
+
+/// Wilson score interval for a binomial proportion, as percentages (0-100, one decimal).
+pub fn wilson(passed: u64, total: u64, z: Option<f64>) -> serde_json::Value {
+    use serde_json::json;
+    if total == 0 { return json!({"low": 0.0, "high": 0.0}); }
+    let z = z.unwrap_or(1.959964);
+    let p = passed as f64 / total as f64;
+    let z2 = z * z;
+    let denominator = 1.0 + z2 / total as f64;
+    let centre = (p + z2 / (2.0 * total as f64)) / denominator;
+    let half = z * ((p * (1.0 - p)) / total as f64 + z2 / (4.0 * total as f64 * total as f64)).sqrt() / denominator;
+    let percent = |value: f64| round1(value.clamp(0.0, 1.0) * 100.0);
+    json!({"low": percent(centre - half), "high": percent(centre + half)})
+}
+
+/// Wilson interval with finite-population correction for a calibration subset.
+pub fn subset_interval(passed: u64, subset_total: u64, population_total: u64, z: Option<f64>) -> serde_json::Value {
+    use serde_json::json;
+    let base = wilson(passed, subset_total, z);
+    if subset_total == 0 || population_total <= subset_total {
+        return json!({"low": base["low"], "high": base["high"], "calibration": false});
+    }
+    let fpc = (((population_total - subset_total) as f64) / (population_total - 1) as f64).max(0.0).sqrt();
+    let low = base["low"].as_f64().unwrap_or(0.0);
+    let high = base["high"].as_f64().unwrap_or(0.0);
+    let mid = (low + high) / 2.0;
+    let half = ((high - low) / 2.0) * fpc;
+    let percent = |value: f64| round1(value.clamp(0.0, 100.0));
+    json!({"low": percent(mid - half), "high": percent(mid + half), "calibration": true})
+}
+
+fn binomial_tail_log(n: u64, up_to: u64) -> f64 {
+    let mut tail = 0.0;
+    let mut log_choose = 0.0;
+    for index in 0..=up_to.min(n) {
+        if index > 0 {
+            log_choose += ((n - index + 1) as f64).ln() - (index as f64).ln();
+        }
+        tail += (log_choose - n as f64 * std::f64::consts::LN_2).exp();
+    }
+    tail
+}
+
+/// Exact two-sided McNemar test on discordant pairs `b` (pass to fail) and `c` (fail to pass).
+pub fn mcnemar_exact(b: u64, c: u64) -> f64 {
+    let n = b + c;
+    if n == 0 { return 1.0; }
+    (2.0 * binomial_tail_log(n, b.min(c))).min(1.0)
+}
+
+/// One-sided exact McNemar loss-tail probability.
+pub fn mcnemar_one_sided(b: u64, c: u64) -> f64 {
+    let n = b + c;
+    if n == 0 { return 1.0; }
+    binomial_tail_log(n, c).min(1.0)
+}
+
+fn exact_signed_sums(nonzero: &[f64]) -> (Vec<f64>, Vec<f64>) {
+    let mut groups: Vec<(f64, usize)> = Vec::new();
+    for value in nonzero {
+        if let Some((_, count)) = groups.iter_mut().find(|(known, _)| known == value) {
+            *count += 1;
+        } else {
+            groups.push((*value, 1));
+        }
+    }
+    let mut sums = vec![0.0_f64];
+    let mut weights = vec![1.0_f64];
+    for (value, count) in groups {
+        let mut row = vec![1.0_f64; count + 1];
+        for index in 1..count {
+            row[index] = row[index - 1] * (count - index + 1) as f64 / index as f64;
+        }
+        let mut next_sums = Vec::with_capacity(sums.len() * (count + 1));
+        let mut next_weights = Vec::with_capacity(sums.len() * (count + 1));
+        for state in 0..sums.len() {
+            for positive in 0..=count {
+                next_sums.push(sums[state] + (2 * positive as i64 - count as i64) as f64 * value);
+                next_weights.push(weights[state] * row[positive]);
+            }
+        }
+        sums = next_sums;
+        weights = next_weights;
+    }
+    (sums, weights)
+}
+
+fn monte_carlo_signed_sums(nonzero: &[f64], permutations: usize, mut visit: impl FnMut(f64)) {
+    let mut state: u32 = 0x5EED;
+    for _ in 0..permutations {
+        let mut sum = 0.0;
+        for value in nonzero {
+            state = state.wrapping_mul(1664525).wrapping_add(1013904223);
+            let sign = if state < 0x80000000 { 1.0 } else { -1.0 };
+            sum += sign * value;
+        }
+        visit(sum);
+    }
+}
+
+/// Two-sided sign-flip permutation test on paired differences.
+pub fn sign_flip_p_value(differences: &[f64], exact_limit: usize, permutations: usize) -> f64 {
+    let nonzero: Vec<f64> = differences.iter().copied().filter(|value| *value != 0.0).collect();
+    let count = nonzero.len();
+    if count == 0 { return 1.0; }
+    let neg = nonzero.iter().filter(|value| **value < 0.0).count() as u64;
+    let pos = count as u64 - neg;
+    if nonzero.iter().all(|value| value.abs() == nonzero[0].abs()) {
+        return mcnemar_exact(neg, pos);
+    }
+    let observed = nonzero.iter().sum::<f64>().abs();
+    if count <= exact_limit {
+        let (sums, weights) = exact_signed_sums(&nonzero);
+        let mut extreme = 0.0;
+        for index in 0..sums.len() {
+            if sums[index].abs() >= observed - 1e-12 { extreme += weights[index]; }
+        }
+        return extreme / 2f64.powi(count as i32);
+    }
+    let mut extreme = 0usize;
+    monte_carlo_signed_sums(&nonzero, permutations, |sum| {
+        if sum.abs() >= observed - 1e-12 { extreme += 1; }
+    });
+    extreme as f64 / permutations as f64
+}
+
+/// One-sided (loss-tail) sign-flip permutation test on paired differences.
+pub fn sign_flip_one_sided(differences: &[f64], exact_limit: usize, permutations: usize) -> f64 {
+    let nonzero: Vec<f64> = differences.iter().copied().filter(|value| *value != 0.0).collect();
+    let count = nonzero.len();
+    if count == 0 { return 1.0; }
+    let neg = nonzero.iter().filter(|value| **value < 0.0).count() as u64;
+    let pos = count as u64 - neg;
+    if nonzero.iter().all(|value| value.abs() == nonzero[0].abs()) {
+        return mcnemar_one_sided(neg, pos);
+    }
+    let observed = nonzero.iter().sum::<f64>();
+    if count <= exact_limit {
+        let (sums, weights) = exact_signed_sums(&nonzero);
+        let mut extreme = 0.0;
+        for index in 0..sums.len() {
+            if sums[index] <= observed + 1e-12 { extreme += weights[index]; }
+        }
+        return extreme / 2f64.powi(count as i32);
+    }
+    let mut extreme = 0usize;
+    monte_carlo_signed_sums(&nonzero, permutations, |sum| {
+        if sum <= observed + 1e-12 { extreme += 1; }
+    });
+    extreme as f64 / permutations as f64
 }
 
 pub fn welch_t(baseline: &[f64], treatment: &[f64]) -> serde_json::Value {

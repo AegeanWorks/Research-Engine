@@ -10,12 +10,12 @@
   ],
   "name": "research-engine",
   "runtime": {
-    "compat_entry": "python -m engine",
+    "compat_entry": "research-engine",
     "entry": "research-engine",
     "language": "rust"
   },
   "schema": 1,
-  "test_command": "cd rust && cargo test && cd .. && python -m unittest tests.test_projects_scan",
+  "test_command": "cd rust && cargo test",
   "topics": [
     "aikit",
     "aikit-integrated",
@@ -73,8 +73,7 @@
   "topics_source": "ai:kilo:2026-10-27",
   "ui_checked_at": "2026-12-11",
   "ui_evidence": [
-    "research/endogenous-fructose/check_evidence.py",
-    "research/tr-mevzuat-2026/check_kanun.py"
+    "research/endogenous-fructose/check_evidence.py"
   ],
   "ui_kind": "cli",
   "ui_required": false,

@@ -12,7 +12,7 @@ A falsification-first research engine for provenance-backed claims, executable k
 - **Runtime Prerequisites**: Rust 1.100+. Launch with `research-engine` (or `research-engine.cmd`); both build the release binary on first use. There is no Python runtime.
 - **Canonical Regression Shield Gate**:
   ```bash
-  cd rust && cargo test && cd .. && python -m unittest tests.test_projects_scan
+  cd rust && cargo test
   ```
 - **Try it**: `research-engine demo` (synthetic, no scientific claim), then `check` and `report`.
 - **Real**: see [Commands](#commands).
@@ -28,11 +28,11 @@ A falsification-first research engine for provenance-backed claims, executable k
 `aikit` is the native CLI (`rust/prebuilt/win32-x64/aikit.exe` on Windows; add it to `PATH` or
 call it by path). There is no Python harness.
 
-## Why this is not "just lattice"
+## Architecture
 
-The engine is a single Rust crate with one CLI. The imported `lattice`, `studio`, `experiments`
-and per-domain surfaces were consolidated into cohesive subsystems behind `run`; see
-[docs/CONSOLIDATION.md](docs/CONSOLIDATION.md).
+The engine is a single Rust crate with one CLI. Its capabilities are grouped behind `run` into
+six subsystems (`catalog.*`, `candidate.*`, `bridge.primitives`, `corpus.*`, `series.*` and
+`audit.*`); see [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md).
 
 ## How It Works
 
@@ -149,7 +149,9 @@ and per-domain surfaces were consolidated into cohesive subsystems behind `run`;
    cannot be estimated is `null`, never a sentinel zero: `analysis stats` reports `cohens_d`,
    `sd`, Welch, bootstrap and regression results as `null` with a warning when a group has fewer
    than two values, no pooled spread, too few pairs or zero variance, so an unmeasurable result
-   cannot read as "no effect" or "no difference".
+   cannot read as "no effect" or "no difference". `analysis paired` requires one baseline and one
+   treatment observation per matched calendar day (`at` date) and runs an exact sign-flip test on
+   the paired differences, adding exact McNemar and Wilson 95% intervals when every value is 0/1.
 16. **Material state changes are logged.** Revisions, merges, hypothesis amendments, question
     close/reopen, test amendments, analysis plans, report writes and migrations append to a
     hash-chained log with an actor and timestamp; `events --verify` checks continuity and rejects
@@ -201,13 +203,13 @@ research-engine [--db PATH] claim add | list | show | revise | merge | link | li
 research-engine [--db PATH] hypothesis add | list | card | amend | outcome
 research-engine [--db PATH] test add | list | show | run | verify | verify-all | amend | runs | attempts
 research-engine [--db PATH] cascade preview
-research-engine [--db PATH] analysis stats | stats-all | trend | calibration | contradictions | matrix | keystone | expose | correlation | plan
+research-engine [--db PATH] analysis stats | stats-all | paired | trend | calibration | contradictions | matrix | keystone | expose | correlation | plan
 research-engine [--db PATH] db integrity | backup
 research-engine [--db PATH] ai sweep | extract | idea | propose-test | draft | artifacts
 research-engine [--db PATH] experiment ...
 ```
 
-Batch-import sources from a JSONL file (one object per line: title, authors, year, doi, url, kind; optional arxiv, venue, abstract, tags, study_type are stored) with "source import REF --file sources.jsonl --checkpoint import.checkpoint.jsonl". The import runs in one process, matches works by normalized DOI or normalized title (falling back to title when only one side carries a DOI or year) so the same paper from two providers is reused rather than duplicated, fills missing metadata on reused rows, and appends every completed record to the checkpoint (synced per record) so a killed run resumes by skipping finished keys; "--dry-run" reports the plan without writing and runs the same field validation as a real import. A malformed JSON line rejects the whole file before any write; records that fail validation are listed in the summary (text and JSON), leave valid records committed, and exit 1. `source add` accepts the same optional `--arxiv`, `--venue`, `--abstract`, `--tags` and `--study-type` flags.
+Batch-import sources from a JSONL file (one object per line: title, authors, year, doi, url, kind; optional arxiv, venue, abstract, tags, study_type are stored) with "source import REF --file sources.jsonl --checkpoint import.checkpoint.jsonl". The same command also accepts an article-writer `article-citations/1` seed JSON (`{schema, kind, article, manifest, entries: [...]}`): `type` maps to `kind` (article/inproceedings -> paper, book -> book, thesis/techreport -> report, preprint -> preprint, dataset -> dataset, online -> web) and `pmid` is kept as a `pmid:<id>` tag. The import runs in one process, matches works by normalized DOI or normalized title (falling back to title when only one side carries a DOI or year) so the same paper from two providers is reused rather than duplicated, fills missing metadata on reused rows, and appends every completed record to the checkpoint (synced per record) so a killed run resumes by skipping finished keys; "--dry-run" reports the plan without writing and runs the same field validation as a real import. A malformed JSON line rejects the whole file before any write; records that fail validation are listed in the summary (text and JSON), leave valid records committed, and exit 1. `source add` accepts the same optional `--arxiv`, `--venue`, `--abstract`, `--tags` and `--study-type` flags.
 
 Back up a database only with "db backup PATH" (SQLite VACUUM INTO, WAL-safe). Never copy research.db / -wal / -shm files by hand: a copy missing the WAL can open as a malformed database even though the live database is healthy.
 The unified `run` entry point carries the engine's important capabilities:
@@ -217,9 +219,11 @@ research-engine run analyze --input FILE
 research-engine run execute <capability> --input '{...}'
 ```
 
-`run execute` capabilities are grouped into four subsystems: `catalog.*` (literature identity),
-`candidate.*` (design rules, screening, safety), `bridge.primitives` (Gaussian/fluid primitives)
-and `corpus.*` (bibliography parsing and duplicate-source detection). See
+`run execute` capabilities are grouped into six subsystems: `catalog.*` (literature identity),
+`candidate.*` (design rules, screening, safety), `bridge.primitives` (Gaussian/fluid primitives),
+`corpus.*` (bibliography parsing and duplicate-source detection), `series.*` (numeric summaries,
+histograms, box plots and terminal charts) and `audit.*` (exact-decimal GRIM/GRIMMER,
+rounding-aware statcheck, context classification and duplicate numeric-block detection). See
 [rust/README.md](rust/README.md) for the full capability vocabulary.
 
 ## Integrity Gate
@@ -323,9 +327,8 @@ research-engine/
 ├── REUSE.toml
 ├── README.md
 ├── assets/             <- logo and social preview images
-├── docs/               <- architecture, consolidation, merge pins and readiness
+├── docs/               <- architecture and mechanics
 ├── rust/               <- the complete Rust engine (single crate, single CLI)
-├── tests/              <- the project-scan coverage test
 ├── research-engine     <- canonical Rust runtime launcher (POSIX)
 └── research-engine.cmd <- canonical Rust runtime launcher (Windows)
 ```
@@ -334,7 +337,7 @@ research-engine/
 
 `rust/` is the canonical implementation of every command: schema and migrations, integrity,
 provenance, verdicts, cascade, screening, analysis, statistics, AI artifacts, the lattice catalog
-and the four consolidated engine subsystems. The Python runtime and its tests were removed under
+and the six engine subsystems. The Python runtime was removed under
 ADR-064; the binary writes the current schema-15 graph and takes the same global `--db`/`--json`
 flags, before or after the subcommand (`check --json` works like `--json check`). A failing command
 under `--json` prints `{"ok": false, "error": {"what", "why", "fix"}}` on stdout and exits 1. Build with

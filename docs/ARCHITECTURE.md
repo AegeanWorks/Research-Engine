@@ -2,40 +2,36 @@
 
 ## Shape
 
-The engine is one process, one SQLite file, and one dependency direction:
+The engine is one Rust crate, one process, one SQLite file and one dependency direction:
 
 ```text
-cli.py
-  -> researches / questions / sources / claims / hypotheses / killtests
-     -> database.py (transactions, IDs, schema)
-     -> models.py (frozen records, closed vocabularies)
-  -> cascade.py      (uses claims + database)
-  -> integrity.py    (reads the whole graph)
-  -> synthesis.py    (reads the whole graph, calls integrity)
-  -> bundle.py       (reads the whole graph)
-demo.py              (composes every write path for the golden path)
+rust/src/cli.rs             command dispatch and JSON envelope
+  -> core.rs / db.rs        transactions, IDs, schema and the shared graph
+  -> integrity.rs           read-only audit over the graph
+  -> synthesis.rs, context.rs, manifest.rs, bundle.rs   read-only views and exports
+  -> cascade.rs             the one writer that composes other writers, in one transaction
+  -> killtest.rs, analysis.rs, stats.rs, observations.rs   tests, statistics, measurements
+  -> lattice*.rs            literature catalog, parsers and discovery providers
+  -> engine*.rs, series.rs, forensics.rs   capabilities behind `run`
 ```
 
-No domain module imports `cli.py`; `integrity.py` and `synthesis.py` are read-only over the graph.
-`cascade.py` is the only writer that composes other writers, and it does so inside one transaction.
+`cli.rs` is the only module that formats user output; integrity and synthesis are read-only over
+the graph. Every write is a single SQLite transaction.
 
-## Merged Layers
+## Engine Subsystems
 
-The lifecycle core is unchanged; the M3/M4 merge adds four sibling layers around it:
+`run execute` exposes six capability families from `engine::CAPABILITIES`:
 
 ```text
-adapters/lattice/     discovery, ingest, extraction, snapshots, analysis, inquiry, meta
-studio/               web studio, MCP server, HTTP API and Python client
-experiments/          N1 interventions, metric definitions, metrics, events and analysis
-domains/pnn/          PNN pipeline, screening, docking, assay, PK/PD, SAR and studio
-domains/fluid_universe/ verification audit, fingerprints, theory, phenomenology and sims
-domains/obezite/      claim-ledger parsing, chunking, projections and citation tools
-domains/atlas/        multimodal ingestion, graph store, materials, study pack and quality
+catalog.*          literature identity normalization and classification
+candidate.*        design-rule screening, candidate ranking, NOAEL/HED safety margins
+bridge.primitives  Gaussian/fluid diffusivity and horizon primitives
+corpus.*           bibliography citation extraction and duplicate-source detection
+series.*           numeric summaries, histograms, box plots, sparklines and bar charts
+audit.*            exact-decimal GRIM/GRIMMER, statcheck, context guard, duplicate blocks
 ```
 
-`engine/` never imports a pack or a surface. Packs may import the public `engine.*` modules but
-never another pack; `tests/test_domain_isolation.py` enforces both directions. Every pack's data
-root is external and every copied file carries a `NOTICE.md` with its source SHA and license.
+The capability list is a closed vocabulary: unknown names fail with a What/Why/Fix error.
 
 
 ## Storage
@@ -173,7 +169,7 @@ graph so the report stays reproducible; the CLI is the only caller that records 
 
 ## AI Provenance
 
-`engine/ai.py` notarizes model invocations without executing models or calling the
+`rust/src/ai.rs` notarizes model invocations without executing models or calling the
 network. `record_artifact` stores the program, the artifact kind, the model id, the
 SHA-256 of the exact prompt and output bytes, and the cited `{source_id, locator}`
 pairs; raw prompt/output text never enters the database or the repository. `ingest_claim`
@@ -259,11 +255,11 @@ and `report --check` refuses to invent one.
 
 ## Extension Points
 
-- **New relation:** add it to the relevant vocabulary in `models.py`, validate it in the adding
+- **New relation:** add it to the relevant vocabulary in `rust/src/vocab.rs`, validate it in the adding
   function, and decide whether integrity should treat it as a dependency.
 - **New verdict rule:** add a check to `integrity.check` with a stable code; never weaken an
   existing code silently.
-- **New evidence adapter:** register sources from a new module and keep it outside `engine/cli.py`;
+- **New evidence adapter:** register sources from a new module and keep it outside `rust/src/cli.rs`;
   the graph contract should not depend on the adapter.
 - **New report:** read the graph and keep it free of hand-written numeric claims.
 
@@ -316,7 +312,7 @@ stats` refuses to compare groups with different protocol ids, instruments, rater
 table. A legacy observation without provenance warns `OBS-002`; an unclassified observation warns
 `OBS-003`; a self-reported observation warns `OBS-004`. Rows are never edited or deleted; a wrong
 measurement is voided so the record keeps its history. `analysis stats` compares two groups through
-`engine/stats.py`, which is pure and stdlib-only:
+`rust/src/stats.rs`, which is pure and side-effect free:
 
 | Quantity | Method | Notes |
 |---|---|---|
@@ -383,7 +379,7 @@ digest changed — by an unrelated program's error.
 
 ## Golden Run
 
-`tests/test_golden.py` drives the entire CLI surface in a fresh database: program, question, source,
+`rust/tests/parity.rs` drives the entire CLI surface in a fresh database: program, question, source,
 screening, empirical and derived claims, question links, pre-registration, observations, statistics,
 trend, a controlled kill test, a numeric verdict, every view and analysis command, report plus
 manifest plus drift check, two exports and a diff, integrity, backup, events, the gate, a cascade and
@@ -392,14 +388,14 @@ once, not only when its module is unit-tested.
 
 ## Markdown Safety
 
-Claim text, quotes, locators and basis strings are untrusted. `engine/markdown.py` removes control
+Claim text, quotes, locators and basis strings are untrusted. `rust/src/markdown.rs` removes control
 and format characters, collapses whitespace to a single line, caps width, and escapes backslashes,
 pipes and backticks for table cells. Reports, scorecards, claim detail and token views all render
 through it, so a newline in a claim can no longer break a table row or inject a heading.
 
 ## Agent Views
 
-`engine/context.py` renders the graph for a bounded reader. `estimate_tokens` is the stable
+`rust/src/context.rs` renders the graph for a bounded reader. `estimate_tokens` is the stable
 `(chars + 3) / 4` heuristic; `pack` always keeps the first line as an anchor, drops from the end
 when the budget is exhausted, reserves 40 tokens and returns the omitted count. Every view ends
 with `OMITTED: n` when it was clipped, so a truncated view is never mistaken for a complete one.
@@ -418,7 +414,7 @@ Views are read-only and deterministic: the same graph and budget produce the sam
 
 ## Discovery
 
-`engine/analysis.py` is advisory and never writes. `contradictions` pairs a supporting and a
+`rust/src/analysis.rs` is advisory and never writes. `contradictions` pairs a supporting and a
 contradicting claim **inside one question** — deliberately narrower than a global pairing, because
 two claims about different questions are not in conflict. The score is
 `0.6 * mean(confidence) + 0.4 * jaccard(keywords)`, sorted descending. `unlinked_contradictions`
@@ -431,7 +427,7 @@ discovery reads it proposes and never records.
 
 ## Snapshots and Merges
 
-`engine/diffing.py` compares two exports, which now include observations and the event log. The
+`rust/src/diffing.rs` compares two exports, which now include observations and the event log. The
 default comparison is semantic: it reuses `bundle.content_records`, so re-verifying an unchanged
 test is not a difference; `--exact` compares run bookkeeping too. Records are matched by `(type, id)`, so a renamed field is a change and a
 reordering is not. Projected runs carry the identity `run:<test>:<run_tag>`: stable across a
@@ -440,7 +436,7 @@ changes. When several run groups share that identity, their projections are comp
 sorted list, never overwritten, so one group cannot hide another's change. The CLI exits 1 when
 the snapshots differ.
 
-`engine/merging.py` keeps one live claim, repoints every edge that touched a duplicate (dropping
+`rust/src/runtime_claims.rs` keeps one live claim, repoints every edge that touched a duplicate (dropping
 edges that would become self-loops), repoints bound kill tests to the survivor, deletes the
 duplicate's edges, and records the duplicate as `RETRACTED` with the survivor as its evidence.
 Nothing is deleted from history: the duplicate keeps its verdict trail, and `DUP-001` ignores

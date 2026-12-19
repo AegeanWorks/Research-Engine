@@ -35,7 +35,7 @@ plain text to stderr.
 
 The lifecycle is one CLI: `research`, `question`, `source` (including `prisma` and `duplicates`),
 `protocol`, `observation`, `claim` (including `revise` and `merge`), `hypothesis` (including `card`
-and `amend`), `test`, `cascade`, `analysis` (including `plan` and `stats-all`), `db`, `events`,
+and `amend`), `test`, `cascade`, `analysis` (including `plan`, `paired` and `stats-all`), `db`, `events`,
 `diff`, `scorecard`, `ai`, `experiment`, `search`, `report`, `outline`, `brief`, `export`, `init`,
 `demo`, `check` and `inventory`.
 
@@ -56,15 +56,23 @@ research-engine run execute <capability> --input '{"text": "..."}'
 | `candidate` | `candidate.rules`, `candidate.screen`, `candidate.noael-hed` | `engine_rules.rs`, `engine_screen.rs`, `engine_safety.rs` |
 | `bridge` | `bridge.primitives` | `engine_bridge.rs` |
 | `corpus` | `corpus.citations`, `corpus.duplicates` | `engine_corpus.rs`, `runtime_sources.rs` |
-
-Old capability names (`pnn-rules`, `fluid-bridge`, `obezite-atiflar`) remain aliases.
+| `series` | `series.summary`, `series.histogram`, `series.boxplot`, `series.sparkline`, `series.bars` | `series.rs` |
+| `audit` | `audit.grim`, `audit.grim-percentage`, `audit.grimmer`, `audit.statcheck`, `audit.context`, `audit.duplicates` | `forensics.rs` |
 
 Inputs are validated. `catalog.normalize`, `catalog.normalize-doi` (accepts `text` or `doi`),
 `catalog.normalize-title` (accepts `text` or `title`) and `corpus.citations` require a non-empty
 text input; `catalog.study-type` normalizes `study_type`/`text` and classifies a paper from
 `title`/`abstract` when no label is given; `corpus.duplicates` accepts `sources`, `records` or
 `items`; `candidate.screen` requires a `compounds` array; `candidate.noael-hed` requires numeric
-`noael`. Missing or empty fields return a What/Why/Fix error instead of an empty success.
+`noael`. `series.*` accepts `values` (number array), `text` (numbers/lines, optional `field`
+1-indexed and `delimiter`) or `chunks` (string array); `series.summary` takes optional
+`percentiles`, `series.histogram` takes `bins`, `width`, `ascii_only`, and the chart capabilities
+take `width`/`ascii_only`. `audit.grim` takes `mean`, `n`, optional `granularity`/`n_explicit`;
+`audit.grim-percentage` takes `percentage`; `audit.grimmer` takes `mean`, `sd`, `n`;
+`audit.statcheck` takes `stat_type`, `stat`, `p`, `df1`, optional `df2`/`p_operator`/
+`one_tailed_allowed`; `audit.context` takes `table_caption`, `surrounding_text`, optional
+`paper_text`; `audit.duplicates` takes a `tables` array of `{table_id, source_file, headers, rows}`.
+Missing or empty fields return a What/Why/Fix error instead of an empty success.
 
 ## Subsystem layout
 
@@ -76,12 +84,13 @@ text input; `catalog.study-type` normalizes `study_type`/`text` and classifies a
   `runtime_sources.rs`, `runtime_analysis.rs` — the consolidated runtime behaviours formerly in
   `engine/`.
 - `lattice*.rs` — the literature catalog, parsers and discovery providers.
-- `engine_*.rs` — the five cohesive domain subsystems behind `run`.
+- `engine_*.rs`, `series.rs`, `forensics.rs` — the six capability subsystems behind `run`.
 - `ai.rs`, `experiments.rs`, `studio_*.rs` — AI provenance, N1 experiments and studio adapters.
 
 ## Verification
 
 `cargo test` builds fresh graphs and checks provenance refusal, append-only verdicts, a verifiable
-event ledger, integrity findings and cross-subsystem behaviour. The integration suite in
-`tests/parity.rs` also pins the event hash and the schema version. The project gate runs
-`cargo test --manifest-path rust/Cargo.toml` followed by the project-scan test.
+event ledger, integrity findings and cross-subsystem behaviour. The integration suites in
+`tests/parity.rs`, `tests/batch_import.rs` and `tests/integration_ports.rs` also pin the event
+hash, the schema version, the article-citations seed import, the series/chart golden output,
+forensic numeric detectors and paired statistics. The gate runs `cd rust && cargo test`.

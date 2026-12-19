@@ -352,6 +352,14 @@ pub enum AnalysisAction {
         #[arg(long, default_value = "")] until: String,
         #[arg(long)] holm: bool,
     },
+    Paired {
+        claim: String,
+        #[arg(long, required = true)] baseline: String,
+        #[arg(long, required = true)] treatment: String,
+        #[arg(long, default_value = "")] since: String,
+        #[arg(long, default_value = "")] until: String,
+        #[arg(long, default_value = "agent")] actor: String,
+    },
 }
 
 #[derive(Debug, Subcommand)]
@@ -788,6 +796,11 @@ pub fn run(cli: &Cli) -> Result<Output> {
                 let result = crate::analysis::claim_trend(&conn, claim, group, actor, since, until)?;
                 emit(result.clone(), to_stable_json(&result))
             }
+            AnalysisAction::Paired { claim, baseline, treatment, since, until, actor } => {
+                let result = crate::analysis::paired_statistics(&conn, claim, baseline, treatment,
+                    since, until, actor)?;
+                emit(result.clone(), to_stable_json(&result))
+            }
             AnalysisAction::Calibration { reference, min_n } => {
                 let result = crate::calibration::score(&conn, reference, *min_n, "agent")?;
                 emit(result.clone(), to_stable_json(&result))
@@ -1009,18 +1022,8 @@ fn run_source(conn: &Connection, action: &SourceAction) -> Result<Output> {
             let raw = std::fs::read_to_string(file).map_err(|e| EngineError::new(
                 format!("cannot read import file {file}: {e}"),
                 "the batch input has to exist before any record is imported.",
-                "pass --file <path-to.jsonl> with one JSON object per line."))?;
-            let mut records: Vec<Value> = Vec::new();
-            for (i, line) in raw.lines().enumerate() {
-                if line.trim().is_empty() {
-                    continue;
-                }
-                let value: Value = serde_json::from_str(line).map_err(|e| EngineError::new(
-                    format!("import file line {} is not JSON: {e}", i + 1),
-                    "every non-empty line must be one JSON object.",
-                    "fix the line, or regenerate the file; nothing was imported from a malformed file."))?;
-                records.push(value);
-            }
+                "pass --file <path-to.jsonl> (one JSON object per line) or an article-citations/1 seed JSON."))?;
+            let records = core::parse_import_records(&raw)?;
             let ckpt = checkpoint.as_deref().map(std::path::Path::new);
             let result = core::import_sources(conn, research, &records, ckpt, !*dry_run)?;
             let failed = result.get("failed").and_then(Value::as_array).map(|a| a.len()).unwrap_or(0);

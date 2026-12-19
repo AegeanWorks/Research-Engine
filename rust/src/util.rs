@@ -120,18 +120,59 @@ pub fn to_stable_json(value: &Value) -> String {
     text
 }
 
-/// Atomic UTF-8 replacement, mirroring `engine/artifacts.py::atomic_write_text`.
+/// Crash-resilient atomic UTF-8 replacement (PRINCIPLE-013, mirroring
+/// `aikit-sys::atomic_write::write_atomic`): unique temp name, flush + fsync,
+/// five retries on replace, parent-directory fsync on Unix, temp cleanup on error.
 pub fn atomic_write_text(path: &std::path::Path, text: &str) -> Result<()> {
-    if let Some(parent) = path.parent() {
-        std::fs::create_dir_all(parent)?;
+    use std::io::Write as _;
+    use std::time::{Duration, SystemTime, UNIX_EPOCH};
+    if path.as_os_str().is_empty() {
+        return Err(crate::error::EngineError::new(
+            "cannot write an empty path",
+            "an atomic write needs a target file name.",
+            "pass a non-empty path."));
     }
-    let name = path.file_name().and_then(|n| n.to_str()).unwrap_or("output");
-    let temp = path.with_file_name(format!(".{name}.tmp_{}", std::process::id()));
-    std::fs::write(&temp, text.as_bytes())?;
-    let file = std::fs::OpenOptions::new().write(true).open(&temp)?;
-    file.sync_all()?;
-    std::fs::rename(&temp, path)?;
-    Ok(())
+    let parent = path.parent().filter(|value| !value.as_os_str().is_empty())
+        .unwrap_or_else(|| std::path::Path::new("."));
+    std::fs::create_dir_all(parent)?;
+    let name = path.file_name().and_then(|n| n.to_str()).filter(|n| !n.is_empty()).unwrap_or("output");
+    let nonce = SystemTime::now().duration_since(UNIX_EPOCH).map(|duration| duration.as_nanos()).unwrap_or(0);
+    let temp = parent.join(format!(".{name}.tmp_{}_{nonce}", std::process::id()));
+    let outcome = (|| -> Result<()> {
+        let mut file = std::fs::File::create(&temp)?;
+        file.write_all(text.as_bytes())?;
+        file.flush()?;
+        file.sync_all()?;
+        drop(file);
+        let delays = [5u64, 10, 20, 40];
+        let mut last_error: Option<std::io::Error> = None;
+        for attempt in 0..5 {
+            match std::fs::rename(&temp, path) {
+                Ok(()) => { last_error = None; break; }
+                Err(error) => {
+                    last_error = Some(error);
+                    if attempt < delays.len() {
+                        std::thread::sleep(Duration::from_millis(delays[attempt]));
+                    }
+                }
+            }
+        }
+        if let Some(error) = last_error {
+            return Err(crate::error::EngineError::new(
+                format!("cannot replace {}: {error}", path.display()),
+                "the destination stayed busy after five rename attempts.",
+                "close any process holding the file and retry."));
+        }
+        #[cfg(unix)]
+        if let Ok(directory) = std::fs::File::open(parent) {
+            let _ = directory.sync_all();
+        }
+        Ok(())
+    })();
+    if outcome.is_err() {
+        let _ = std::fs::remove_file(&temp);
+    }
+    outcome
 }
 
 /// Python's `re.sub(r"[^a-z0-9]+", "-", title.lower()).strip("-") or "research"`.
@@ -165,5 +206,22 @@ mod tests {
     fn slug_matches_python() {
         assert_eq!(slugify("Fluid Universe 101"), "fluid-universe-101");
         assert_eq!(slugify("!!!"), "research");
+    }
+
+    #[test]
+    fn atomic_write_replaces_file_and_leaves_no_temp() {
+        let dir = std::env::temp_dir().join(format!("re-atomic-{}-{}", std::process::id(),
+            std::time::SystemTime::now().duration_since(std::time::UNIX_EPOCH).unwrap().as_nanos()));
+        let target = dir.join("nested").join("report.md");
+        atomic_write_text(&target, "first").unwrap();
+        assert_eq!(std::fs::read_to_string(&target).unwrap(), "first");
+        atomic_write_text(&target, "second").unwrap();
+        assert_eq!(std::fs::read_to_string(&target).unwrap(), "second");
+        let leftovers: Vec<_> = std::fs::read_dir(target.parent().unwrap()).unwrap()
+            .filter_map(|entry| entry.ok())
+            .filter(|entry| entry.file_name().to_string_lossy().contains(".tmp_"))
+            .collect();
+        assert!(leftovers.is_empty(), "temp files left behind: {leftovers:?}");
+        let _ = std::fs::remove_dir_all(&dir);
     }
 }

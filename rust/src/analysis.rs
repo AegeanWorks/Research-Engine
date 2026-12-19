@@ -315,3 +315,144 @@ pub fn claim_trend(conn: &Connection, claim_ref: &str, group: &str, actor: &str,
     let _ = utc_now();
     Ok(result)
 }
+
+/// Paired sign-flip analysis: one baseline and one treatment observation per
+/// matched calendar day (`at` date), with exact McNemar/Wilson companions for
+/// binary 0/1 outcomes.
+pub fn paired_statistics(
+    conn: &Connection,
+    claim_ref: &str,
+    baseline: &str,
+    treatment: &str,
+    since: &str,
+    until: &str,
+    actor: &str,
+) -> Result<Value> {
+    use std::collections::BTreeMap;
+    let claim = get_claim(conn, claim_ref)?;
+    let baseline = baseline.trim().to_lowercase();
+    let treatment = treatment.trim().to_lowercase();
+    if baseline == treatment {
+        return Err(EngineError::new(format!("cannot pair group {baseline:?} with itself"),
+            "a paired comparison needs two different matched groups.",
+            "choose a different baseline or treatment label."));
+    }
+    let (since, until) = bounds(since, until)?;
+    let claim_id = field(&claim, "id");
+    let mut sql = String::from("SELECT id, group_label, value, at FROM observation WHERE claim_id=?1 AND voided=0 AND group_label IN (?2, ?3)");
+    let mut bindings: Vec<Box<dyn rusqlite::ToSql>> = vec![
+        Box::new(claim_id.clone()), Box::new(baseline.clone()), Box::new(treatment.clone())];
+    if !since.is_empty() { sql.push_str(" AND at>=?4"); bindings.push(Box::new(since.clone())); }
+    if !until.is_empty() { sql.push_str(" AND at<=?5"); bindings.push(Box::new(until.clone())); }
+    sql.push_str(" ORDER BY at, id");
+    let args: Vec<&dyn rusqlite::ToSql> = bindings.iter().map(|binding| binding.as_ref()).collect();
+    let rows = query_json(conn, &sql, args.as_slice())?;
+    if rows.is_empty() {
+        let groups = group_values(conn, &claim_id, Some(&since), Some(&until))?;
+        let mut available: Vec<String> = groups.iter().map(|(name, _)| name.clone()).collect();
+        available.sort();
+        return Err(EngineError::new(
+            format!("no paired observations in groups '{baseline}' and '{treatment}' for {claim_id}"),
+            "a paired test needs recorded values in both groups.",
+            format!("record observations with `observation add`, or choose two of: {}.",
+                if available.is_empty() { "none".to_string() } else { available.join(", ") })));
+    }
+    let mut maps: BTreeMap<String, BTreeMap<String, f64>> = BTreeMap::new();
+    maps.insert(baseline.clone(), BTreeMap::new());
+    maps.insert(treatment.clone(), BTreeMap::new());
+    for row in &rows {
+        let label = field(row, "group_label");
+        let value = row.get("value").and_then(Value::as_f64).ok_or_else(|| EngineError::new(
+            "observation value is missing or non-numeric", "paired tests need finite numbers.",
+            "re-record the observation with a numeric value."))?;
+        let at = field(row, "at");
+        let day: String = at.chars().take(10).collect();
+        let day = if day.len() == 10 { day } else { at };
+        if let Some(previous) = maps.get(&label).and_then(|map| map.get(&day)) {
+            return Err(EngineError::new(
+                format!("multiple observations for day {day} in group '{label}' (first value {previous})"),
+                "a paired observation contract allows one value per group per matched calendar day.",
+                "void the duplicate observation, or aggregate before pairing."));
+        }
+        maps.get_mut(&label).expect("group map").insert(day, value);
+    }
+    let base_map = maps.get(&baseline).expect("baseline");
+    let treat_map = maps.get(&treatment).expect("treatment");
+    let missing_base: Vec<String> = treat_map.keys().filter(|day| !base_map.contains_key(*day)).cloned().collect();
+    let missing_treat: Vec<String> = base_map.keys().filter(|day| !treat_map.contains_key(*day)).cloned().collect();
+    if !missing_base.is_empty() || !missing_treat.is_empty() {
+        let sample = |days: &[String]| if days.len() > 5 {
+            format!("{} ... (+{})", days[..5].join(", "), days.len() - 5)
+        } else { days.join(", ") };
+        return Err(EngineError::new(
+            format!("groups do not cover the same matched days (treatment only: [{}]; baseline only: [{}])",
+                sample(&missing_base), sample(&missing_treat)),
+            "a paired sign-flip test pairs one baseline and one treatment value per calendar day.",
+            "record matched observations on the same days, or widen the window with --since/--until."));
+    }
+    let days: Vec<String> = base_map.keys().cloned().collect();
+    let baseline_values: Vec<f64> = days.iter().map(|day| base_map[day]).collect();
+    let treatment_values: Vec<f64> = days.iter().map(|day| treat_map[day]).collect();
+    let differences: Vec<f64> = treatment_values.iter().zip(baseline_values.iter())
+        .map(|(treatment, baseline)| treatment - baseline).collect();
+    let pairs: Vec<Value> = days.iter().enumerate().map(|(index, day)| json!({
+        "day": day, "baseline": baseline_values[index], "treatment": treatment_values[index],
+        "difference": differences[index],
+    })).collect();
+    let n = days.len();
+    let mut sorted_differences = differences.clone();
+    sorted_differences.sort_by(|a, b| a.partial_cmp(b).unwrap_or(std::cmp::Ordering::Equal));
+    let median_difference = if n % 2 == 1 { sorted_differences[n / 2] } else {
+        (sorted_differences[n / 2 - 1] + sorted_differences[n / 2]) / 2.0
+    };
+    let mean_difference = differences.iter().sum::<f64>() / n as f64;
+    let nonzero = differences.iter().filter(|value| **value != 0.0).count();
+    let p_two = stats::sign_flip_p_value(&differences, 20, 10000);
+    let p_one = stats::sign_flip_one_sided(&differences, 20, 10000);
+    let binary = baseline_values.iter().chain(treatment_values.iter())
+        .all(|value| *value == 0.0 || *value == 1.0);
+    let (mcnemar, binary_block) = if binary {
+        let regressed = differences.iter().filter(|difference| **difference < 0.0).count() as u64;
+        let improved = differences.iter().filter(|difference| **difference > 0.0).count() as u64;
+        let passed = |values: &[f64]| values.iter().filter(|value| **value == 1.0).count() as u64;
+        let base_passed = passed(&baseline_values);
+        let treat_passed = passed(&treatment_values);
+        (json!({
+            "regressed": regressed, "improved": improved,
+            "p_two_sided": stats::mcnemar_exact(regressed, improved),
+            "p_one_sided": stats::mcnemar_one_sided(regressed, improved),
+        }), json!({
+            "baseline": {"passed": base_passed, "total": n, "ci95": stats::wilson(base_passed, n as u64, None)},
+            "treatment": {"passed": treat_passed, "total": n, "ci95": stats::wilson(treat_passed, n as u64, None)},
+        }))
+    } else {
+        (Value::Null, Value::Null)
+    };
+    let mut warnings: Vec<String> = Vec::new();
+    if n < 5 {
+        warnings.push("fewer than 5 matched pairs; the sign-flip test has low power".to_string());
+    }
+    if nonzero > 20 {
+        warnings.push(format!("{nonzero} nonzero differences use the seeded Monte Carlo path (10000 permutations)"));
+    }
+    let result = json!({
+        "claim": claim_id,
+        "baseline_label": baseline,
+        "treatment_label": treatment,
+        "paired_n": n,
+        "pairs": pairs,
+        "mean_difference": mean_difference,
+        "median_difference": median_difference,
+        "sign_flip": {
+            "p_two_sided": p_two, "p_one_sided": p_one,
+            "exact": nonzero <= 20, "exact_limit": 20, "permutations": 10000,
+        },
+        "mcnemar": mcnemar,
+        "binary": binary_block,
+        "window": {"since": since, "until": until},
+        "warnings": warnings,
+    });
+    let detail = format!("{}->{} paired_n={} p2={:.4} p1={:.4}", baseline, treatment, n, p_two, p_one);
+    record_event(conn, &field(&claim, "research_id"), "claim.paired", &claim_id, &detail, actor)?;
+    Ok(result)
+}
