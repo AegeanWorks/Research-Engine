@@ -20,7 +20,7 @@ pub fn is_combining(c: char) -> bool {
 /// Convert one SQLite row into a JSON object keyed by column name.
 pub fn row_json(row: &rusqlite::Row<'_>) -> Result<Value> {
     let mut object = Map::new();
-    for (index, column) in row.as_ref().column_names().iter().enumerate() {
+    for (index, column) in row.as_ref().column_names().into_iter().enumerate() {
         let value = match row.get_ref(index)? {
             ValueRef::Null => Value::Null,
             ValueRef::Integer(i) => Value::from(i),
@@ -28,7 +28,7 @@ pub fn row_json(row: &rusqlite::Row<'_>) -> Result<Value> {
             ValueRef::Text(bytes) => Value::from(String::from_utf8_lossy(bytes).as_ref()),
             ValueRef::Blob(bytes) => Value::from(bytes.to_vec()),
         };
-        object.insert((*column).to_string(), value);
+        object.insert(column.to_string(), value);
     }
     Ok(Value::Object(object))
 }
@@ -37,7 +37,7 @@ pub fn row_json(row: &rusqlite::Row<'_>) -> Result<Value> {
 pub fn query_json(conn: &Connection, sql: &str, params: impl Params) -> Result<Vec<Value>> {
     let mut statement = conn.prepare(sql)?;
     let columns = statement.column_names();
-    let names: Vec<String> = columns.iter().map(|c| c.to_string()).collect();
+    let names: Vec<String> = columns.into_iter().map(|c| c.to_string()).collect();
     let mut rows = statement.query(params)?;
     let mut out = Vec::new();
     while let Some(row) = rows.next()? {
