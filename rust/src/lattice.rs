@@ -145,7 +145,11 @@ pub fn paper_id(title: &str, doi: &str, arxiv: &str) -> Result<String> {
     }
     let mut hasher = Sha1::new();
     hasher.update(identity.as_bytes());
-    let digest = format!("{:x}", hasher.finalize());
+    let digest: String = hasher
+        .finalize()
+        .iter()
+        .map(|byte| format!("{byte:02x}"))
+        .collect();
     Ok(format!("p_{}", &digest[..12]))
 }
 
