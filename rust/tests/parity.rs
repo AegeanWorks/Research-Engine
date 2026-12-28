@@ -989,12 +989,12 @@ fn test_verify_exits_nonzero_unless_verification_completes() {
     let rid = field(&research, "id");
     let claim = core::add_claim(&conn, &rid, "Bound", "derived",
         None, "", "", 0.5, "", "basis", &[]).unwrap();
-    let passing = killtest::add_test(&conn, &rid, "passes", "python -c exit(0)",
+    let passing = killtest::add_test(&conn, &rid, "passes", "python -c \"exit(0)\"",
         Some(&field(&claim, "id")), None, 0, 60, &[],
-        "python -c exit(1)").unwrap();
-    let failing = killtest::add_test(&conn, &rid, "fails", "python -c exit(3)",
+        "python -c \"exit(1)\"").unwrap();
+    let failing = killtest::add_test(&conn, &rid, "fails", "python -c \"exit(3)\"",
         Some(&field(&claim, "id")), None, 0, 60, &[],
-        "python -c exit(1)").unwrap();
+        "python -c \"exit(1)\"").unwrap();
     drop(conn);
 
     let verify = |id: &str| {
